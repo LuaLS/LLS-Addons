@@ -296,3 +296,6 @@
 	path = addons/drive-by-sable/module
 	url = https://github.com/GuilleX7/Drive-By-Sable-CC-API.git
 	branch = main
+[submodule "addons/lpp-vita/module"]
+	path = addons/lpp-vita/module
+	url = https://github.com/fcr--/lpp-vita-annotations.git
