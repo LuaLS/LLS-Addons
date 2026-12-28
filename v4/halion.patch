@@ -1,0 +1,16 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -4,9 +4,9 @@
+     "Lua.diagnostics.disable": [
+       "undefined-global",
+       "deprecated",
+-      "param-type-mismatch",
++      "type-param-mismatch",
+       "redundant-parameter",
+       "lowercase-global"
+     ]
+   }
+-}
+\ No newline at end of file
++}

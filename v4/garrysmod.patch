@@ -1,0 +1,282 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -8,10 +8,6 @@
+   ],
+   "settings": {
+     "Lua.runtime.version": "LuaJIT",
+-    "Lua.runtime.special": {
+-      "include": "dofile",
+-      "IncludeCS": "dofile"
+-    },
+     "Lua.runtime.nonstandardSymbol": [
+       "!",
+       "!=",
+@@ -21,11 +17,8 @@
+       "/**/",
+       "continue"
+     ],
+-    "Lua.runtime.plugin": [
+-      "${addons}/garrysmod/module/plugin.lua"
+-    ],
+     "Lua.diagnostics.disable": [
+       "duplicate-set-field"
+     ]
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/library/_globals.lua b/library/_globals.lua
+--- a/library/_globals.lua
++++ b/library/_globals.lua
+@@ -41,7 +41,9 @@
+ ---Contains the name of the current active gamemode.
+ GAMEMODE_NAME = nil
+ 
+----@type any
++---@class(local) GMod.NullEntity: Entity
++
++---@type GMod.NullEntity
+ ---Represents a non existent entity.
+ NULL = nil
+ 
+diff --git a/library/controlpanel.lua b/library/controlpanel.lua
+--- a/library/controlpanel.lua
++++ b/library/controlpanel.lua
+@@ -1,4 +1,35 @@
+ ---@meta
++
++---@class(local) CtrlColor: DPanel
++---@field Mixer DColorMixer
++local CtrlColor = {}
++
++---@param text string
++function CtrlColor:SetLabel(text) end
++
++---@param name string
++function CtrlColor:SetConVarR(name) end
++
++---@return string
++function CtrlColor:GetConVarR() end
++
++---@param name string
++function CtrlColor:SetConVarG(name) end
++
++---@return string
++function CtrlColor:GetConVarG() end
++
++---@param name string
++function CtrlColor:SetConVarB(name) end
++
++---@return string
++function CtrlColor:GetConVarB() end
++
++---@param name string
++function CtrlColor:SetConVarA(name) end
++
++---@return string
++function CtrlColor:GetConVarA() end
+ 
+ --- Used by the context menu in sandbox.
+ ---@class ControlPanel : DForm
+diff --git a/library/file.lua b/library/file.lua
+--- a/library/file.lua
++++ b/library/file.lua
+@@ -102,7 +102,7 @@
+ --- * **wb** - binary write mode.
+ --- * **ab** - binary append mode.
+ ---@param gamePath string The path to look for the files and directories in. See File_Search_Paths for a list of valid paths.
+----@return file_class # The opened file object, or `nil` if it failed to open due to it not existing or being used by another process.
++---@return File? # The opened file object, or `nil` if it failed to open due to it not existing or being used by another process.
+ function file.Open(fileName, fileMode, gamePath) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the content of a file.
+diff --git a/library/game.lua b/library/game.lua
+--- a/library/game.lua
++++ b/library/game.lua
+@@ -76,7 +76,7 @@
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Returns information about the currently active 3D skybox.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/game.Get3DSkyboxInfo)
+----@return Structures/Sky3DParams[] # The 3D skybox info, or `nil` if the map has no 3d skybox or the function is called too soon during server start up.
++---@return Sky3DParams[]? # The 3D skybox info, or `nil` if the map has no 3d skybox or the function is called too soon during server start up.
+ function game.Get3DSkyboxInfo() end
+ 
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Returns the damage type of given ammo type.
+diff --git a/library/global.lua b/library/global.lua
+--- a/library/global.lua
++++ b/library/global.lua
+@@ -1618,14 +1618,15 @@
+ --- If the file you are including is clientside or shared, it **must** be [Global.AddCSLuaFile](https://wiki.facepunch.com/gmod/Global.AddCSLuaFile)'d or this function will error saying the file doesn't exist.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.include)
+----@param fileName string The name of the script to be executed. The path must be either relative to the current file, or be an absolute path (relative to and excluding the **lua/** folder).
++---@generic T: Lua.FilePath
++---@param fileName T The name of the script to be executed. The path must be either relative to the current file, or be an absolute path (relative to and excluding the **lua/** folder).
+ ---
+ --- Addon files (.gma files) and dedicated servers clientside do not support relative parent folders (`..` notation).
+ ---
+ --- Absolute paths for gamemode files must include `/gamemode/`.
+ ---
+ --- **NOTE**: Please make sure your file names are unique, the filesystem is shared across all addons, so a file named `lua/config.lua` in your addon may be overwritten by the same file in another addon.
+----@return any ... # Anything that the executed Lua script returns.
++---@return ...Lua.FileReturns<T> # Anything that the executed Lua script returns.
+ function _G.include(fileName) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function works exactly the same as [Global.include](https://wiki.facepunch.com/gmod/Global.include) both clientside and serverside.
+@@ -1633,8 +1634,9 @@
+ --- The only difference is that on the serverside it also calls [Global.AddCSLuaFile](https://wiki.facepunch.com/gmod/Global.AddCSLuaFile) on the filename, so that it gets sent to the client.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.IncludeCS)
+----@param filename string The filename of the Lua file you want to include.
+----@return any ... # Anything that the executed Lua script returns.
++---@generic T: Lua.FilePath
++---@param filename T The filename of the Lua file you want to include.
++---@return ...Lua.FileReturns<T> # Anything that the executed Lua script returns.
+ ---@deprecated To send the target file to the client simply call AddCSLuaFile() in the target file itself.
+ function _G.IncludeCS(filename) end
+ 
+diff --git a/library/jit.lua b/library/jit.lua
+--- a/library/jit.lua
++++ b/library/jit.lua
+@@ -2,6 +2,7 @@
+ 
+ --- Library to work with the [LuaJIT](http://luajit.org/) functionality of gmod.
+ jit = {}
++jit.util = {}
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) You can attach callbacks to a number of compiler events with jit.attach. The callback can be called:
+ ---
+diff --git a/library/player.lua b/library/player.lua
+--- a/library/player.lua
++++ b/library/player.lua
+@@ -1,4 +1,5 @@
+ ---@meta
++---@import '_globals' { GMod.NullEntity }
+ 
+ --- This is a list of all methods only available for players. It is also possible to call [Entity](https://wiki.facepunch.com/gmod/Entity) functions on the Player.
+ ---
+@@ -70,7 +71,7 @@
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/player.GetByID)
+ ---@param connectionID number The connection ID to find the player by.
+----@return Player|NULL # Player if one is found, `NULL` otherwise.
++---@return Player|GMod.NullEntity # Player if one is found, `NULL` otherwise.
+ function player.GetByID(connectionID) end
+ 
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Gets the player with the specified SteamID.
+diff --git a/library/render.lua b/library/render.lua
+--- a/library/render.lua
++++ b/library/render.lua
+@@ -1062,7 +1062,7 @@
+ --- See also [render.SetModelLighting](https://wiki.facepunch.com/gmod/render.SetModelLighting) for "lightbox" lighting. They are not mutually exclusive.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/render.SetLocalModelLights)
+----@param lights? Structures/LocalLight[] A table containing up to 4 tables for each light source that should be set up. Each of these tables should contain the properties of its associated light source, see Structures/LocalLight.
++---@param lights? LocalLight[] A table containing up to 4 tables for each light source that should be set up. Each of these tables should contain the properties of its associated light source, see Structures/LocalLight.
+ function render.SetLocalModelLights(lights) end
+ 
+ ---![(Client)](https://github.com/user-attachments/assets/a5f6ba64-374d-42f0-b2f4-50e5c964e808) Sets the material to be used in any upcoming render operation using the [render](https://wiki.facepunch.com/gmod/render).
+diff --git a/library/steamworks.lua b/library/steamworks.lua
+--- a/library/steamworks.lua
++++ b/library/steamworks.lua
+@@ -30,7 +30,7 @@
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/steamworks.DownloadUGC)
+ ---@param workshopID string The ID of workshop item to download. **NOT** a file ID.
+----@param resultCallback fun(path: string, file: file_class) The function to process retrieved data.
++---@param resultCallback fun(path: string?, file: File) The function to process retrieved data.
+ ---
+ --- Function argument(s):
+ --- * string `path` - Contains a path to the saved file, or nil if the download failed for any reason.
+diff --git a/library/structures.lua b/library/structures.lua
+--- a/library/structures.lua
++++ b/library/structures.lua
+@@ -332,7 +332,7 @@
+ ---
+ --- By default this would be set to the entity Entity:FireBullets is called on.
+ ---@type Entity?
+-Bullet.Attacker = self
++Bullet.Attacker = nil
+ 
+ ---The entity that should be reported as inflictor eg. a weapon or something similar.
+ ---
+@@ -528,6 +528,9 @@
+ ---Old angular velocity of the entity we collided with.
+ ---@type Vector
+ CollisionData.TheirOldAngularVelocity = nil
++
++---@type Color
++local Color = {}
+ 
+ ---The red channel.
+ ---@type number
+@@ -1358,7 +1361,7 @@
+ --- * boolean `undefined` - Return `true` to hit the entity, `false` to skip it.
+ ---
+ --- Using a function here is super slow. Try to avoid it.
+----@type Entity|table<Entity>|table<string>|function?
++---@type Entity|Entity[]|string[]|function?
+ HullTrace.filter = nil
+ 
+ ---The trace mask Enums/MASK. This determines what the trace should hit and what it shouldn't hit.
+@@ -2589,8 +2592,9 @@
+ 
+ ---How long it takes to move to the set pos and angle. Limited by max speed/damping.
+ --- Cannot be 0! Will give errors if you do.
+----@type number?
+-ShadowControlParams.secondstoarrive = TICK_INTERVAL * 2
++--- Default: two tick intervals.
++---@type number?
++ShadowControlParams.secondstoarrive = nil
+ 
+ ---The time it should use - just use the one from ENTITY:PhysicsSimulate.
+ ---@type number?
+@@ -2657,7 +2661,7 @@
+ --- Can be a table of sound files, in which case the sound will be chosen randomly every time from the provided list.
+ ---
+ --- Each sound path can be prepended with a special character for special effects. You can learn more about this [here](https://developer.valvesoftware.com/wiki/Soundscripts#Sound_Characters).
+----@type string|table<string>
++---@type string|string[]
+ SoundData.sound = nil
+ 
+ ---The name of the soundscript, to be referenced by in functions such as Entity:EmitSound.
+@@ -2675,11 +2679,11 @@
+ ---The volume of the sound as a decimal between `0` and `1`. Can be a table of two numbers, a minimum and a maximum value.
+ ---
+ --- **Warning:** Volume of `0` will act as volume of `1`
+----@type number|table<number>?
++---@type number|number[]?
+ SoundData.volume = 1.0
+ 
+ ---The pitch of the sound. Can be a table of two numbers, a minimum and a maximum value.
+----@type number|table<number>?
++---@type number|number[]?
+ SoundData.pitch = 100
+ 
+ ---@deprecated Use pitch instead.
+@@ -3324,7 +3328,7 @@
+ --- * boolean `undefined` - Return `true` to hit the entity, `false` to skip it.
+ ---
+ --- Using a function here is super slow. Try to avoid it.
+----@type Entity|table<Entity>|table<string>|function?
++---@type Entity|Entity[]|string[]|function?
+ Trace.filter = nil
+ 
+ ---The trace mask Enums/MASK. This determines what the trace should hit and what it shouldn't hit. A mask is a combination of Enums/CONTENTS - you can use these for more advanced masks.
+diff --git a/library/util.lua b/library/util.lua
+--- a/library/util.lua
++++ b/library/util.lua
+@@ -286,10 +286,10 @@
+ ---@param skin? number Skin index. Affects the `.material` of Structures/ModelMeshData.
+ ---
+ --- For more information, see Entity:GetSkin.
+----@return Structures/ModelMeshData[] # Each index in this table corresponds to a mesh within the model passed as an argument to this function.
++---@return ModelMeshData[] # Each index in this table corresponds to a mesh within the model passed as an argument to this function.
+ ---
+ --- The mesh data is raw, and is not transformed via bone transformations. That's what the second return value is for.
+----@return Structures/BoneBindPose[] # This tables indices are bone IDs for the Structures/BoneBindPose stored at each index.
++---@return table<integer, BoneBindPose> # This tables indices are bone IDs for the Structures/BoneBindPose stored at each index.
+ ---
+ --- Bone IDs start at `0`, so [Global.ipairs](https://wiki.facepunch.com/gmod/Global.ipairs) skips the first bone (usually the root). Loop with `for boneId = 0, #modelBindPoses do` instead.
+ function util.GetModelMeshes(model, lod, bodygroupMask, skin) end

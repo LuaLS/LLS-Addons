@@ -1,0 +1,106 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,45 +1,44 @@
+ {
+-    "name": "PICO-8",
+-    "settings": {
+-        "Lua.runtime.version": "Lua 5.2",
+-        "Lua.workspace.checkThirdParty": false,
+-        "Lua.diagnostics.disable": [
+-            "lowercase-global",
+-            "undefined-doc-name",
+-            "err-esc"
+-        ],
+-        "Lua.runtime.nonstandardSymbol": [
+-            "!=",
+-            "+=",
+-            "-=",
+-            "*=",
+-            "/=",
+-            "%=",
+-            "^=",
+-            "|=",
+-            "&=",
+-            "<<=",
+-            ">>=",
+-            "//"
+-        ],
+-        "Lua.runtime.builtin": {
+-            "basic": "disable",
+-            "bit": "disable",
+-            "bit32": "disable",
+-            "builtin": "disable",
+-            "coroutine": "disable",
+-            "debug": "disable",
+-            "ffi": "disable",
+-            "io": "disable",
+-            "jit": "disable",
+-            "math": "disable",
+-            "os": "disable",
+-            "package": "disable",
+-            "string": "disable",
+-            "table": "disable",
+-            "table.clear": "disable",
+-            "table.new": "disable",
+-            "utf8": "disable"
+-        }
++  "name": "PICO-8",
++  "settings": {
++    "Lua.runtime.version": "Lua 5.2",
++    "Lua.diagnostics.disable": [
++      "lowercase-global",
++      "cats-undefined-name",
++      "err-esc"
++    ],
++    "Lua.runtime.nonstandardSymbol": [
++      "!=",
++      "+=",
++      "-=",
++      "*=",
++      "/=",
++      "%=",
++      "^=",
++      "|=",
++      "&=",
++      "<<=",
++      ">>=",
++      "//"
++    ],
++    "Lua.runtime.builtin": {
++      "basic": "disable",
++      "bit": "disable",
++      "bit32": "disable",
++      "builtin": "disable",
++      "coroutine": "disable",
++      "debug": "disable",
++      "ffi": "disable",
++      "io": "disable",
++      "jit": "disable",
++      "math": "disable",
++      "os": "disable",
++      "package": "disable",
++      "string": "disable",
++      "table": "disable",
++      "table.clear": "disable",
++      "table.new": "disable",
++      "utf8": "disable"
+     }
+-}
+\ No newline at end of file
++  }
++}
+diff --git a/library/table.lua b/library/table.lua
+--- a/library/table.lua
++++ b/library/table.lua
+@@ -64,8 +64,8 @@
+ ---A stateless iterator of key-value pairs for all elements in a table.
+ ---@param tbl table the table
+ ---@param key any? the current key
+----@return key any
+----@return value any
++---@return any key
++---@return any value
+ function next(tbl, key) end
+ 
+ ---Selects from the given parameters.

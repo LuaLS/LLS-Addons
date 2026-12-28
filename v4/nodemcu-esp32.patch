@@ -1,0 +1,9 @@
+diff --git a/library/httpd.lua b/library/httpd.lua
+--- a/library/httpd.lua
++++ b/library/httpd.lua
+@@ -1,3 +1,5 @@
++---@meta
++
+ --=== httpd ===
+ 
+ ---@class httpd

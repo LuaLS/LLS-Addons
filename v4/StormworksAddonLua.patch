@@ -1,0 +1,11 @@
+diff --git a/library/objects.lua b/library/objects.lua
+--- a/library/objects.lua
++++ b/library/objects.lua
+@@ -305,7 +305,6 @@
+ ---| 76 blackHawkVest
+ ---| 77 plateVest
+ ---| 78 armorVest
+----|
+ ---| 6 binoculars
+ ---| 7 cable
+ ---| 8 compass

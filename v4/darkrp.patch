@@ -1,0 +1,67 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,10 +1,16 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+   "name": "DarkRP",
+-  "words": ["darkrp", "getDarkRPVar"],
++  "words": [
++    "darkrp",
++    "getDarkRPVar"
++  ],
+   "settings": {
+     "Lua.diagnostics.globals": [
+       "DarkRP"
++    ],
++    "Lua.workspace.library": [
++      "${addons}/garrysmod/library"
+     ]
+   }
+ }
+diff --git a/library/darkrp.lua b/library/darkrp.lua
+--- a/library/darkrp.lua
++++ b/library/darkrp.lua
+@@ -391,7 +391,7 @@
+ ---![(Realm)](https://static.wikitide.net/darkrpwiki/0/0d/NewerShared.png)
+ --- Get the demote group of a team. Every team in the same group will return the same object.
+ ---@param teamNr number -- Table consisting of a list of job.
+----@return Disjoint-Set set The demote group identifier.
++---@return DarkRP.DisjointSet set The demote group identifier.
+ ---[wiki](https://darkrp.miraheze.org/wiki/Functions/DarkRP/Shared/getDemoteGroup)
+ function DarkRP.getDemoteGroup(teamNr) end
+ 
+@@ -938,7 +938,7 @@
+ 
+ ---![(Realm)](https://static.wikitide.net/darkrpwiki/0/0d/NewerShared.png)
+ --- Initialise the physics of an entity, throw a discriptive error when this fails.
+----@param ent entity -- Entity for which to create the PhysObj.
++---@param ent Entity -- Entity for which to create the PhysObj.
+ ---@param kind number -- The SOLID_ enum type. By default this is SOLID_VPHYSICS
+ ---@param hint string -- Optional hint for the error message.
+ ---@return boolean success Whether creating the PhysObj succeeded
+@@ -964,3 +964,5 @@
+ ---@param value any -- The value of the DoorVar.
+ ---[wiki](https://darkrp.miraheze.org/wiki/Functions/DarkRP/Server/writeNetDoorVar)
+ function DarkRP.writeNetDoorVar(name,value) end
++
++---@class DarkRP.DisjointSet
+diff --git a/library/darkrp_hooks.lua b/library/darkrp_hooks.lua
+--- a/library/darkrp_hooks.lua
++++ b/library/darkrp_hooks.lua
+@@ -126,7 +126,7 @@
+ ---@overload fun(eventName: "playerGetSalary", identifier: any, func: fun(ply: Player, amount: number): (boolean, string, number))
+ ---@overload fun(eventName: "playerGotLicense", identifier: any, func: fun(target: Player, actor: Player))
+ ---@overload fun(eventName: "playerKeysSold", identifier: any, func: fun(ply: Player, ent: Entity, GiveMoneyBack: number))
+----@overload fun(eventName: "playerPickedUpCheque", identifier: any, func: fun(player: Player, player: Player, amount: number, success: bool, entity: Entity))
++---@overload fun(eventName: "playerPickedUpCheque", identifier: any, func: fun(player: Player, player: Player, amount: number, success: boolean, entity: Entity))
+ ---@overload fun(eventName: "playerPickedUpMoney", identifier: any, func: fun(player: Player, amount: number, entity: Entity))
+ ---@overload fun(eventName: "PlayerPickupDarkRPWeapon", identifier: any, func: fun(ply: Player, spawned_weapon: Entity, real_weapon: Weapon): (boolean))
+ ---@overload fun(eventName: "playerSellDoor", identifier: any, func: fun(ply: Player, ent: Entity): (boolean, string))
+@@ -149,4 +149,4 @@
+ ---@overload fun(eventName: "resetLaws", identifier: any, func: fun(player: Player))
+ ---@overload fun(eventName: "teamChanged", identifier: any, func: fun(before: number, after: number))
+ ---@overload fun(eventName: "UpdatePlayerSpeed", identifier: any, func: fun(ply: Player))
+-function hook.Add(eventName, identifier, func) end
+\ No newline at end of file
++function hook.Add(eventName, identifier, func) end

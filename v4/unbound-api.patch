@@ -1,0 +1,1596 @@
+diff --git a/library/hierarchy.lua b/library/hierarchy.lua
+--- a/library/hierarchy.lua
++++ b/library/hierarchy.lua
+@@ -5,20 +5,20 @@
+ hierarchy = {}
+ 
+ ---Set an entity to be the child of another.
+----@param child Entity: the entity about to become a child
+----@param parent Entity: the entity that will be parent
++---@param child Entity # the entity about to become a child
++---@param parent Entity # the entity that will be parent
+ function attach(child, parent) end
+ 
+ ---Detach an entity from its parent, or do nothing if the entity has no parent.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ function detach(entity) end
+ 
+ ---Get an entity's parent.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return Entity # a pointer to an entity in the world, nil if the entity was not found
+ function getParent(entity) end
+ 
+ ---Get the children of an entity.
+----@param entity Entity: a pointer to an entity in the world
+----@return Table # a list of children
++---@param entity Entity # a pointer to an entity in the world
++---@return table # a list of children
+ function getChildren(entity) end
+diff --git a/library/input.lua b/library/input.lua
+--- a/library/input.lua
++++ b/library/input.lua
+@@ -4,18 +4,18 @@
+ input = {}
+ 
+ ---Get if a mouse button got pressed at the current frame.
+----@param mouseButton int: available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
+----@return bool
++---@param mouseButton integer # available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
++---@return boolean
+ function getMouseButtonPressed(mouseButton) end
+ 
+ ---Get if a mouse button is currently being held down.
+----@param mouseButton int: available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
+----@return bool
++---@param mouseButton integer # available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
++---@return boolean
+ function getMouseButtonDown(mouseButton) end
+ 
+ ---Get if a mouse button got released at the current frame.
+----@param mouseButton int: available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
+----@return bool
++---@param mouseButton integer # available values are MOUSE_BUTTON_LEFT MOUSE_BUTTON_MID MOUSE_BUTTON_RIGHT
++---@return boolean
+ function getMouseButtonReleased(mouseButton) end
+ 
+ ---Get the screen position of the mouse.
+@@ -31,7 +31,7 @@
+ function setMouseRelativeMode(state) end
+ 
+ ---Get whether the mouse is set to relative mode.
+----@return bool
++---@return boolean
+ function getMouseRelativeMode() end
+ 
+ ---Get the relative motion of the mouse from the previous frame.
+@@ -40,17 +40,17 @@
+ 
+ ---Check if a key got pressed at the currentr frame.
+ ---@param key
+----@return bool
++---@return boolean
+ function getKeyPressed(key) end
+ 
+ ---Check if a key got released at the current frame.
+ ---@param key
+----@return bool
++---@return boolean
+ function getKeyReleased(key) end
+ 
+ ---Check if a key is currently being held down.
+ ---@param key
+----@return bool
++---@return boolean
+ function getKeyDown(key) end
+ 
+ ---Get text as it's being typed on the keyboard.
+diff --git a/library/library.lua b/library/library.lua
+--- a/library/library.lua
++++ b/library/library.lua
+@@ -9,31 +9,31 @@
+ function libraryLoadCollection(filePath, callback) end
+ 
+ ---Save a collection to disc.
+----@param filePath string: relative path (ex. "model/myAsset.ubs")
+----@param entities table: list of entities to be saved
+----@param optional? callback function(status): async callback invoked once the operation is done
++---@param filePath string # relative path (ex. "model/myAsset.ubs")
++---@param entities table # list of entities to be saved
++---@param callback? fun(status: unknown) # async callback invoked once the operation is done
+ function librarySaveCollection(filePath, entities, callback) end
+ 
+ ---Get a list of all collections inside Documents/Unbound/Library and subfolders.
+----@param callback function(statusresults): async callback invoked once the operation is done
++---@param callback fun(status: unknown, results: unknown) # async callback invoked once the operation is done
+ ---@return IOTask # A handle to the async task
+ function libraryListCollections(callback) end
+ 
+ ---Delete a collection .ubs file from the library.
+----@param filePath string: relative path (ex. "model/myAsset.ubs")
+----@param callback function(status): async callback invoked once the operation is done
++---@param filePath string # relative path (ex. "model/myAsset.ubs")
++---@param callback fun(status: unknown) # async callback invoked once the operation is done
+ function libraryDeleteCollection(filePath, callback) end
+ 
+ ---Move a collection .ubs file in the library (also equivalent to renaming the file).
+----@param oldFilePath string: relative path (ex. "model/myAsset.ubs")
+----@param newFilePath string: relative path (ex. "otherDir/myAssetRenamed.ubs")
+----@param callback function(status): async callback invoked once the operation is done
++---@param oldFilePath string # relative path (ex. "model/myAsset.ubs")
++---@param newFilePath string # relative path (ex. "otherDir/myAssetRenamed.ubs")
++---@param callback fun(status: unknown) # async callback invoked once the operation is done
+ function libraryMoveCollection(oldFilePath, newFilePath, callback) end
+ 
+ ---Copy a collection .ubs file in the library.
+----@param oldFilePath string: relative path (ex. "model/myAsset.ubs")
+----@param newFilePath string: relative path (ex. "otherDir/myAssetRenamed.ubs")
+----@param callback function(status): async callback invoked once the operation is done
++---@param oldFilePath string # relative path (ex. "model/myAsset.ubs")
++---@param newFilePath string # relative path (ex. "otherDir/myAssetRenamed.ubs")
++---@param callback fun(status: unknown) # async callback invoked once the operation is done
+ function libraryCopyCollection(oldFilePath, newFilePath, callback) end
+ 
+ ---Create a collection and returns it as a variable.
+@@ -41,5 +41,5 @@
+ 
+ ---Instanciate a collection previously created using createCollection.
+ ---@param collection Collection
+----@return Table # List of entities instantiated
++---@return table # List of entities instantiated
+ function instantiateCollection(collection) end
+diff --git a/library/model.lua b/library/model.lua
+--- a/library/model.lua
++++ b/library/model.lua
+@@ -5,32 +5,32 @@
+ model = {}
+ 
+ ---Set how much metalness to give to a model. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelMetalness(model, value) end
+ 
+ ---Get the metalness of a model.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelMetalness(model) end
+ 
+ ---Set how much roughness to give to a model. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelRoughness(model, value) end
+ 
+ ---Get the roughness of a model.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelRoughness(model) end
+ 
+ ---Set how much emission to give to a model.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelEmission(model, value) end
+ 
+ ---Get the emission of a model.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return vec4 # The xyz components are used for color and the w component is used for emission. All values in 0.0 to 1.0 range
+ function getModelEmission(model) end
+ 
+@@ -38,116 +38,116 @@
+ function setModelSplatPattern(model, value) end
+ 
+ ---Get get the index of the splat pattern.
+----@param model Entity: a pointer to a model in the world
+----@return int
++---@param model Entity # a pointer to a model in the world
++---@return integer
+ function getModelSplatPattern(model) end
+ 
+ ---Set splat scale. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatScale(model, value) end
+ 
+ ---Get splat scale.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatScale(model) end
+ 
+ ---Set splat density. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatDensity(model, value) end
+ 
+ ---Get splat density.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatDensity(model) end
+ 
+ ---Set splat jitter position amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterPosition(model, value) end
+ 
+ ---Get splat jitter position amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterPosition(model) end
+ 
+ ---Set splat jitter orientation amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterOrientation(model, value) end
+ 
+ ---Get splat jitter orientation amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterOrientation(model) end
+ 
+ ---Set splat jitter scale amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterScale(model, value) end
+ 
+ ---Get splat jitter scale amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterScale(model) end
+ 
+ ---Set splat jitter brightness amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterBrightness(model, value) end
+ 
+ ---Get splat jitter brightness amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterBrightness(model) end
+ 
+ ---Set splat jitter hue amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterHue(model, value) end
+ 
+ ---Get splat jitter hue amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterHue(model) end
+ 
+ ---Set splat jitter metalness amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterMetalness(model, value) end
+ 
+ ---Get splat jitter metalness amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterMetalness(model) end
+ 
+ ---Set splat jitter bump amount. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatJitterBump(model, value) end
+ 
+ ---Get splat jitter bump amount.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatJitterBump(model) end
+ 
+ ---Set how fluffy are the splats. Range is 0.0 to 1.0.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param value number
+ function setModelSplatFluff(model, value) end
+ 
+ ---Get how fluffy are the splats. Range is 0.0 to 1.0
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return float
+ function getModelSplatFluff(model) end
+ 
+ ---Set if this model has a visible border to highlight a selection.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param state boolean
+ function setModelBorderVisible(model, state) end
+ 
+ ---Get if this model has a visible border.
+----@param model Entity: a pointer to a model in the world
+----@return bool
++---@param model Entity # a pointer to a model in the world
++---@return boolean
+ function getModelBorderVisible(model) end
+diff --git a/library/sculpt.lua b/library/sculpt.lua
+--- a/library/sculpt.lua
++++ b/library/sculpt.lua
+@@ -10,277 +10,277 @@
+ function makeModel() end
+ 
+ ---Clear all edits inside a model
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ function clearEdits(model) end
+ 
+ ---Create and add a new edit under a model.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@return Edit # a pointer to an Edit
+ function addEdit(model) end
+ 
+ ---Duplicate and add an existing edit from a model under another
+----@param model Entity: a pointer to a model in the world
+----@param edit Edit: a pointer to an edit
++---@param model Entity # a pointer to a model in the world
++---@param edit Edit # a pointer to an edit
+ ---@return Edit # a pointer to an Edit
+ function addExistingEdit(model, edit) end
+ 
+ ---Get an edit from a model at a given index. Index starts at 1.
+----@param model Entity: a pointer to a model in the world
+----@param index int: an index to an edit in the list of edits contained in a model
++---@param model Entity # a pointer to a model in the world
++---@param index integer # an index to an edit in the list of edits contained in a model
+ ---@return Edit # a pointer to an Edit
+ function getEdit(model, index) end
+ 
+ ---Get how many edits are contained in a model.
+----@param model Entity: a pointer to a model in the world
+----@return int
++---@param model Entity # a pointer to a model in the world
++---@return integer
+ function getEditCount(model) end
+ 
+ ---Remove edit from the model and destroy it.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ function removeEdit(edit) end
+ 
+ ---Get the index of an edit from the list of edits inside the parent model.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getEditStackIndex(edit) end
+ 
+ ---Once you're done manipulating edits in a model, call this function to re-evaluate the surface and see the results.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ function updateModel(model) end
+ 
+ ---Get the local transform of an edit. This is a copy of the transform held by the edit, changing this will have no direct effect on the edit itself.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return Transform
+ function getEditTransform(edit) end
+ 
+ ---Set the local transform of an edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param transform Transform
+ function setEditTransform(edit, transform) end
+ 
+ ---Get the global transform of an edit. This is a copy of the transform held by the edit, changing this will have no direct effect on the edit itself (good if you care about performance).
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return Transform
+ function getEditTransformGlobal(edit) end
+ 
+ ---Set the global transform or an edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param transform Transform
+ function setEditTransformGlobal(edit, transform) end
+ 
+ ---Set the position of an edit in its local space (move this edit relative to its parent model).
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param position vec3
+ function setEditPosition(edit, position) end
+ 
+ ---Get the position of an edit in its local space.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return vec3
+ function getEditPosition(edit) end
+ 
+ ---Set the position of an edit in global space (disregards the parent model and move this edit anywhere in the world).
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param position vec3
+ function setEditPositionGlobal(edit, position) end
+ 
+ ---Get the position of an edit in global space.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return vec3
+ function getEditPositionGlobal(edit) end
+ 
+ ---Set the orientation of an edit in its local space (rotate this edit relative to its parent model).
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param orientation quat
+ function setEditOrientation(edit, orientation) end
+ 
+ ---Get the orientation of an edit in local space.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return quat
+ function getEditOrientation(edit) end
+ 
+ ---Set the orientation of an edit in global space.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param orientation quat
+ function setEditOrientationGlobal(edit, orientation) end
+ 
+ ---Get the orientation of an edit in global space.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return quat
+ function getEditOrientationGlobal(edit) end
+ 
+ ---Set the dimensions of an edit using a vec3 to define width, height and depth.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param dim vec3
+ function setEditDimensions(edit, dim) end
+ 
+ ---Get the dimensions of an edit relative to the scale of its parent model.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return vec3
+ function getEditDimensions(edit) end
+ 
+ ---Set the color of an edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param color vec4
+ function setEditColor(edit, color) end
+ 
+ ---Get the color of an edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return vec4
+ function getEditColor(edit) end
+ 
+ ---Set the blend factor of an edit. Note that edits will only blend with all the other edits that have a lower index in the evalution stack.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param value number
+ function setEditBlend(edit, value) end
+ 
+ ---Get the blend factor of an edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return float
+ function getEditBlend(edit) end
+ 
+ ---Set if an edit will act as subtractive, addtivive or paint.
+----@param edit Edit: a pointer to an edit
+----@param editOperation int: available values are EDIT_OP_SUBTRACT EDIT_OP_ADD EDIT_OP_PAINT
++---@param edit Edit # a pointer to an edit
++---@param editOperation integer # available values are EDIT_OP_SUBTRACT EDIT_OP_ADD EDIT_OP_PAINT
+ function setEditOperation(edit, editOperation) end
+ 
+ ---Set whether an edit is acting as subtractive, additive or paint.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getEditOperation(edit) end
+ 
+ ---Set whether an edit is mirrored on the YZ plane or not.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param state boolean
+ function setEditMirror(edit, state) end
+ 
+ ---Get whether an edit is mirrored on the YZ plane or not.
+----@param edit Edit: a pointer to an edit
+----@return bool
++---@param edit Edit # a pointer to an edit
++---@return boolean
+ function getEditMirror(edit) end
+ 
+ ---Set if an edit should be a box, sphere, curve, n-gon or cone.
+----@param edit Edit: a pointer to an edit
+----@param shapeType int: available values are EDIT_SHAPE_BOX EDIT_SHAPE_SPHERE EDIT_SHAPE_CURVE EDIT_SHAPE_NGON EDIT_SHAPE_CONE
++---@param edit Edit # a pointer to an edit
++---@param shapeType integer # available values are EDIT_SHAPE_BOX EDIT_SHAPE_SPHERE EDIT_SHAPE_CURVE EDIT_SHAPE_NGON EDIT_SHAPE_CONE
+ function setEditShapeType(edit, shapeType) end
+ 
+ ---Get the shape type of an edit.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getEditShapeType(edit) end
+ 
+ ---Set an edit shape parameter. Each edit shape type has a different set of parameters, you can check the behaviour from the editor.
+----@param edit Edit: a pointer to an edit
+----@param editParamId int: available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
++---@param edit Edit # a pointer to an edit
++---@param editParamId integer # available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
+ ---@param value number
+ function setEditShapeParameter(edit, editParamId, value) end
+ 
+ ---Get an edit shape parameter. Each edit shape type has a different set of parameters, you can check the behaviour from the editor.
+----@param edit Edit: a pointer to an edit
+----@param editParamId int: available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
++---@param edit Edit # a pointer to an edit
++---@param editParamId integer # available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
+ ---@return float
+ function getEditShapeParameter(edit, editParamId) end
+ 
+ ---Set an edit to be a single shape, a repeated shape or a spline.
+----@param edit Edit: a pointer to an edit
+----@param editMode int: available values are EDIT_MODE_SHAPE EDIT_MODE_REPEAT EDIT_MODE_SPLINE
++---@param edit Edit # a pointer to an edit
++---@param editMode integer # available values are EDIT_MODE_SHAPE EDIT_MODE_REPEAT EDIT_MODE_SPLINE
+ function setEditMode(edit, editMode) end
+ 
+ ---Get whether an edit is a single shape, a repeated shape or a spline.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getEditMode(edit) end
+ 
+ ---Set an offset transform for a repeat edit. This transform determines how the edits are repeated.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param offsetTransform
+ function setRepeatOffset(edit, offsetTransform) end
+ 
+ ---Get an offset transform for a repeat edit.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return Transform
+ function getRepeatOffset(edit) end
+ 
+ ---Set how many times an edit is repeated when is set to repeat mode.
+----@param edit Edit: a pointer to an edit
+----@param count int
++---@param edit Edit # a pointer to an edit
++---@param count integer
+ function setRepeatCount(edit, count) end
+ 
+ ---Get how many times an edit is repeated when is set to repeat mode.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getRepeatCount(edit) end
+ 
+ ---Create and add a control point to an edit spline. Use setSplinePointTransform to edit the transform created.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ function addSplinePoint(edit) end
+ 
+ ---Remove and destroy a control point in an edit spline.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ function removeSplinePoint(edit, pointId) end
+ 
+ ---Get how many control points there are in an edit spline.
+----@param edit Edit: a pointer to an edit
+----@return int
++---@param edit Edit # a pointer to an edit
++---@return integer
+ function getSplinePointCount(edit) end
+ 
+ ---Set a transform to move, rotate and scale an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@param transform Transform
+ function setSplinePointTransform(edit, pointId, transform) end
+ 
+ ---Get an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@return Transform
+ function getSplinePointTransform(edit, pointId) end
+ 
+ ---Set a shape parameter of an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
+----@param editParamId int: available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
++---@param editParamId integer # available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
+ ---@param value number
+ function setSplinePointShapeParameter(edit, pointId, editParamId, value) end
+ 
+ ---Get a shape parameter of an edit spline control point.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param pointId
+----@param editParamId int: available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
++---@param editParamId integer # available values are EDIT_BOX_ROUNDX EDIT_BOX_ROUNDY EDIT_BOX_THICKNESS EDIT_CURVE_SLIDE EDIT_CURVE_WEIGHT EDIT_CURVE_THICKNESS EDIT_NGON_ROUND EDIT_CURVE_SIDES EDIT_CONE_ROUNDX EDIT_CONE_ROUNDY EDIT_CONE_POINTY
+ ---@return float
+ function getSplinePointShapeParameter(edit, pointId, editParamId) end
+ 
+ ---Set the dimensions of an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@param dim
+ function setSplinePointDimensions(edit, pointId, dim) end
+ 
+ ---Get the dimensions of an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@return vec3
+ function getSplinePointDimensions(edit, pointId) end
+ 
+ ---Set the color of an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@param color vec4
+ function setSplinePointColor(edit, pointId, color) end
+ 
+ ---Get the color of an edit spline control point.
+----@param edit Edit: a pointer to an edit
+----@param pointId int
++---@param edit Edit # a pointer to an edit
++---@param pointId integer
+ ---@return vec4
+ function getSplinePointColor(edit, pointId) end
+ 
+ ---Set the scale of an edit spline.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@param value number
+ function setSplineScale(edit, value) end
+ 
+ ---Get the scale of an edit spline.
+----@param edit Edit: a pointer to an edit
++---@param edit Edit # a pointer to an edit
+ ---@return float
+ function getSplineScale(edit) end
+ 
+@@ -288,15 +288,15 @@
+ function makeEditMarker() end
+ 
+ ---Clear all edits in this EditMarker.
+----@param editMarker Entity: a pointer to an EditMarker in the world
++---@param editMarker Entity # a pointer to an EditMarker in the world
+ function clearEditMarker(editMarker) end
+ 
+ ---Add an edit to this EditMarker from another model.
+----@param editMarker Entity: a pointer to an EditMarker in the world
+----@param edit Edit: a pointer to an edit
++---@param editMarker Entity # a pointer to an EditMarker in the world
++---@param edit Edit # a pointer to an edit
+ function editMarkerAddEdit(editMarker, edit) end
+ 
+ ---Set the color of all the wireframes visualized by this EditMarker.
+----@param editMarker Entity: a pointer to an EditMarker in the world
++---@param editMarker Entity # a pointer to an EditMarker in the world
+ ---@param color vec4
+ function setEditMarkerColor(editMarker, color) end
+diff --git a/library/sound.lua b/library/sound.lua
+--- a/library/sound.lua
++++ b/library/sound.lua
+@@ -9,29 +9,29 @@
+ function makeSynth() end
+ 
+ ---Destroy a synth that is in memory.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ function destroySynth(synth) end
+ 
+ ---Set the volume of the synth. Range is 0.0 to 1.0.
+----@param synth Synth: a pointer to a synth in memory
+----@param volumeLeft float: left channel volume
+----@param volumeRight float: right channel volume
++---@param synth Synth # a pointer to a synth in memory
++---@param volumeLeft float # left channel volume
++---@param volumeRight float # right channel volume
+ function setSynthVolume(synth, volumeLeft, volumeRight) end
+ 
+ ---Play a midi note keeping it sustained for a certain amount of time.
+ function playSynthNote(synth, midiNote, sustainTime, delayTime) end
+ 
+ ---Stop a note while it's still playing.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ function stopPlayingSynthNote(synth) end
+ 
+ ---Check if a synth is playing a note.
+----@param synth Synth: a pointer to a synth in memory
+----@return bool
++---@param synth Synth # a pointer to a synth in memory
++---@return boolean
+ function isSynthPlayingNote(synth) end
+ 
+ ---Play a synth with a sustained tone until it's switched off. Use setSynthOscillatorFrequency() to change how it sounds.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@param state boolean
+ function playSynth(synth, state) end
+ 
+@@ -39,41 +39,41 @@
+ function setSynthOscillatorWave(synth, waveShape) end
+ 
+ ---Set the frequency of an oscillator.
+----@param synth Synth: a pointer to a synth in memory
+----@param freq float: frequency of the oscillator
++---@param synth Synth # a pointer to a synth in memory
++---@param freq float # frequency of the oscillator
+ function setSynthOscillatorFrequency(synth, freq) end
+ 
+ ---Get the output of a synth's oscillator as it plays.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@return float
+ function getSynthOscillatorOut(synth) end
+ 
+ ---Set the reverb amount of a synth.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@param value number
+ function setSynthReverb(synth, value) end
+ 
+ ---Set an envelope shape to modulate notes when they are being played.
+----@param synth Synth: a pointer to a synth in memory
+----@param attackTime float: how long it takes for a note to go from level 0.0 to 1.0
+----@param decayTime float: how long it takes for a note to go from 1.0 to sustain level
+----@param sustainLevel float: the level or volume at which the note will be played while sustained
+----@param releaseTime float: how long it takes for a note to fade back to 0.0 after it gets released
++---@param synth Synth # a pointer to a synth in memory
++---@param attackTime float # how long it takes for a note to go from level 0.0 to 1.0
++---@param decayTime float # how long it takes for a note to go from 1.0 to sustain level
++---@param sustainLevel float # the level or volume at which the note will be played while sustained
++---@param releaseTime float # how long it takes for a note to fade back to 0.0 after it gets released
+ function setSynthEnvelope(synth, attackTime, decayTime, sustainLevel, releaseTime) end
+ 
+ ---Get a synth envelope while a note is being played.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@return float
+ function getSynthEnvelopeOut(synth) end
+ 
+ ---Set the noise level on a synth.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@param noiseAmount
+ ---@param noiseFrequency
+ function setSynthNoise(synth, noiseAmount, noiseFrequency) end
+ 
+ ---Get noise values from a synth.
+----@param synth Synth: a pointer to a synth in memory
++---@param synth Synth # a pointer to a synth in memory
+ ---@return float
+ function getSynthNoiseOut(synth) end
+ 
+diff --git a/library/stage.lua b/library/stage.lua
+--- a/library/stage.lua
++++ b/library/stage.lua
+@@ -8,7 +8,7 @@
+ function makeEnvironment() end
+ 
+ ---Set the active environment to be used when shading the scene.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ function setActiveEnvironment(environment) end
+ 
+ ---Get the active environment used to shade the scene.
+@@ -16,132 +16,132 @@
+ function getActiveEnvironment() end
+ 
+ ---Set how much light the scene gets from this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentIntensity(environment, value) end
+ 
+ ---Get how much light the scene gets from this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentIntensity(environment) end
+ 
+ ---Set how much light comes from models that have emissive colors.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentEmissiveStrength(environment, value) end
+ 
+ ---Get how much light comes from models that have emissive colors.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentEmissiveStrength(environment) end
+ 
+ ---Set the top color of the gradient for this environment. The color.w element is used for emissive strength, value range is 0.0 to 1.0.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param color vec4
+ function setEnvironmentColorTop(environment, color) end
+ 
+ ---Get the top color of the gradient for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return vec4
+ function getEnvironmentColorTop(environment) end
+ 
+ ---Set the center color of the gradient for this environment. The color.w element is used for emissive strength, value range is 0.0 to 1.0.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param color vec4
+ function setEnvironmentColorCenter(environment, color) end
+ 
+ ---Get the top center of the gradient for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return vec4
+ function getEnvironmentColorCenter(environment) end
+ 
+ ---Set the bottom color of the gradient for this environment. The color.w element is used for emissive strength, value range is 0.0 to 1.0.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param color vec4
+ function setEnvironmentColorBottom(environment, color) end
+ 
+ ---Get the bottom center of the gradient for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return vec4
+ function getEnvironmentColorBottom(environment) end
+ 
+ ---Set the ambient occlusion for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentAmbientOcclusion(environment, value) end
+ 
+ ---Get the ambient occlusion for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentAmbientOcclusion(environment) end
+ 
+ ---Set the ambient occlusion radius for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentAmbientOcclusionRadius(environment, value) end
+ 
+ ---Get the ambient occlusion radius for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentAmbientOcclusionRadius(environment) end
+ 
+ ---Set the fog density for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentFogDensity(environment, value) end
+ 
+ ---Get the fog density for this environment.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentFogDensity(environment) end
+ 
+ ---Set the height at which fog will start to appear.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentFogHeight(environment, value) end
+ 
+ ---Get the height at which fog will start to appear.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentFogHeight(environment) end
+ 
+ ---Set the fog height falloff.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentFogHeightFalloff(environment, value) end
+ 
+ ---Get the fog height falloff.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentFogHeightFalloff(environment) end
+ 
+ ---Set the distance at which fog will start to appear.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentFogStart(environment, value) end
+ 
+ ---Get the distance at which fog will start to appear.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentFogStart(environment) end
+ 
+ ---Set the overall fog opacity.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param value number
+ function setEnvironmentFogOpacity(environment, value) end
+ 
+ ---Get the overall fog opacity.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return float
+ function getEnvironmentFogOpacity(environment) end
+ 
+ ---Set the color of the fog.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@param color vec4
+ function setEnvironmentFogColor(environment, color) end
+ 
+ ---Get the color of the fog.
+----@param environment Entity: a pointer to an environment in the world
++---@param environment Entity # a pointer to an environment in the world
+ ---@return vec4
+ function getEnvironmentFogColor(environment) end
+ 
+@@ -150,70 +150,70 @@
+ function makeLight() end
+ 
+ ---Set the light type.
+----@param light Entity: a pointer to a light in the world
+----@param lightType int: available values are LIGHT_SUN LIGHT_BULB LIGHT_LAMP
++---@param light Entity # a pointer to a light in the world
++---@param lightType integer # available values are LIGHT_SUN LIGHT_BULB LIGHT_LAMP
+ function setLightType(light, lightType) end
+ 
+ ---Get the light type.
+----@param light Entity: a pointer to a light in the world
+----@return int
++---@param light Entity # a pointer to a light in the world
++---@return integer
+ function getLightType(light) end
+ 
+ ---Set whether this light should cast a shadow.
+ function setLightCastShadow(light, state) end
+ 
+ ---Get whether this light is casting a shadow.
+----@param light Entity: a pointer to a light in the world
+----@return bool
++---@param light Entity # a pointer to a light in the world
++---@return boolean
+ function getLightCastShadow(light) end
+ 
+ ---Set the light intensity.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@param value number
+ function setLightIntensity(light, value) end
+ 
+ ---Get the light intensity.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@return float
+ function getLightIntensity(light) end
+ 
+ ---Set the penumbra (soft shadow), only works if this light is casting shadows. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@param value number
+ function setLightPenumbra(light, value) end
+ 
+ ---Get the light penumbra for a shadow casting light. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@return float
+ function getLightPenumbra(light) end
+ 
+ ---Set the light color.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@param color vec4
+ function setLightColor(light, color) end
+ 
+ ---Get the light color.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@return vec4
+ function getLightColor(light) end
+ 
+ ---Set a vec2 containing inner and outer cone radius for a lamp light. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
+----@param cone vec2: cone.x is inner radius cone.y is outer radius
++---@param light Entity # a pointer to a light in the world
++---@param cone vec2 # cone.x is inner radius cone.y is outer radius
+ function setLightCone(light, cone) end
+ 
+ ---Get a vec2 containing inner and outer cone radius for a lamp light. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@return vec2 # ret.x is inner radius, ret.y is outer radius
+ function getLightCone(light) end
+ 
+ ---Set the light radius for a sun or bulb light. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@param value number
+ function setLightRadius(light, value) end
+ 
+ ---Get the light radius for a sun or bulb light. Value range is 0.0 to 1.0.
+----@param light Entity: a pointer to a light in the world
++---@param light Entity # a pointer to a light in the world
+ ---@return float
+ function getLightRadius(light) end
+ 
+@@ -222,7 +222,7 @@
+ function makeCamera() end
+ 
+ ---Set a camera to become the one you see though while playing the game.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ function setActiveCamera(camera) end
+ 
+ ---Get the active camera.
+@@ -233,127 +233,127 @@
+ function setCameraFov(camera, value) end
+ 
+ ---Get the camera field of view.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraFov(camera) end
+ 
+ ---Set the camera exposure.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraExposure(camera, value) end
+ 
+ ---Get the camera exposure.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraExposure(camera) end
+ 
+ ---Set how much bloom will reflect on this camera's lens.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraBloom(camera, value) end
+ 
+ ---Get how much bloom will reflect on this camera's lens.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraBloom(camera) end
+ 
+ ---Set how large the bloom radius will reflect on this camera's lens.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraBloomRadius(camera, value) end
+ 
+ ---Get how large the bloom radius will reflect on this camera's lens.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraBloomRadius(camera) end
+ 
+ ---Set a threshold past which emission sources will start to blooming.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraBloomThreshold(camera, value) end
+ 
+ ---Get a threshold past which emission sources will start to blooming.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraBloomThreshold(camera) end
+ 
+ ---Set the camera lens vignette color.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param color vec4
+ function setCameraVignetteColor(camera, color) end
+ 
+ ---Get the camera lens vignette color.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return vec4
+ function getCameraVignetteColor(camera) end
+ 
+ ---Set the camera lens vignette mid-point.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraVignetteMidPoint(camera, value) end
+ 
+ ---Get the camera lens vignette mid-point.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraVignetteMidPoint(camera) end
+ 
+ ---Set the camera lens vignette roundness.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraVignetteRoundness(camera, value) end
+ 
+ ---Get the camera lens vignette roundness.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraVignetteRoundness(camera) end
+ 
+ ---Set the camera lens vignette fade.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraVignetteFade(camera, value) end
+ 
+ ---Get the camera lens vignette fade.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraVignetteFade(camera) end
+ 
+ ---Set the contrast of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraContrast(camera, value) end
+ 
+ ---Get the contrast of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraContrast(camera) end
+ 
+ ---Set the color vibrance of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraVibrance(camera, value) end
+ 
+ ---Get the color vibrance of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraVibrance(camera) end
+ 
+ ---Set the color saturation of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraSaturation(camera, value) end
+ 
+ ---Get the color saturation of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraSaturation(camera) end
+ 
+ ---Set the blacks level of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@param value number
+ function setCameraBlacks(camera, value) end
+ 
+ ---Get the blacks level of the final image.
+----@param camera Entity: a pointer to a camera in the world
++---@param camera Entity # a pointer to a camera in the world
+ ---@return float
+ function getCameraBlacks(camera) end
+ 
+@@ -362,16 +362,16 @@
+ function makeGrid() end
+ 
+ ---Set the grid spacing.
+----@param grid Entity: a pointer to a grid in the world
++---@param grid Entity # a pointer to a grid in the world
+ ---@param value number
+ function setGridSpacing(grid, value) end
+ 
+ ---Set the grid color.
+----@param grid Entity: a pointer to a grid in the world
++---@param grid Entity # a pointer to a grid in the world
+ ---@param color vec4
+ function setGridColor(grid, color) end
+ 
+ ---Set the grid's fade radius, move the grid to reposition the fade origin.
+----@param grid Entity: a pointer to a grid in the world
++---@param grid Entity # a pointer to a grid in the world
+ ---@param value number
+ function setGridFadeRadius(grid, value) end
+diff --git a/library/system.lua b/library/system.lua
+--- a/library/system.lua
++++ b/library/system.lua
+@@ -1,4 +1,8 @@
+ ---@meta
++
++---@class System
++System = {}
++
+ 
+ -- System stuff.
+ system = {}
+@@ -26,12 +30,12 @@
+ 
+ ---Get a preference.
+ ---@param key string
+----@return bool, string or number
++---@return boolean, string or number
+ function getPreference(key) end
+ 
+ ---Get a global preference.
+ ---@param key string
+----@return bool, string or number
++---@return boolean, string or number
+ function getGlobalPreference(key) end
+ 
+ ---Invoke a callback whenever a preference is changed.
+diff --git a/library/transform.lua b/library/transform.lua
+--- a/library/transform.lua
++++ b/library/transform.lua
+@@ -4,82 +4,82 @@
+ transform = {}
+ 
+ ---Set the position of an entity in its local space (move this entity relative to its parent when there is a parent).
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param position vec3
+ function setPosition(entity, position) end
+ 
+ ---Get the position of an entity in its local space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return vec3
+ function getPosition(entity) end
+ 
+ ---Set the position of an entity in global space (disregards the parent and move this entity anywhere in the world).
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param position vec3
+ function setPositionGlobal(entity, position) end
+ 
+ ---Get the position of an entity in its global space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return vec3
+ function getPositionGlobal(entity) end
+ 
+ ---Set the orientation of an entity in its local space (rotate this entity relative to its parent when there is a parent).
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param orientation quat
+ function setOrientation(entity, orientation) end
+ 
+ ---Get the orientation of an entity in its local space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return quat
+ function getOrientation(entity) end
+ 
+ ---Set the position of an entity in global space (disregards the parent and move this entity anywhere in the world).
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param orientation quat
+ function setOrientationGlobal(entity, orientation) end
+ 
+ ---Get the orientation of an entity in its global space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return quat
+ function getOrientationGlobal(entity) end
+ 
+ ---Set the scale of an entity in local space (scale this entity relative to its parent when there is a parent).
+----@param entity Entity: a pointer to an entity in the world
+----@param scale float: a single number representing the uniform scale of the entity
++---@param entity Entity # a pointer to an entity in the world
++---@param scale float # a single number representing the uniform scale of the entity
+ function setScale(entity, scale) end
+ 
+ ---Get the scale of an entity in local space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return float
+ function getScale(entity) end
+ 
+ ---Set the scale of an entity in global space (disregards the parent and scale this entity in world space).
+----@param entity Entity: a pointer to an entity in the world
+----@param scale float: a single number representing the uniform scale of the entity
++---@param entity Entity # a pointer to an entity in the world
++---@param scale float # a single number representing the uniform scale of the entity
+ function setScaleGlobal(entity, scale) end
+ 
+ ---Get the scale of an entity in global space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return float
+ function getScaleGlobal(entity) end
+ 
+ ---Set a transform for an entity in local space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param transform Transform
+ function setTransform(entity, transform) end
+ 
+ ---Get the local transform of an entity. This is a copy of the transform held by the entity, changing this will not have any direct effect on the entity itself.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return Transform
+ function getTransform(entity) end
+ 
+ ---Set a transform for entity in global space.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param transform Transform
+ function setTransformGlobal(entity, transform) end
+ 
+ ---Get the global transform of an entity. This is a copy of the transform held by the entity, changing this won't have any effect on the entity itself.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return Transform
+ function getTransformGlobal(entity) end
+ 
+diff --git a/library/unbound-types.lua b/library/unbound-types.lua
+new file mode 100644
+--- /dev/null
++++ b/library/unbound-types.lua
+@@ -0,0 +1,48 @@
++---@meta
++
++---@class Entity
++
++---@class Edit
++
++---@class Transform
++
++---@class Synth
++
++---@class IOTask
++
++---@class Collection
++
++---@class vec2
++---@field x number
++---@field y number
++
++---@class vec3
++---@field x number
++---@field y number
++---@field z number
++
++---@class vec4
++---@field x number
++---@field y number
++---@field z number
++---@field w number
++
++---@class quat
++---@field x number
++---@field y number
++---@field z number
++---@field w number
++
++---@class ray
++---@field origin vec3
++---@field direction vec3
++
++---@class hit
++---@field entity Entity
++---@field distance number
++---@field hitPoint vec3
++
++---@class Unbound.PointHit
++---@field success boolean
++---@field point vec3
++---@field normal vec3
+diff --git a/library/userInterface.lua b/library/userInterface.lua
+--- a/library/userInterface.lua
++++ b/library/userInterface.lua
+@@ -30,7 +30,7 @@
+ 
+ ---Get whether a panel is be displayed as 2D.
+ ---@param panel
+----@return bool
++---@return boolean
+ function getPanelOverlay(panel) end
+ 
+ ---Set the corner radius of a panel.
+diff --git a/library/user_interface.lua b/library/user_interface.lua
+--- a/library/user_interface.lua
++++ b/library/user_interface.lua
+@@ -32,7 +32,7 @@
+ 
+ ---Get whether a panel is be displayed as 2D.
+ ---@param panel .
+----@return bool
++---@return boolean
+ function getPanelOverlay(panel) end
+ 
+ ---Set the corner radius of a panel.
+diff --git a/library/world.lua b/library/world.lua
+--- a/library/world.lua
++++ b/library/world.lua
+@@ -8,8 +8,8 @@
+ function clearWorld() end
+ 
+ ---Check if an entity is valid. An entity will become invalid if it gets destroyed but a variable still points to it.
+----@param entity Entity: a pointer to an entity in the world
+----@return bool
++---@param entity Entity # a pointer to an entity in the world
++---@return boolean
+ function isValid(entity) end
+ 
+ ---Find an entity by name.
+@@ -19,28 +19,28 @@
+ 
+ ---Find entities by tag.
+ ---@param tag string
+----@return Table # a list of entities
++---@return table # a list of entities
+ function findByTag(tag) end
+ 
+ ---Get the type of an entity. Available types are "Entity", "Model", "Camera", "Environment", "Light", "Panel", "Grid", "EditMarker".
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return string
+ function getType(entity) end
+ 
+ ---Find entities by type. Available types are "Entity", "Model", "Camera", "Environment", "Light", "Panel", "Grid", "EditMarker".
+ ---@param type string
+----@return Table # a list of entities
++---@return table # a list of entities
+ function findByType(type) end
+ 
+ ---Get a 3D ray from a screen position.
+----@param screenPosition vec2: the screen position in pixels
++---@param screenPosition vec2 # the screen position in pixels
+ ---@return ray # ray.origin and ray.direction
+ function getScreenRay(screenPosition) end
+ 
+ ---Shoot a ray to see if a model or panel is hit. Optionally specify a tag to restrict the search.
+ ---@param rayOrigin vec3
+ ---@param rayDirection vec3
+----@param optional? tag string
++---@param tag? string
+ ---@return hit # hit.entity, hit.distance, hit.hitPoint
+ function findRaycastHit(rayOrigin, rayDirection, tag) end
+ 
+@@ -51,16 +51,16 @@
+ function findRaycastHitFast(rayOrigin, rayDirection) end
+ 
+ ---Shoot a ray and get a model's normal at the point of intersection.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param rayOrigin vec3
+ ---@param rayDirection vec3
+----@return hit # returnHit.success, returnHit.point, returnHit.normal
++---@return Unbound.PointHit # returnHit.success, returnHit.point, returnHit.normal
+ function getModelNormal(model, rayOrigin, rayDirection) end
+ 
+ ---Find the closest edit index in a model given a point in space.
+----@param model Entity: a pointer to a model in the world
++---@param model Entity # a pointer to a model in the world
+ ---@param point vec3
+----@return edit index, number # The index of an edit inside a model
++---@return number index # The index of an edit inside a model
+ function findClosestEditIndex(model, point) end
+ 
+ ---Make a entity. Plain entities are invisible, they are useful if you need a placeholder in space or in case you need to form hierarchies. Joints made in the editor are just hierarchies of entities with special tags to edit them as joints.
+@@ -68,60 +68,60 @@
+ function makeEntity() end
+ 
+ ---Destroy an entity and all the children attached to it.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ function destroy(entity) end
+ 
+ ---Set the name of an entity.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param name string
+ function setName(entity, name) end
+ 
+ ---Get the name of an entity.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return string
+ function getName(entity) end
+ 
+ ---Add a tag to an entity.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param tag string
+ function addTag(entity, tag) end
+ 
+ ---Remove a tag from an entity if the tag is found.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param tag string
+ function removeTag(entity, tag) end
+ 
+ ---Check if this entity has a tag.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param tag string
+----@return bool
++---@return boolean
+ function hasTag(entity, tag) end
+ 
+ ---Get all tags in an entity.
+----@param entity Entity: a pointer to an entity in the world
+----@return Table # a list of strings
++---@param entity Entity # a pointer to an entity in the world
++---@return table # a list of strings
+ function getTags(entity) end
+ 
+ ---Set a model to be visible or not.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@param state boolean
+ function setVisible(entity, state) end
+ 
+ ---Get a model to be visible or not.
+----@param entity Entity: a pointer to an entity in the world
+----@return bool
++---@param entity Entity # a pointer to an entity in the world
++---@return boolean
+ function getVisible(entity) end
+ 
+ ---Clone an entity and all its children. Models in this hierarchy will be linked to the source.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ ---@return Entity # a pointer to an entity in the world, nil if the entity was not found
+ function clone(entity) end
+ 
+ ---Deinstance a cloned entity so that modifying it won't reflect on the source.
+----@param entity Entity: a pointer to an entity in the world
++---@param entity Entity # a pointer to an entity in the world
+ function deinstance(entity) end
+ 
+ ---Get the number of cloned instances for this entity.
+----@param entity Entity: a pointer to an entity in the world
+----@return int
++---@param entity Entity # a pointer to an entity in the world
++---@return integer
+ function getInstanceCount(entity) end

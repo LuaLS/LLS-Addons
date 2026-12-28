@@ -1,0 +1,11 @@
+diff --git a/library/Ray.lua b/library/Ray.lua
+--- a/library/Ray.lua
++++ b/library/Ray.lua
+@@ -5,7 +5,6 @@
+ ---[RS Docs](http://ravenfieldgame.com/ravenscript/api/Ray.html)
+ ---@overload fun(origin:Vector3, direction:Vector3):Ray
+ ---@overload fun():Ray
+----@operator call:Ray
+ ---@class Ray
+ Ray = {
+ 	---@param distance float

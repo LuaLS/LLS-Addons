@@ -1,0 +1,14 @@
+diff --git a/library/global/io.lua b/library/global/io.lua
+--- a/library/global/io.lua
++++ b/library/global/io.lua
+@@ -1,8 +1,8 @@
+ ---@meta
+ 
+ --- 从输入流复制数据到输出流，直到指定长度（或到达 EOF）或者发生错误。返回已复制数据的长度。
+----@param dst file* 输出
+----@param src file* 输入
++---@param dst Lua.File 输出
++---@param src Lua.File 输入
+ ---@param n number? 长度
+ ---@return number
+ function io.copy(dst, src, n) end

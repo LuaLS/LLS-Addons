@@ -1,0 +1,2689 @@
+{
+  "server": "80180b2fdb8f9ac6fd5112df41ed6670539c304f",
+  "date": "2026-12-28",
+  "packages": [
+    {
+      "number": 1,
+      "name": "luanti-full-api",
+      "luaFiles": 43,
+      "bytes": 297208,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 9.27,
+      "api": [
+        {
+          "key": "minetest.get_color_escape_sequence",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "minetest.get_color_escape_sequence",
+          "locations": [
+            [
+              "luanti-full-api/library/core_namespace.lua",
+              77
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "busted",
+      "luaFiles": 1,
+      "bytes": 6673,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.33,
+      "api": [
+        {
+          "key": "pending",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "pending",
+          "locations": [
+            [
+              "busted/library/busted.lua",
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "luassert",
+      "luaFiles": 7,
+      "bytes": 35935,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.6,
+      "api": [
+        {
+          "key": "api.holes",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "luassert.array/holes",
+          "locations": [
+            [
+              "luassert/library/luassert/array.lua",
+              9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "openresty",
+      "luaFiles": 73,
+      "bytes": 342082,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 9.37,
+      "api": [
+        {
+          "key": "api.decode",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "cjson/decode",
+          "locations": [
+            [
+              "openresty/library/cjson.lua",
+              171
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "love2d",
+      "luaFiles": 20,
+      "bytes": 514712,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 12.82,
+      "api": [
+        {
+          "key": "love.getVersion",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "love.getVersion",
+          "locations": [
+            [
+              "love2d/library/love.lua",
+              20
+            ]
+          ]
+        }
+      ],
+      "loader": {
+        "consumer": "local chunk = love.filesystem.load('sample.lua')\nif not chunk then return end\nlocal result = chunk()\nresult.getToken(...)\n",
+        "signatures": [
+          "function getToken()\n  -> integer"
+        ],
+        "definition": [
+          "../playback/5/loader/client/sample.lua",
+          2
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "number": 6,
+      "name": "cc-tweaked",
+      "luaFiles": 70,
+      "bytes": 277073,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.99,
+      "api": [
+        {
+          "key": "colors.combine",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "colors.combine",
+          "locations": [
+            [
+              "cc-tweaked/library/colors.lua",
+              111
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 3,
+          "diagnostic": "type-param-mismatch"
+        }
+      ],
+      "consumer": "local c = require 'cc.shell.completion'\nlocal complete = c.build({ c.dirOrFile, true })\nlocal notComplete = c.build({ false, true })\n"
+    },
+    {
+      "number": 7,
+      "name": "skynet",
+      "luaFiles": 18,
+      "bytes": 60507,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.27,
+      "api": [
+        {
+          "key": "api.self",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "skynet/self",
+          "locations": [
+            [
+              "skynet/library/skynet.lua",
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "luaecs",
+      "luaFiles": 1,
+      "bytes": 11264,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.16,
+      "api": [
+        {
+          "key": "api.world",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "ecs/world",
+          "locations": [
+            [
+              "luaecs/library/ecs.lua",
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "name": "lovr",
+      "luaFiles": 19,
+      "bytes": 871008,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 13.55,
+      "api": [
+        {
+          "key": "lovr.audio.getDevice",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lovr.audio.getDevice",
+          "locations": [
+            [
+              "lovr/library/audio.lua",
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "luafilesystem",
+      "luaFiles": 1,
+      "bytes": 7584,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.04,
+      "api": [
+        {
+          "key": "api.attributes",
+          "signatures": 3,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lfs/attributes",
+          "locations": [
+            [
+              "luafilesystem/library/lfs.lua",
+              38
+            ],
+            [
+              "luafilesystem/library/lfs.lua",
+              39
+            ],
+            [
+              "luafilesystem/library/lfs.lua",
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "cocos4.0",
+      "luaFiles": 453,
+      "bytes": 930100,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 25.95,
+      "api": [
+        {
+          "key": "api:addChild",
+          "signatures": 5,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "#cc.Node/:addChild",
+          "locations": [
+            [
+              "cocos4.0/library/cc/Node.lua",
+              7
+            ],
+            [
+              "cocos4.0/library/cc/Node.lua",
+              8
+            ],
+            [
+              "cocos4.0/library/cc/Node.lua",
+              9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "moneymoney",
+      "luaFiles": 11,
+      "bytes": 27901,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.49,
+      "api": [
+        {
+          "key": "Exporter",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Exporter",
+          "locations": [
+            [
+              "moneymoney/library/constructors.lua",
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "name": "luvit",
+      "luaFiles": 95,
+      "bytes": 573269,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 14.58,
+      "api": [
+        {
+          "key": "api.wrapEmitter",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "codec/wrapEmitter",
+          "locations": [
+            [
+              "luvit/library/codec.lua",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "lpeg",
+      "luaFiles": 1,
+      "bytes": 21143,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.13,
+      "api": [
+        {
+          "key": "api.match",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lpeg/match",
+          "locations": [
+            [
+              "lpeg/library/lpeg.lua",
+              114
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "name": "nodemcu-esp32",
+      "luaFiles": 47,
+      "bytes": 214158,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.4,
+      "api": [
+        {
+          "key": "adc.setwidth",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "adc.setwidth",
+          "locations": [
+            [
+              "nodemcu-esp32/library/adc.lua",
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "name": "nodemcu-esp8266",
+      "luaFiles": 92,
+      "bytes": 303946,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 10.72,
+      "api": [
+        {
+          "key": "adc.force_init_mode",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "adc.force_init_mode",
+          "locations": [
+            [
+              "nodemcu-esp8266/library/adc.lua",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "name": "luasocket",
+      "luaFiles": 3,
+      "bytes": 70741,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.45,
+      "api": [
+        {
+          "key": "api.gettime",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "socket/gettime",
+          "locations": [
+            [
+              "luasocket/library/socket.lua",
+              80
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "name": "luazip",
+      "luaFiles": 1,
+      "bytes": 12761,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.04,
+      "api": [
+        {
+          "key": "api.type",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "zip/type",
+          "locations": [
+            [
+              "luazip/library/zip.lua",
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "name": "md5",
+      "luaFiles": 1,
+      "bytes": 5394,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.0,
+      "api": [
+        {
+          "key": "api.sum",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "md5/sum",
+          "locations": [
+            [
+              "md5/library/md5.lua",
+              46
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "name": "lzlib",
+      "luaFiles": 1,
+      "bytes": 7406,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.04,
+      "api": [
+        {
+          "key": "api.version",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "zlib/version",
+          "locations": [
+            [
+              "lzlib/library/zlib.lua",
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "name": "tex-luatex",
+      "luaFiles": 34,
+      "bytes": 1333251,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 14.52,
+      "api": [
+        {
+          "key": "callback.register",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "callback.register",
+          "locations": [
+            [
+              "tex-luatex/library/callback.lua",
+              168
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "name": "slnunicode",
+      "luaFiles": 1,
+      "bytes": 28150,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.26,
+      "api": [
+        {
+          "key": "api.ascii.byte",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "unicode/ascii.byte",
+          "locations": [
+            [
+              "slnunicode/library/unicode.lua",
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "name": "tex-lualatex",
+      "luaFiles": 1,
+      "bytes": 17593,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.44,
+      "api": [
+        {
+          "key": "luatexbase.add_to_callback",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "luatexbase.add_to_callback",
+          "locations": [
+            [
+              "tex-lualatex/library/luatexbase.lua",
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "name": "penlight",
+      "luaFiles": 39,
+      "bytes": 227053,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 9.43,
+      "api": [
+        {
+          "key": "api.script_name",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "pl.app/script_name",
+          "locations": [
+            [
+              "penlight/library/pl/app.lua",
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "name": "xmake",
+      "luaFiles": 12,
+      "bytes": 108792,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 7.11,
+      "api": [
+        {
+          "key": "is_os",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "is_os",
+          "locations": [
+            [
+              "xmake/library/conditions.lua",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "name": "luaharfbuzz",
+      "luaFiles": 1,
+      "bytes": 25087,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.32,
+      "api": [
+        {
+          "key": "api.shape_full",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "luaharfbuzz/shape_full",
+          "locations": [
+            [
+              "luaharfbuzz/library/luaharfbuzz.lua",
+              26
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "name": "argparse",
+      "luaFiles": 1,
+      "bytes": 41103,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.3,
+      "api": [
+        {
+          "key": "api:parse",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "#argparse.Parser/:parse",
+          "locations": [
+            [
+              "argparse/library/argparse.lua",
+              36
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "name": "love-nuklear",
+      "luaFiles": 1,
+      "bytes": 59964,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.18,
+      "api": [
+        {
+          "key": "api.newUI",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "nuklear/newUI",
+          "locations": [
+            [
+              "love-nuklear/library/nuklear.lua",
+              74
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "name": "bee",
+      "luaFiles": 11,
+      "bytes": 13087,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.67,
+      "api": [
+        {
+          "key": "api.exists",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "bee.filesystem/exists",
+          "locations": [
+            [
+              "bee/library/bee/filesystem.lua",
+              128
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 5,
+          "diagnostic": "type-assign-mismatch"
+        }
+      ],
+      "consumer": "local platform = require 'bee.platform'\n---@type bee.platform.arch\nlocal arch = 'x86_64'\n---@type bee.platform.arch\nlocal wrong = '\"x86_64\"'\n"
+    },
+    {
+      "number": 30,
+      "name": "lualogging",
+      "luaFiles": 10,
+      "bytes": 42274,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.4,
+      "api": [
+        {
+          "key": "api.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "logging/new",
+          "locations": [
+            [
+              "lualogging/library/logging.lua",
+              230
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "name": "moonloader",
+      "luaFiles": 11,
+      "bytes": 296542,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 15.66,
+      "api": [
+        {
+          "key": "inicfg.load",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "inicfg.load",
+          "locations": [
+            [
+              "moonloader/library/inicfg.lua",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "name": "raksamplite",
+      "luaFiles": 1,
+      "bytes": 13067,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.55,
+      "api": [
+        {
+          "key": "sleep",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "sleep",
+          "locations": [
+            [
+              "raksamplite/library/raksamplite.lua",
+              86
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "name": "tex-lualibs",
+      "luaFiles": 22,
+      "bytes": 287118,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 12.38,
+      "api": [
+        {
+          "key": "boolean.tonumber",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "boolean.tonumber",
+          "locations": [
+            [
+              "tex-lualibs/library/boolean.lua",
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "name": "tex-luametatex",
+      "luaFiles": 5,
+      "bytes": 52409,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.65,
+      "api": [
+        {
+          "key": "node.direct.vpack",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "node.direct.vpack",
+          "locations": [
+            [
+              "tex-luametatex/library/node.lua",
+              34
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 3,
+          "diagnostic": "type-param-mismatch"
+        }
+      ],
+      "consumer": "local v, n = node.direct.vpack(0, 1, 'exactly', 'TRT')\nlocal a, b = node.direct.vpack(0, 1, 'additional', 2)\nlocal c, d = node.direct.vpack(0, 1, 'exactly', 'invalid')\n"
+    },
+    {
+      "number": 35,
+      "name": "garrysmod",
+      "luaFiles": 271,
+      "bytes": 3641330,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 33.04,
+      "api": [
+        {
+          "key": "achievements.BalloonPopped",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "achievements.BalloonPopped",
+          "locations": [
+            [
+              "garrysmod/library/achievements.lua",
+              10
+            ]
+          ]
+        }
+      ],
+      "loader": {
+        "consumer": "local result = include('sample.lua')\nresult.getToken(...)\n",
+        "signatures": [
+          "function getToken()\n  -> integer"
+        ],
+        "definition": [
+          "../playback/35/loader/client/sample.lua",
+          2
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "number": 36,
+      "name": "yue",
+      "luaFiles": 1,
+      "bytes": 149926,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 7.12,
+      "api": [
+        {
+          "key": "api.Container.create",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "yue.gui/Container.create",
+          "locations": [
+            [
+              "yue/library/yue/gui.lua",
+              76
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "name": "transformice",
+      "luaFiles": 4,
+      "bytes": 49439,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 7.7,
+      "api": [
+        {
+          "key": "system.bindKeyboard",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "system.bindKeyboard",
+          "locations": [
+            [
+              "transformice/library/tfm.functions.lua",
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "name": "luaunit",
+      "luaFiles": 1,
+      "bytes": 32107,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.39,
+      "api": [
+        {
+          "key": "luaunit.LuaUnit.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "luaunit.LuaUnit.new",
+          "locations": [
+            [
+              "luaunit/library/luaunit.lua",
+              32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "name": "halion",
+      "luaFiles": 1,
+      "bytes": 60911,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.83,
+      "api": [
+        {
+          "key": "AudioFile.open",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "AudioFile.open",
+          "locations": [
+            [
+              "halion/library/halion.lua",
+              29
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "name": "luanti",
+      "luaFiles": 3,
+      "bytes": 19024,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.3,
+      "api": [
+        {
+          "key": "core.is_yes",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "core.is_yes",
+          "locations": [
+            [
+              "luanti/library/core.lua",
+              167
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "name": "REFramework-LLS",
+      "luaFiles": 4,
+      "bytes": 31203,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.95,
+      "api": [
+        {
+          "key": "api:get_return_type",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "#REMethodDefinition/:get_return_type",
+          "locations": [
+            [
+              "REFramework-LLS/library/Definitions.lua",
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "name": "unbound-api",
+      "luaFiles": 14,
+      "bytes": 67106,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.74,
+      "api": [
+        {
+          "key": "attach",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "attach",
+          "locations": [
+            [
+              "unbound-api/library/hierarchy.lua",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "name": "mirai",
+      "luaFiles": 17,
+      "bytes": 22390,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.84,
+      "api": [
+        {
+          "key": "odbc.open",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "odbc.open",
+          "locations": [
+            [
+              "mirai/library/database.lua",
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "name": "fivem",
+      "luaFiles": 56,
+      "bytes": 2357390,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 36.9,
+      "api": [
+        {
+          "key": "Citizen.CreateThread",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Citizen.CreateThread",
+          "locations": [
+            [
+              "fivem/library/cfx-runtime/citizen.lua",
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "name": "lmathx",
+      "luaFiles": 1,
+      "bytes": 18233,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.18,
+      "api": [
+        {
+          "key": "api.fmax",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "mathx/fmax",
+          "locations": [
+            [
+              "lmathx/library/mathx.lua",
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "name": "lldebugger",
+      "luaFiles": 1,
+      "bytes": 1650,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 4.99,
+      "api": [
+        {
+          "key": "lldebugger.start",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lldebugger.start",
+          "locations": [
+            [
+              "lldebugger/library/lldebugger.lua",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "name": "dkjson",
+      "luaFiles": 1,
+      "bytes": 6324,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.02,
+      "api": [
+        {
+          "key": "api.encode",
+          "signatures": 2,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "dkjson/encode",
+          "locations": [
+            [
+              "dkjson/library/dkjson.lua",
+              77
+            ],
+            [
+              "dkjson/library/dkjson.lua",
+              82
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "name": "lapis",
+      "luaFiles": 22,
+      "bytes": 141513,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.4,
+      "api": [
+        {
+          "key": "api.cached",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lapis.cache/cached",
+          "locations": [
+            [
+              "lapis/library/lapis/cache.lua",
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "name": "lua-cjson",
+      "luaFiles": 2,
+      "bytes": 18785,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.09,
+      "api": [
+        {
+          "key": "api.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "cjson/new",
+          "locations": [
+            [
+              "lua-cjson/library/cjson.lua",
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "name": "ao",
+      "luaFiles": 12,
+      "bytes": 31992,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.94,
+      "api": [
+        {
+          "key": "api.send",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "ao/send",
+          "locations": [
+            [
+              "ao/library/ao.lua",
+              51
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "name": "RavenscriptIDEA",
+      "luaFiles": 206,
+      "bytes": 269433,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 11.26,
+      "api": [
+        {
+          "key": "Actor.Activate",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Actor.Activate",
+          "locations": [
+            [
+              "RavenscriptIDEA/library/Actor.lua",
+              141
+            ],
+            [
+              "RavenscriptIDEA/library/Actor.lua",
+              141
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "name": "TTSLua",
+      "luaFiles": 55,
+      "bytes": 406500,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 9.13,
+      "api": [
+        {
+          "key": "Backgrounds.getBackground",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Backgrounds.getBackground",
+          "locations": [
+            [
+              "TTSLua/library/Backgrounds.lua",
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "name": "StormworksAddonLua",
+      "luaFiles": 9,
+      "bytes": 92387,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.56,
+      "api": [
+        {
+          "key": "server.getAddonIndex",
+          "signatures": 2,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "server.getAddonIndex",
+          "locations": [
+            [
+              "StormworksAddonLua/library/addon.lua",
+              9
+            ],
+            [
+              "StormworksAddonLua/library/addon.lua",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "name": "umbrella",
+      "luaFiles": 1473,
+      "bytes": 4840860,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 107.46,
+      "api": [
+        {
+          "key": "AddNoiseToken",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "AddNoiseToken",
+          "locations": [
+            [
+              "umbrella/library/Candle/__global.lua",
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "name": "powder-toy",
+      "luaFiles": 13,
+      "bytes": 256571,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 10.22,
+      "api": [
+        {
+          "key": "bit.tobit",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "bit.tobit",
+          "locations": [
+            [
+              "powder-toy/library/bit.lua",
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "name": "RavenscriptIDEA_withRavenM",
+      "luaFiles": 6,
+      "bytes": 3668,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.58,
+      "api": [
+        {
+          "key": "CommandManager.GetActorByName",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "CommandManager.GetActorByName",
+          "locations": [
+            [
+              "RavenscriptIDEA_withRavenM/library/api/CommandManager.lua",
+              14
+            ],
+            [
+              "RavenscriptIDEA_withRavenM/library/api/CommandManager.lua",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "name": "fenster",
+      "luaFiles": 1,
+      "bytes": 2188,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.05,
+      "api": [
+        {
+          "key": "api.clear",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "fenster/clear",
+          "locations": [
+            [
+              "fenster/library/fenster.lua",
+              106
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "name": "starfallex",
+      "luaFiles": 78,
+      "bytes": 908666,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 14.51,
+      "api": [
+        {
+          "key": "bass.loadFile",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "bass.loadFile",
+          "locations": [
+            [
+              "starfallex/library/libraries/bass.lua",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "name": "smbx2-lunalua",
+      "luaFiles": 119,
+      "bytes": 669111,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 14.13,
+      "api": [
+        {
+          "key": "api._onCameraDraw",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "autoscroll/_onCameraDraw",
+          "locations": [
+            [
+              "smbx2-lunalua/library/autoscroll.lua",
+              6
+            ]
+          ]
+        }
+      ],
+      "loader": {
+        "consumer": "local result = API.load('sample')\nresult.getToken(...)\n",
+        "signatures": [
+          "function getToken()\n  -> integer"
+        ],
+        "definition": [
+          "../playback/59/loader/client/sample.lua",
+          2
+        ],
+        "diagnostics": [
+          "deprecated"
+        ]
+      }
+    },
+    {
+      "number": 60,
+      "name": "toml-edit",
+      "luaFiles": 1,
+      "bytes": 1269,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 4.98,
+      "api": [
+        {
+          "key": "api.parse",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "toml_edit/parse",
+          "locations": [
+            [
+              "toml-edit/library/toml_edit.lua",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "name": "trilogyloader",
+      "luaFiles": 1,
+      "bytes": 226418,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 11.66,
+      "api": [
+        {
+          "key": "createPlayer",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "createPlayer",
+          "locations": [
+            [
+              "trilogyloader/library/trilogysnippets.lua",
+              28
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 4,
+          "diagnostic": "type-param-mismatch"
+        }
+      ],
+      "consumer": "local player = createPlayer(1, 0, 0, 0)\n---@type integer\nlocal id = player\nlocal bad = createPlayer(true, 0, 0, 0)\n"
+    },
+    {
+      "number": 62,
+      "name": "devilspie2",
+      "luaFiles": 1,
+      "bytes": 18434,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.26,
+      "api": [
+        {
+          "key": "debug_print",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "debug_print",
+          "locations": [
+            [
+              "devilspie2/library/devilspie2.lua",
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "name": "dontstarve",
+      "luaFiles": 63,
+      "bytes": 125510,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 10.97,
+      "api": [
+        {
+          "key": "TheSim:CountEntities",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "TheSim:CountEntities",
+          "locations": [
+            [
+              "dontstarve/library/TheSim.d.lua",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "name": "scribunto",
+      "luaFiles": 39,
+      "bytes": 149534,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 11.24,
+      "api": [
+        {
+          "key": "mw.date.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "mw.date.new",
+          "locations": [
+            [
+              "scribunto/library/global/mw.date.lua",
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "name": "ncine",
+      "luaFiles": 45,
+      "bytes": 188732,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 12.26,
+      "api": [
+        {
+          "key": "ncine.animated_sprite.new",
+          "signatures": 2,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "ncine.animated_sprite.new",
+          "locations": [
+            [
+              "ncine/library/animated_sprite.lua",
+              19
+            ],
+            [
+              "ncine/library/animated_sprite.lua",
+              29
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "name": "umbrella-unstable",
+      "luaFiles": 2838,
+      "bytes": 7251597,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 181.87,
+      "api": [
+        {
+          "key": "AddNoiseToken",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "AddNoiseToken",
+          "locations": [
+            [
+              "umbrella-unstable/library/java/__global.lua",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "name": "HLA-VScript",
+      "luaFiles": 48,
+      "bytes": 254435,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 9.34,
+      "api": [
+        {
+          "key": "DeepPrintTable",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "DeepPrintTable",
+          "locations": [
+            [
+              "HLA-VScript/library/global.lua",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "name": "pico8",
+      "luaFiles": 15,
+      "bytes": 31733,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.26,
+      "api": [
+        {
+          "key": "sfx",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "sfx",
+          "locations": [
+            [
+              "pico8/library/audio.lua",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "name": "picotron",
+      "luaFiles": 16,
+      "bytes": 63820,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.7,
+      "api": [
+        {
+          "key": "sfx",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "sfx",
+          "locations": [
+            [
+              "picotron/library/audio.lua",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "name": "lua-enet",
+      "luaFiles": 1,
+      "bytes": 11951,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.11,
+      "api": [
+        {
+          "key": "api.host_create",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "enet/host_create",
+          "locations": [
+            [
+              "lua-enet/library/enet.lua",
+              22
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "name": "lsqlite3",
+      "luaFiles": 7,
+      "bytes": 51028,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.46,
+      "api": [
+        {
+          "key": "api.open",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "lsqlite3/open",
+          "locations": [
+            [
+              "lsqlite3/library/sqlite3.lua",
+              270
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "name": "X4",
+      "luaFiles": 6,
+      "bytes": 754837,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 20.43,
+      "api": [
+        {
+          "key": "C.AbortActiveTerraformingProject",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "C.AbortActiveTerraformingProject",
+          "locations": [
+            [
+              "X4/library/X4FFIAPI.lua",
+              13
+            ]
+          ]
+        },
+        {
+          "key": "ConvertStringTo64Bit",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "ConvertStringTo64Bit",
+          "locations": [
+            [
+              "X4/library/X4LuaAPI.lua",
+              226
+            ]
+          ]
+        },
+        {
+          "key": "GetBuildSlotDuration",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "GetBuildSlotDuration",
+          "locations": [
+            [
+              "X4/library/X4LuaAPI.lua",
+              521
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 6,
+          "diagnostic": "type-assign-mismatch"
+        },
+        {
+          "line": 7,
+          "diagnostic": "type-param-mismatch"
+        }
+      ],
+      "consumer": "local id = C.GetPlayerID()\nlocal name = C.GetComponentName(id)\n---@type boolean\nlocal modified = C.IsGameModified()\n---@type string\nlocal bad = C.IsGameModified()\nlocal invalid = ConvertStringTo64Bit(false)\n",
+      "ffiSignaturesWithMatchingDefinition": 1938
+    },
+    {
+      "number": 73,
+      "name": "ftl-hyperspace",
+      "luaFiles": 5,
+      "bytes": 364227,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 14.21,
+      "api": [
+        {
+          "key": "log",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "log",
+          "locations": [
+            [
+              "ftl-hyperspace/library/hs_aux.lua",
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 74,
+      "name": "luaposix",
+      "luaFiles": 27,
+      "bytes": 59298,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.38,
+      "api": [
+        {
+          "key": "api.isgraph",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "posix.ctype/isgraph",
+          "locations": [
+            [
+              "luaposix/library/posix/ctype.lua",
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 75,
+      "name": "LuaPlayerYT",
+      "luaFiles": 11,
+      "bytes": 46093,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.82,
+      "api": [
+        {
+          "key": "Batch.render",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Batch.render",
+          "locations": [
+            [
+              "LuaPlayerYT/library/Batch.lua",
+              33
+            ]
+          ]
+        },
+        {
+          "key": "buttons.read",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "buttons.read",
+          "locations": [
+            [
+              "LuaPlayerYT/library/buttons.lua",
+              43
+            ]
+          ]
+        },
+        {
+          "key": "Color.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Color.new",
+          "locations": [
+            [
+              "LuaPlayerYT/library/Color.lua",
+              29
+            ]
+          ]
+        },
+        {
+          "key": "Image.load",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Image.load",
+          "locations": [
+            [
+              "LuaPlayerYT/library/Image.lua",
+              35
+            ]
+          ]
+        },
+        {
+          "key": "intraFont.load",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "intraFont.load",
+          "locations": [
+            [
+              "LuaPlayerYT/library/intraFont.lua",
+              42
+            ]
+          ]
+        },
+        {
+          "key": "LUA.print",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "LUA.print",
+          "locations": [
+            [
+              "LuaPlayerYT/library/LUA.lua",
+              25
+            ]
+          ]
+        },
+        {
+          "key": "PMP.getTimeCode",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "PMP.getTimeCode",
+          "locations": [
+            [
+              "LuaPlayerYT/library/PMP.lua",
+              29
+            ]
+          ]
+        },
+        {
+          "key": "screen.clear",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "screen.clear",
+          "locations": [
+            [
+              "LuaPlayerYT/library/screen.lua",
+              22
+            ]
+          ]
+        },
+        {
+          "key": "sound.play",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "sound.play",
+          "locations": [
+            [
+              "LuaPlayerYT/library/sound.lua",
+              82
+            ]
+          ]
+        },
+        {
+          "key": "System.rename",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "System.rename",
+          "locations": [
+            [
+              "LuaPlayerYT/library/System.lua",
+              23
+            ]
+          ]
+        },
+        {
+          "key": "timer.create",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "timer.create",
+          "locations": [
+            [
+              "LuaPlayerYT/library/timer.lua",
+              24
+            ]
+          ]
+        }
+      ],
+      "negativeCases": [
+        {
+          "line": 6,
+          "diagnostic": "type-param-mismatch"
+        },
+        {
+          "line": 7,
+          "diagnostic": "type-param-mismatch"
+        },
+        {
+          "line": 11,
+          "diagnostic": "type-param-mismatch"
+        }
+      ],
+      "consumer": "local color = Color.new(1, 2, 3)\nscreen.clear(color)\nlocal image = Image.load('icon.png')\nlocal clock = timer.create()\ntimer.start(clock)\nscreen.clear(image)\nlocal bad = Color.new('x', 2, 3)\n---@type userdata\nlocal handle = color\nImage.unload(image)\ntimer.start(color)\n"
+    },
+    {
+      "number": 76,
+      "name": "castlexyz",
+      "luaFiles": 3,
+      "bytes": 16374,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.09,
+      "api": [
+        {
+          "key": "castle.createActor",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "castle.createActor",
+          "locations": [
+            [
+              "castlexyz/library/castle.lua",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 77,
+      "name": "darkrp",
+      "luaFiles": 4,
+      "bytes": 100354,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 20.7,
+      "api": [
+        {
+          "key": "DarkRP.addChatCommandsLanguage",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "DarkRP.addChatCommandsLanguage",
+          "locations": [
+            [
+              "darkrp/library/darkrp.lua",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 78,
+      "name": "celeste-bosses-helper",
+      "luaFiles": 43,
+      "bytes": 109083,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.08,
+      "api": [
+        {
+          "key": "helpers.vector2",
+          "signatures": 3,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "helpers.vector2",
+          "locations": [
+            [
+              "celeste-bosses-helper/library/helper_functions_meta.lua",
+              27
+            ],
+            [
+              "celeste-bosses-helper/library/helper_functions_meta.lua",
+              28
+            ],
+            [
+              "celeste-bosses-helper/library/helper_functions_meta.lua",
+              29
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 79,
+      "name": "qsys",
+      "luaFiles": 36,
+      "bytes": 200216,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 7.62,
+      "api": [
+        {
+          "key": "Crypto.Base64Encode",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Crypto.Base64Encode",
+          "locations": [
+            [
+              "qsys/library/crypto.lua",
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 80,
+      "name": "osm2pgsql",
+      "luaFiles": 1,
+      "bytes": 20683,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.25,
+      "api": [
+        {
+          "key": "osm2pgsql.define_table",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "osm2pgsql.define_table",
+          "locations": [
+            [
+              "osm2pgsql/library/osm2pgsql.lua",
+              214
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 81,
+      "name": "sucata",
+      "luaFiles": 13,
+      "bytes": 28051,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.91,
+      "api": [
+        {
+          "key": "sucata.audio.play",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "sucata.audio.play",
+          "locations": [
+            [
+              "sucata/library/sucata/audio.lua",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "name": "ficsit-network",
+      "luaFiles": 1,
+      "bytes": 1331103,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 24.02,
+      "api": [
+        {
+          "key": "component.proxy",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "component.proxy",
+          "locations": [
+            [
+              "ficsit-network/library/FINLuaDocumentation.lua",
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 83,
+      "name": "rapidjson",
+      "luaFiles": 1,
+      "bytes": 4653,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.04,
+      "api": [
+        {
+          "key": "api.decode",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "rapidjson/decode",
+          "locations": [
+            [
+              "rapidjson/library/rapidjson.lua",
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 84,
+      "name": "luasql",
+      "luaFiles": 1,
+      "bytes": 15445,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.22,
+      "api": [
+        {
+          "key": "api.duckdb",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "luasql/duckdb",
+          "locations": [
+            [
+              "luasql/library/luasql.lua",
+              120
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 85,
+      "name": "ethos",
+      "luaFiles": 1,
+      "bytes": 91756,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.76,
+      "api": [
+        {
+          "key": "system.compile",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "system.compile",
+          "locations": [
+            [
+              "ethos/library/ethos.lua",
+              3070
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 86,
+      "name": "lua-bint",
+      "luaFiles": 1,
+      "bytes": 17734,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.41,
+      "api": [
+        {
+          "key": "api.zero",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "bint(64)/zero",
+          "locations": [
+            [
+              "lua-bint/library/bint.lua",
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 87,
+      "name": "forts",
+      "luaFiles": 5,
+      "bytes": 323082,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 8.57,
+      "api": [
+        {
+          "key": "Vec3Restore",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Vec3Restore",
+          "locations": [
+            [
+              "forts/library/forts_core.d.lua",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 88,
+      "name": "luastg-flux",
+      "luaFiles": 114,
+      "bytes": 242413,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 11.4,
+      "api": [
+        {
+          "key": "api.count",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "dinput/count",
+          "locations": [
+            [
+              "luastg-flux/library/dinput.lua",
+              8
+            ]
+          ]
+        }
+      ],
+      "loader": {
+        "consumer": "local renderer = require 'lstg.Renderer'\nrenderer.beginScene(...)\n",
+        "signatures": [
+          "function lstg.Renderer.beginScene()"
+        ],
+        "definition": [
+          "luastg-flux/library/LW_Renderer.lua",
+          9
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "number": 89,
+      "name": "hc",
+      "luaFiles": 3,
+      "bytes": 30969,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 7.54,
+      "api": [
+        {
+          "key": "api.new",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "HC/new",
+          "locations": [
+            [
+              "hc/library/HC.lua",
+              225
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 90,
+      "name": "drive-by-sable",
+      "luaFiles": 8,
+      "bytes": 52346,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 5.66,
+      "api": [
+        {
+          "key": "api.getButton",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "#DriveBySable.peripherals.AdvancedCableHub/getButton",
+          "locations": [
+            [
+              "drive-by-sable/library/types/objects/peripheral/AdvancedCableHub.lua",
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 91,
+      "name": "lpp-vita",
+      "luaFiles": 1,
+      "bytes": 92451,
+      "syntaxErrors": 0,
+      "projectDiagnostics": 0,
+      "stdlibDiagnostics": 0,
+      "luaHeapAfterDiagnosticsMiB": 6.77,
+      "api": [
+        {
+          "key": "Camera.init",
+          "signatures": 1,
+          "definition": true,
+          "hover": true,
+          "completion": true,
+          "target": "Camera.init",
+          "locations": [
+            [
+              "lpp-vita/library/lpp-vita.lua",
+              92
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "apiCount": 103,
+  "luaFiles": 6839,
+  "configChanges": 27,
+  "luaChanges": 377
+}

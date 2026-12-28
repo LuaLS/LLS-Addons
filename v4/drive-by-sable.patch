@@ -1,0 +1,164 @@
+diff --git a/library/types/objects/peripheral/IntegratedSensorBus.lua b/library/types/objects/peripheral/IntegratedSensorBus.lua
+--- a/library/types/objects/peripheral/IntegratedSensorBus.lua
++++ b/library/types/objects/peripheral/IntegratedSensorBus.lua
+@@ -17,19 +17,19 @@
+ ---@alias DriveBySable.peripherals.IntegratedSensorBus.channel integer Channel number from 1 through 100.
+ ---@alias DriveBySable.peripherals.IntegratedSensorBus.power boolean|number A boolean or redstone strength.
+ ---@alias DriveBySable.peripherals.IntegratedSensorBus.telemetryChannel
+----| '"speed_x_pos"'
+----| '"speed_x_neg"'
+----| '"speed_y_pos"'
+----| '"speed_y_neg"'
+----| '"speed_z_pos"'
+----| '"speed_z_neg"'
+----| '"altitude"'
+----| '"angle_x_pos"'
+----| '"angle_x_neg"'
+----| '"angle_y_pos"'
+----| '"angle_y_neg"'
+----| '"angle_z_pos"'
+----| '"angle_z_neg"'
++---| "speed_x_pos"
++---| "speed_x_neg"
++---| "speed_y_pos"
++---| "speed_y_neg"
++---| "speed_z_pos"
++---| "speed_z_neg"
++---| "altitude"
++---| "angle_x_pos"
++---| "angle_x_neg"
++---| "angle_y_pos"
++---| "angle_y_neg"
++---| "angle_z_pos"
++---| "angle_z_neg"
+ 
+ ---@class DriveBySable.peripherals.IntegratedSensorBus.Position
+ ---@field x number World X coordinate.
+diff --git a/library/types/objects/peripheral/IntermediateCableHub.lua b/library/types/objects/peripheral/IntermediateCableHub.lua
+--- a/library/types/objects/peripheral/IntermediateCableHub.lua
++++ b/library/types/objects/peripheral/IntermediateCableHub.lua
+@@ -8,32 +8,32 @@
+ local IntermediateCableHub = {}
+ 
+ ---@alias DriveBySable.peripherals.IntermediateCableHub.channel
+----| '"macroUp"'
+----| '"macroLeft"'
+----| '"macroDown"'
+----| '"macroRight"'
+----| '"macroArrowUp"'
+----| '"macroArrowLeft"'
+----| '"macroArrowDown"'
+----| '"macroArrowRight"'
+----| '"macroL1"'
+----| '"macroL2"'
+----| '"macroR1"'
+----| '"macroR2"'
+----| '"macroJump"'
+----| '"macroShift"'
+----| '"keypad1"'
+----| '"keypad2"'
+----| '"keypad3"'
+----| '"keypad4"'
+----| '"keypad5"'
+----| '"keypad6"'
+----| '"keypad7"'
+----| '"keypad8"'
+----| '"keypad9"'
+----| '"keypadJump"'
+----| '"keypadShift"'
+----| '"remoteButton"'
++---| "macroUp"
++---| "macroLeft"
++---| "macroDown"
++---| "macroRight"
++---| "macroArrowUp"
++---| "macroArrowLeft"
++---| "macroArrowDown"
++---| "macroArrowRight"
++---| "macroL1"
++---| "macroL2"
++---| "macroR1"
++---| "macroR2"
++---| "macroJump"
++---| "macroShift"
++---| "keypad1"
++---| "keypad2"
++---| "keypad3"
++---| "keypad4"
++---| "keypad5"
++---| "keypad6"
++---| "keypad7"
++---| "keypad8"
++---| "keypad9"
++---| "keypadJump"
++---| "keypadShift"
++---| "remoteButton"
+ 
+ --- Check whether a controller channel is currently pressed.
+ ---@param channel DriveBySable.peripherals.IntermediateCableHub.channel A controller channel name.
+@@ -60,4 +60,3 @@
+ ---Set the prefix used for controller events.
+ ---@param prefix string The prefix to prepend to `button` and `button_up`.
+ function IntermediateCableHub.setEventPrefix(prefix) end
+-
+diff --git a/library/types/objects/peripheral/LinkedTypewriterHub.lua b/library/types/objects/peripheral/LinkedTypewriterHub.lua
+--- a/library/types/objects/peripheral/LinkedTypewriterHub.lua
++++ b/library/types/objects/peripheral/LinkedTypewriterHub.lua
+@@ -10,8 +10,8 @@
+ local LinkedTypewriterHub = {}
+ 
+ ---@alias DriveBySable.peripherals.LinkedTypewriterHub.PromiscuousFilterMode
+----| '"blacklist"' Exclude the listed key codes from promiscuous mode.
+----| '"whitelist"' Relay only the listed key codes in promiscuous mode.
++---| "blacklist" Exclude the listed key codes from promiscuous mode.
++---| "whitelist" Relay only the listed key codes in promiscuous mode.
+ 
+ ---Get the key codes that are currently pressed on the linked typewriter.
+ ---@return integer[] keyCodes The pressed Minecraft key codes.
+diff --git a/library/types/objects/peripheral/RadioKineticTransceiver.lua b/library/types/objects/peripheral/RadioKineticTransceiver.lua
+--- a/library/types/objects/peripheral/RadioKineticTransceiver.lua
++++ b/library/types/objects/peripheral/RadioKineticTransceiver.lua
+@@ -9,10 +9,10 @@
+ local RadioKineticTransceiver = {}
+ 
+ ---@alias DriveBySable.peripherals.RadioKineticTransceiver.role
+----| '"driver"' # This transceiver supplies rotation to the network.
+----| '"receiver"' # This transceiver draws rotation from the network.
+----| '"opposed"' # This transceiver turns against the network.
+----| '"idle"' # This transceiver is not currently turning.
++---| "driver" # This transceiver supplies rotation to the network.
++---| "receiver" # This transceiver draws rotation from the network.
++---| "opposed" # This transceiver turns against the network.
++---| "idle" # This transceiver is not currently turning.
+ 
+ ---@class DriveBySable.peripherals.RadioKineticTransceiver.NetworkMember
+ ---@field x integer World X coordinate.
+@@ -110,4 +110,3 @@
+ ---Main-thread synchronized: may wait for the next Minecraft tick before returning.
+ ---@return DriveBySable.peripherals.RadioKineticTransceiver.NetworkStats stats The network statistics.
+ function RadioKineticTransceiver.getNetworkStats() end
+-
+diff --git a/library/types/peripheral.lua b/library/types/peripheral.lua
+--- a/library/types/peripheral.lua
++++ b/library/types/peripheral.lua
+@@ -2,13 +2,13 @@
+ 
+ ---The peripheral type names provided by Drive-By-Sable.
+ ---@alias DriveBySable.peripherals.type
+----| '"cable_hub"'
+----| '"advanced_cable_hub"'
+----| '"intermediate_cable_hub"'
+----| '"integrated_flight_sensor"'
+----| '"linked_typewriter_hub"'
+----| '"multi_channel_cable_bus"'
+----| '"radio_kinetic_transceiver"'
++---| "cable_hub"
++---| "advanced_cable_hub"
++---| "intermediate_cable_hub"
++---| "integrated_flight_sensor"
++---| "linked_typewriter_hub"
++---| "multi_channel_cable_bus"
++---| "radio_kinetic_transceiver"
+ 
+ ---A wrapped Drive-By-Sable peripheral.
+ ---@alias DriveBySable.peripherals.wrappedPeripheral

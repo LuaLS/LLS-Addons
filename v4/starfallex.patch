@@ -1,0 +1,274 @@
+diff --git a/library/hooks/hooks.lua b/library/hooks/hooks.lua
+--- a/library/hooks/hooks.lua
++++ b/library/hooks/hooks.lua
+@@ -2,131 +2,131 @@
+ 
+ ---@alias HookName
+ ---| string # A custom hook name called when triggered by hook.run
+----| '"AddLaw"' #  Called when a law is added. DarkRP only.
+----| '"AdjustMouseSensitivity"' #  Allows modifying the player's mouse sensitivity
+----| '"CalcView"' #  Called when the engine wants to calculate the player's view. Only works if connected to Starfall HUD
+----| '"ChatTextChanged"' #  Called when the player's chat box text changes.  Requires the 'input' permission.
+----| '"ClientInitialized"' #  Called after a client's starfall has initialized. Use this to know when it's safe to send net messages to the client.
+----| '"ComponentLinked"' #  Called when a component is linked to the starfall
+----| '"ComponentUnlinked"' #  Called when a component is unlinked to the starfall
+----| '"DoAnimationEvent"' #  Called when a player animation event occurs
+----| '"DrawHUD"' #  Called when a frame is requested to be drawn on hud. (2D Context)
+----| '"DupeFinished"' #  Called after the starfall chip is duplicated and the duplication is finished.
+----| '"EndEntityDriving"' #  Called when a player stops driving an entity
+----| '"EntityEmitSound"' #  Called whenever a sound has been played. This will not be called clientside if the server played the sound without the client also calling Entity:EmitSound.
+----| '"EntityFireBullets"' #  Called every time a bullet is fired from an entity
+----| '"EntityRemoved"' #  Called when an entity is removed
+----| '"EntityTakeDamage"' #  Called when an entity is damaged
+----| '"FinishChat"' #  Called when the local player closes their chat window.
+----| '"GravGunOnDropped"' #  Called when an entity is being dropped by a gravity gun
+----| '"GravGunOnPickedUp"' #  Called when an entity is being picked up by a gravity gun
+----| '"GravGunPunt"' #  Called when a player punts with the gravity gun
+----| '"HUDConnected"' #  Called when the player connects to a HUD component linked to the Starfall Chip
+----| '"HUDDisconnected"' #  Called when the player disconnects from a HUD component linked to the Starfall Chip
+----| '"HUDShouldDraw"' #  Called when a hud element is attempting to be drawn
+----| '"HologramMatrix"' #  Called before entities are drawn. You can't render anything, but you can edit hologram matrices before they are drawn.
+----| '"Input"' #  Called when an input on a wired SF chip is written to
+----| '"InputBindPressed"' #  Called when a keybind is pressed
+----| '"InputPressed"' #  Called when a button is pressed
+----| '"InputReleased"' #  Called when a button is released
+----| '"KeyPress"' #  Called when a player presses a key
+----| '"KeyRelease"' #  Called when a player releases a key
+----| '"LockdownEnded"' #  Called when a lockdown has ended. DarkRP only.
+----| '"LockdownStarted"' #  Called when a lockdown has started. DarkRP only.
+----| '"LockpickStarted"' #  Called when a player is about to pick a lock. DarkRP only.  Will only be called if the lockpicker is the owner of the chip, or if the chip is running in superuser mode.
+----| '"MIDI"' #  Event hook for midi devices.    Everytime a midi device outputs a signal, the callback function on the hook is called.  Read up on the MIDI protocol to make better sense of everything -> https://ccrma.stanford.edu/~craig/articles/linuxmidi/misc/essenmidi.html  Commands and their parameters:  0x80 NOTE_OFF              : param1 = key;                         param2 = velocity  0x90 NOTE_ON               : param1 = key;                         param2 = velocity  0xA0 AFTERTOUCH            : param1 = key;                         param2 = touch  0xB0 CONTINUOUS_CONTROLLER : param1 = button_number;               param2 = button_value  0xC0 PATCH_CHANGE          : param1 = patch number;  0xD0 CHANNEL_PRESSURE      : param1 = pressure;  0xE0 PITCH_BEND            : param1 = lsb(least signifigant bit);  param2 = msb(most signifigant bit)
+----| '"MoneyPrinterCatchFire"' #  Called when a money printer is about to catch fire. DarkRP only. Called between moneyPrinterPrintMoney and moneyPrinterPrinted.  Not guaranteed to work for non-vanilla money printers.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
+----| '"MoneyPrinterPrintMoney"' #  Called when a money printer is about to print money. DarkRP only.  Not guaranteed to work for non-vanilla money printers.  You should use moneyPrinterPrinted instead, as the printer is not guaranteed to print money even if this hook is called.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
+----| '"MoneyPrinterPrinted"' #  Called after a money printer is has printed money. DarkRP only.  Not guaranteed to work for non-vanilla money printers.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
+----| '"MouseMoved"' #  Called when the mouse is moved
+----| '"MouseWheeled"' #  Called when the mouse wheel is rotated
+----| '"Net"' #  Called when a net message arrives
+----| '"NetworkEntityCreated"' #  Called when a clientside entity gets created or re-created via lag/PVS
+----| '"NotifyShouldTransmit"' #  Called when a clientside entity transmit state is changed. Usually when changing PVS  If you want clientside render changes to persist on an entity you have to re-apply them  each time it begins transmitting again
+----| '"OnContextMenuClose"' #  Called when the player closes the context menu
+----| '"OnContextMenuOpen"' #  Called when the player opens the context menu
+----| '"OnEntityCreated"' #  Called when an entity gets created
+----| '"OnEntityWaterLevelChanged"' #  Called when the Entity:getWaterLevel of an entity is changed.
+----| '"OnLockpickCompleted"' #  Called when a player has finished picking a lock, successfully or otherwise. DarkRP only.  Will only be called if the lockpicker is the owner of the chip, or if the chip is running in superuser mode.
+----| '"OnNPCKilled"' #  Called whenever an NPC is killed.
+----| '"OnPhysgunFreeze"' #  Called when an entity is being frozen  Note this is not called for players or NPCs held with the physgun (bug)
+----| '"OnPhysgunPickup"' #  Called when a player has successfully picked up an entity with their Physics Gun.  Not to be confused with PhysgunPickup which is a predicted hook
+----| '"OnPhysgunReload"' #  Called when a player reloads their physgun
+----| '"OnPlayerHitGround"' #  Called when a player makes contact with the ground after a jump or a fall.
+----| '"OnPlayerJump"' #  Called when a player jumps.
+----| '"OnPlayerPhysicsDrop"' #  Called when an entity is being dropped or thrown by +use
+----| '"OnPlayerPhysicsPickup"' #  Called when an entity is being picked up by +use
+----| '"PermissionRequest"' #  Called when local client changed instance permissions
+----| '"PhysgunDrop"' #  Called when an entity being held by a physgun gets dropped
+----| '"PhysgunPickup"' #  Called when an entity gets picked up by a physgun  This hook is predicted.
+----| '"PlayerAmmoChanged"' #  Called when a player's reserve ammo count changes.
+----| '"PlayerCanPickupWeapon"' #  Called when a wants to pick up a weapon
+----| '"PlayerChangedTeam"' #  Called when a player has changed team using Player:SetTeam
+----| '"PlayerChangename"' #  Called when a player changes their Steam name. (Game Event)
+----| '"PlayerChat"' #  Called when a chat message is printed your chat window (chip owner only)
+----| '"PlayerConnect"' #  Called when a player connects to the server. (Game Event)
+----| '"PlayerDeath"' #  Called when a player dies
+----| '"PlayerDisconnect"' #  Called when a player disconnects from the server. (Game Event)
+----| '"PlayerDisconnected"' #  Called when a player disconnects
+----| '"PlayerEndVoice"' #  Called when a player stops using voice chat.
+----| '"PlayerEnteredVehicle"' #  Called when a players enters a vehicle
+----| '"PlayerFootstep"' #  Called whenever a player steps
+----| '"PlayerHurt"' #  Called when a player gets hurt, uses the player_hurt game event clientside.
+----| '"PlayerInitialSpawn"' #  Called when a player spawns for the first time
+----| '"PlayerLeaveVehicle"' #  Called when a players leaves a vehicle
+----| '"PlayerNoClip"' #  Called when a player toggles noclip
+----| '"PlayerSay"' #  Called when a player sends a chat message
+----| '"PlayerSpawn"' #  Called when a player spawns
+----| '"PlayerSpray"' #  Called when a players sprays their logo
+----| '"PlayerStartVoice"' #  Called when a player starts using voice chat.
+----| '"PlayerSwitchFlashlight"' #  Called when a players turns their flashlight on or off
+----| '"PlayerSwitchWeapon"' #  Called when a player switches their weapon
+----| '"PlayerUnfrozeObject"' #  Called when a player unfreezes an object
+----| '"PlayerUse"' #  Called when a player holds their use key and looks at an entity.  Will continuously run.
+----| '"PlayerWalletChanged"' #  Called when a player receives money. DarkRP only.  Will only be called if the recipient is the owner of the chip, or if the chip is running in superuser mode.
+----| '"PostDraw2DSkyBox"' #  Called right after the 2D skybox has been drawn - allowing you to draw over it.
+----| '"PostDrawHUD"' #  Called after drawing HUD (2D Context)
+----| '"PostDrawOpaqueRenderables"' #  Called after opaque entities are drawn. (Only works with HUD) (3D context)
+----| '"PostDrawPlayer"' #  Called after drawing the player. (Only works with HUD) (3D Context)
+----| '"PostDrawSkyBox"' #  Called after the 3D skybox is drawn. This will not be called if PreDrawSkyBox has prevented rendering of the skybox
+----| '"PostDrawTranslucentRenderables"' #  Called after translucent entities are drawn. (Only works with HUD) (3D context)
+----| '"PostEntityFireBullets"' #  Called after a bullet is fired and it's trace has been calculated
+----| '"PostEntityTakeDamage"' #  Called when an entity is damaged, after EntityTakeDamage is processed.
+----| '"PreDrawHUD"' #  Called before drawing HUD (2D Context)
+----| '"PreDrawOpaqueRenderables"' #  Called before opaque entities are drawn. (Only works with HUD) (3D context)
+----| '"PreDrawPlayer"' #  Called before drawing the player. (Only works with HUD) (3D Context)
+----| '"PreDrawSkyBox"' #  Called before the 3D skybox is drawn. This will not be called for maps with no 3D skybox, or when the 3d skybox is disabled
+----| '"PreDrawTranslucentRenderables"' #  Called before translucent entities are drawn. (Only works with HUD) (3D context)
+----| '"PreDrawViewModels"' #  Called before drawing the viewmodel rendergroup (3D Context)
+----| '"PropBreak"' #  Called when an entity is broken
+----| '"ReadCell"' #  Called when a high speed device reads from a wired SF chip
+----| '"Remote"' #  Remote hook.  This hook can be called from other instances
+----| '"RemoveLaw"' #  Called when a law is removed. DarkRP only. Not usually called when /resetlaws is used.
+----| '"Removed"' #  Called when the starfall chip is removed
+----| '"Render"' #  Called when a frame is requested to be drawn on screen. (2D/3D Context)
+----| '"RenderOffscreen"' #  Called when a frame is requested to be drawn. Doesn't require a screen or HUD but only works on rendertargets. (2D Context)
+----| '"RenderScene"' #  Called when a scene is requested to be drawn. This is used for the render.renderview function.
+----| '"ResetLaws"' #  Called when laws are reset. DarkRP only. Usually the only hook called when /resetlaws is used.
+----| '"SetupSkyboxFog"' #  Called when skybox fog is drawn.
+----| '"SetupWorldFog"' #  Called when world fog is drawn.
+----| '"StarfallError"' #  Called when starfall chip errors
+----| '"StarfallUsed"' #  Called when a player uses the screen
+----| '"StartChat"' #  Called when the local player opens their chat window.
+----| '"StartEntityDriving"' #  Called when a player starts driving an entity
+----| '"Think"' #  Think hook. Called each frame on the client and each game tick on the server.
+----| '"Tick"' #  Tick hook. Called each game tick on both the server and client.
+----| '"VRExit"' #  Called when a player exits VR
+----| '"VRInput"' #  This gets called every time a boolean controller input action changes state
+----| '"VRPreRender"' #  Called before rendering the game. Any code that you want to run once per frame should be put here. HUD is required.
+----| '"VRPreRenderRight"' #  Called before rendering the right eye. This along with the previous hook can be used to render different things in different eyes. HUD is required.
+----| '"VRStart"' #  Called when a player enters VR
+----| '"WriteCell"' #  Called when a high speed device writes to a wired SF chip
+----| '"XInputConnected"' #  Called when a controller has been connected. Client must have XInput Lua binary installed.
+----| '"XInputDisconnected"' #  Called when a controller has been disconnected. Client must have XInput Lua binary installed.
+----| '"XInputPressed"' #  Called when a controller button has been pressed. Client must have XInput Lua binary installed.
+----| '"XInputReleased"' #  Called when a controller button has been released. Client must have XInput Lua binary installed.
+----| '"XInputStick"' #  Called when a stick on the controller has moved. Client must have XInput Lua binary installed.
+----| '"XInputTrigger"' #  Called when a trigger on the controller has moved. Client must have XInput Lua binary installed.
++---| "AddLaw" #  Called when a law is added. DarkRP only.
++---| "AdjustMouseSensitivity" #  Allows modifying the player's mouse sensitivity
++---| "CalcView" #  Called when the engine wants to calculate the player's view. Only works if connected to Starfall HUD
++---| "ChatTextChanged" #  Called when the player's chat box text changes.  Requires the 'input' permission.
++---| "ClientInitialized" #  Called after a client's starfall has initialized. Use this to know when it's safe to send net messages to the client.
++---| "ComponentLinked" #  Called when a component is linked to the starfall
++---| "ComponentUnlinked" #  Called when a component is unlinked to the starfall
++---| "DoAnimationEvent" #  Called when a player animation event occurs
++---| "DrawHUD" #  Called when a frame is requested to be drawn on hud. (2D Context)
++---| "DupeFinished" #  Called after the starfall chip is duplicated and the duplication is finished.
++---| "EndEntityDriving" #  Called when a player stops driving an entity
++---| "EntityEmitSound" #  Called whenever a sound has been played. This will not be called clientside if the server played the sound without the client also calling Entity:EmitSound.
++---| "EntityFireBullets" #  Called every time a bullet is fired from an entity
++---| "EntityRemoved" #  Called when an entity is removed
++---| "EntityTakeDamage" #  Called when an entity is damaged
++---| "FinishChat" #  Called when the local player closes their chat window.
++---| "GravGunOnDropped" #  Called when an entity is being dropped by a gravity gun
++---| "GravGunOnPickedUp" #  Called when an entity is being picked up by a gravity gun
++---| "GravGunPunt" #  Called when a player punts with the gravity gun
++---| "HUDConnected" #  Called when the player connects to a HUD component linked to the Starfall Chip
++---| "HUDDisconnected" #  Called when the player disconnects from a HUD component linked to the Starfall Chip
++---| "HUDShouldDraw" #  Called when a hud element is attempting to be drawn
++---| "HologramMatrix" #  Called before entities are drawn. You can't render anything, but you can edit hologram matrices before they are drawn.
++---| "Input" #  Called when an input on a wired SF chip is written to
++---| "InputBindPressed" #  Called when a keybind is pressed
++---| "InputPressed" #  Called when a button is pressed
++---| "InputReleased" #  Called when a button is released
++---| "KeyPress" #  Called when a player presses a key
++---| "KeyRelease" #  Called when a player releases a key
++---| "LockdownEnded" #  Called when a lockdown has ended. DarkRP only.
++---| "LockdownStarted" #  Called when a lockdown has started. DarkRP only.
++---| "LockpickStarted" #  Called when a player is about to pick a lock. DarkRP only.  Will only be called if the lockpicker is the owner of the chip, or if the chip is running in superuser mode.
++---| "MIDI" #  Event hook for midi devices.    Everytime a midi device outputs a signal, the callback function on the hook is called.  Read up on the MIDI protocol to make better sense of everything -> https://ccrma.stanford.edu/~craig/articles/linuxmidi/misc/essenmidi.html  Commands and their parameters:  0x80 NOTE_OFF              : param1 = key;                         param2 = velocity  0x90 NOTE_ON               : param1 = key;                         param2 = velocity  0xA0 AFTERTOUCH            : param1 = key;                         param2 = touch  0xB0 CONTINUOUS_CONTROLLER : param1 = button_number;               param2 = button_value  0xC0 PATCH_CHANGE          : param1 = patch number;  0xD0 CHANNEL_PRESSURE      : param1 = pressure;  0xE0 PITCH_BEND            : param1 = lsb(least signifigant bit);  param2 = msb(most signifigant bit)
++---| "MoneyPrinterCatchFire" #  Called when a money printer is about to catch fire. DarkRP only. Called between moneyPrinterPrintMoney and moneyPrinterPrinted.  Not guaranteed to work for non-vanilla money printers.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
++---| "MoneyPrinterPrintMoney" #  Called when a money printer is about to print money. DarkRP only.  Not guaranteed to work for non-vanilla money printers.  You should use moneyPrinterPrinted instead, as the printer is not guaranteed to print money even if this hook is called.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
++---| "MoneyPrinterPrinted" #  Called after a money printer is has printed money. DarkRP only.  Not guaranteed to work for non-vanilla money printers.  Only works if the owner of the chip also owns the money printer, or if the chip is running in superuser mode.
++---| "MouseMoved" #  Called when the mouse is moved
++---| "MouseWheeled" #  Called when the mouse wheel is rotated
++---| "Net" #  Called when a net message arrives
++---| "NetworkEntityCreated" #  Called when a clientside entity gets created or re-created via lag/PVS
++---| "NotifyShouldTransmit" #  Called when a clientside entity transmit state is changed. Usually when changing PVS  If you want clientside render changes to persist on an entity you have to re-apply them  each time it begins transmitting again
++---| "OnContextMenuClose" #  Called when the player closes the context menu
++---| "OnContextMenuOpen" #  Called when the player opens the context menu
++---| "OnEntityCreated" #  Called when an entity gets created
++---| "OnEntityWaterLevelChanged" #  Called when the Entity:getWaterLevel of an entity is changed.
++---| "OnLockpickCompleted" #  Called when a player has finished picking a lock, successfully or otherwise. DarkRP only.  Will only be called if the lockpicker is the owner of the chip, or if the chip is running in superuser mode.
++---| "OnNPCKilled" #  Called whenever an NPC is killed.
++---| "OnPhysgunFreeze" #  Called when an entity is being frozen  Note this is not called for players or NPCs held with the physgun (bug)
++---| "OnPhysgunPickup" #  Called when a player has successfully picked up an entity with their Physics Gun.  Not to be confused with PhysgunPickup which is a predicted hook
++---| "OnPhysgunReload" #  Called when a player reloads their physgun
++---| "OnPlayerHitGround" #  Called when a player makes contact with the ground after a jump or a fall.
++---| "OnPlayerJump" #  Called when a player jumps.
++---| "OnPlayerPhysicsDrop" #  Called when an entity is being dropped or thrown by +use
++---| "OnPlayerPhysicsPickup" #  Called when an entity is being picked up by +use
++---| "PermissionRequest" #  Called when local client changed instance permissions
++---| "PhysgunDrop" #  Called when an entity being held by a physgun gets dropped
++---| "PhysgunPickup" #  Called when an entity gets picked up by a physgun  This hook is predicted.
++---| "PlayerAmmoChanged" #  Called when a player's reserve ammo count changes.
++---| "PlayerCanPickupWeapon" #  Called when a wants to pick up a weapon
++---| "PlayerChangedTeam" #  Called when a player has changed team using Player:SetTeam
++---| "PlayerChangename" #  Called when a player changes their Steam name. (Game Event)
++---| "PlayerChat" #  Called when a chat message is printed your chat window (chip owner only)
++---| "PlayerConnect" #  Called when a player connects to the server. (Game Event)
++---| "PlayerDeath" #  Called when a player dies
++---| "PlayerDisconnect" #  Called when a player disconnects from the server. (Game Event)
++---| "PlayerDisconnected" #  Called when a player disconnects
++---| "PlayerEndVoice" #  Called when a player stops using voice chat.
++---| "PlayerEnteredVehicle" #  Called when a players enters a vehicle
++---| "PlayerFootstep" #  Called whenever a player steps
++---| "PlayerHurt" #  Called when a player gets hurt, uses the player_hurt game event clientside.
++---| "PlayerInitialSpawn" #  Called when a player spawns for the first time
++---| "PlayerLeaveVehicle" #  Called when a players leaves a vehicle
++---| "PlayerNoClip" #  Called when a player toggles noclip
++---| "PlayerSay" #  Called when a player sends a chat message
++---| "PlayerSpawn" #  Called when a player spawns
++---| "PlayerSpray" #  Called when a players sprays their logo
++---| "PlayerStartVoice" #  Called when a player starts using voice chat.
++---| "PlayerSwitchFlashlight" #  Called when a players turns their flashlight on or off
++---| "PlayerSwitchWeapon" #  Called when a player switches their weapon
++---| "PlayerUnfrozeObject" #  Called when a player unfreezes an object
++---| "PlayerUse" #  Called when a player holds their use key and looks at an entity.  Will continuously run.
++---| "PlayerWalletChanged" #  Called when a player receives money. DarkRP only.  Will only be called if the recipient is the owner of the chip, or if the chip is running in superuser mode.
++---| "PostDraw2DSkyBox" #  Called right after the 2D skybox has been drawn - allowing you to draw over it.
++---| "PostDrawHUD" #  Called after drawing HUD (2D Context)
++---| "PostDrawOpaqueRenderables" #  Called after opaque entities are drawn. (Only works with HUD) (3D context)
++---| "PostDrawPlayer" #  Called after drawing the player. (Only works with HUD) (3D Context)
++---| "PostDrawSkyBox" #  Called after the 3D skybox is drawn. This will not be called if PreDrawSkyBox has prevented rendering of the skybox
++---| "PostDrawTranslucentRenderables" #  Called after translucent entities are drawn. (Only works with HUD) (3D context)
++---| "PostEntityFireBullets" #  Called after a bullet is fired and it's trace has been calculated
++---| "PostEntityTakeDamage" #  Called when an entity is damaged, after EntityTakeDamage is processed.
++---| "PreDrawHUD" #  Called before drawing HUD (2D Context)
++---| "PreDrawOpaqueRenderables" #  Called before opaque entities are drawn. (Only works with HUD) (3D context)
++---| "PreDrawPlayer" #  Called before drawing the player. (Only works with HUD) (3D Context)
++---| "PreDrawSkyBox" #  Called before the 3D skybox is drawn. This will not be called for maps with no 3D skybox, or when the 3d skybox is disabled
++---| "PreDrawTranslucentRenderables" #  Called before translucent entities are drawn. (Only works with HUD) (3D context)
++---| "PreDrawViewModels" #  Called before drawing the viewmodel rendergroup (3D Context)
++---| "PropBreak" #  Called when an entity is broken
++---| "ReadCell" #  Called when a high speed device reads from a wired SF chip
++---| "Remote" #  Remote hook.  This hook can be called from other instances
++---| "RemoveLaw" #  Called when a law is removed. DarkRP only. Not usually called when /resetlaws is used.
++---| "Removed" #  Called when the starfall chip is removed
++---| "Render" #  Called when a frame is requested to be drawn on screen. (2D/3D Context)
++---| "RenderOffscreen" #  Called when a frame is requested to be drawn. Doesn't require a screen or HUD but only works on rendertargets. (2D Context)
++---| "RenderScene" #  Called when a scene is requested to be drawn. This is used for the render.renderview function.
++---| "ResetLaws" #  Called when laws are reset. DarkRP only. Usually the only hook called when /resetlaws is used.
++---| "SetupSkyboxFog" #  Called when skybox fog is drawn.
++---| "SetupWorldFog" #  Called when world fog is drawn.
++---| "StarfallError" #  Called when starfall chip errors
++---| "StarfallUsed" #  Called when a player uses the screen
++---| "StartChat" #  Called when the local player opens their chat window.
++---| "StartEntityDriving" #  Called when a player starts driving an entity
++---| "Think" #  Think hook. Called each frame on the client and each game tick on the server.
++---| "Tick" #  Tick hook. Called each game tick on both the server and client.
++---| "VRExit" #  Called when a player exits VR
++---| "VRInput" #  This gets called every time a boolean controller input action changes state
++---| "VRPreRender" #  Called before rendering the game. Any code that you want to run once per frame should be put here. HUD is required.
++---| "VRPreRenderRight" #  Called before rendering the right eye. This along with the previous hook can be used to render different things in different eyes. HUD is required.
++---| "VRStart" #  Called when a player enters VR
++---| "WriteCell" #  Called when a high speed device writes to a wired SF chip
++---| "XInputConnected" #  Called when a controller has been connected. Client must have XInput Lua binary installed.
++---| "XInputDisconnected" #  Called when a controller has been disconnected. Client must have XInput Lua binary installed.
++---| "XInputPressed" #  Called when a controller button has been pressed. Client must have XInput Lua binary installed.
++---| "XInputReleased" #  Called when a controller button has been released. Client must have XInput Lua binary installed.
++---| "XInputStick" #  Called when a stick on the controller has moved. Client must have XInput Lua binary installed.
++---| "XInputTrigger" #  Called when a trigger on the controller has moved. Client must have XInput Lua binary installed.
+ 
+ ---@alias AddLaw fun(index: number, law: string, player: Player?)
+ ---@alias AdjustMouseSensitivity fun(defaultSensitivity: number, localFOV: number, defaultFOV: number) : number?
+diff --git a/library/types/Entity.lua b/library/types/Entity.lua
+--- a/library/types/Entity.lua
++++ b/library/types/Entity.lua
+@@ -1598,8 +1598,8 @@
+ --- - starfall_processor.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sv/entities.lua#L1168).
+ ---@param func function|nil # The StartTouch callback function. Arguments: (Entity object), the object entering our entity's bounds.
+----@param func function|nil # The EndTouch callback function. Arguments: (Entity object), the object leaving our entity's bounds.
+-function Entity:setTriggerListener(func, func) end
++---@param endFunc function|nil # The EndTouch callback function. Arguments: (Entity object), the object leaving our entity's bounds.
++function Entity:setTriggerListener(func, endFunc) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/server.png?raw=true)
+ --- Sets whether the entity can be frozen with the physgun.

@@ -1,0 +1,140 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,28 +1,32 @@
+ {
+-    "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-    "name": "Half Life Alyx VScript API",
+-    "words": [ "thisEntity" ],
+-    "files": ["scripts/vscripts/*.lua"],
+-    "settings": {
+-        "Lua.runtime.version" : "LuaJIT",
+-        "Lua.runtime.builtin": {
+-            "coroutine": "enable",
+-            "debug": "enable",
+-            "io": "disable",
+-            "math": "enable",
+-            "os": "disable",
+-            "package": "enable",
+-            "string": "enable",
+-            "table": "enable",
+-            "utf8": "disable",
+-            "bit": "enable",
+-            "bit32": "disable",
+-            "jit": "disable"
+-        },
+-        "Lua.type.weakUnionCheck": true,
+-        "Lua.type.weakNilCheck": true,
+-        "Lua.diagnostics.disable": [
+-            "inject-field"
+-        ]
+-    }
+-}
+\ No newline at end of file
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "name": "Half Life Alyx VScript API",
++  "words": [
++    "thisEntity"
++  ],
++  "files": [
++    "scripts/vscripts/*.lua"
++  ],
++  "settings": {
++    "Lua.runtime.version": "LuaJIT",
++    "Lua.runtime.builtin": {
++      "coroutine": "enable",
++      "debug": "enable",
++      "io": "disable",
++      "math": "enable",
++      "os": "disable",
++      "package": "enable",
++      "string": "enable",
++      "table": "enable",
++      "utf8": "disable",
++      "bit": "enable",
++      "bit32": "disable",
++      "jit": "disable"
++    },
++    "Lua.type.weakUnionCheck": true,
++    "Lua.type.weakNilCheck": true,
++    "Lua.diagnostics.disable": [
++      "type-inject-field"
++    ]
++  }
++}
+diff --git a/library/classes/CDebugOverlayScriptHelper.lua b/library/classes/CDebugOverlayScriptHelper.lua
+--- a/library/classes/CDebugOverlayScriptHelper.lua
++++ b/library/classes/CDebugOverlayScriptHelper.lua
+@@ -1,4 +1,6 @@
+ ---@meta
++
++---@class(local) HLA.Vector2D
+ 
+ ---
+ ---Debug overlay class for drawing shapes in the world.
+@@ -261,8 +263,8 @@
+ ---
+ ---Draws a screen-space filled 2D rectangle. Coordinates are in pixels.
+ ---
+----@param Vector2D_1 Vector2D
+----@param Vector2D_2 Vector2D
++---@param Vector2D_1 HLA.Vector2D
++---@param Vector2D_2 HLA.Vector2D
+ ---@param int_3 integer
+ ---@param int_4 integer
+ ---@param int_5 integer
+@@ -301,8 +303,8 @@
+ ---
+ ---Draws a line between two points in screenspace.
+ ---
+----@param Vector2D_1 Vector2D
+----@param Vector2D_2 Vector2D
++---@param Vector2D_1 HLA.Vector2D
++---@param Vector2D_2 HLA.Vector2D
+ ---@param int_3 integer
+ ---@param int_4 integer
+ ---@param int_5 integer
+@@ -424,14 +426,14 @@
+ ---Draws a screen-space texture. Coordinates are in pixels.
+ ---
+ ---@param string_1 string
+----@param Vector2D_2 Vector2D
+----@param Vector2D_3 Vector2D
++---@param Vector2D_2 HLA.Vector2D
++---@param Vector2D_3 HLA.Vector2D
+ ---@param int_4 integer
+ ---@param int_5 integer
+ ---@param int_6 integer
+ ---@param int_7 integer
+----@param Vector2D_8 Vector2D
+----@param Vector2D_9 Vector2D
++---@param Vector2D_8 HLA.Vector2D
++---@param Vector2D_9 HLA.Vector2D
+ ---@param float_10 number
+ ---@deprecated # Vector2D does not exist.
+ function debugoverlay:Texture(
+diff --git a/library/classes/CNativeOutputs.lua b/library/classes/CNativeOutputs.lua
+--- a/library/classes/CNativeOutputs.lua
++++ b/library/classes/CNativeOutputs.lua
+@@ -4,7 +4,7 @@
+ ---Container for holding outputs published by scripted entity classes to the game code.
+ ---
+ ---@class CNativeOutputs
+-CNativeOutputs = {}
++local _CNativeOutputs = {}
+ 
+ ---
+ ---Creates a new CNativeOutputs object.
+@@ -17,10 +17,10 @@
+ ---
+ ---@param outputName string
+ ---@param description string
+-function CNativeOutputs:AddOutput(outputName, description) end
++function _CNativeOutputs:AddOutput(outputName, description) end
+ 
+ ---
+ ---Initialize with specified number of outputs.
+ ---
+ ---@param numOutputs integer
+-function CNativeOutputs:Init(numOutputs) end
++function _CNativeOutputs:Init(numOutputs) end

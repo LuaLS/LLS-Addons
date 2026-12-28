@@ -1,0 +1,1144 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,50 +1,24 @@
+ {
+-  "configs": [
+-    {
+-      "action": "set",
+-      "key": "Lua.runtime.version",
+-      "value": "LuaJIT"
+-    },
+-    {
+-      "action": "set",
+-      "key": "Lua.completion.requireSeparator",
+-      "value": "/"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.runtime.path",
+-      "value": "deps/?/init.lua"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.runtime.path",
+-      "value": "deps/?.lua"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.runtime.path",
+-      "value": "libs/?/init.lua"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.runtime.path",
+-      "value": "libs/?.lua"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.workspace.library",
+-      "value": "../deps"
+-    },
+-    {
+-      "action": "add",
+-      "key": "Lua.workspace.library",
+-      "value": "../libs"
+-    }
+-  ],
+   "name": "Luvit",
+   "words": [
+     "use%-luvit",
+     "coro%-http",
+     "luvit"
+-  ]
+-}
+\ No newline at end of file
++  ],
++  "settings": {
++    "Lua.runtime.version": "LuaJIT",
++    "Lua.completion.requireSeparator": "/",
++    "Lua.runtime.path": [
++      "?.lua",
++      "?/init.lua",
++      "deps/?/init.lua",
++      "deps/?.lua",
++      "libs/?/init.lua",
++      "libs/?.lua"
++    ],
++    "Lua.workspace.library": [
++      "../deps",
++      "../libs"
++    ]
++  }
++}
+diff --git a/library/basic.lua b/library/basic.lua
+--- a/library/basic.lua
++++ b/library/basic.lua
+@@ -25,4 +25,4 @@
+ --- - exports: an initially empty table that can be used to export values out of the module. Module returns override this,
+ ---
+ ---@type {exports: any[], path: string, dir: string}
+-module = {}
++module = { exports = {}, path = "", dir = "" }
+diff --git a/library/buffer.lua b/library/buffer.lua
+--- a/library/buffer.lua
++++ b/library/buffer.lua
+@@ -29,7 +29,7 @@
+ ---@class luvit.buffer.Buffer: luvit.core.Object
+ ---@field protected initialize fun(length: string|integer)|nil
+ ---A pointer to the memory allocated for the buffer as returned by `calloc`.
+----@field ctype ffi.cdata*
++---@field ctype Lua.FfiCData
+ ---The buffer total length/size.
+ ---@field length integer
+ ---@operator concat(any): string
+diff --git a/library/codec.lua b/library/codec.lua
+--- a/library/codec.lua
++++ b/library/codec.lua
+@@ -8,15 +8,17 @@
+ ---@return async fun(): any read # Reads a new chunk each time called. If there is nothing to read, yield until there is.
+ ---@return fun(data: any) write # Writes `data` into the emitter chain. If the emitter is paused, this yields until the emitter is resumed back.
+ ---@nodiscard
+-function codec.wrapEmitter(emitter)
+-	function emitter:pause() end
+-	function emitter:resume() end
+-	---
+-	---@param data any # The data to chain into the emitter.
+-	---@return boolean is_queued # Whether the write has been queued for next `read` call, or was written to the waiting `read`.
+-	function emitter:write(data) end
+-	function emitter:shutdown() end
+-end
++function codec.wrapEmitter(emitter) end
++
++---@class luvit.codec.WrappedEmitter: luvit.core.Emitter
++local wrappedEmitter = {}
++function wrappedEmitter:pause() end
++function wrappedEmitter:resume() end
++---
++---@param data any # The data to chain into the emitter.
++---@return boolean is_queued # Whether the write has been queued for next `read` call, or was written to the waiting `read`.
++function wrappedEmitter:write(data) end
++function wrappedEmitter:shutdown() end
+ 
+ ---
+ ---@param socket uv_stream_t
+diff --git a/library/core.lua b/library/core.lua
+--- a/library/core.lua
++++ b/library/core.lua
+@@ -124,7 +124,7 @@
+ ---@field on fun(self: luvit.core.Emitter, name: string, callback: fun(...: any): any)
+ ---
+ ---@field once fun(self: luvit.core.Emitter, name: string, callback: fun(...: any): any)
+-local Emitter = Object:extend()
++local Emitter = {}
+ core.Emitter = Emitter
+ 
+ ---
+@@ -235,7 +235,7 @@
+ ---@class luvit.core.Error: luvit.core.Object
+ ---@field message? string # The error message
+ ---@field code? number    # The error code. This is available if message is formated as `404: Not Found`.
+-local Error = Object:extend()
++local Error = {}
+ core.Error = Error
+ 
+ ---
+diff --git a/library/discordia/Client.lua b/library/discordia/Client.lua
+--- a/library/discordia/Client.lua
++++ b/library/discordia/Client.lua
+@@ -75,8 +75,8 @@
+ ---@field groupChannels Cache # An iterable cache of all group channels that are visible to the client. Only user-accounts should have these.
+ ---@field relationships Cache # An iterable cache of all relationships that are visible to the client. Only user-accounts should have these.
+ ---@field emit fun(self: self, name: discordia.aliases.Client.events, ...: any) # Emits the named event and a variable number of arguments to pass to the event callbacks.<br><br>*This method only operates on data in memory.*
+----@field on fun(self: self, name: discordia.aliases.Client.events, fn: async function): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+----@field once fun(self: self, name: discordia.aliases.Client.events, fn: async function): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
++---@field on fun(self: self, name: discordia.aliases.Client.events, fn: async fun(...: any)): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
++---@field once fun(self: self, name: discordia.aliases.Client.events, fn: async fun(...: any)): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+ ---@field onSync fun(self: self, name: discordia.aliases.Client.events, fn: function): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+ ---@field onceSync fun(self: self, name: discordia.aliases.Client.events, fn: function): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+ ---@field on fun(self: self, name: "ready", fn: async fun():(any)): function # Emitted after all shards and guilds are fully loaded.
+diff --git a/library/discordia/Clock.lua b/library/discordia/Clock.lua
+--- a/library/discordia/Clock.lua
++++ b/library/discordia/Clock.lua
+@@ -16,42 +16,42 @@
+ ---
+ ---@class Clock: Emitter
+ ---@field emit fun(self: self, name: discordia.aliases.Clock.events, ...: any) # Emits the named event and a variable number of arguments to pass to the event callbacks.<br><br>*This method only operates on data in memory.*
+----@field on fun(self: self, name: discordia.aliases.Clock.events, fn: async function): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+----@field once fun(self: self, name: discordia.aliases.Clock.events, fn: async function): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
++---@field on fun(self: self, name: discordia.aliases.Clock.events, fn: async fun(...: any)): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
++---@field once fun(self: self, name: discordia.aliases.Clock.events, fn: async fun(...: any)): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method will automatically be wrapped as a new coroutine when they are called. Returns the original callback for convenience.
+ ---@field onSync fun(self: self, name: discordia.aliases.Clock.events, fn: function): function # Subscribes a callback to be called every time the named event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+ ---@field onceSync fun(self: self, name: discordia.aliases.Clock.events, fn: function): function # Subscribes a callback to be called only the first time this event is emitted. Callbacks registered with this method are not automatically wrapped as a coroutine. Returns the original callback for convenience.
+----@field on fun(self: self, name: "year", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new year.
+----@field once fun(self: self, name: "year", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new year.
+----@field onSync fun(self: self, name: "year", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new year.
+----@field onceSync fun(self: self, name: "year", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new year.
+----@field on fun(self: self, name: "month", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new month.
+----@field once fun(self: self, name: "month", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new month.
+----@field onSync fun(self: self, name: "month", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new month.
+----@field onceSync fun(self: self, name: "month", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new month.
+----@field on fun(self: self, name: "day", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day.
+----@field once fun(self: self, name: "day", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day.
+----@field onSync fun(self: self, name: "day", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day.
+----@field onceSync fun(self: self, name: "day", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day.
+----@field on fun(self: self, name: "yday", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day in a year.
+----@field once fun(self: self, name: "yday", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day in a year.
+----@field onSync fun(self: self, name: "yday", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day in a year.
+----@field onceSync fun(self: self, name: "yday", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day in a year.
+----@field on fun(self: self, name: "wday", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day in a week.
+----@field once fun(self: self, name: "wday", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new day in a week.
+----@field onSync fun(self: self, name: "wday", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day in a week.
+----@field onceSync fun(self: self, name: "wday", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new day in a week.
+----@field on fun(self: self, name: "hour", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new hour.
+----@field once fun(self: self, name: "hour", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new hour.
+----@field onSync fun(self: self, name: "hour", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new hour.
+----@field onceSync fun(self: self, name: "hour", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new hour.
+----@field on fun(self: self, name: "min", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new minute.
+----@field once fun(self: self, name: "min", fn: async fun(time: osdate):(any)): function # Emitted on the first second of every new minute.
+----@field onSync fun(self: self, name: "min", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new minute.
+----@field onceSync fun(self: self, name: "min", fn: fun(time: osdate):(any)): function # Emitted on the first second of every new minute.
+----@field on fun(self: self, name: "sec", fn: async fun(time: osdate):(any)): function # Emitted every second.
+----@field once fun(self: self, name: "sec", fn: async fun(time: osdate):(any)): function # Emitted every second.
+----@field onSync fun(self: self, name: "sec", fn: fun(time: osdate):(any)): function # Emitted every second.
+----@field onceSync fun(self: self, name: "sec", fn: fun(time: osdate):(any)): function # Emitted every second.
++---@field on fun(self: self, name: "year", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new year.
++---@field once fun(self: self, name: "year", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new year.
++---@field onSync fun(self: self, name: "year", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new year.
++---@field onceSync fun(self: self, name: "year", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new year.
++---@field on fun(self: self, name: "month", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new month.
++---@field once fun(self: self, name: "month", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new month.
++---@field onSync fun(self: self, name: "month", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new month.
++---@field onceSync fun(self: self, name: "month", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new month.
++---@field on fun(self: self, name: "day", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day.
++---@field once fun(self: self, name: "day", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day.
++---@field onSync fun(self: self, name: "day", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day.
++---@field onceSync fun(self: self, name: "day", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day.
++---@field on fun(self: self, name: "yday", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a year.
++---@field once fun(self: self, name: "yday", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a year.
++---@field onSync fun(self: self, name: "yday", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a year.
++---@field onceSync fun(self: self, name: "yday", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a year.
++---@field on fun(self: self, name: "wday", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a week.
++---@field once fun(self: self, name: "wday", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a week.
++---@field onSync fun(self: self, name: "wday", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a week.
++---@field onceSync fun(self: self, name: "wday", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new day in a week.
++---@field on fun(self: self, name: "hour", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new hour.
++---@field once fun(self: self, name: "hour", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new hour.
++---@field onSync fun(self: self, name: "hour", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new hour.
++---@field onceSync fun(self: self, name: "hour", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new hour.
++---@field on fun(self: self, name: "min", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new minute.
++---@field once fun(self: self, name: "min", fn: async fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new minute.
++---@field onSync fun(self: self, name: "min", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new minute.
++---@field onceSync fun(self: self, name: "min", fn: fun(time: Lua.OsDate):(any)): function # Emitted on the first second of every new minute.
++---@field on fun(self: self, name: "sec", fn: async fun(time: Lua.OsDate):(any)): function # Emitted every second.
++---@field once fun(self: self, name: "sec", fn: async fun(time: Lua.OsDate):(any)): function # Emitted every second.
++---@field onSync fun(self: self, name: "sec", fn: fun(time: Lua.OsDate):(any)): function # Emitted every second.
++---@field onceSync fun(self: self, name: "sec", fn: fun(time: Lua.OsDate):(any)): function # Emitted every second.
+ ---@overload fun(): Clock
+ local Clock = {}
+ 
+diff --git a/library/discordia/Emoji.lua b/library/discordia/Emoji.lua
+--- a/library/discordia/Emoji.lua
++++ b/library/discordia/Emoji.lua
+@@ -33,7 +33,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param roles Role-ID-Resolvables
++---@param roles Role-IDs-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function Emoji:setRoles(roles) end
+diff --git a/library/discordia/GuildTextChannel.lua b/library/discordia/GuildTextChannel.lua
+--- a/library/discordia/GuildTextChannel.lua
++++ b/library/discordia/GuildTextChannel.lua
+@@ -38,7 +38,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param messages Message-ID-Resolvables
++---@param messages Message-IDs-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function GuildTextChannel:bulkDelete(messages) end
+diff --git a/library/discordia/Message.lua b/library/discordia/Message.lua
+--- a/library/discordia/Message.lua
++++ b/library/discordia/Message.lua
+@@ -24,9 +24,9 @@
+ ---@field author User # The object of the user that created the message.
+ ---@field channel TextChannel # The channel in which this message was sent.
+ ---@field type discordia.enums.messageType_value # The message type. Use the `messageType` enumeration for a human-readable representation.
+----@field embed discordia.aliases.Embed # A raw data table that represents the first rich embed that exists in this message. See the Discord documentation for more information.
++---@field embed Embed # A raw data table that represents the first rich embed that exists in this message. See the Discord documentation for more information.
+ ---@field attachment discordia.aliases.Attachment # A raw data table that represents the first file attachment that exists in this message. See the Discord documentation for more information.
+----@field embeds discordia.aliases.Embed[] # A raw data table that contains all embeds that exist for this message. If there are none, this table will not be present.
++---@field embeds Embed[] # A raw data table that contains all embeds that exist for this message. If there are none, this table will not be present.
+ ---@field attachments discordia.aliases.Attachment[] # A raw data table that contains all attachments that exist for this message. If there are none, this table will not be present.
+ ---@field guild Guild|nil # The guild in which this message was sent. This will not exist if the message was not sent in a guild text channel. Equivalent to `Message.channel.guild`.
+ ---@field member Member|nil # The member object of the message's author. This will not exist if the message is not sent in a guild text channel or if the member object is not cached. Equivalent to `Message.guild.members:get(Message.author.id)`.
+@@ -51,7 +51,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param embed discordia.aliases.Embed
++---@param embed Embed
+ ---@return boolean|nil
+ ---@return string error_msg
+ function Message:setEmbed(embed) end
+@@ -79,7 +79,7 @@
+ ---
+ ---*This method only operates on data in memory.*
+ ---
+----@param flag Message-Flag-Resolvable
++---@param flag discordia.enums.messageFlag_key|discordia.enums.messageFlag_value
+ ---@return boolean
+ ---@nodiscard
+ function Message:hasFlag(flag) end
+@@ -89,7 +89,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param data {content?: string, embed?: discordia.aliases.Embed, embeds?: discordia.aliases.Embed[]}
++---@param data {content?: string, embed?: Embed, embeds?: Embed[]}
+ ---@return boolean|nil
+ ---@return string error_msg
+ function Message:update(data) end
+diff --git a/library/discordia/PermissionOverwrite.lua b/library/discordia/PermissionOverwrite.lua
+--- a/library/discordia/PermissionOverwrite.lua
++++ b/library/discordia/PermissionOverwrite.lua
+@@ -53,8 +53,8 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param allowed Permissions-Resolvables
+----@param denied Permissions-Resolvables
++---@param allowed Permissions-Resolvable
++---@param denied Permissions-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:setPermissions(allowed, denied) end
+@@ -64,7 +64,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param allowed Permissions-Resolvables
++---@param allowed Permissions-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:setAllowedPermissions(allowed) end
+@@ -74,7 +74,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param denied Permissions-Resolvables
++---@param denied Permissions-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:setDeniedPermissions(denied) end
+@@ -84,7 +84,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:allowPermissions(...) end
+@@ -94,7 +94,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:denyPermissions(...) end
+@@ -104,7 +104,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function PermissionOverwrite:clearPermissions(...) end
+diff --git a/library/discordia/Permissions.lua b/library/discordia/Permissions.lua
+--- a/library/discordia/Permissions.lua
++++ b/library/discordia/Permissions.lua
+@@ -11,7 +11,7 @@
+ ---
+ ---Returns a Permissions object with all of the defined permissions.
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return Permissions
+ function Permissions.fromMany(...) end
+ 
+@@ -42,7 +42,7 @@
+ ---
+ ---*This method only operates on data in memory.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return nil
+ function Permissions:enable(...) end
+ 
+@@ -51,7 +51,7 @@
+ ---
+ ---*This method only operates on data in memory.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return nil
+ function Permissions:disable(...) end
+ 
+@@ -60,7 +60,7 @@
+ ---
+ ---*This method only operates on data in memory.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean
+ function Permissions:has(...) end
+ 
+diff --git a/library/discordia/Role.lua b/library/discordia/Role.lua
+--- a/library/discordia/Role.lua
++++ b/library/discordia/Role.lua
+@@ -120,7 +120,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function Role:enablePermissions(...) end
+@@ -130,7 +130,7 @@
+ ---
+ ---*This method always makes an HTTP request.*
+ ---
+----@param ... Permission-Resolvables
++---@param ... Permission-Resolvable
+ ---@return boolean|nil
+ ---@return string error_msg
+ function Role:disablePermissions(...) end
+diff --git a/library/discordia/send-content.lua b/library/discordia/send-content.lua
+--- a/library/discordia/send-content.lua
++++ b/library/discordia/send-content.lua
+@@ -1,4 +1,4 @@
+ ---@meta _
+ 
+ ---
+----@alias discordia.aliases.Channel.send string|{code?: string|boolean, mention?: Channel|Emoji|Role|User|{mentionString: string}, mentions?: (Channel|Emoji|Role|User|{mentionString: string})[], embed?: discordia.aliases.Embed, embeds?: discordia.aliases.Embed[], file?: string|{[1]: string, [2]: string}, files?: (string|{[1]: string, [2]: string})[], reference?: {message: Message-ID-Resolvable, mention?: boolean}, sticker?: Sticker-ID-Resolvable, tts?: boolean, nonce?: string|number|boolean, silent?: boolean}
++---@alias discordia.aliases.Channel.send string|{code?: string|boolean, mention?: Channel|Emoji|Role|User|{mentionString: string}, mentions?: (Channel|Emoji|Role|User|{mentionString: string})[], embed?: Embed, embeds?: Embed[], file?: string|{[1]: string, [2]: string}, files?: (string|{[1]: string, [2]: string})[], reference?: {message: Message-ID-Resolvable, mention?: boolean}, sticker?: Sticker-ID-Resolvable, tts?: boolean, nonce?: string|number|boolean, silent?: boolean}
+diff --git a/library/hooks.lua b/library/hooks.lua
+--- a/library/hooks.lua
++++ b/library/hooks.lua
+@@ -6,10 +6,9 @@
+ ---Luvit events. For example, process.exit and signals can feed
+ ---through this emitter.
+ ---
+----@type luvit.core.Emitter
+-local hook = {
+-	---@type nil|fun(self: luvit.core.Emitter)
+-	init = nil,
+-}
++---@class luvit.Hooks: luvit.core.Emitter
++local hook = {}
++---@type nil|fun(self: luvit.core.Emitter)
++hook.init = nil
+ 
+ return hook
+diff --git a/library/http-header.lua b/library/http-header.lua
+--- a/library/http-header.lua
++++ b/library/http-header.lua
+@@ -3,7 +3,7 @@
+ ---@class luvit.httpHeader
+ local http_header = {
+ 	---@type httpHeader_metatable
+-	headerMeta = {},
++	headerMeta = ...,
+ }
+ 
+ ---@alias httpHeader_metatable {__index: function, __newindex: function}
+diff --git a/library/http.lua b/library/http.lua
+--- a/library/http.lua
++++ b/library/http.lua
+@@ -86,9 +86,8 @@
+ ---@field once fun(self: luvit.http.ServerResponse, name: 'finish', callback: fun())
+ ---@field on fun(self: luvit.http.ServerResponse, name: 'end', callback: fun())
+ ---@field once fun(self: luvit.http.ServerResponse, name: 'end', callback: fun())
+-local ServerResponse = {
+-	encode = httpCodec.encoder(),
+-}
++local ServerResponse = {}
++ServerResponse.encode = httpCodec.encoder()
+ 
+ ---
+ ---Creates a new instance and initializes it.
+@@ -184,10 +183,9 @@
+ ---@field once fun(self: luvit.http.ClientRequest, name: 'upgrade', callback: fun(res: luvit.http.IncomingMessage, socket: luvit.net.Socket, head: httpCodec_head))
+ ---@field on fun(self: luvit.http.ClientRequest, name: 'response', callback: fun(res: luvit.http.IncomingMessage))
+ ---@field once fun(self: luvit.http.ClientRequest, name: 'response', callback: fun(res: luvit.http.IncomingMessage))
+-local ClientRequest = {
+-	encode = httpCodec.encoder(),
+-	decode = httpCodec.decoder(),
+-}
++local ClientRequest = {}
++ClientRequest.encode = httpCodec.encoder()
++ClientRequest.decode = httpCodec.decoder()
+ 
+ ---
+ ---@return string
+diff --git a/library/path.lua b/library/path.lua
+--- a/library/path.lua
++++ b/library/path.lua
+@@ -296,12 +296,11 @@
+ 
+ ---
+ ---@class luvit.path.PosixPath: luvit.path.Path
+-local PosixPath = {
+-	normalizeSeparators = normalizeSeparators,
+-	isDriveRelative = isDriveRelative,
+-	isAbsolute = isAbsolute,
+-	isUNC = isUNC,
+-}
++local PosixPath = {}
++PosixPath.normalizeSeparators = normalizeSeparators
++PosixPath.isDriveRelative = isDriveRelative
++PosixPath.isAbsolute = isAbsolute
++PosixPath.isUNC = isUNC
+ ---@protected
+ PosixPath._makeLong = _makeLong
+ 
+@@ -314,12 +313,11 @@
+ 
+ ---
+ ---@class luvit.path.WindowsPath: luvit.path.Path
+-local WindowsPath = {
+-	normalizeSeparators = normalizeSeparators,
+-	isDriveRelative = isDriveRelative,
+-	isAbsolute = isAbsolute,
+-	isUNC = isUNC,
+-}
++local WindowsPath = {}
++WindowsPath.normalizeSeparators = normalizeSeparators
++WindowsPath.isDriveRelative = isDriveRelative
++WindowsPath.isAbsolute = isAbsolute
++WindowsPath.isUNC = isUNC
+ ---@protected
+ WindowsPath._makeLong = _makeLong
+ 
+diff --git a/library/process.lua b/library/process.lua
+--- a/library/process.lua
++++ b/library/process.lua
+@@ -103,23 +103,22 @@
+ 
+ ---
+ ---@class luvit.GlobalProcess: luvit.core.Emitter
+-local global_proccess_rtn = {
+-	argv = args,
+-	---@type integer
+-	exitCode = 0,
+-	nextTick = timer.setImmediate,
+-	env = lenv,
+-	cwd = uv.cwd,
+-	kill = kill,
+-	pid = uv.os_getpid(),
+-	exit = exit,
+-	memoryUsage = memoryUsage,
+-	cpuUsage = cpuUsage,
+-	---@type luvit.process.UvStreamReadable | luvit.fs.ReadStream
+-	stdin = UvStreamReadable,
+-	stdout = UvStreamWritable,
+-	stderr = UvStreamWritable,
+-}
++local global_proccess_rtn = {}
++global_proccess_rtn.argv = args
++---@type integer
++global_proccess_rtn.exitCode = 0
++global_proccess_rtn.nextTick = timer.setImmediate
++global_proccess_rtn.env = lenv
++global_proccess_rtn.cwd = uv.cwd
++global_proccess_rtn.kill = kill
++global_proccess_rtn.pid = uv.os_getpid()
++global_proccess_rtn.exit = exit
++global_proccess_rtn.memoryUsage = memoryUsage
++global_proccess_rtn.cpuUsage = cpuUsage
++---@type luvit.process.UvStreamReadable | luvit.fs.ReadStream
++global_proccess_rtn.stdin = UvStreamReadable
++global_proccess_rtn.stdout = UvStreamWritable
++global_proccess_rtn.stderr = UvStreamWritable
+ 
+ ---
+ function process.globalProcess()
+diff --git a/library/tls.lua b/library/tls.lua
+--- a/library/tls.lua
++++ b/library/tls.lua
+@@ -112,7 +112,7 @@
+ function TLSSocket:flush(callback) end
+ 
+ ---
+----@param data buffer
++---@param data luvit.buffer.Buffer
+ ---@param callback fun(err?: string)|nil
+ function TLSSocket:_write(data, callback) end
+ 
+diff --git a/library/ustring.lua b/library/ustring.lua
+--- a/library/ustring.lua
++++ b/library/ustring.lua
+@@ -50,7 +50,9 @@
+ ---@nodiscard
+ function ustring.uindex2index(ustr, uindex, initrawindex, inituindex) end
+ 
+-ustring.len = rawlen
++---@param ustr userdata
++---@return integer
++function ustring.len(ustr) end
+ 
+ ---
+ ---@param ustr luvit.ustring.UStr
+diff --git a/library/uv.lua b/library/uv.lua
+--- a/library/uv.lua
++++ b/library/uv.lua
+@@ -431,7 +431,7 @@
+ 
+ ---@alias uv.aliases.handle_struct_name
+ ---|'unknown'   # 0
+----|'"async"'   # 1
++---|"async"   # 1
+ ---|'check'     # 2
+ ---|'fs_event'  # 3
+ ---|'fs_poll'   # 4
+@@ -956,21 +956,21 @@
+ local uv_poll_t = {}
+ 
+ ---@alias uv.aliases.poll_events
+----|'"r"'
+----|'"w"'
+----|>'"rw"'
+----|'"d"'
+----|'"rd"'
+----|'"wd"'
+----|'"rwd"'
+----|'"p"'
+----|'"rp"'
+----|'"wp"'
+----|'"rwp"'
+----|'"dp"'
+----|'"rdp"'
+----|'"wdp"'
+----|'"rwdp"'
++---|"r"
++---|"w"
++---|>"rw"
++---|"d"
++---|"rd"
++---|"wd"
++---|"rwd"
++---|"p"
++---|"rp"
++---|"wp"
++---|"rwp"
++---|"dp"
++---|"rdp"
++---|"wdp"
++---|"rwdp"
+ 
+ ---
+ ---Initialize the handle using a file descriptor.
+@@ -1503,165 +1503,165 @@
+ ---@class uv_connect_t: uv_req_t
+ 
+ ---@alias uv.aliases.network_family
+----|'"unix"'
+----|'"inet"'
+----|'"inet6"'
+----|'"ipx"'
+----|'"netlink"'
+----|'"x25"'
+----|'"ax25"'
+----|'"atmpvc"'
+----|'"appletalk"'
+----|'"packet"'
++---|"unix"
++---|"inet"
++---|"inet6"
++---|"ipx"
++---|"netlink"
++---|"x25"
++---|"ax25"
++---|"atmpvc"
++---|"appletalk"
++---|"packet"
+ 
+ ---@alias uv.aliases.network_protocols
+----|'"ip"'              # internet protocol, pseudo protocol number
+----|'"hopopt"'          # hop-by-hop options for ipv6
+----|'"icmp"'            # internet control message protocol
+----|'"igmp"'            # internet group management protocol
+----|'"ggp"'             # gateway-gateway protocol
+----|'"ipv4"'            # IPv4 encapsulation
+----|'"st"'              # ST datagram mode
+----|'"tcp"'             # transmission control protocol
+----|'"cbt"'             # CBT, Tony Ballardie <A.Ballardie@cs.ucl.ac.uk>
+----|'"egp"'             # exterior gateway protocol
+----|'"igp"'             # any private interior gateway (Cisco: for IGRP)
+----|'"bbn-rcc"'         # BBN RCC Monitoring
+----|'"nvp"'             # Network Voice Protocol
+----|'"pup"'             # PARC universal packet protocol
+----|'"argus"'           # ARGUS (deprecated)
+----|'"emcon"'           # EMCON
+----|'"xnet"'            # Cross Net Debugger
+----|'"chaos"'           # Chaos
+----|'"udp"'             # user datagram protocol
+----|'"mux"'             # Multiplexing protocol
+----|'"dcn"'             # DCN Measurement Subsystems
+----|'"hmp"'             # host monitoring protocol
+----|'"prm"'             # packet radio measurement protocol
+----|'"xns-idp"'         # Xerox NS IDP
+----|'"trunk-1"'         # Trunk-1
+----|'"trunk-2"'         # Trunk-2
+----|'"leaf-1"'          # Leaf-1
+----|'"leaf-2"'          # Leaf-2
+----|'"rdp"'             # "reliable datagram" protocol
+----|'"irtp"'            # Internet Reliable Transaction Protocol
+----|'"iso-tp4"'         # ISO Transport Protocol Class 4
+----|'"netblt"'          # Bulk Data Transfer Protocol
+----|'"mfe-nsp"'         # MFE Network Services Protocol
+----|'"merit-inp"'       # MERIT Internodal Protocol
+----|'"dccp"'            # Datagram Congestion Control Protocol
+----|'"3pc"'             # Third Party Connect Protocol
+----|'"idpr"'            # Inter-Domain Policy Routing Protocol
+----|'"xtp"'             # Xpress Tranfer Protocol
+----|'"ddp"'             # Datagram Delivery Protocol
+----|'"idpr-cmtp"'       # IDPR Control Message Transport Proto
+----|'"tp++"'            # TP++ Transport Protocol
+----|'"il"'              # IL Transport Protocol
+----|'"ipv6"'            # IPv6 encapsulation
+----|'"sdrp"'            # Source Demand Routing Protocol
+----|'"ipv6-route"'      # Routing Header for IPv6
+----|'"ipv6-frag"'       # Fragment Header for IPv6
+----|'"idrp"'            # Inter-Domain Routing Protocol
+----|'"rsvp"'            # Resource ReSerVation Protocol
+----|'"gre"'             # Generic Routing Encapsulation
+----|'"dsr"'             # Dynamic Source Routing Protocol
+----|'"bna"'             # BNA
+----|'"esp"'             # Encap Security Payload
+----|'"ipv6-crypt"'      # Encryption Header for IPv6 (not in official list)
+----|'"ah"'              # Authentication Header
+----|'"ipv6-auth"'       # Authentication Header for IPv6 (not in official list)
+----|'"i-nlsp"'          # Integrated Net Layer Security TUBA
+----|'"swipe"'           # IP with Encryption
+----|'"narp"'            # NBMA Address Resolution Protocol
+----|'"mobile"'          # IP Mobility
+----|'"tlsp"'            # Transport Layer Security Protocol
+----|'"skip"'            # SKIP
+----|'"ipv6-icmp"'       # ICMP for IPv6
+----|'"ipv6-nonxt"'      # No Next Header for IPv6
+----|'"ipv6-opts"'       # Destination Options for IPv6
+----|'"#"'               # any host internal protocol
+----|'"cftp"'            # CFTP
+----|'"#"'               # any local network
+----|'"sat-expak"'       # SATNET and Backroom EXPAK
+----|'"kryptolan"'       # Kryptolan
+----|'"rvd"'             # MIT Remote Virtual Disk Protocol
+----|'"ippc"'            # Internet Pluribus Packet Core
+----|'"#"'               # any distributed file system
+----|'"sat-mon"'         # SATNET Monitoring
+----|'"visa"'            # VISA Protocol
+----|'"ipcv"'            # Internet Packet Core Utility
+----|'"cpnx"'            # Computer Protocol Network Executive
+----|'"cphb"'            # Computer Protocol Heart Beat
+----|'"wsn"'             # Wang Span Network
+----|'"pvp"'             # Packet Video Protocol
+----|'"br-sat-mon"'      # Backroom SATNET Monitoring
+----|'"sun-nd"'          # SUN ND PROTOCOL-Temporary
+----|'"wb-mon"'          # WIDEBAND Monitoring
+----|'"wb-expak"'        # WIDEBAND EXPAK
+----|'"iso-ip"'          # ISO Internet Protocol
+----|'"vmtp"'            # Versatile Message Transport
+----|'"secure-vmtp"'     # SECURE-VMTP
+----|'"vines"'           # VINES
+----|'"ttp"'             # TTP
+----|'"nsfnet-igp"'      # NSFNET-IGP
+----|'"dgp"'             # Dissimilar Gateway Protocol
+----|'"tcf"'             # TCF
+----|'"eigrp"'           # Enhanced Interior Routing Protocol (Cisco)
+----|'"ospf"'            # Open Shortest Path First IGP
+----|'"sprite-rpc"'      # Sprite RPC Protocol
+----|'"larp"'            # Locus Address Resolution Protocol
+----|'"mtp"'             # Multicast Transport Protocol
+----|'"ax.25"'           # AX.25 Frames
+----|'"ipip"'            # Yet Another IP encapsulation
+----|'"micp"'            # Mobile Internetworking Control Pro.
+----|'"scc-sp"'          # Semaphore Communications Sec. Pro.
+----|'"etherip"'         # Ethernet-within-IP Encapsulation
+----|'"encap"'           # Yet Another IP encapsulation
+----|'"#"'               # any private encryption scheme
+----|'"gmtp"'            # GMTP
+----|'"ifmp"'            # Ipsilon Flow Management Protocol
+----|'"pnni"'            # PNNI over IP
+----|'"pim"'             # Protocol Independent Multicast
+----|'"aris"'            # ARIS
+----|'"scps"'            # SCPS
+----|'"qnx"'             # QNX
+----|'"a/n"'             # Active Networks
+----|'"ipcomp"'          # IP Payload Compression Protocol
+----|'"snp"'             # Sitara Networks Protocol
+----|'"compaq-peer"'     # Compaq Peer Protocol
+----|'"ipx-in-ip"'       # IPX in IP
+----|'"vrrp"'            # Virtual Router Redundancy Protocol
+----|'"pgm"'             # PGM Reliable Transport Protocol
+----|'"#"'               # any 0-hop protocol
+----|'"l2tp"'            # Layer Two Tunneling Protocol
+----|'"ddx"'             # D-II Data Exchange
+----|'"iatp"'            # Interactive Agent Transfer Protocol
+----|'"stp"'             # Schedule Transfer
+----|'"srp"'             # SpectraLink Radio Protocol
+----|'"uti"'             # UTI
+----|'"smp"'             # Simple Message Protocol
+----|'"sm"'              # SM (deprecated)
+----|'"ptp"'             # Performance Transparency Protocol
+----|'"isis"'            # ISIS over IPv4
+----|'"crtp"'            # Combat Radio Transport Protocol
+----|'"crudp"'           # Combat Radio User Datagram
+----|'"sps"'             # Secure Packet Shield
+----|'"pipe"'            # Private IP Encapsulation within IP
+----|'"sctp"'            # Stream Control Transmission Protocol
+----|'"fc"'              # Fibre Channel
+----|'"mobility-header"' # Mobility Header
+----|'"manet"'           # MANET Protocols
+----|'"hip"'             # Host Identity Protocol
+----|'"shim6"'           # Shim6 Protocol
+----|'"wesp"'            # Wrapped Encapsulating Security Payload
+----|'"rohc"'            # Robust Header Compression
++---|"ip"              # internet protocol, pseudo protocol number
++---|"hopopt"          # hop-by-hop options for ipv6
++---|"icmp"            # internet control message protocol
++---|"igmp"            # internet group management protocol
++---|"ggp"             # gateway-gateway protocol
++---|"ipv4"            # IPv4 encapsulation
++---|"st"              # ST datagram mode
++---|"tcp"             # transmission control protocol
++---|"cbt"             # CBT, Tony Ballardie <A.Ballardie@cs.ucl.ac.uk>
++---|"egp"             # exterior gateway protocol
++---|"igp"             # any private interior gateway (Cisco: for IGRP)
++---|"bbn-rcc"         # BBN RCC Monitoring
++---|"nvp"             # Network Voice Protocol
++---|"pup"             # PARC universal packet protocol
++---|"argus"           # ARGUS (deprecated)
++---|"emcon"           # EMCON
++---|"xnet"            # Cross Net Debugger
++---|"chaos"           # Chaos
++---|"udp"             # user datagram protocol
++---|"mux"             # Multiplexing protocol
++---|"dcn"             # DCN Measurement Subsystems
++---|"hmp"             # host monitoring protocol
++---|"prm"             # packet radio measurement protocol
++---|"xns-idp"         # Xerox NS IDP
++---|"trunk-1"         # Trunk-1
++---|"trunk-2"         # Trunk-2
++---|"leaf-1"          # Leaf-1
++---|"leaf-2"          # Leaf-2
++---|"rdp"             # "reliable datagram" protocol
++---|"irtp"            # Internet Reliable Transaction Protocol
++---|"iso-tp4"         # ISO Transport Protocol Class 4
++---|"netblt"          # Bulk Data Transfer Protocol
++---|"mfe-nsp"         # MFE Network Services Protocol
++---|"merit-inp"       # MERIT Internodal Protocol
++---|"dccp"            # Datagram Congestion Control Protocol
++---|"3pc"             # Third Party Connect Protocol
++---|"idpr"            # Inter-Domain Policy Routing Protocol
++---|"xtp"             # Xpress Tranfer Protocol
++---|"ddp"             # Datagram Delivery Protocol
++---|"idpr-cmtp"       # IDPR Control Message Transport Proto
++---|"tp++"            # TP++ Transport Protocol
++---|"il"              # IL Transport Protocol
++---|"ipv6"            # IPv6 encapsulation
++---|"sdrp"            # Source Demand Routing Protocol
++---|"ipv6-route"      # Routing Header for IPv6
++---|"ipv6-frag"       # Fragment Header for IPv6
++---|"idrp"            # Inter-Domain Routing Protocol
++---|"rsvp"            # Resource ReSerVation Protocol
++---|"gre"             # Generic Routing Encapsulation
++---|"dsr"             # Dynamic Source Routing Protocol
++---|"bna"             # BNA
++---|"esp"             # Encap Security Payload
++---|"ipv6-crypt"      # Encryption Header for IPv6 (not in official list)
++---|"ah"              # Authentication Header
++---|"ipv6-auth"       # Authentication Header for IPv6 (not in official list)
++---|"i-nlsp"          # Integrated Net Layer Security TUBA
++---|"swipe"           # IP with Encryption
++---|"narp"            # NBMA Address Resolution Protocol
++---|"mobile"          # IP Mobility
++---|"tlsp"            # Transport Layer Security Protocol
++---|"skip"            # SKIP
++---|"ipv6-icmp"       # ICMP for IPv6
++---|"ipv6-nonxt"      # No Next Header for IPv6
++---|"ipv6-opts"       # Destination Options for IPv6
++---|"#"               # any host internal protocol
++---|"cftp"            # CFTP
++---|"#"               # any local network
++---|"sat-expak"       # SATNET and Backroom EXPAK
++---|"kryptolan"       # Kryptolan
++---|"rvd"             # MIT Remote Virtual Disk Protocol
++---|"ippc"            # Internet Pluribus Packet Core
++---|"#"               # any distributed file system
++---|"sat-mon"         # SATNET Monitoring
++---|"visa"            # VISA Protocol
++---|"ipcv"            # Internet Packet Core Utility
++---|"cpnx"            # Computer Protocol Network Executive
++---|"cphb"            # Computer Protocol Heart Beat
++---|"wsn"             # Wang Span Network
++---|"pvp"             # Packet Video Protocol
++---|"br-sat-mon"      # Backroom SATNET Monitoring
++---|"sun-nd"          # SUN ND PROTOCOL-Temporary
++---|"wb-mon"          # WIDEBAND Monitoring
++---|"wb-expak"        # WIDEBAND EXPAK
++---|"iso-ip"          # ISO Internet Protocol
++---|"vmtp"            # Versatile Message Transport
++---|"secure-vmtp"     # SECURE-VMTP
++---|"vines"           # VINES
++---|"ttp"             # TTP
++---|"nsfnet-igp"      # NSFNET-IGP
++---|"dgp"             # Dissimilar Gateway Protocol
++---|"tcf"             # TCF
++---|"eigrp"           # Enhanced Interior Routing Protocol (Cisco)
++---|"ospf"            # Open Shortest Path First IGP
++---|"sprite-rpc"      # Sprite RPC Protocol
++---|"larp"            # Locus Address Resolution Protocol
++---|"mtp"             # Multicast Transport Protocol
++---|"ax.25"           # AX.25 Frames
++---|"ipip"            # Yet Another IP encapsulation
++---|"micp"            # Mobile Internetworking Control Pro.
++---|"scc-sp"          # Semaphore Communications Sec. Pro.
++---|"etherip"         # Ethernet-within-IP Encapsulation
++---|"encap"           # Yet Another IP encapsulation
++---|"#"               # any private encryption scheme
++---|"gmtp"            # GMTP
++---|"ifmp"            # Ipsilon Flow Management Protocol
++---|"pnni"            # PNNI over IP
++---|"pim"             # Protocol Independent Multicast
++---|"aris"            # ARIS
++---|"scps"            # SCPS
++---|"qnx"             # QNX
++---|"a/n"             # Active Networks
++---|"ipcomp"          # IP Payload Compression Protocol
++---|"snp"             # Sitara Networks Protocol
++---|"compaq-peer"     # Compaq Peer Protocol
++---|"ipx-in-ip"       # IPX in IP
++---|"vrrp"            # Virtual Router Redundancy Protocol
++---|"pgm"             # PGM Reliable Transport Protocol
++---|"#"               # any 0-hop protocol
++---|"l2tp"            # Layer Two Tunneling Protocol
++---|"ddx"             # D-II Data Exchange
++---|"iatp"            # Interactive Agent Transfer Protocol
++---|"stp"             # Schedule Transfer
++---|"srp"             # SpectraLink Radio Protocol
++---|"uti"             # UTI
++---|"smp"             # Simple Message Protocol
++---|"sm"              # SM (deprecated)
++---|"ptp"             # Performance Transparency Protocol
++---|"isis"            # ISIS over IPv4
++---|"crtp"            # Combat Radio Transport Protocol
++---|"crudp"           # Combat Radio User Datagram
++---|"sps"             # Secure Packet Shield
++---|"pipe"            # Private IP Encapsulation within IP
++---|"sctp"            # Stream Control Transmission Protocol
++---|"fc"              # Fibre Channel
++---|"mobility-header" # Mobility Header
++---|"manet"           # MANET Protocols
++---|"hip"             # Host Identity Protocol
++---|"shim6"           # Shim6 Protocol
++---|"wesp"            # Wrapped Encapsulating Security Payload
++---|"rohc"            # Robust Header Compression
+ 
+ ---@alias uv.aliases.tcp_socket_type
+----|>'"stream"'
+----|'"dgram"'
+----|'"raw"'
+----|'"rdm"'
+----|'"seqpacket"'
++---|>"stream"
++---|"dgram"
++---|"raw"
++---|"rdm"
++---|"seqpacket"
+ 
+ ---@alias uv.aliases.tcp_bind_flags {ipv6only?: boolean}
+ 
+@@ -1792,7 +1792,8 @@
+ ---@param tcp uv_tcp_t
+ ---@deprecated
+ function uv.tcp_write_queue_size(tcp) end
+-uv_tcp_t.write_queue_size = uv.tcp_write_queue_size
++---@deprecated
++function uv_tcp_t:write_queue_size() end
+ 
+ ---
+ ---Resets a TCP connection by sending a RST packet. This is accomplished by setting
+@@ -1863,10 +1864,10 @@
+ local uv_pipe_t = {}
+ 
+ ---@alias uv.aliases.pipe_chmod_flags
+----|'"r"'
+----|'"w"'
+----|'"rw"'
+----|'"wr"'
++---|"r"
++---|"w"
++---|"rw"
++---|"wr"
+ 
+ ---@alias uv.aliases.pipe_flags {nonblock: boolean} # (nonblock default: `false`)
+ 
+@@ -2193,7 +2194,7 @@
+ 
+ ---@alias uv.aliases.udp_getpeername_rtn uv.aliases.getpeername_rtn
+ 
+----@alias uv.aliases.udp_membership '"join"'|'"leave"'
++---@alias uv.aliases.udp_membership "join"|"leave"
+ 
+ ---@alias uv.aliases.udp_recv_start_callback_flags {partial: boolean|nil, mmsg_chunk: boolean|nil}
+ 
+@@ -2578,7 +2579,7 @@
+ ---Fails if the file does not exist.
+ ---
+ ---Mode: O_RDONLY.
+----|'"r"'
++---|"r"
+ ---Open file for reading in synchronous mode.
+ ---Instructs the operating system to bypass the local file system cache.
+ ---
+@@ -2589,98 +2590,98 @@
+ ---Note that this doesn't turn this call into a synchronous blocking call.
+ ---
+ ---Mode: O_RDONLY + O_SYNC.
+----|'"rs"'
++---|"rs"
+ ---Same as `'rs'`.
+----|'"sr"'
++---|"sr"
+ ---Open file for reading and writing.
+ ---
+ ---Fails if the file does not exist.
+ ---
+ ---Mode: O_RDWR.
+----|'"r+"'
++---|"r+"
+ ---Open file for reading and writing, telling the OS to open it synchronously.
+ ---
+ ---See notes for `'rs'` about using this with caution.
+ ---
+ ---Mode: O_RDWR + O_SYNC.
+----|'"rs+"'
++---|"rs+"
+ ---Same as `'rs+'`.
+----|'"sr+"'
++---|"sr+"
+ ---Open file for writing.
+ ---
+ ---The file is created (if it does not exist) or truncated (if it exists).
+ ---
+ ---Mode: O_TRUNC + O_CREAT + O_WRONLY.
+----|'"w"'
++---|"w"
+ ---Open file for writing.
+ ---
+ ---Fails if the file exists.
+ ---
+ ---Mode: O_TRUNC + O_CREAT + O_WRONLY + O_EXCL.
+----|'"wx"'
++---|"wx"
+ ---Same as `'wx'`.
+----|'"xw"'
++---|"xw"
+ ---Open file for reading and writing.
+ ---
+ ---The file is created (if it does not exist) or truncated (if it exists).
+ ---
+ ---Mode: O_TRUNC + O_CREAT + O_RDWR.
+----|'"w+"'
++---|"w+"
+ ---Open file for reading and writing.
+ ---
+ ---Fails if file exists.
+ ---
+ ---Mode: O_TRUNC + O_CREAT + O_RDWR + O_EXCL.
+----|'"wx+"'
++---|"wx+"
+ ---Same as `'wx+'`.
+----|'"xw+"'
++---|"xw+"
+ ---Open file for appending.
+ ---
+ ---The file is created if it does not exist.
+ ---
+ ---Mode: O_APPEND + O_CREAT + O_WRONLY.
+----|'"a"'
++---|"a"
+ ---Open file for appending.
+ ---
+ ---Fails if the file exists.
+ ---
+ ---Mode: O_APPEND + O_CREAT + O_WRONLY + O_EXCL.
+----|'"ax"'
++---|"ax"
+ ---Same as `'ax'`.
+----|'"xa"'
++---|"xa"
+ ---Open file for reading and appending.
+ ---
+ ---The file is created if it does not exist.
+ ---
+ ---Mode: O_APPEND + O_CREAT + O_RDWR.
+----|'"a+"'
++---|"a+"
+ ---Like `'a+'` but fails if `path` exists.
+ ---
+ ---Mode: O_APPEND + O_CREAT + O_RDWR + O_EXCL
+----|'"ax+"'
++---|"ax+"
+ ---Same as `'ax+'`.
+----|'"xa+"'
++---|"xa+"
+ 
+ ---@alias uv.aliases.fs_stat_types
+----|'"file"'
+----|'"directory"'
+----|'"link"'
+----|'"fifo"'
+----|'"socket"'
+----|'"char"'
+----|'"block"'
++---|"file"
++---|"directory"
++---|"link"
++---|"fifo"
++---|"socket"
++---|"char"
++---|"block"
+ 
+ ---@alias uv.aliases.fs_stat_table {gen: integer, flags: integer, atime: {nsec: integer, sec: integer}, ctime: {nsec: integer, sec: integer}, birthtime: {nsec: integer, sec: integer}, uid: integer, gid: integer, mtime: {nsec: integer, sec: integer}, size: integer, type?: uv.aliases.fs_stat_types, nlink: integer, dev: integer, mode: integer, rdev: integer, ino: integer, blksize: integer, blocks: integer}
+ 
+ ---@alias uv.aliases.fs_types
+----|'"file"'
+----|'"directory"'
+----|'"link"'
+----|'"fifo"'
+----|'"socket"'
+----|'"char"'
+----|'"block"'
+----|'"unknown"'
++---|"file"
++---|"directory"
++---|"link"
++---|"fifo"
++---|"socket"
++---|"char"
++---|"block"
++---|"unknown"
+ 
+ ---@alias uv.aliases.fs_access_mode
+ ---Tests for readbility.

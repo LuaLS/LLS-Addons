@@ -1,0 +1,24 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -29,6 +29,7 @@
+       "sleep",
+       "structs",
+       "timeoutTask"
+-    ]
++    ],
++    "Lua.workspace.preloadFileSize": 1536
+   }
+ }
+diff --git a/library/FINLuaDocumentation.lua b/library/FINLuaDocumentation.lua
+--- a/library/FINLuaDocumentation.lua
++++ b/library/FINLuaDocumentation.lua
+@@ -4928,7 +4928,7 @@
+ ---@type table
+ microcontroller = microcontroller or {}
+ --- 
+----@type FINMicrocontroller
++---@type Microcontroller
+ microcontroller.self = nil
+ 
+ 

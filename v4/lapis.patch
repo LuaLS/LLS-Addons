@@ -1,0 +1,24 @@
+diff --git a/library/lapis/db/init.lua b/library/lapis/db/init.lua
+--- a/library/lapis/db/init.lua
++++ b/library/lapis/db/init.lua
+@@ -506,7 +506,7 @@
+ --- Returns a date string formatted properly for insertion in the database.
+ ---
+ --- The `time` argument is optional, will default to the current UTC time.
+----@param time? number|osdate
++---@param time? number|Lua.OsDate
+ ---@return string
+ function db.format_time(time) end
+ 
+diff --git a/library/lapis/util.lua b/library/lapis/util.lua
+--- a/library/lapis/util.lua
++++ b/library/lapis/util.lua
+@@ -106,7 +106,7 @@
+ ---
+ --- `parts` allows you to add more words. With `parts=2`, the string
+ --- returned would be in the format `1 day, 4 hours ago`.
+----@param date string | osdate
++---@param date string | Lua.OsDate
+ ---@param parts? number
+ ---@param suffix? string
+ ---@return string

@@ -1,0 +1,830 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,28 +1,30 @@
+ {
+-    "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-
+-    "name": "LuaSTG-Flux Definitions",
+-    "files": ["core.lua", "%s.cdf", "main.lua", "config.json", "launch", "launch.lua"],
+-    "settings": {
+-        "Lua.diagnostics.disable": [
+-            "lowercase-global",
+-            "inject-field",
+-            "deprecated",
+-            "need-check-nil"
+-        ],
+-        "[lua]": {
+-            "editor.defaultFormatter": "sumneko.lua"
+-        },
+-        "Lua.completion.autoRequire": false,
+-        "Lua.runtime.version": "LuaJIT",
+-        "Lua.codeLens.enable": true,
+-        "Lua.diagnostics.ignoredFiles": "Enable",
+-        "Lua.diagnostics.libraryFiles": "Enable",
+-        "Lua.workspace.ignoreDir": [
+-            ".vscode",
+-            ".git"
+-        ],
+-        "Lua.workspace.maxPreload": 10000,
+-        "Lua.workspace.preloadFileSize": 1000
+-    }
+-}
+\ No newline at end of file
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "name": "LuaSTG-Flux Definitions",
++  "files": [
++    "core.lua",
++    "%s.cdf",
++    "main.lua",
++    "config.json",
++    "launch",
++    "launch.lua"
++  ],
++  "settings": {
++    "Lua.diagnostics.disable": [
++      "lowercase-global",
++      "type-inject-field",
++      "deprecated",
++      "type-need-check-nil"
++    ],
++    "Lua.runtime.version": "LuaJIT",
++    "Lua.codeLens.enable": true,
++    "Lua.diagnostics.ignoredFiles": "Enable",
++    "Lua.diagnostics.libraryFiles": "Enable",
++    "Lua.workspace.ignoreDir": [
++      ".vscode",
++      ".git"
++    ],
++    "Lua.workspace.maxPreload": 10000,
++    "Lua.workspace.preloadFileSize": 1000
++  }
++}
+diff --git a/library/LW_Color.lua b/library/LW_Color.lua
+--- a/library/LW_Color.lua
++++ b/library/LW_Color.lua
+@@ -9,7 +9,7 @@
+ ---@operator sub(lstg.Color) : lstg.Color Substracts two colors and returns the result.
+ ---@operator mul(lstg.Color) : lstg.Color Multiplies two colors together and returns the result.
+ ---@operator div(lstg.Color) : lstg.Color Divides two colors together and returns the result.
+-lstg.Color = {}
++local _lstg_Color = {}
+ 
+ ---Creates an instance of an ARGB color.
+ ---@param a number Alpha component of the color.
+@@ -18,23 +18,9 @@
+ ---@param b number Blue component of the color.
+ ---@return lstg.Color
+ ---@nodiscard
++---@overload fun(r: number, g: number, b: number): lstg.Color # Creates an instance of an RGB color. The alpha component is set to 255 (fully opaque).
++---@overload fun(hex_color: number): lstg.Color # Creates an instance of an ARGB color from a hexadecimal value. Hexadecimal color value in the format 0xAARRGGBB.
+ function lstg.Color(a, r, g, b)
+-end
+-
+----Creates an instance of an RGB color. The alpha component is set to 255 (fully opaque).
+----@param r number Red component of the color.
+----@param g number Green component of the color.
+----@param b number Blue component of the color.
+----@return lstg.Color
+----@nodiscard
+-function lstg.Color(r, g, b)
+-end
+-
+----Creates an instance of an ARGB color from a hexadecimal value.
+----@param hex_color number Hexadecimal color value in the format 0xAARRGGBB.
+----@return lstg.Color
+----@nodiscard
+-function lstg.Color(hex_color)
+ end
+ 
+ ---Creates an instance of an AHSV color.
+@@ -49,12 +35,12 @@
+ 
+ ---Returns the A, R, G, B components in that order.
+ ---@return number a, number r, number g, number b
+-function lstg.Color:ARGB()
++function _lstg_Color:ARGB()
+ end
+ 
+ ---Returns the A, H, S, V components in that order.
+ ---@return number a, number h, number s, number v
+-function lstg.Color:AHSV()
++function _lstg_Color:AHSV()
+ end
+ 
+ ---@alias Color lstg.Color
+\ No newline at end of file
+diff --git a/library/LW_LuaSTG.lua b/library/LW_LuaSTG.lua
+--- a/library/LW_LuaSTG.lua
++++ b/library/LW_LuaSTG.lua
+@@ -5,7 +5,6 @@
+ ---@field Platform lstg.Platform Misc Windows utilities.
+ ---@field FileManager lstg.FileManager File and archive management.
+ ---@field ResourceManager lstg.ResourceManager Resource loading and pools.
+----@field Color lstg.Color Color tools.
+ ---@field RichText lstg.RichText Rich Text renderer.
+ ---@field GameObjectManager lstg.GameObjectManager GameObject management system.
+ ---@field Input lstg.Input Input handling system.
+diff --git a/library/LW_Renderer.lua b/library/LW_Renderer.lua
+--- a/library/LW_Renderer.lua
++++ b/library/LW_Renderer.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Renderer
+ 
+ ---@class lstg.Renderer
+ lstg.Renderer = {}
+@@ -432,5 +432,4 @@
+ function lstg.PopRenderTarget()
+ end
+ 
+----@module 'lstg.Renderer'
+ return lstg.Renderer
+diff --git a/library/LW_ResourceMgr.lua b/library/LW_ResourceMgr.lua
+--- a/library/LW_ResourceMgr.lua
++++ b/library/LW_ResourceMgr.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.ResourceManager
+ 
+ ---Resource loading and resource-pool management.
+ ---@class lstg.ResourceManager
+@@ -427,5 +427,4 @@
+ end
+ lstg.ResourceManager.CacheTTFString = lstg.CacheTTFString
+ 
+----@module 'lstg.ResourceManager'
+ return lstg.ResourceManager
+diff --git a/library/imgui/ImGuiStyle.lua b/library/imgui/ImGuiStyle.lua
+--- a/library/imgui/ImGuiStyle.lua
++++ b/library/imgui/ImGuiStyle.lua
+@@ -2,7 +2,7 @@
+ 
+ ---Represents an array of colors used in styles.
+ ---@class imgui.ImGuiStyle.Colors
+-imgui.ImGuiStyle.Colors = {}
++local _ImGuiStyleColors = {}
+ 
+ ---Represents the styling configuration of the current instance.
+ ---@class imgui.ImGuiStyle
+@@ -124,7 +124,7 @@
+ ---@field HoverDelayNormal number Defaults to 0.40
+ ---@field HoverFlagsForTooltipMouse imgui.ImGuiHoveredFlags Defaults to imgui.ImGuiHoveredFlags.Stationary | imgui.ImGuiHoveredFlags.DelayShort | imgui.ImGuiHoveredFlags.AllowWhenDisabled;
+ ---@field HoverFlagsForTooltipNav imgui.ImGuiHoveredFlags Defaults to imgui.ImGuiHoveredFlags.NoSharedDelay | imgui.ImGuiHoveredFlags.DelayNormal | imgui.ImGuiHoveredFlags.AllowWhenDisabled
+-imgui.ImGuiStyle = {}
++local _imgui_ImGuiStyle = {}
+ 
+ ---Creates a new instance of the ImGuiStyle class.
+ ---@return imgui.ImGuiStyle
+@@ -133,5 +133,5 @@
+ 
+ ---Scales all sizes in the style by the given factor.
+ ---@param scale_factor number
+-function imgui.ImGuiStyle:ScaleAllSizes(scale_factor)
++function _imgui_ImGuiStyle:ScaleAllSizes(scale_factor)
+ end
+\ No newline at end of file
+diff --git a/library/imgui/ImGuiTextBuffer.lua b/library/imgui/ImGuiTextBuffer.lua
+--- a/library/imgui/ImGuiTextBuffer.lua
++++ b/library/imgui/ImGuiTextBuffer.lua
+@@ -1,12 +1,12 @@
+ ---@meta
+ 
+ ---@class imgui.ImGuiTextBuffer
+-imgui.ImGuiTextBuffer = {}
++local _imgui_ImGuiTextBuffer = {}
+ 
+ ---Creates an empty ImGuiTextBuffer instance.
+----@return imgui.ImGuiTextBuffer
+-function imgui.ImGuiTextBuffer()
+-end
++---@class imgui.ImGuiTextBuffer.Factory
++---@overload fun(): imgui.ImGuiTextBuffer
++imgui.ImGuiTextBuffer = {}
+ 
+ ---Not implemented.
+ ---@deprecated Not implemented. Will crash if called.
+@@ -20,41 +20,41 @@
+ 
+ ---Returns the number of characters in the text buffer.
+ ---@return number
+-function imgui.ImGuiTextBuffer:size()
++function _imgui_ImGuiTextBuffer:size()
+ end
+ 
+ ---Checks if the text buffer is empty.
+ ---@return boolean
+-function imgui.ImGuiTextBuffer:empty()
++function _imgui_ImGuiTextBuffer:empty()
+ end
+ 
+ ---Clears the text buffer.
+-function imgui.ImGuiTextBuffer:clear()
++function _imgui_ImGuiTextBuffer:clear()
+ end
+ 
+ ---Resizes the text buffer to the specified new size.
+ ---@param new_size integer The new size to resize the text buffer to.
+-function imgui.ImGuiTextBuffer:resize(new_size)
++function _imgui_ImGuiTextBuffer:resize(new_size)
+ end
+ 
+ ---Reserves memory for the text buffer to accommodate the specified capacity.
+ ---@param capacity integer The capacity to reserve for the text buffer.
+-function imgui.ImGuiTextBuffer:reserve(capacity)
++function _imgui_ImGuiTextBuffer:reserve(capacity)
+ end
+ 
+ ---Returns the string contained in the text buffer without the null-terminator.
+ ---@return string
+-function imgui.ImGuiTextBuffer:c_str()
++function _imgui_ImGuiTextBuffer:c_str()
+ end
+ 
+ ---Appends the specified text to the text buffer.
+ ---@param text string The text to append to the text buffer.
+-function imgui.ImGuiTextBuffer:append(text)
++function _imgui_ImGuiTextBuffer:append(text)
+ end
+ 
+ ---Not implemented.
+ ---@deprecated Not implemented. Will crash if called.
+-function imgui.ImGuiTextBuffer:appendfv()
++function _imgui_ImGuiTextBuffer:appendfv()
+ end
+ 
+ return imgui.ImGuiTextBuffer
+\ No newline at end of file
+diff --git a/library/imgui/ImTextureRef.lua b/library/imgui/ImTextureRef.lua
+--- a/library/imgui/ImTextureRef.lua
++++ b/library/imgui/ImTextureRef.lua
+@@ -1,7 +1,7 @@
+ ---@meta
+ 
+ ---@class imgui.ImTextureRef
+-imgui.ImTextureRef = {}
++local _imgui_ImTextureRef = {}
+ 
+ ---@param value string? The string value for the texture reference.
+ ---@return imgui.ImTextureRef
+@@ -10,16 +10,16 @@
+ 
+ ---Gets the texture ID associated with this texture reference.
+ ---@return string @The texture ID.
+-function imgui.ImTextureRef:GetTexID()
++function _imgui_ImTextureRef:GetTexID()
+ end
+ 
+ ---@param other imgui.ImTextureRef
+ ---@return boolean
+-function imgui.ImTextureRef:__eq(other)
++function _imgui_ImTextureRef:__eq(other)
+ end
+ 
+ ---@return "imgui.ImTextureRef"
+-function imgui.ImTextureRef:__tostring()
++function _imgui_ImTextureRef:__tostring()
+ end
+ 
+ return imgui.ImTextureRef
+\ No newline at end of file
+diff --git a/library/imgui/ImVec2.lua b/library/imgui/ImVec2.lua
+--- a/library/imgui/ImVec2.lua
++++ b/library/imgui/ImVec2.lua
+@@ -3,7 +3,7 @@
+ ---@class imgui.ImVec2
+ ---@field x number The x component of the vector.
+ ---@field y number The y component of the vector.
+-imgui.ImVec2 = {}
++local _imgui_ImVec2 = {}
+ 
+ ---@param x number The x component of the vector.
+ ---@param y number The y component of the vector.
+@@ -13,11 +13,11 @@
+ 
+ ---@param other imgui.ImVec2
+ ---@return boolean
+-function imgui.ImVec2:__eq(other)
++function _imgui_ImVec2:__eq(other)
+ end
+ 
+ ---@return "imgui.ImVec2"
+-function imgui.ImVec2:__tostring()
++function _imgui_ImVec2:__tostring()
+ end
+ 
+ return imgui.ImVec2
+\ No newline at end of file
+diff --git a/library/imgui/ImVec4.lua b/library/imgui/ImVec4.lua
+--- a/library/imgui/ImVec4.lua
++++ b/library/imgui/ImVec4.lua
+@@ -5,7 +5,7 @@
+ ---@field y number The y component of the vector.
+ ---@field z number The z component of the vector.
+ ---@field w number The w component of the vector.
+-imgui.ImVec4 = {}
++local _imgui_ImVec4 = {}
+ 
+ ---@param x number The x component of the vector.
+ ---@param y number The y component of the vector.
+@@ -17,11 +17,11 @@
+ 
+ ---@param other imgui.ImVec4
+ ---@return boolean
+-function imgui.ImVec4:__eq(other)
++function _imgui_ImVec4:__eq(other)
+ end
+ 
+ ---@return "imgui.ImVec4"
+-function imgui.ImVec4:__tostring()
++function _imgui_ImVec4:__tostring()
+ end
+ 
+ return imgui.ImVec4
+\ No newline at end of file
+diff --git a/library/imgui/Widgets/38-DragAndDrop.lua b/library/imgui/Widgets/38-DragAndDrop.lua
+--- a/library/imgui/Widgets/38-DragAndDrop.lua
++++ b/library/imgui/Widgets/38-DragAndDrop.lua
+@@ -16,7 +16,7 @@
+ ---Sets the current drag payload. The data string may contain binary bytes.
+ ---@param type string Payload type tag, 1 to 32 bytes.
+ ---@param data string
+----@param cond? imgui.ImGuiCond.Always|imgui.ImGuiCond.Once Defaults to `imgui.ImGuiCond.Always`;
++---@param cond? 1|2 # Only `imgui.ImGuiCond.Always` or `imgui.ImGuiCond.Once`. Defaults to `imgui.ImGuiCond.Always`;
+ ---@return boolean accepted
+ function imgui.ImGui.SetDragDropPayload(type, data, cond)
+ end
+diff --git a/library/imgui/init.lua b/library/imgui/init.lua
+--- a/library/imgui/init.lua
++++ b/library/imgui/init.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta imgui
+ 
+ ---@class imgui
+ ---@field IMGUI_VERSION string Returns the version name of the ImGui library. e.g: 1.92.2b (current)
+@@ -7,5 +7,4 @@
+ ---@field ImGui imgui.ImGui Main API interface.
+ imgui = {}
+ 
+----@module 'imgui'
+-return imgui
+\ No newline at end of file
++return imgui
+diff --git a/library/lstg/AsyncSprite.lua b/library/lstg/AsyncSprite.lua
+--- a/library/lstg/AsyncSprite.lua
++++ b/library/lstg/AsyncSprite.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.AsyncSprite
+ 
+ ---@class lstg.AsyncSprite
+ lstg.AsyncSprite = {}
+@@ -26,5 +26,4 @@
+ function lstg.AsyncSprite:getSprites()
+ end
+ 
+----@module 'lstg.AsyncSprite'
+ return lstg.AsyncSprite
+diff --git a/library/lstg/AsyncTexture2D.lua b/library/lstg/AsyncTexture2D.lua
+--- a/library/lstg/AsyncTexture2D.lua
++++ b/library/lstg/AsyncTexture2D.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.AsyncTexture2D
+ 
+ ---@class lstg.AsyncTexture2D
+ lstg.AsyncTexture2D = {}
+@@ -21,5 +21,4 @@
+ function lstg.AsyncTexture2D:wait()
+ end
+ 
+----@module 'lstg.AsyncTexture2D'
+ return lstg.AsyncTexture2D
+diff --git a/library/lstg/Clipboard.lua b/library/lstg/Clipboard.lua
+--- a/library/lstg/Clipboard.lua
++++ b/library/lstg/Clipboard.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Clipboard
+ 
+ ---Represents the system clipboard.
+ lstg.Clipboard = {}
+@@ -22,5 +22,4 @@
+ function lstg.Clipboard.setText(text)
+ end
+ 
+----@module 'lstg.Clipboard'
+-return lstg.Clipboard
+\ No newline at end of file
++return lstg.Clipboard
+diff --git a/library/lstg/CurveLaser.lua b/library/lstg/CurveLaser.lua
+--- a/library/lstg/CurveLaser.lua
++++ b/library/lstg/CurveLaser.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.CurveLaser
+ 
+ ---@class lstg.CurveLaser
+ lstg.CurveLaser = {}
+@@ -92,5 +92,4 @@
+ function lstg.CurveLaser.create()
+ end
+ 
+----@module 'lstg.CurveLaser'
+ return lstg.CurveLaser
+diff --git a/library/lstg/DiscordRPC.lua b/library/lstg/DiscordRPC.lua
+--- a/library/lstg/DiscordRPC.lua
++++ b/library/lstg/DiscordRPC.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.DiscordRPC
+ ---Represents a Discord Rich Presence instance.
+ lstg.DiscordRPC = {}
+ 
+@@ -42,5 +42,4 @@
+ function lstg.DiscordRPC.IsInitialized()
+ end
+ 
+----@module 'lstg.DiscordRPC'
+-return lstg.DiscordRPC
+\ No newline at end of file
++return lstg.DiscordRPC
+diff --git a/library/lstg/Display.lua b/library/lstg/Display.lua
+--- a/library/lstg/Display.lua
++++ b/library/lstg/Display.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Display
+ 
+ ---@class lstg.Display.Size
+ ---@field width number
+@@ -89,5 +89,4 @@
+ 
+ --#endregion
+ 
+----@module 'lstg.Display'
+-return lstg.Display
+\ No newline at end of file
++return lstg.Display
+diff --git a/library/lstg/FileSystemWatcher.lua b/library/lstg/FileSystemWatcher.lua
+--- a/library/lstg/FileSystemWatcher.lua
++++ b/library/lstg/FileSystemWatcher.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.FileSystemWatcher
+ 
+ ---Represents a FileSystemWatcher at the specified path.
+ ---@class lstg.FileSystemWatcher
+@@ -86,5 +86,4 @@
+ 
+ --#endregion
+ 
+----@module "lstg.FileSystemWatcher"
+-return lstg.FileSystemWatcher
+\ No newline at end of file
++return lstg.FileSystemWatcher
+diff --git a/library/lstg/Matrix.lua b/library/lstg/Matrix.lua
+--- a/library/lstg/Matrix.lua
++++ b/library/lstg/Matrix.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Matrix
+ 
+ ---@class lstg.Matrix
+ lstg.Matrix = {}
+@@ -71,5 +71,4 @@
+ function lstg.Matrix:__mul(other)
+ end
+ 
+----@module 'lstg.Matrix'
+-return lstg.Matrix
+\ No newline at end of file
++return lstg.Matrix
+diff --git a/library/lstg/Mesh.lua b/library/lstg/Mesh.lua
+--- a/library/lstg/Mesh.lua
++++ b/library/lstg/Mesh.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Mesh
+ 
+ ---@class lstg.Mesh
+ lstg.Mesh = {}
+@@ -79,5 +79,4 @@
+ function lstg.Mesh.create(vertex_count, index_count, topology)
+ end
+ 
+----@module 'lstg.Mesh'
+ return lstg.Mesh
+diff --git a/library/lstg/MeshRenderer.lua b/library/lstg/MeshRenderer.lua
+--- a/library/lstg/MeshRenderer.lua
++++ b/library/lstg/MeshRenderer.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.MeshRenderer
+ 
+ ---@class lstg.MeshRenderer
+ lstg.MeshRenderer = {}
+@@ -48,5 +48,4 @@
+ function lstg.MeshRenderer.create()
+ end
+ 
+----@module 'lstg.MeshRenderer'
+ return lstg.MeshRenderer
+diff --git a/library/lstg/ParticleSystem.lua b/library/lstg/ParticleSystem.lua
+--- a/library/lstg/ParticleSystem.lua
++++ b/library/lstg/ParticleSystem.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.ParticleSystem
+ 
+ ---@class lstg.ParticleSystem
+ lstg.ParticleSystem = {}
+@@ -36,5 +36,4 @@
+ function lstg.ParticleSystem:SetOldBehavior(enabled)
+ end
+ 
+----@module 'lstg.ParticleSystem'
+ return lstg.ParticleSystem
+diff --git a/library/lstg/Rand.lua b/library/lstg/Rand.lua
+--- a/library/lstg/Rand.lua
++++ b/library/lstg/Rand.lua
+@@ -1,14 +1,17 @@
+----@meta
++---@meta lstg.Rand
+ 
+ ---Represents a random number generator using the WELL512 algorithm.
+ ---@class lstg.Rand
+-lstg.Rand = {}
++local _lstg_Rand = {}
+ 
+ ---Creates a WELL512 random number generator. (Legacy constructor)
+ ---@return lstg.Rand
+ ---@nodiscard
+-function lstg.Rand()
+-end
++local function newRand() end
++
++---@class lstg.Rand.Factory
++---@overload $newRand
++lstg.Rand = {}
+ 
+ ---Creates a WELL512 random number generator.
+ ---@return lstg.Rand
+@@ -17,77 +20,76 @@
+ end
+ 
+ ---@param seed number Sets the random number generator seed.
+-function lstg.Rand:seed(seed)
++function _lstg_Rand:seed(seed)
+ end
+ 
+ ---Returns the current random number generator seed.
+ ---@return number
+-function lstg.Rand:getSeed()
++function _lstg_Rand:getSeed()
+ end
+ 
+ ---Returns a random integer in the inclusive range [a, b].
+ ---@param a number
+ ---@param b number
+ ---@return number
+-function lstg.Rand:integer(a, b)
++function _lstg_Rand:integer(a, b)
+ end
+ 
+ ---Returns a random number in the range [a, b].
+ ---@param a number
+ ---@param b number
+ ---@return number
+-function lstg.Rand:number(a, b)
++function _lstg_Rand:number(a, b)
+ end
+ 
+ ---Returns a random sign: -1 or 1.
+ ---@return number
+-function lstg.Rand:sign()
++function _lstg_Rand:sign()
+ end
+ 
+ ---Returns a copy with the same generator state.
+ ---@return lstg.Rand
+-function lstg.Rand:clone()
++function _lstg_Rand:clone()
+ end
+ 
+ ---Serializes the generator state.
+ ---@return string
+-function lstg.Rand:serialize()
++function _lstg_Rand:serialize()
+ end
+ 
+ ---Restores the generator state from serialized data.
+ ---@param data string
+ ---@return boolean
+-function lstg.Rand:deserialize(data)
++function _lstg_Rand:deserialize(data)
+ end
+ 
+ ---Legacy alias for `seed`.
+ ---@param seed number
+-function lstg.Rand:Seed(seed)
++function _lstg_Rand:Seed(seed)
+ end
+ 
+ ---Legacy alias for `getSeed`.
+ ---@return number
+-function lstg.Rand:GetSeed()
++function _lstg_Rand:GetSeed()
+ end
+ 
+ ---Legacy alias for `integer`.
+ ---@param a number
+ ---@param b number
+ ---@return number
+-function lstg.Rand:Int(a, b)
++function _lstg_Rand:Int(a, b)
+ end
+ 
+ ---Legacy alias for `number`.
+ ---@param a number
+ ---@param b number
+ ---@return number
+-function lstg.Rand:Float(a, b)
++function _lstg_Rand:Float(a, b)
+ end
+ 
+ ---Legacy alias for `sign`.
+ ---@return number
+-function lstg.Rand:Sign()
++function _lstg_Rand:Sign()
+ end
+ 
+----@module 'lstg.Rand'
+-return lstg.Rand
+\ No newline at end of file
++return lstg.Rand
+diff --git a/library/lstg/Sprite.lua b/library/lstg/Sprite.lua
+--- a/library/lstg/Sprite.lua
++++ b/library/lstg/Sprite.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Sprite
+ 
+ ---Represents a sprite instance
+ ---@class lstg.Sprite
+@@ -73,5 +73,4 @@
+ 
+ --#endregion
+ 
+----@module 'lstg.Sprite'
+-return lstg.Sprite
+\ No newline at end of file
++return lstg.Sprite
+diff --git a/library/lstg/SpriteRenderer.lua b/library/lstg/SpriteRenderer.lua
+--- a/library/lstg/SpriteRenderer.lua
++++ b/library/lstg/SpriteRenderer.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.SpriteRenderer
+ 
+ ---@class lstg.SpriteRenderer
+ lstg.SpriteRenderer = {}
+@@ -120,5 +120,4 @@
+ function lstg.SpriteQuadRenderer.create()
+ end
+ 
+----@module 'lstg.SpriteRenderer'
+ return lstg.SpriteRenderer
+diff --git a/library/lstg/StopWatch.lua b/library/lstg/StopWatch.lua
+--- a/library/lstg/StopWatch.lua
++++ b/library/lstg/StopWatch.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.StopWatch
+ 
+ ---@class lstg.StopWatch
+ lstg.StopWatch = {}
+@@ -25,5 +25,4 @@
+ function lstg.StopWatch.create()
+ end
+ 
+----@module 'lstg.StopWatch'
+ return lstg.StopWatch
+diff --git a/library/lstg/SwapChain.lua b/library/lstg/SwapChain.lua
+--- a/library/lstg/SwapChain.lua
++++ b/library/lstg/SwapChain.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.SwapChain
+ 
+ ---@class lstg.SwapChain
+ lstg.SwapChain = {}
+@@ -49,5 +49,4 @@
+ function lstg.SwapChain.getMain()
+ end
+ 
+----@module 'lstg.SwapChain'
+ return lstg.SwapChain
+diff --git a/library/lstg/Texture2D.lua b/library/lstg/Texture2D.lua
+--- a/library/lstg/Texture2D.lua
++++ b/library/lstg/Texture2D.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Texture2D
+ 
+ ---Represents a Texture resource.
+ ---@class lstg.Texture2D
+@@ -29,5 +29,4 @@
+ function lstg.Texture2D:getHeight()
+ end
+ 
+----@module 'lstg.Texture2D'
+-return lstg.Texture2D
+\ No newline at end of file
++return lstg.Texture2D
+diff --git a/library/lstg/Vector2.lua b/library/lstg/Vector2.lua
+--- a/library/lstg/Vector2.lua
++++ b/library/lstg/Vector2.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Vector2
+ 
+ ---@class lstg.Vector2 : lstg.Vector
+ ---@field x number
+@@ -18,5 +18,4 @@
+ function lstg.Vector2:angle()
+ end
+ 
+----@module 'lstg.Vector2'
+-return lstg.Vector2
+\ No newline at end of file
++return lstg.Vector2
+diff --git a/library/lstg/Vector3.lua b/library/lstg/Vector3.lua
+--- a/library/lstg/Vector3.lua
++++ b/library/lstg/Vector3.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Vector3
+ 
+ ---@class lstg.Vector3 : lstg.Vector
+ ---@field x number
+@@ -15,5 +15,4 @@
+ function lstg.Vector3.create(x, y, z)
+ end
+ 
+----@module 'lstg.Vector3'
+-return lstg.Vector3
+\ No newline at end of file
++return lstg.Vector3
+diff --git a/library/lstg/Vector4.lua b/library/lstg/Vector4.lua
+--- a/library/lstg/Vector4.lua
++++ b/library/lstg/Vector4.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Vector4
+ 
+ ---@class lstg.Vector4 : lstg.Vector
+ ---@field x number
+@@ -17,5 +17,4 @@
+ function lstg.Vector4.create(x, y, z, w)
+ end
+ 
+----@module 'lstg.Vector4'
+-return lstg.Vector4
+\ No newline at end of file
++return lstg.Vector4
+diff --git a/library/lstg/Window.lua b/library/lstg/Window.lua
+--- a/library/lstg/Window.lua
++++ b/library/lstg/Window.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.Window
+ 
+ ---Represents the game window
+ ---@class lstg.Window
+@@ -209,5 +209,4 @@
+ 
+ --#endregion
+ 
+----@module 'lstg.Window'
+-return lstg.Window
+\ No newline at end of file
++return lstg.Window
+diff --git a/library/sqlite.lua b/library/sqlite.lua
+--- a/library/sqlite.lua
++++ b/library/sqlite.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta lstg.sqlite
+ 
+ ---Represents a SQLite3 database connection.
+ ---
+@@ -154,5 +154,4 @@
+ function lstg.sqlite.Database:close()
+ end
+ 
+----@module "lstg.sqlite"
+-return lstg.sqlite
+\ No newline at end of file
++return lstg.sqlite

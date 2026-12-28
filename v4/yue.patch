@@ -1,0 +1,103 @@
+diff --git a/library/yue/gui.lua b/library/yue/gui.lua
+--- a/library/yue/gui.lua
++++ b/library/yue/gui.lua
+@@ -1,6 +1,29 @@
+ ---@meta
++---@class nu.std.tuple
++
+ ---@class nu
+ local nu = {}
++---@class nu.Toolbar
++---@field getitem (fun(toolbar: nu.Toolbar, identifier: string): nu.Toolbar.Item) Called lazily when the toolbar is going to get the item with `identifier`.  You should not cache the item to be returned.
++nu.Toolbar = {}
++---@class nu.NotificationCenter
++---@field onnotificationshow (fun(info: string): nil) | nu.Signal Emitted when a notification has been displayed, the custom `info` of the notification is passed.
++---@field onnotificationclose (fun(info: string): nil) | nu.Signal Emitted when a notification has been closed without activation, the custom `info` of the notification is passed.
++---@field onnotificationclick (fun(info: string): nil) | nu.Signal Emitted when user clicks on the body of a notification, the custom `info` of the notification is passed.
++---@field onnotificationaction (fun(actioninfo: string): nil) | nu.Signal Emitted when user clicks on an action button of a notification, the custom `<!name>action_info` string of the action button is passed.
++---@field onnotificationreply (fun(info: string, reply: string): nil) | nu.Signal Emitted when user sends a text using inline reply in a notification, the custom `info` of the notification, and the `reply` string will be passed.
++---@field ontoastactivate (fun(appusermodelid: string, invokedargs: string, data: table): boolean) | nu.Signal Emitted when the notification activator COM server receives the Activate message.
++nu.NotificationCenter = {}
++---@class nu.DatePicker : nu.View
++---@field ondatechange (fun(self: nu.DatePicker): nil) | nu.Signal Emitted when the selected date has been changed.
++nu.DatePicker = {}
++---@class nu.Notification
++nu.Notification = {}
++---@class nu.Table : nu.View
++---@field onselectionchange (fun(self: nu.Table): nil) | nu.Signal Emitted when the table's selection has changed.
++---@field onrowactivate (fun(self: nu.Table, row: integer): nil) | nu.Signal Emitted when the user double-clicks a row.
++---@field ontogglecheckbox (fun(self: nu.Table, column: integer, row: integer): nil) | nu.Signal Emitted when the user clicks a cell to toggle checkbox.
++nu.Table = {}
+ ---@alias nu.Button.Style
+ ---| "rounded"
+ ---| "regular-square"
+@@ -1697,7 +1720,7 @@
+ ---@class nu.Lifetime
+ ---@field onready (fun(): nil) | nu.Signal Emitted when received `applicationDidFinishLaunching` notification.
+ ---@field onactivate (fun(): nil) | nu.Signal Emitted when received `applicationShouldHandleReopen` notification and there is no visible windows. This usually happens when the app is activated by Finder, or user clicks on the dock icon.
+----@field openfiles (fun(files: table): Lifetime::Reply) Called when received message to open files.
++---@field openfiles (fun(files: table): nu.Lifetime.Reply) Called when received message to open files.
+ nu.Lifetime = {}
+ 
+ --[[# Button
+@@ -1889,8 +1912,7 @@
+ 
+ [API Documentation](https://libyue.com/docs/latest/lua/api/notification.html#)
+ ]]
+----@class nu.Notification
+-nu.Notification = {}
++
+ 
+ --[[## Create a new Notification instance.
+ 
+@@ -4041,14 +4063,7 @@
+ 
+ [API Documentation](https://libyue.com/docs/latest/lua/api/notificationcenter.html#)
+ ]]
+----@class nu.NotificationCenter
+----@field onnotificationshow (fun(info: string): nil) | nu.Signal Emitted when a notification has been displayed, the custom `info` of the notification is passed.
+----@field onnotificationclose (fun(info: string): nil) | nu.Signal Emitted when a notification has been closed without activation, the custom `info` of the notification is passed.
+----@field onnotificationclick (fun(info: string): nil) | nu.Signal Emitted when user clicks on the body of a notification, the custom `info` of the notification is passed.
+----@field onnotificationaction (fun(actioninfo: string): nil) | nu.Signal Emitted when user clicks on an action button of a notification, the custom `<!name>action_info` string of the action button is passed.
+----@field onnotificationreply (fun(info: string, reply: string): nil) | nu.Signal Emitted when user sends a text using inline reply in a notification, the custom `info` of the notification, and the `reply` string will be passed.
+----@field ontoastactivate (fun(appusermodelid: string, invokedargs: string, data: table): boolean) | nu.Signal Emitted when the notification activator COM server receives the Activate message.
+-nu.NotificationCenter = {}
++
+ 
+ --[[## Remove all notifications sent by this app.
+ 
+@@ -4371,9 +4386,7 @@
+ 
+ [API Documentation](https://libyue.com/docs/latest/lua/api/datepicker.html#)
+ ]]
+----@class nu.DatePicker : nu.View
+----@field ondatechange (fun(self: nu.DatePicker): nil) | nu.Signal Emitted when the selected date has been changed.
+-nu.DatePicker = {}
++
+ 
+ --[[## Create a new `DatePicker` with `options`.
+ 
+@@ -4441,11 +4454,7 @@
+ 
+ [API Documentation](https://libyue.com/docs/latest/lua/api/table.html#)
+ ]]
+----@class nu.Table : nu.View
+----@field onselectionchange (fun(self: nu.Table): nil) | nu.Signal Emitted when the table's selection has changed.
+----@field onrowactivate (fun(self: nu.Table, row: integer): nil) | nu.Signal Emitted when the user double-clicks a row.
+----@field ontogglecheckbox (fun(self: nu.Table, column: integer, row: integer): nil) | nu.Signal Emitted when the user clicks a cell to toggle checkbox.
+-nu.Table = {}
++
+ 
+ --[[## Create a new `Table`.
+ 
+@@ -4640,9 +4649,7 @@
+ 
+ [API Documentation](https://libyue.com/docs/latest/lua/api/toolbar.html#)
+ ]]
+----@class nu.Toolbar
+----@field getitem (fun(toolbar: nu.Toolbar, identifier: string): Toolbar::Item) Called lazily when the toolbar is going to get the item with `identifier`.  You should not cache the item to be returned.
+-nu.Toolbar = {}
++
+ 
+ --[[## Create a new `Toolbar` view with `identifier`.Within the application all toolbars with the same identifier aresynchronized to maintain the same state, including for example, thedisplay mode and item order. The identifier is used as the autosave namefor toolbars that save their configuration.
+ 

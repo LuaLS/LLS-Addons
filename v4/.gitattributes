@@ -1,0 +1,4 @@
+*.patch -text -whitespace
+*.json -text whitespace=cr-at-eol
+*.py text eol=crlf
+*.md text eol=crlf

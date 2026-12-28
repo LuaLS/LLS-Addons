@@ -1,0 +1,3242 @@
+[
+  {
+    "number": 1,
+    "name": "luanti-full-api",
+    "source": "https://github.com/Voxrame/luanti-ide-helper",
+    "revision": "45d1ff393c31f71ffcb2271d87bdcfdb10b65bfd",
+    "dependencies": [],
+    "files": 43,
+    "before": "f4cd9807339c3336e43808eb72f3f39fd69305eb4612c653cc82ffdbd666a17d",
+    "after": "147f91d672c7a12cca5961b5ef62c3f08c720c1cbc3a3e3bb5f063478b70bd36",
+    "changes": [
+      {
+        "file": "library/classes/ObjectRef/Entity.lua",
+        "before": "688a2078630d6db2354763c5fad0df69e61ebb0d9c64fd26e2e3599a8232d638",
+        "after": "9147b204b0c5454bdde4eb32814e3e0c2439301c38e0463e3e6a512c8f133d80"
+      },
+      {
+        "file": "library/classes/VoxelManip.lua",
+        "before": "e63849eec37723bc4892abe2df36a9d62cf556c78bba4ea2e916609f20990ece",
+        "after": "197330754773b4b40afe7ad76f30185b7eb5219ee542119267cb2b23e5e6e3f8"
+      },
+      {
+        "file": "library/core_namespace.lua",
+        "before": "02b8cba8d1ccbf2fe706e8370dd573a739123283906a814941d225aedbe4fc5c",
+        "after": "359e22fddddaca9ef55da1c25b32709086881d3f9bf0091a6770930347adab62"
+      },
+      {
+        "file": "library/definitions/DetachedInventoryCallbacksDef.lua",
+        "before": "2f417650af8090628d7de4ab1eee6eade0460dc25950b5214dce8019d2de91cd",
+        "after": "4bc88348f4aa5f607619f0130023c314ae233c2a47f1283881a730a5c6ae46ea"
+      },
+      {
+        "file": "library/definitions/NodeDefinition.lua",
+        "before": "7a87c39977625ad35cb471c1ba26012938c7fac62e4243603d55d577e5c2e158",
+        "after": "c238cc9b4bb8448ece768ea3d900a081900c2f2b465d6aca3f7cd926ac63fbde"
+      }
+    ],
+    "patch": "luanti-full-api.patch",
+    "sha256": "5f39e4e0d3228ff0203649b81d1e702e711326000ce1dd36c0cc6f333ee59fda"
+  },
+  {
+    "number": 2,
+    "name": "busted",
+    "source": "https://github.com/LuaCATS/busted",
+    "revision": "5ed85d0e016a5eb5eca097aa52905eedf1b180f1",
+    "dependencies": [
+      "luassert"
+    ],
+    "files": 1,
+    "before": "57dd81675b3222ad1219fd31597556d928138c527fd22e1d1b14073ae7f5f898",
+    "after": "9f6a08c1ca0fbafedf55a00f0665473d2d54397e7748bfa6d8cc95a3feb70b33",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "c6e8604f733426a04994b7d439e87ef0f36aedd93ad02314c276de038019dc9a",
+        "after": "6e9fe2bdb80e0cc28994f68a89a9bdc5183dc11ccfbe3db529d8ee559301eac4"
+      }
+    ],
+    "patch": "busted.patch",
+    "sha256": "843578911beebd3b71c1834356ad63821a65a01802da71747f0510b8be5c5199"
+  },
+  {
+    "number": 3,
+    "name": "luassert",
+    "source": "https://github.com/LuaCATS/luassert",
+    "revision": "d3528bb679302cbfdedefabb37064515ab95f7b9",
+    "dependencies": [],
+    "files": 7,
+    "before": "d33c56d3d469d54fa9b1e24f99d643081e984dc48ae20e3d86b90ebfa372309e",
+    "after": "d91bf8d5189824bdbc403f32ab40eacca528d6b78cb055eeeee3708ba5a6bea4",
+    "changes": [
+      {
+        "file": "library/luassert/mock.lua",
+        "before": "e8cb5910cfd737b4e7fc64fd08fbac66745c623f34ac11b4eb621a9b5ae5f88c",
+        "after": "d34c72928236480c8c976dcba24b1d77287872fc3b81dc24df27834ed5776951"
+      },
+      {
+        "file": "library/luassert/stub.lua",
+        "before": "793f841d250517eae1b1cdda41773c1175599850d89ea13dfb6f50d2abecf22b",
+        "after": "d0f124dae6532eef86256b45e23c34270c9beec7bd5bb859c8e7343600701f82"
+      }
+    ],
+    "patch": "luassert.patch",
+    "sha256": "6dbf61f677b29c59f6f8dca344591c73d476796ac1256bea5834f48555c23c35"
+  },
+  {
+    "number": 4,
+    "name": "openresty",
+    "source": "https://github.com/LuaCATS/openresty",
+    "revision": "3376d52b3e061f40751f5d12505a610b898d13ce",
+    "dependencies": [],
+    "files": 73,
+    "before": "ac59b70b5f2995eb462c558cdf7ee5c1312810de36c4a51671f77f0da01aae18",
+    "after": "ab66898ae378d4acc46350ae201a290aed70a951beb4f2845f651d09780f05a9",
+    "changes": [
+      {
+        "file": "library/cjson.lua",
+        "before": "c9d35f1c25df111ca4bf2a56ed8926a90bc77c7bf8ce01cd6545152957586fc5",
+        "after": "50995df5a9ea6969833e24482b5f754f2394110d7e4a316033c846e26908c63a"
+      },
+      {
+        "file": "library/ngx.lua",
+        "before": "bcf9aaca65f4ae711183e0107ac0813030057877180e0299ada177e5d0ea6490",
+        "after": "50b06ce82d77bba4ef0540e113a5890f5f8c868106b4e4db76e41dc5c891bdf3"
+      },
+      {
+        "file": "library/ngx/ssl.lua",
+        "before": "ca6c6a2bf1338aff1ca64d895314f04e1e2a63b4092916e42ab9cc6042283bd2",
+        "after": "d98a857c02f7ba890fd16f28be99a9ac6fa0991533d3e44265b8b1e5329ece1a"
+      },
+      {
+        "file": "library/resty/aes.lua",
+        "before": "8cb779b8722ea9103c3ea5748440e632189ef0508d3241c14919d95a57bc7b37",
+        "after": "d46bc976daf6ce288270095ef0aeefd99926c280fc13cc7678027ff9790eb5dd"
+      },
+      {
+        "file": "library/resty/core/regex.lua",
+        "before": "a0188bcce5cc8d3cc1fa29c4a24ba9eb79370bfb35b87475cdbad65c12bdaf89",
+        "after": "eeadb1b7a07f18809042e66782300b8543271b930742aa524128765d89939854"
+      },
+      {
+        "file": "library/resty/dns/resolver.lua",
+        "before": "e0cba5f800dceb2e934c76962cc3ab52930026bdfe1f455f90a16b3923bf2b19",
+        "after": "8a9991b3533c726eb51e5c7649be7553f1eeb5c7043980562d95db0874b59c7d"
+      },
+      {
+        "file": "library/resty/websocket/client.lua",
+        "before": "17a73ad25d13ac4e38329ed82f656717cb4a9b07ea281103910a50d273866b69",
+        "after": "272a44c267a285c87e18ae9646bfd2e6c29e5c1e9c4c8c5603fed9440528c697"
+      }
+    ],
+    "patch": "openresty.patch",
+    "sha256": "8e30426f24fcbdf1988d558b2072952c2c168f4991661816d22b335201c07e4e"
+  },
+  {
+    "number": 5,
+    "name": "love2d",
+    "source": "https://github.com/LuaCATS/love2d",
+    "revision": "530363cf02c26ecebc420d8a51e45b81f46d4d5d",
+    "dependencies": [],
+    "files": 20,
+    "before": "44c8558ee8d3325092a4d1bbff385618bdd3463e3925b559cc791191fa804b82",
+    "after": "edd4814d655324d1dde117b3f71e87f5213e05bed29e56be8d15ebb37755eb37",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "b89afc3e49b364ae8445446e6a93c2b6285b0bacba397f450370cb8eb910917b",
+        "after": "1a80ff852484e6c3bbd0ef8b97b170c413a11c97fbf749d4058d3f24bdb34039"
+      },
+      {
+        "file": "library/love.lua",
+        "before": "0a2f7e9a629b73411fa771f87a242e0cea771ada0d3d8f62a0c9d27060d4d9ea",
+        "after": "6c4e2fe657841f57d0405083e727f37bee35d04912ac328bf70903205c1d6ef0"
+      },
+      {
+        "file": "library/love/filesystem.lua",
+        "before": "3288a74659721f95b04c5fe558453a9edca265d7754b58c2288c9515f7043273",
+        "after": "e247244fdc3c92b06b3ff0b0219f6ab05db52c6d31b71b2f224e765f43a25a56"
+      }
+    ],
+    "patch": "love2d.patch",
+    "sha256": "013facdf1cae816a7ee4bbb16d30761330153ae42a5ae26753bb1a57a71f7aa8"
+  },
+  {
+    "number": 6,
+    "name": "cc-tweaked",
+    "source": "https://gitlab.com/carsakiller/cc-tweaked-documentation",
+    "revision": "326198850420345d07524eeb6dbd4ccb191faeb1",
+    "dependencies": [],
+    "files": 70,
+    "before": "581a38107c13b1255b0e7574e89124e19a014010ea8b446cc42a40bed4a7dfbf",
+    "after": "d1673b207dc6e85f5bcf6b588a59dab819ef7db2c78d1e78aabd7e6e4c8368c1",
+    "changes": [
+      {
+        "file": "library/cc/require.lua",
+        "before": "cc93545c466973f53d17c417e91bfd9580c3ac60a0c4c6113cbc2b601d969aca",
+        "after": "b8bcb379b95c1221f1e0c6a85bf4914c551b72622fce88d30b67e3553000496e"
+      },
+      {
+        "file": "library/cc/shell/completion.lua",
+        "before": "e36c33502161eb8400bde75035e455b25bdc86ebdc5fbee64518a270251ce040",
+        "after": "31b8c708fecee3852a814fb18bbbcaf17266e99d8fd75f76c028573303d10ece"
+      },
+      {
+        "file": "library/types/fs.lua",
+        "before": "5d9bde6eabc69c9a76abef4eb5ba8438ca444627d2e4a3d694436b3204b48e38",
+        "after": "db704cedab5e3f6bc4705a46bc1a910f790549da1f7e28188adf066b19d24e86"
+      },
+      {
+        "file": "library/types/http.lua",
+        "before": "eb2b12ca8fb244c2b8017fe8a7ecbaceff50ac2bce524e71a77ccc3399bc3e12",
+        "after": "8bfdc91903515b2d60972f02e930c142275aac8bcad9663d0220366104bba103"
+      },
+      {
+        "file": "library/types/io.lua",
+        "before": "72abd44931e017ec2ddeb00f673af5f7587a928f482809a0b3c57ef69a6c3743",
+        "after": "f87f7a411c697314a7715336a4d1ae1e1650ebf6dfaccf2b5c787ab5d2581300"
+      },
+      {
+        "file": "library/types/os.lua",
+        "before": "45b040fb1f4423aecedb3b54348a5bd923cb3ca6bc4c518709a33de7a165bffe",
+        "after": "048b63ea6a5d6ace6a71caa54fd85c6c9ed4597eb58eb724aa7eb62efda4b131"
+      },
+      {
+        "file": "library/types/peripheral.lua",
+        "before": "4bfe3fb9fb7b66b4166d2b1fb77aa6554eeb78f703d6aef7a0eb07724ad6d5ce",
+        "after": "9c4ff58ebd615e9b57066e9a46921677837c6114e5b6667f9a9f2556f970193f"
+      },
+      {
+        "file": "library/types/settings.lua",
+        "before": "1c8561d216b0ca2e3923b0d0b6c83f92527520967de630a8dd07a16b1fda2690",
+        "after": "fd97afb56c98318a33e220db20cb773c784112424cdd0c386886980ebf6b5e7f"
+      },
+      {
+        "file": "library/types/turtle.lua",
+        "before": "6c4a39c160bee4f162d53756b90bbd453d69a303a18ca47fb0422e3273c9f570",
+        "after": "233078f624e25cd5da0bd689e7722b28796e763b4abaf7c1cdcf2fb2bbc246bc"
+      }
+    ],
+    "patch": "cc-tweaked.patch",
+    "sha256": "171344f147f4f2be536e37cd4aefe54d8b42d95d74e212a2e82a4e3500948c3c"
+  },
+  {
+    "number": 7,
+    "name": "skynet",
+    "source": "https://github.com/LuaCATS/skynet",
+    "revision": "afa6717ac4f71e42012fa2ebf4b410d04db647ae",
+    "dependencies": [],
+    "files": 18,
+    "before": "bce9f2fef1a0e5c74f35fe509830b5a09b6b89a582953e22dc684c8d715a4424",
+    "after": "255bcd6f058d4e9bfe7055f6c8b7d41dc94303a2ee2a5591b5bb0e455b67a606",
+    "changes": [
+      {
+        "file": "library/skynet.lua",
+        "before": "22168d2a694c8563c8f14ec2e8aaba472220c1d67337a8dcd5e70c91597a094e",
+        "after": "79a6285f167c00d46ea4c3400a85ed53ee6500123e8e201133e963e7361c4bcd"
+      },
+      {
+        "file": "library/skynet/netpack.lua",
+        "before": "b03bc104a4e926b096829c71a3ad3e82f39f661b783ffc120b117d0aa627fd5a",
+        "after": "e77f44e22a4c4d233c52676d7e68dbf4dd4c7fe6534402ddd404079448037815"
+      },
+      {
+        "file": "library/skynet/socket.lua",
+        "before": "6a551f989603c444b4ce02a41c174cff98553eefdb41bdc469bc6d4bc317e29c",
+        "after": "4d4c4df4d8a67ade557d81550909cac6353889dab4c11723eb2756d906d8c910"
+      },
+      {
+        "file": "library/skynet/socketdriver.lua",
+        "before": "ada96534b29f623802502d7451643e97636ce320ca155fb0573c28b0e284402b",
+        "after": "a329f5b2d03d046c4ab607bdbff72abd081b45f2ea6158ed0706410d5ba117e6"
+      },
+      {
+        "file": "library/skynet/stm.lua",
+        "before": "2d2a0d2cac5a4ebe877de55ae4197beb4cc4f6addd202432522c26e0c1bfe15d",
+        "after": "61b5cad60e7884d4202e05101af576ef9b1e64abdd982bf51740e0a70652970e"
+      }
+    ],
+    "patch": "skynet.patch",
+    "sha256": "febf5f8c8b99ba398aedbe3ca044516e84c0ee48acbd06f0458a9edd6e55791a"
+  },
+  {
+    "number": 8,
+    "name": "luaecs",
+    "source": "https://github.com/LuaCATS/luaecs",
+    "revision": "21192fbdccc0f140dae2f74f7c3ec7d74e2aadd0",
+    "dependencies": [],
+    "files": 1,
+    "before": "e3792de7f667d6e60622e7f0d01194284709b78add8353e95f32aadaa1534031",
+    "after": "e3792de7f667d6e60622e7f0d01194284709b78add8353e95f32aadaa1534031",
+    "changes": []
+  },
+  {
+    "number": 9,
+    "name": "lovr",
+    "source": "https://github.com/LuaCATS/lovr",
+    "revision": "1e998502a69ac407272250ab905f661e1e683cc1",
+    "dependencies": [],
+    "files": 19,
+    "before": "fcffc5e6c4eb995d3c539870d2b23d5918d61bee272e23a2292310cfbeeee16a",
+    "after": "559cb72710d881e34626e119b67f0ea784b212c48f0f640c8572e284c02d4482",
+    "changes": [
+      {
+        "file": "library/audio.lua",
+        "before": "d979de0514327216e60e3bceffd6a90864fc771a6fdc1947b835c0d90dc7f6e4",
+        "after": "1988d4daa7c5eed29027eafaf5b78503c21731ec4b3b819a7ecab4a3f6be72b7"
+      },
+      {
+        "file": "library/data.lua",
+        "before": "09ad9713db964d6c503a692f225e2063170ada92fe8529e1a240168a80b8d8f3",
+        "after": "1c0ede592b6899972633b1fd19261b0e8953599fc7bfb02d1b5965e54cd5fc06"
+      },
+      {
+        "file": "library/event.lua",
+        "before": "e251822a656214451851d4d8a99910ec544a23c200402a094dedd7c1e35a207d",
+        "after": "ad382f41972d837f07071097f0a251ae615599130933618841fcce3fc17e4c21"
+      },
+      {
+        "file": "library/filesystem.lua",
+        "before": "7943a277838ca097ff0e13548e17ecd54ae6af9b56738971f0f19aa311a3c8f5",
+        "after": "9e9193e4b73ede37487d984e0dec8084a883decfefb0a0928d16ddfa525ee6b6"
+      },
+      {
+        "file": "library/graphics.lua",
+        "before": "2814b7be8e8ff226beff944901d2816be5d79e9bdfd36036ef460d9a5407bfd0",
+        "after": "fc2c429e095b1ddbb3a49a9903ef04dd5cf5ac680e00db946836a50ab96eaa0f"
+      },
+      {
+        "file": "library/headset.lua",
+        "before": "f7f5a3346f18a04cc767ab6a49ecf948bf5e53b3fe035649f270ece52ef65496",
+        "after": "926c3d8eaf086a0ea1b5b32840cefbc581991ee36b5aed36fbad7e1998d7d2ab"
+      },
+      {
+        "file": "library/math.lua",
+        "before": "25cd9aa1ff20a9dd9e48d3c901a0b3a9ca6b49a88699e3a65c45cc718754a03d",
+        "after": "b23d86977e95e3f7118d1e219a8b210b3a861236f9c4cddb2f6b168d2c19a155"
+      },
+      {
+        "file": "library/physics.lua",
+        "before": "e54ce6968f093fc9e39e3e71d43a0110c0aa2810ba3e809fcdfce21ccb6d1b9d",
+        "after": "20c8c2482207a4c1c3eed7bc83ed8444b65a08f0a39985f60804339950505fb5"
+      },
+      {
+        "file": "library/task.lua",
+        "before": "193a662348886ad699c17d1ec19458f1032e2e7d9230041149dd9cac5ef3404f",
+        "after": "fe5950f3b34575e46addbb925c9421e2a12ae667008a3a6bf8153be3344218fa"
+      }
+    ],
+    "patch": "lovr.patch",
+    "sha256": "d1df359c4016be0e806c7eef43281ca25f9a8f4fa95449f35e17d717dbe82b03"
+  },
+  {
+    "number": 10,
+    "name": "luafilesystem",
+    "source": "https://github.com/LuaCATS/luafilesystem",
+    "revision": "9b5cfc15be744c829c66519cb11e49669ae7e39b",
+    "dependencies": [],
+    "files": 1,
+    "before": "69df072298a140f8f3786d7040ff4958090da7b6bf25becbc6e7cf1b16bb8cf7",
+    "after": "c8b0f2e06bb60b58bc43f37f7d6a9eef4e7b952d8ac240e1e8b4d353f3ca4614",
+    "changes": [
+      {
+        "file": "library/lfs.lua",
+        "before": "86aa882a566f88176012a84c8819307038c4a9aca670e8a2075c42c3066d0770",
+        "after": "e9dee4e0bb985809f3fc99b54c69e5f6a179b0e8553235351a8bfad902c7457a"
+      }
+    ],
+    "patch": "luafilesystem.patch",
+    "sha256": "925a394df1af6f888fa3853d05e2a41e9f23f708e6fa0a97525d3fc35cd5141b"
+  },
+  {
+    "number": 11,
+    "name": "cocos4.0",
+    "source": "https://github.com/LuaCATS/cocos4.0",
+    "revision": "c0b2259e0d367561fd4563ae114b029b4dfe3a8f",
+    "dependencies": [],
+    "files": 453,
+    "before": "871fc17f7d425179457fa222f1fe05f7043975f909506033ccf2fa7b08faf5df",
+    "after": "871fc17f7d425179457fa222f1fe05f7043975f909506033ccf2fa7b08faf5df",
+    "changes": []
+  },
+  {
+    "number": 12,
+    "name": "moneymoney",
+    "source": "https://github.com/lukasbestle/moneymoney-devkit",
+    "revision": "5140a9fe454a011c3fb7fc0d5245d4e3048bd329",
+    "dependencies": [],
+    "files": 11,
+    "before": "e96ae9d88af98a9b0cd1558a0b00b2b0e6b057cdf5b7cf4e6c77b8c20ff8d208",
+    "after": "e96ae9d88af98a9b0cd1558a0b00b2b0e6b057cdf5b7cf4e6c77b8c20ff8d208",
+    "changes": []
+  },
+  {
+    "number": 13,
+    "name": "luvit",
+    "source": "https://github.com/Bilal2453/luvit-meta",
+    "revision": "8bf02dcd176479ef148849ffceb58b6e8a41b05d",
+    "dependencies": [],
+    "files": 95,
+    "before": "f43c83674d3dcf18fc7125264137867b0b6ce6f43cbde81015fc28116247623f",
+    "after": "66c031f2568a4ae0cfca783bed7e975992f6a4595416c43294ea56f70956653c",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "33581e2a915c31fa1e1f94baec04e0155822dcc473484194897c72747c525905",
+        "after": "6d29ac23db8efe528dde7e04d4c92212af0d6780abe956499586e9b4f1c642c5"
+      },
+      {
+        "file": "library/basic.lua",
+        "before": "d0e8169eef3d35eb6da543c4737584c91d5e24e7acc81a62addd029308bd2495",
+        "after": "8ecc3304cda0e7385ab4af82bff97cb0885a5ad2ae4472460e5aafae4c16822e"
+      },
+      {
+        "file": "library/buffer.lua",
+        "before": "47f892eb02f6f06dd6ecae73a9b4fa2ed4b39634c45dc083a1b10ba1e6fa7c2f",
+        "after": "7751411334de4a9752c5a7e3571e8fb22535f93bb1cf762288676191b89c791b"
+      },
+      {
+        "file": "library/codec.lua",
+        "before": "fe5a8415292c8f1b3950bc0db61a0dfef1f62c46e74124ee823bbbc7ad4f7930",
+        "after": "378d6e1d73d5b603ce90fba05c84d376cf26840b905567b184c4acfc67d941c5"
+      },
+      {
+        "file": "library/core.lua",
+        "before": "128e7aead9f9a3d07d7d3c5d460b9a0c92f6b99986da874483a01b2b90d853a1",
+        "after": "efe3c373769bbb6c35942f4560776465220cc11bee696e03547a5c0218ce3e41"
+      },
+      {
+        "file": "library/discordia/Client.lua",
+        "before": "f9624ae702aa4cd94da3c9524711726bc211dac30982e492ca0147666b89d003",
+        "after": "7ad780d18420f228826809e7434c5772aed91a81169d65664f1c1c67f3ff26d7"
+      },
+      {
+        "file": "library/discordia/Clock.lua",
+        "before": "87755b3da53c6731cd59d9453221c902bddab014b2e32f5c7b7a435508483226",
+        "after": "9cab67b436b0e75ebeb4e86cf186766de6f0dfbba31e60639a74cf30e57766bf"
+      },
+      {
+        "file": "library/discordia/Emoji.lua",
+        "before": "a2022bec81e7c35913baea1f2a2851c67ae2a835f908152b77286d82c7746040",
+        "after": "6e8793c38219467ea63dc89f9e572cc69419ea167c5ec32bbae42e0540558ac6"
+      },
+      {
+        "file": "library/discordia/GuildTextChannel.lua",
+        "before": "01e32dddda78239fe9ad54027f34b40f9b7ceb6418c5cd9e06f4b4233ad41707",
+        "after": "ac4c1a763af4b8b5fbdc6f6ca835823c07b8e865b0d6e228af06c5d937d80108"
+      },
+      {
+        "file": "library/discordia/Message.lua",
+        "before": "7eed9759754dfebfef7d2e0861ebe532eafe69c0ae89e955518b07485fd4c82d",
+        "after": "0f4f5283150d2aae2951c07eeebcb48ace7f68291c1b49012423de93df7f9d4a"
+      },
+      {
+        "file": "library/discordia/PermissionOverwrite.lua",
+        "before": "871b91be56c4d66b00e436d3c8170d22f39c560d4f9ca52650c7e29f2dfb9b22",
+        "after": "e640b5231f69c36fdad2af93ed917c9be6ed077f342b25108e57b372cf86bb0b"
+      },
+      {
+        "file": "library/discordia/Permissions.lua",
+        "before": "dca6bb6938c254bf796cf8822948131851d2eff1326f034608b291f6a1ded276",
+        "after": "84878fde88e2853bb324f882291af3a1cd270105551f1a7fe0539ea5812ea0bf"
+      },
+      {
+        "file": "library/discordia/Role.lua",
+        "before": "a1dfc5a6ecd93cf008d6061b792f80945cb64ef19d0b12454246a52cd157a691",
+        "after": "ac68100e40066d7b98ef286c2239a5ac0e45ea8243acfab66b2770eb502920bb"
+      },
+      {
+        "file": "library/discordia/send-content.lua",
+        "before": "405ba13577d1e65bf88dba782073853f8dc7ee12d9fdbddc5fb6e7af9c01798c",
+        "after": "546152d109efd1b3a7ebc1e041c2f72d851d4bd3aaa33ce867eccc231d1e3af7"
+      },
+      {
+        "file": "library/hooks.lua",
+        "before": "22bf257a943375b90cebce6a1fa744e026672a48ebdb1c50c88e9c655ad3d26e",
+        "after": "c0ba39a769af70666d0663eb86380a35b53f89c6af1b93450c47e6f7b74a1ad1"
+      },
+      {
+        "file": "library/http-header.lua",
+        "before": "2c397a5694159631dc3a99c01af71382c6cae9ae58df48373976cdea17a53447",
+        "after": "678a1f4569180b49b6831b3f9abc8cf77b8120c742cd51acad510ee0c4f8a38b"
+      },
+      {
+        "file": "library/http.lua",
+        "before": "5be2c623a43afe00e5154e85c08f6fc98142d08d7151c302c22177ef01bd2395",
+        "after": "e1fca7c1dcb8e3b3dc8cccee6614e4aada8bd070b841e859a2d52c2dc042d6ce"
+      },
+      {
+        "file": "library/path.lua",
+        "before": "122369088f6c57f5a9ef163ff1522666d3824b910fe4aa3b40badfb4f1e923f6",
+        "after": "08bc0fb7470217498efdd45d6501d7c9213bc8fc26fd980851eb8c5f657404a3"
+      },
+      {
+        "file": "library/process.lua",
+        "before": "a01318742b7f6b1548619da10f1434eee910c3a101b2243cf11a99f2b2b7f95a",
+        "after": "e5e65baf3621abac3102d6b244d7227a07d009dd4e72cb5e2af4e0cc11cee12b"
+      },
+      {
+        "file": "library/tls.lua",
+        "before": "a209dee4af0c68233c608b63db07ccefdc5b673461af3d735ce4356c38a5c81d",
+        "after": "cf31fd8fd13d56956820ac7ab1b15625db6da1741127687eb99fa717c56dfa44"
+      },
+      {
+        "file": "library/ustring.lua",
+        "before": "9942b6852b24149205f5176f8c5457aa8bde4387abf4125950a4b9106bec886a",
+        "after": "29e05a6552db660a4f77940fe91eb7e5404af1966b40baf23498399a1c89edb2"
+      },
+      {
+        "file": "library/uv.lua",
+        "before": "fb0753b53e793e972f79981017c4a25ea099c9b52f5b1357be91b5a69b739679",
+        "after": "80494efc4bc833faae7f5cb92bcda4a199db412091398e526d7a35bafb3c4d04"
+      }
+    ],
+    "patch": "luvit.patch",
+    "sha256": "5ded9633b19ca7bdb21bf061ebc8477a141199b5e7030c00ed49e32196c368b6"
+  },
+  {
+    "number": 14,
+    "name": "lpeg",
+    "source": "https://github.com/LuaCATS/lpeg",
+    "revision": "6b14986eef93e162fe26441bc0f075d7fa621f78",
+    "dependencies": [],
+    "files": 1,
+    "before": "262c7e3f41e808a5bd6de8f833fb09e461a6c96555853d5a1a2c0a58baf6b24d",
+    "after": "a302724cdd35cb5f9f24417ed9fd8a6be97df5b1722b14d2834c20361880a132",
+    "changes": [
+      {
+        "file": "library/lpeg.lua",
+        "before": "3762ad84ff9aced0aaf9b2123cb447426a45ab5d08306a032a57e07fa4878479",
+        "after": "221f10c7b7016482ecaaf8a3ef002363158d097aa43a02e74ed8f55635f4cbc8"
+      }
+    ],
+    "patch": "lpeg.patch",
+    "sha256": "cdc3b2a6658f023f997fb1c147f506d7935dedf0f606073a3fa0e85586bb479a"
+  },
+  {
+    "number": 15,
+    "name": "nodemcu-esp32",
+    "source": "https://github.com/serg3295/nodeMCU-emmylua",
+    "revision": "232b42845e2f7a32ef8837417b409f5db666ecdf",
+    "dependencies": [],
+    "files": 47,
+    "before": "d507c5a6c10c3661c258a13e451afac42dff33a88e9012c91f2d02266c92bb55",
+    "after": "dcbf85ebef29466c1fa7191723d5edb33c0de7f28c386d787c1f738f05a86236",
+    "changes": [
+      {
+        "file": "library/httpd.lua",
+        "before": "2efa7e75013f59ff1e07d77563764c61bc25ae758453dfb2e1365a3c87e5de8e",
+        "after": "eb8346a3ec1bbf66be4720559f7fa594e256b2b8bb8c2a368f9e8cc338cb0ffa"
+      }
+    ],
+    "patch": "nodemcu-esp32.patch",
+    "sha256": "bd6697e4c828177418f475f9fe731cb87b550a6addb625eea41564fe2307f21f"
+  },
+  {
+    "number": 16,
+    "name": "nodemcu-esp8266",
+    "source": "https://github.com/serg3295/nodeMCU-emmylua",
+    "revision": "950d0656ab5e509713764db9538c0c4f6ca4c59b",
+    "dependencies": [],
+    "files": 92,
+    "before": "dce387d12753044b46b334fe8249afa1704751734a1ff2a9182414d595431e1a",
+    "after": "e2ec63029328e1d4532b7688fd463bf105f9b87977a2f9d4753b0335b2314b43",
+    "changes": [
+      {
+        "file": "library/ws2812_effects.lua",
+        "before": "10b9731234d3aaf08f8893d64e70504e3ae1c9b0fef4f2befd001a34ecbb375f",
+        "after": "5bf128d9b7d99e982570fea61eec92b4cc1a1905a81a509734e9cb452af15615"
+      }
+    ],
+    "patch": "nodemcu-esp8266.patch",
+    "sha256": "3e908794cc14d1e8133191583b6c6ac5676413cd316fd3fb508eb315c922bd7c"
+  },
+  {
+    "number": 17,
+    "name": "luasocket",
+    "source": "https://github.com/LuaCATS/luasocket",
+    "revision": "89f73a8593da0c424e1022ca5223a5464e68079d",
+    "dependencies": [],
+    "files": 3,
+    "before": "8f312dd2c708113e54f8034115de398b5537cbadf456ba9532946b0443555840",
+    "after": "8f312dd2c708113e54f8034115de398b5537cbadf456ba9532946b0443555840",
+    "changes": []
+  },
+  {
+    "number": 18,
+    "name": "luazip",
+    "source": "https://github.com/LuaCATS/luazip",
+    "revision": "f792059f60b712eead0756aa7093f9f33fba0fe1",
+    "dependencies": [],
+    "files": 1,
+    "before": "8c8434f845494e5f056a44b6e96c37391de6d8ef7026eb0c8dc538ff0e41f143",
+    "after": "8c8434f845494e5f056a44b6e96c37391de6d8ef7026eb0c8dc538ff0e41f143",
+    "changes": []
+  },
+  {
+    "number": 19,
+    "name": "md5",
+    "source": "https://github.com/LuaCATS/md5",
+    "revision": "125e9e81dce1ed1d32b40f3350da5f04f8389dae",
+    "dependencies": [],
+    "files": 1,
+    "before": "f75cf083c4093c397e0b0619ec304908ce1ec78f8a3a45d14f045635e7985d4f",
+    "after": "f75cf083c4093c397e0b0619ec304908ce1ec78f8a3a45d14f045635e7985d4f",
+    "changes": []
+  },
+  {
+    "number": 20,
+    "name": "lzlib",
+    "source": "https://github.com/LuaCATS/lzlib",
+    "revision": "59f32d09b91795f164350e405c19dd704289c469",
+    "dependencies": [],
+    "files": 1,
+    "before": "fb1c8dee9a375c90e3a18876e450813deed7e20c770c0f0d6c92de0d0bde30e8",
+    "after": "fb1c8dee9a375c90e3a18876e450813deed7e20c770c0f0d6c92de0d0bde30e8",
+    "changes": []
+  },
+  {
+    "number": 21,
+    "name": "tex-luatex",
+    "source": "https://github.com/LuaCATS/tex-luatex",
+    "revision": "7ca7443df24d91225a83e9552707c68623c04421",
+    "dependencies": [],
+    "files": 34,
+    "before": "870f9a492a5171964c1715c0cb3f55634f1e881a18f1e5b2a9b11d34172712ec",
+    "after": "9d9e72f56727062467938141327fd327a7f343c77680e7b6e6ad38dd2c9b4ec2",
+    "changes": [
+      {
+        "file": "library/callback.lua",
+        "before": "98bde7e76a7f02625416738a049887f3154d4fc4629c90a7d175ec46e16db712",
+        "after": "6859443e3eb484115cbb25593f2674870af3553406149bb5602e9883fa1bad9a"
+      },
+      {
+        "file": "library/fio.lua",
+        "before": "58836b557fe736c9bb91e4e90d9e8249752dea7222965b5416dec229473a937a",
+        "after": "6d67b65802ce5574c2a34115c7e1ae96b875ff97cbbf939724fee089c4c46f61"
+      },
+      {
+        "file": "library/fontloader.lua",
+        "before": "adf21a0a22c539291fcf8f7f2a4592a9ac9506daee777849e1096e4585890bba",
+        "after": "8a960f408367bd522d7f10115dc49cddcf1e53947045cb0d47276917ddc18ba1"
+      },
+      {
+        "file": "library/lfs.lua",
+        "before": "fce26e1bfcadc224704de0f085f29d2da15ff85486a14f0f98ec79006b9852ab",
+        "after": "f0656103311895f9580587e2a5a9a362877a2b62995e4692d5adc07aca94a976"
+      },
+      {
+        "file": "library/lpeg.lua",
+        "before": "4ad168a81c0e976d07b938e7ac6dd77e0de47c875e4038a61ab93a410577a571",
+        "after": "6414426913e3cba65fd272b2ae8d8aad8294f55a179aa940606cf8c887323638"
+      },
+      {
+        "file": "library/pdfe.lua",
+        "before": "5e81b205952c54774f311c55a7867f34ebaa4ba3d20b144a6b5a10e94ad5720c",
+        "after": "41d24fb49c7856477842d0d5b9d205694c471d85787bc80b8da0f8b2c5ee9df3"
+      }
+    ],
+    "patch": "tex-luatex.patch",
+    "sha256": "01a6a1fa4a0b890931ef3c4c556ebce1d5e7c73eb5001f3e412d080893c4d5b6"
+  },
+  {
+    "number": 22,
+    "name": "slnunicode",
+    "source": "https://github.com/LuaCATS/slnunicode",
+    "revision": "a7baedf731d6b8189349098ec3bd3b1caa730adb",
+    "dependencies": [],
+    "files": 1,
+    "before": "b1055d26d8cb951ff4b83c60f0ec5d3fb592567aeb6b23c3f5fa722a2d4eb9b8",
+    "after": "b1055d26d8cb951ff4b83c60f0ec5d3fb592567aeb6b23c3f5fa722a2d4eb9b8",
+    "changes": []
+  },
+  {
+    "number": 23,
+    "name": "tex-lualatex",
+    "source": "https://github.com/LuaCATS/tex-lualatex",
+    "revision": "cbe834dbff92cca438a3614331041662678309bd",
+    "dependencies": [
+      "tex-luatex"
+    ],
+    "files": 1,
+    "before": "f6c8616805158eca8d509690d0838394fdade4ec43c83b419e876e98416614cc",
+    "after": "408060c00470313fd861527c4b50ddbc272c756523154dbb4bcd0776e0b216b8",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "4913cfc390427e17ee269701e3244db38bfeb587acc9b9751e5fb586a631a71d",
+        "after": "cbe9e8c7f4df3074946033fb0baeb2b5da400d688a9eac34dabdd833a0675215"
+      }
+    ],
+    "patch": "tex-lualatex.patch",
+    "sha256": "19fc7261f068d05e2cd93b8336bf58d3bd730c65ce24caba393ed8b016fa4442"
+  },
+  {
+    "number": 24,
+    "name": "penlight",
+    "source": "https://github.com/goldenstein64/pl-definitions",
+    "revision": "ef73834d7b54b989a4decf9f4598b83b3c9ef621",
+    "dependencies": [
+      "luafilesystem"
+    ],
+    "files": 39,
+    "before": "5d8571786c7e392e384c809dea52368a13e159d235f872a617557a0a11431dcd",
+    "after": "8e462aa22e7f18663f6141e98069942b0b00a0b57f81e3141048ec2a99b59122",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "9e835ef4c3bfb50fb6443c653e67089f56b492022219950015bbb521474f7f91",
+        "after": "309e10d47a5390c9877387ce3593c9c5025d6e935107a52b5333d07a1881bea6"
+      },
+      {
+        "file": "library/pl/Date.lua",
+        "before": "1eb6fd3e628f81451fd743986512ea9a6ab1b1bdc5a44c0bcada13152bc3ff3f",
+        "after": "eed904e97fa90636690c30fbeeebb4d1f294a769334c450c5348e5f2be1a342f"
+      },
+      {
+        "file": "library/pl/List.lua",
+        "before": "5d9e21f936a9e43a639c5ed3a0029766621d8b2b9bd505428ab3a12b0de8aa4b",
+        "after": "a23e4c614f11d97ae81452a282bffedf5f880ae8536f92a18e4afec9e73bd583"
+      },
+      {
+        "file": "library/pl/Map.lua",
+        "before": "f691298c0fbc1af1294c95d069fa5c859c23137db56023ae52117e40f9015d36",
+        "after": "a3a41e3b93fb1bb79930c80c786dd12bc506c53efacc6dd4bc490c08426b5f79"
+      },
+      {
+        "file": "library/pl/MultiMap.lua",
+        "before": "49507860403e292f10b56eb864932e3e474d6d21184cc137327b5f0335ec253c",
+        "after": "1574436534d06959801de1cd395907205b43ff409bad093b43ea6ea0571b5ec4"
+      },
+      {
+        "file": "library/pl/OrderedMap.lua",
+        "before": "e66db17ad02c45ad9f10933a40242325b46888daa2771c5422712bc095a358ba",
+        "after": "36583b9b8e80f38c007485a6ef347196916ab025b6d4c18585b53472ffc99bce"
+      },
+      {
+        "file": "library/pl/Set.lua",
+        "before": "174256b7fa125fda8eb9337daf2e9708e8ceddf0902ab01b36ccc2defaa37cbf",
+        "after": "fc5a5aa61c7290c6b1ecb05bcdbcb0659467781c768325b7d95b1989e26846d3"
+      },
+      {
+        "file": "library/pl/array2d.lua",
+        "before": "f34ca4897c274d3a732a49775315cea6f5733706ef20e5ac0ba142180ad8f8ad",
+        "after": "9047fb6589e2333400ae98dee8398bccd8c1cb94fd9be089553a939a50f3ab4b"
+      },
+      {
+        "file": "library/pl/compat.lua",
+        "before": "94a7bedc59643db20944ff5ef3ad2416f9dbcade2c80a22913d9fbfe7144f011",
+        "after": "9cb2d0592b7f2b6c26015568c3e8f75f5669f2706495971086378fe45b521436"
+      },
+      {
+        "file": "library/pl/config.lua",
+        "before": "ab389fa8a976a82039fbc9a6c0ea2577f0164990b4f3f9430059154d28a31e1d",
+        "after": "4486b4b83584487542a124da56e382b1816fb5b1eaca29e2161b155e3b6a853d"
+      },
+      {
+        "file": "library/pl/data.lua",
+        "before": "9f110255407fcd5e9f29bd72ac72d513568e6d21b37e5c6c2fb5bdbd8cc66389",
+        "after": "4792191120812808ae54edd9a0da6be8073b69b4c781e169b7885882bc1b8e94"
+      },
+      {
+        "file": "library/pl/input.lua",
+        "before": "2e882570cd0f14984427b52326a05b1286d6b06d39dea95f9e9c21fcdef882b5",
+        "after": "20d247b674796a354d9e27dbcbf48435fc80a818bd17572ee5e302a1bf1e0241"
+      },
+      {
+        "file": "library/pl/lapp.lua",
+        "before": "a712163f85ca8065bb62818536db57b0536e2407fdc0bab63f3af9c6be2ec3a8",
+        "after": "483c336a0428ab2423982a4ebecebfd6085472d317627d46d30710b0d7a65b1b"
+      },
+      {
+        "file": "library/pl/lexer.lua",
+        "before": "30d018f6770aa9c02586e55444d35bd3344d0a6070478b239e80bae09317a117",
+        "after": "53af4c82d502717731588bb97068eff1e1d87aa1f80782e908c9b1aa8a28f574"
+      },
+      {
+        "file": "library/pl/path.lua",
+        "before": "9038bd72897b6f01b12308b9d70b40033a9963706ebe1d99f1eb81634473e192",
+        "after": "fd953472adc6c1f2678aa85d8f79f1a133d123193511a15ea9f1833c2698d2b4"
+      },
+      {
+        "file": "library/pl/seq.lua",
+        "before": "972314a3e59793b4d22021acb0446f10f183170b12cd94e10766a45600957687",
+        "after": "28fabd4a642ae8782040b57f664086cea0f88d2d6f8fc9082600b165a9c5975b"
+      },
+      {
+        "file": "library/pl/sip.lua",
+        "before": "ce7aae4788ba7fbbd11b42bf316b969409fa388094d08d884475a503685e1e96",
+        "after": "1a6302e48e231bdb6645ba4c2a94b617cf895386946f0dcca3b89e4b18597375"
+      },
+      {
+        "file": "library/pl/tablex.lua",
+        "before": "263b54e65ce1b8d28d869821491cd8004e50d2f1f6fb4e9b596a76cb5595d88b",
+        "after": "3ab9e546688e1869732bc5febdd886945cf73fe2e7603d0af6991025be393012"
+      },
+      {
+        "file": "library/pl/text.lua",
+        "before": "abb8ac5bc6ee4254f36389b1f079c12fbccd43eb5a4779fdf113e563b94659aa",
+        "after": "01cb29b7e4311a0cd158c37ee4abe36d1eb9cd34d96a09521fbd1cff4e3781a6"
+      },
+      {
+        "file": "library/pl/utils.lua",
+        "before": "1607e483437760bf54fb20ffc58103a6c5895c21032fb9e8af0e4568838b5cbc",
+        "after": "77f209e206b29417df5e4c6378f540f158b9ecaca3f1b14b5f67a64ecb89f14f"
+      }
+    ],
+    "patch": "penlight.patch",
+    "sha256": "0824f7891d3c493562bd25df252beb28f5fe137a95cd00af76b9a56215352e48"
+  },
+  {
+    "number": 25,
+    "name": "xmake",
+    "source": "https://github.com/LelouchHe/xmake-luals-addon",
+    "revision": "2725b0c46c12aa3479714a7924609fb89bdc8259",
+    "dependencies": [],
+    "files": 12,
+    "before": "ad28e965784d5b9b36b7aca20ead031647aeee51b3b4b275c8c80335bd768651",
+    "after": "00671fa5ad0e0728750b9026276ef537ac809e7006022974840a3bc1598a0cc5",
+    "changes": [
+      {
+        "file": "library/plugin_task.lua",
+        "before": "4d8f84ffd383bdda6fda586dc5566903959bb5ab930c1f71fd14e977a0580907",
+        "after": "c47124a9c1cbf5ee94fc0d454dd654c2baf9bdcb14b04d5e2aa27e7c4bfe8be8"
+      }
+    ],
+    "patch": "xmake.patch",
+    "sha256": "72b4daee54ad59212b6cff27b0de7a50cb1b2b36b55ddd0f8428dbf02796c6aa"
+  },
+  {
+    "number": 26,
+    "name": "luaharfbuzz",
+    "source": "https://github.com/LuaCATS/luaharfbuzz",
+    "revision": "367727ebf464723eb62b3deebb5369e0128991e5",
+    "dependencies": [],
+    "files": 1,
+    "before": "1cdab9035becf212004a0c9ffd16a9d329398fde171da95c405bc0ee3f910b25",
+    "after": "1cdab9035becf212004a0c9ffd16a9d329398fde171da95c405bc0ee3f910b25",
+    "changes": []
+  },
+  {
+    "number": 27,
+    "name": "argparse",
+    "source": "https://github.com/goldenstein64/argparse-definitions",
+    "revision": "d1290fcce2a9ca6127779b71b2d3bb67516bf656",
+    "dependencies": [],
+    "files": 1,
+    "before": "dbdf618e07fff406d18fc67f51582a4cc96a64483293deff5fcdbea83696d3cb",
+    "after": "dbdf618e07fff406d18fc67f51582a4cc96a64483293deff5fcdbea83696d3cb",
+    "changes": []
+  },
+  {
+    "number": 28,
+    "name": "love-nuklear",
+    "source": "https://github.com/goldenstein64/love-nuklear-definitions",
+    "revision": "ddcd51e4a01f322c9eced32c3e0944355db2cc2c",
+    "dependencies": [
+      "love2d"
+    ],
+    "files": 1,
+    "before": "958759a258ef998cb5c53505e7992da5e4f81aac39e19d3adebae533cfb2dcd5",
+    "after": "055a00a8b053231ed65eb8b5d84ae965863ede0270b98a538cf23fcfe9826c16",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "5bffb620b667aef8fc4f333dca3dc83c656e446145335172d45a7ec2ea4298b2",
+        "after": "f74599f3c72b2127c2d4f80c40870a25d7f4d469a5a4500ea0cbc49725b32b6e"
+      }
+    ],
+    "patch": "love-nuklear.patch",
+    "sha256": "2dc81b4f59b08391096b5efe9f22cafb366e04cdfffa662a9aef4b363e0b4d51"
+  },
+  {
+    "number": 29,
+    "name": "bee",
+    "source": "https://github.com/LuaCATS/bee",
+    "revision": "c8ce19fd5536a7e98ef186d1d75825f0bb8c9216",
+    "dependencies": [],
+    "files": 11,
+    "before": "1248486ad248d28bdb9719122dc872ea42d89ac34baf7f1760f1c4ab654edb7f",
+    "after": "272e0b995235aee8fef6e53690ab385abfdbe7310707f95d934e5a08cac2e1c2",
+    "changes": [
+      {
+        "file": "library/bee/filesystem.lua",
+        "before": "505c9361093715cf595f8b741fdc8d09dfa355e1a954475f2e30ddd7fe149652",
+        "after": "de6074fda696a588b1d21d19e95bb6bdb8125498cc8cac451d520c81b0073367"
+      },
+      {
+        "file": "library/bee/platform.lua",
+        "before": "91ad571aa9ddb28a7551e1816174fc51fb41fe8841d73a2b755866daf2bd0f78",
+        "after": "cbf829575a2c53908b7a01671050adab79a7f4ca6d098e853df2935f1b4a9fbe"
+      },
+      {
+        "file": "library/bee/subprocess.lua",
+        "before": "e0f47b3f7cbfecc0b653bea09107740f71ecc3eebfd9cfa69986e0546bd9b2d0",
+        "after": "eed3b410ddc264ea90a87f0087b87981fdc3118fddfc1074b45702574a429c93"
+      },
+      {
+        "file": "library/bee/sys.lua",
+        "before": "71002aebc4a0be98f40094f3f57d5f78fb9f8ae3492e126f7dbc17e8b10c7064",
+        "after": "0a3d6de68634bb3bda2b11074925ea3a49a8fd79350cd09404898faaad884d9f"
+      }
+    ],
+    "patch": "bee.patch",
+    "sha256": "56f90117a4f7200f48a3765701db381eadf49ae15376f31954ef39427521349d"
+  },
+  {
+    "number": 30,
+    "name": "lualogging",
+    "source": "https://github.com/goldenstein64/lualogging-definitions",
+    "revision": "13aabcde86b98c3bd3d2cacc0121f288496db045",
+    "dependencies": [],
+    "files": 10,
+    "before": "c8532c0dc2d50aa5d7e146c204e2fafb415967cc8b1d19914542253d979bc2d5",
+    "after": "26aa78bdcdd46a7140f332b240d96a07ae7caf947ee654f509f5861b544d816b",
+    "changes": [
+      {
+        "file": "library/logging.lua",
+        "before": "4ef7739254964c514161ca8a2309a6cca466b13f2bf4be0f0fd5def3137f6cb7",
+        "after": "e5b6d5a951513971f89fea2f6a2d31b9a73bcb1d3633248c2b3bc5ee583e09e8"
+      }
+    ],
+    "patch": "lualogging.patch",
+    "sha256": "ee346d61011ddda6b60c9e45c001b3674b952bf9fba10224c458daeaa55a784e"
+  },
+  {
+    "number": 31,
+    "name": "moonloader",
+    "source": "https://github.com/GovnocodedByChapo/moonloader-definitions",
+    "revision": "1c4ae0017747b761aff23ccbfb14de506ce7aa60",
+    "dependencies": [],
+    "files": 11,
+    "before": "56f6e7667dc0831ddcbf20acfecdbc1f2b1315133b8b67fe653f8624949dea4c",
+    "after": "0af9e5085de5eab6f6099d61b8e286b53a1335d7244f0582868f1c9a9b99a545",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "bcb792400cf36bdb334ec2845f361845bf7c2a132352f8cd9873677705709a37",
+        "after": "788b926add1c9402194baab481136ca8f4666477b7925d822b7626577ae85522"
+      },
+      {
+        "file": "library/mimgui.lua",
+        "before": "9c0297b620caabb96aab5147e9b1760bfbba82798f06c1c5725cc2158f343ed0",
+        "after": "96d268df8474d587821ab66c98a34d1c32b785a72e51dc7e4874495bd42aa1c9"
+      }
+    ],
+    "patch": "moonloader.patch",
+    "sha256": "1cccb226317b656c4e75c974d04c569a45bef1bb5fa1ab2467437d05766bdd05"
+  },
+  {
+    "number": 32,
+    "name": "raksamplite",
+    "source": "https://github.com/DepsCian/raksamp-lite-definitions",
+    "revision": "ff6a6ee0a772bf8d7c6e1003b9a4ffc622789346",
+    "dependencies": [],
+    "files": 1,
+    "before": "daae677d85394c9afb8e4f1aa3d6c5494530b7a9d1d966dd3a5c4d166bdbc0f4",
+    "after": "4c41eda8af483262e706e36914a344d10fb3fc1f2a0759ad04f2ca07303be3b6",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "4f2c2491aa046f2b1149733b09b4f579656a1ddcece257d1341eb5f0f1c2b539",
+        "after": "d94806ce0af4da317cc33ac09661a8387160c598957517ff69999b5c53e12ee8"
+      },
+      {
+        "file": "library/raksamplite.lua",
+        "before": "d90c00618c7ac246ba4b283722b91c039946d1d286047775a75885fc027cf9f9",
+        "after": "5132da36b04ff565ded869521032d123315cdf40cccc5b6ca1678922ad9bec09"
+      }
+    ],
+    "patch": "raksamplite.patch",
+    "sha256": "e718d9a232bc22e50db8bf806fb724db830c6356fc65ec97e9dc99956402d7dc"
+  },
+  {
+    "number": 33,
+    "name": "tex-lualibs",
+    "source": "https://github.com/LuaCATS/tex-lualibs",
+    "revision": "be2e6a1eea2037954c51821a5639e1f4ee2b0637",
+    "dependencies": [
+      "tex-luatex"
+    ],
+    "files": 22,
+    "before": "f977e3ae33c044c654eff113f35d491c3a79556b351b0bf6f99ddeecafd2fdc5",
+    "after": "d4a4cc0c5c4d9c7deeab604e8bfb397355600ad7b20ef3bf69c73e75fb491b9d",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "cf5a3dafcf7255a26b2fb4afe039dd885e59a827fa79c9b4f173436d2867f95f",
+        "after": "42704c710d0c259b2353a22f376d6ea3dc638dbf553552c1a79444d8356c3ee4"
+      },
+      {
+        "file": "library/io.lua",
+        "before": "65936f06ffc363fcf8833e42302c356e7510caadc87bea9c43ad8411998d5114",
+        "after": "e496c3e284f4aa40393e82615e6acdb873167f8241f7ee24eb01c051b9878c1d"
+      },
+      {
+        "file": "library/os.lua",
+        "before": "f6ba4e2197f8e16d788e89002a5882635ba0c0ff7d6688fde57e1cbc26806591",
+        "after": "0ba1e1c181d2292096822c31f5e0554136f42f811b3d9ebbe28b92131227bc2a"
+      },
+      {
+        "file": "library/utilities.lua",
+        "before": "6a9baa0b208cebb462b60610a5e4e53d1945c72621d91467fc0bd3e54e160651",
+        "after": "3f88802ea1122ae1ec22c7b1dd3d4f49ee2604149a2f2d1b59f4c7fcc7f8b004"
+      }
+    ],
+    "patch": "tex-lualibs.patch",
+    "sha256": "cff9dd097b3cb0fa26cf5b8dd6c5f6bf0af71a9ffe43c8ce55c0cec5ea0b81ff"
+  },
+  {
+    "number": 34,
+    "name": "tex-luametatex",
+    "source": "https://github.com/LuaCATS/tex-luametatex",
+    "revision": "498d82d799e13c3c7c6135899ef303c009cce897",
+    "dependencies": [],
+    "files": 5,
+    "before": "f449f5814020b9732ef9fbdf5180805ef39a9f17a202a04b3f1fdacbf7417fb4",
+    "after": "b0e1c04069191121504248aebf3dcbdc9b011ef4f1ad1f9f3855675cc1328021",
+    "changes": [
+      {
+        "file": "library/node.lua",
+        "before": "bf21b5f63e2d6a9a37c9d3597ab93cd8d5dcfaf4623431f273a638a764c42442",
+        "after": "d930b96c8994f35130122375577830fe3966502e0ef4632dedc744d20a922f8f"
+      }
+    ],
+    "patch": "tex-luametatex.patch",
+    "sha256": "f98787cdc67a5d21c1bb7bd3fb48e39f95887ef8f37ef9d7f56b351f758b5783"
+  },
+  {
+    "number": 35,
+    "name": "garrysmod",
+    "source": "https://github.com/luttje/glua-api-snippets",
+    "revision": "690aaf945f520ab353f8a14009ed2571d32db61d",
+    "dependencies": [],
+    "files": 271,
+    "before": "32780e7ef7ca4c557880dd21a767c4ebfd192d3e63a7d90d7d14c24e4865d3ec",
+    "after": "235066e6189b1ec6bc944efdc02166dbf9f8643ec33e5f0b63fcf630ff4c9ea7",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "1698784d135d520b5c09c7c1ebbba3436998bffb4bf7ce89690f0d8e6b475f66",
+        "after": "024ea4284c460236f02d536a38d7385bad861b990220aaa654a74c4451395812"
+      },
+      {
+        "file": "library/_globals.lua",
+        "before": "c01e1f34d2819cdf82b0bb0131b5d6e7848d002be60635f39211dab024448265",
+        "after": "a4cb0e8882b4da31f79888cf140d8759c845ef17a036c8a7ca5c24d2b61eb35b"
+      },
+      {
+        "file": "library/controlpanel.lua",
+        "before": "69a506ef7f275981575e7b4622a77c50f5db7056f108ae2588daa0a6a2228677",
+        "after": "274182e39bacadeab694658ff2dfd40ae4c3cc02344de20f6de5e8dc80e3ea2c"
+      },
+      {
+        "file": "library/file.lua",
+        "before": "325a6f97b99370a4ee43fd11008fb5704f5b2eb5629cd91d544af4e4bc5a75f7",
+        "after": "506f0e6ea5f755b121865a6101767d5d268fe2d26b01cc6c13353ee2c600b0f4"
+      },
+      {
+        "file": "library/game.lua",
+        "before": "1ce590a1adaf3b47c5bbd2f3e063dd246b8cc0bdc7a279b6236342b51a8f3d7c",
+        "after": "1276be8a204c8cd3a8f0477e2811f9afebcf44d25f18014c23fb7a32be578292"
+      },
+      {
+        "file": "library/global.lua",
+        "before": "c89b3f9d80d5106ae428dcc26bd07b285982cbccbe107d89ffee8e77d4af6e54",
+        "after": "b8a2cb139a75a3134079a9449a645192c557f2cbd0d5ebf20a073f27143a5c3b"
+      },
+      {
+        "file": "library/jit.lua",
+        "before": "3c6e81c060debb62b985111a3e96449cf1043b36fe5eaa7933f1f3f3c1822e14",
+        "after": "8b01194c7af4144f57cb62a3a038eb40735bcd7e5fbe18edc4781f273254b3de"
+      },
+      {
+        "file": "library/player.lua",
+        "before": "39e40e92b7856149aab4284d0ecb5c4b9d355341238b5a1746c69d2774705602",
+        "after": "be3aaa82b1cf6a457265750b719fac8ac221262777fe48910105d45cb42a9caf"
+      },
+      {
+        "file": "library/render.lua",
+        "before": "55224816037e1e75ca1a524c73686e2163ca72dd395b99f24b2ccb1e48267ee7",
+        "after": "4fbacf85fe042f6389d68a0b0dc99d538b04c043748de388e3a4ccec638cc58d"
+      },
+      {
+        "file": "library/steamworks.lua",
+        "before": "65708e7ebf5b9a59bc9cfc61f6725d8021240ded43bb3390d670a54165ff764c",
+        "after": "4e945cd6bea2db79331b6986025e06a458b4a2705f371fc267aa4279b001d3bb"
+      },
+      {
+        "file": "library/structures.lua",
+        "before": "0d6319297804c27b90bc0a7208dbd460af6f7253081b084fc5757c16d16e1257",
+        "after": "61e6472c970e8da782aaa4ed952319ec9e4b3f09c20088bc6f5a8d129d3d92d3"
+      },
+      {
+        "file": "library/util.lua",
+        "before": "8e420c54b1b514f6b3822d1c250211934acf933abd37142d0dd52db8cb1242e7",
+        "after": "1db287bd428ab786875d57e710cfe40adf973ead39359392d910d01e8a549da1"
+      }
+    ],
+    "patch": "garrysmod.patch",
+    "sha256": "f71dfe74ccb847dfcf8fcf2de2e2867db237f9340fc788877b45e9c82238dd90"
+  },
+  {
+    "number": 36,
+    "name": "yue",
+    "source": "https://github.com/Frityet/luayue-definitions",
+    "revision": "da1a70826d9948909d24902832b983a677e129cd",
+    "dependencies": [],
+    "files": 1,
+    "before": "b4e5779fec8b4451281e2a27d3bd11151b32f24f0786186f5ac02312135f18f3",
+    "after": "f06fa3562123822a006391a7585fb952ab6183ba2fbab2e666e1c4e7be90a727",
+    "changes": [
+      {
+        "file": "library/yue/gui.lua",
+        "before": "b8d9b9071d9bde5327623eb3e5511dcab52d85a94d1ff2c005af19d2299df93d",
+        "after": "72cc2864dc5209108c7f3b9a8dcd34ba265035f72d3a75874a78e94bebd09174"
+      }
+    ],
+    "patch": "yue.patch",
+    "sha256": "3b54710243a2f55e2b0382739eb2abcb51403683ac6e3d367bb546243def2407"
+  },
+  {
+    "number": 37,
+    "name": "transformice",
+    "source": "https://github.com/MouseTool/tfm-types",
+    "revision": "8291df0f66daf264d106ca584623722740a76376",
+    "dependencies": [],
+    "files": 4,
+    "before": "b7f5563d1fc85b2272f269d74b059951280137d72849035f3258b7d66de73847",
+    "after": "b7f5563d1fc85b2272f269d74b059951280137d72849035f3258b7d66de73847",
+    "changes": []
+  },
+  {
+    "number": 38,
+    "name": "luaunit",
+    "source": "https://github.com/serg3295/luaunit",
+    "revision": "4f1f07f05c1864adec00ee434f4fbdb60a457b83",
+    "dependencies": [],
+    "files": 1,
+    "before": "f840a48c4512cc393c2883e3ee8d8325b04d9fc9c2fae74027d24949301506e7",
+    "after": "f840a48c4512cc393c2883e3ee8d8325b04d9fc9c2fae74027d24949301506e7",
+    "changes": []
+  },
+  {
+    "number": 39,
+    "name": "halion",
+    "source": "https://github.com/misohoza/halion",
+    "revision": "69762d5e6fecf02309cd7bfdcdda025462afbdcb",
+    "dependencies": [],
+    "files": 1,
+    "before": "00ce709088f7f0daec723ecabd1b4ba43827d2f830ac06daf3abe5f5f6984b0c",
+    "after": "b9c3230bac5bf9460ffa7e8d61f5ae51828477d6b3060252e777b2c81b8bba68",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "b44068d6908f43fe17a260faea6d4d13f809a18a7a1aabea8262c9fc9399ea3f",
+        "after": "d9fba8da9709bc95208c407e54514125e38b728c9872af0cb054c72e0351370b"
+      }
+    ],
+    "patch": "halion.patch",
+    "sha256": "637ac675434f7618683093f35fb6ff7671324c738b075b21ca6dd8d1923e7f67"
+  },
+  {
+    "number": 40,
+    "name": "luanti",
+    "source": "https://git.sr.ht/~fgaz/luanti-lls-definitions",
+    "revision": "9b363a3ba723699618504ea2a1752c47c44e0a71",
+    "dependencies": [],
+    "files": 3,
+    "before": "52bb259cf3e7bb03d139ea57bae5dd9d0895a9d8bee1fd2c24e154b5c5085f3c",
+    "after": "e55a8bf69d79bfbebf4b45df33faae63036b167df026a47133345b78d836da55",
+    "changes": [
+      {
+        "file": "library/core.lua",
+        "before": "03c6b2e2a997558b12b3a65bbdefaebd784b97144d21733d49fc41357f9baca9",
+        "after": "3712d07f3b52e269094b7509c429fd62898caa9ff8436f1de2aed447351c32b5"
+      }
+    ],
+    "patch": "luanti.patch",
+    "sha256": "63b65add83ce19a68d6d23c6cde31e5df24a7bc27b6245bf1d89b24bfdecee4e"
+  },
+  {
+    "number": 41,
+    "name": "REFramework-LLS",
+    "source": "https://github.com/youwereeatenbyalid/REFramework-LLS",
+    "revision": "5d47ff59c853d625813f8309d425ad7c65925161",
+    "dependencies": [],
+    "files": 4,
+    "before": "0c550a3e08ea937a0bf823f7348a12c128f1abf98afa29772caf1d44f4251ed2",
+    "after": "6212fba8a16d986b45f565d093172b50748cb91560ee7270f1dd845786f0d6fc",
+    "changes": [
+      {
+        "file": "library/Definitions.lua",
+        "before": "f48f9715eb2eab462b8bdc623faa81b9f0a006f0be7ab957d4cd49850f9f26e3",
+        "after": "55affaa0cb8eea28b0e1ec14dac805d8e77bedf0ccbb3e2e2ffe2fb53e89df9e"
+      },
+      {
+        "file": "library/ImGuiDefinitions.lua",
+        "before": "a3a7173efa6346cd715282915662cb496183c420cd5febc8b1562c5d95fcaf65",
+        "after": "a2fc30a97298a4b560be8755a55e3b4534eb11aa8cda452e11c5d219aaa658b2"
+      },
+      {
+        "file": "library/VectorDefinitions.lua",
+        "before": "b435c7aebb9bb2a596694bd10ae68d2ed753ebdeddac4896f470d2f32b8baadd",
+        "after": "3e8fdecc89c83851afc6d82d5ac9db39bc1e3cb040a0451e635a7adc911a0b78"
+      },
+      {
+        "file": "library/re_Definitions.lua",
+        "before": "506e6563d5028f6e0c8579fbea553e2d9188bdf623ecb162137e1db9db641ae1",
+        "after": "d0680182d85daeadd5642896f8cf139f86c91adbd680c5ed2ed08d0fb69b7d14"
+      }
+    ],
+    "patch": "REFramework-LLS.patch",
+    "sha256": "8762d34fd6d9e2dac26c39eeb1c0b0e228b509ae8bab671f440f68689b92ce6c"
+  },
+  {
+    "number": 42,
+    "name": "unbound-api",
+    "source": "https://github.com/Wolf-64/unbound-api",
+    "revision": "b0b3e739f8c33b80ca91e2c5486aed0ce9397c61",
+    "dependencies": [],
+    "files": 14,
+    "before": "7fc65f4b3292dced056a4ac9b47e26ff6c68794ee17264227dca38bbf247bf6d",
+    "after": "1b92dd7ae8b606d00bf8acc1d5fea7a54c2af0911f5a2558a5d2201306c8bfb3",
+    "changes": [
+      {
+        "file": "library/hierarchy.lua",
+        "before": "3cea36eb5e9918a415dfa67bef400b576c752444a8d3e1e7de572136f3496589",
+        "after": "aaaf1302d7bffb9029afa13d25e5857443ed09069fb94ccddba67cbf5e50402b"
+      },
+      {
+        "file": "library/input.lua",
+        "before": "63740ed8c4898e93542ec8cdfbb0b865fbe7f9fedf4d84f932bc106d536e9ae2",
+        "after": "e0d925a639d929fec4497e303dfebb1e5b4144115d77007a44f410285ccb50f0"
+      },
+      {
+        "file": "library/library.lua",
+        "before": "51634718226f37b1f2654e540dea9e74a1584c386aa3331f86a743f2cb898ab0",
+        "after": "1113213cde9c933e28ceb4d4f63e321899aacf29639123cac4904939f286a62e"
+      },
+      {
+        "file": "library/model.lua",
+        "before": "e801fab7979155a65bc956de7a82fc94b890ed86ead0cecfb7aac21fafd25718",
+        "after": "5f58df06350085ac6921a15282c3051ab0e070d283193c2c2eec8f30ed851751"
+      },
+      {
+        "file": "library/sculpt.lua",
+        "before": "f38a4d03235a183602a56fc68f56db280f9980114bbd56d5ff60b1c1148e2566",
+        "after": "54ca35b7102a6016399218683403ae9246e0bb2b043ebf2cecdadf33acaa8ab0"
+      },
+      {
+        "file": "library/sound.lua",
+        "before": "8cb63f983a747c5446417ecb03b4f4c640d01bd37198d11f41fc320d4f469978",
+        "after": "cbedb0d1c3ad9feebbe558ca1e829053b8615a8ca28b620363593890a427c6dc"
+      },
+      {
+        "file": "library/stage.lua",
+        "before": "b5cec079e9b01a5b51a9e1682690bbf1fb05533c599223aff48f05113aaf006d",
+        "after": "6135b5090a05ef4c3afc53ff9e6e4d652245be86b38917b6b3ebe212e90c37e1"
+      },
+      {
+        "file": "library/system.lua",
+        "before": "a4b469c3c8847ca722b364958e072fa7e2a4f34c21946f64e5f7112a59681d45",
+        "after": "201f1c047da8bf2d1fc764e8e39d14b87ee22a6bf0ebbcefb44c6e5a65b362c0"
+      },
+      {
+        "file": "library/transform.lua",
+        "before": "43452f27b2d7999a6e78f0749a91881baa1f4c4584a6f481a15789727720ad21",
+        "after": "95b62ac1cc41f06c8b5ebf8bb4fbfafc00ad330e948242b39a1a4b1333d25a73"
+      },
+      {
+        "file": "library/unbound-types.lua",
+        "before": null,
+        "after": "86a2da412550c4bab851dcaca5371e469c1fedd9452639225f4a91191eec8a2f"
+      },
+      {
+        "file": "library/userInterface.lua",
+        "before": "d5e6b1ed4159d500c1a9f4081d3b2b663c3802e5b4681bedc2aefec9bf0b82c6",
+        "after": "fd5fce7691acb264ffb3508e0a2e29f9d0cdc021f2f6c05df0c1a9a6f05b04a3"
+      },
+      {
+        "file": "library/user_interface.lua",
+        "before": "b19283773208b342afb0333e4e2103dc03f24b8d16e170474433c71c6cadd4ec",
+        "after": "dc04f80d670c2483fea54bf0c5c7375839ac94a0108ed6d0c1385b63f660f3b0"
+      },
+      {
+        "file": "library/world.lua",
+        "before": "ef1ae4bfc6e0ff344fa28cc60feab9dc238beeab5ea357358d468be67a051992",
+        "after": "af35e594fd30af2f60073a4b0ffe5eeeb935b0ede7d32fd709533249aaa533de"
+      }
+    ],
+    "patch": "unbound-api.patch",
+    "sha256": "906209fa46c77d4b9acf7dbeee181d0c0b958abc98c313ddedbf226df5fdfa4f"
+  },
+  {
+    "number": 43,
+    "name": "mirai",
+    "source": "https://github.com/cloudwindy/mirai-types",
+    "revision": "dcef757bcfa3803838f773a9160c6ff7a09e079d",
+    "dependencies": [],
+    "files": 17,
+    "before": "f0b6906b247fc364e5115fa43b07b45d78021ee59c64d2b603dcc848c46ee4d3",
+    "after": "9ee22317b9e49d950306fe7b17c45cb0882f30764b002982d278164ab26bf5ec",
+    "changes": [
+      {
+        "file": "library/global/io.lua",
+        "before": "92add40bfd98de56c26d0c91831d3671d84cc0f9b6efb9b71782c2a4258e46df",
+        "after": "55eccada18269a9fda832f2ced7edd97dd2886251607937e7b3d03dd1a2a72e6"
+      }
+    ],
+    "patch": "mirai.patch",
+    "sha256": "1a93c828c24c78381001410e57ef71107c1a19ad714bae374e7329c0e2d06518"
+  },
+  {
+    "number": 44,
+    "name": "fivem",
+    "source": "https://github.com/tf-framework/fivem-lls-addon",
+    "revision": "c93a8d64d0b541feda6b09b86961a7d62db2ee6d",
+    "dependencies": [],
+    "files": 56,
+    "before": "524ddd3aad14377cd114b0c286b2b6509a0f950702d2436adb9fc0976850f5fa",
+    "after": "c3bc76489af8aa5ba9c9284a54d7f61018743868dd9a9ab46c98a6bc42d85d00",
+    "changes": [
+      {
+        "file": "library/cfx-runtime/luaglm.lua",
+        "before": "83e1f9e7da348e9d6f55a9bf31417b1d20e89a8a18571045d07e268b188ec7e9",
+        "after": "087850b172aa6b3f18ed4875a6f92327fc465da1a5375fad0a8c8b0060bb9170"
+      }
+    ],
+    "patch": "fivem.patch",
+    "sha256": "a01c7d63ca00c472b6cfd1d2881e9d95251b5d70c38aebc08164ce5f497e6281"
+  },
+  {
+    "number": 45,
+    "name": "lmathx",
+    "source": "https://github.com/LuaCATS/lmathx",
+    "revision": "81552938df621c7deeafa1ba492fca72186b9c57",
+    "dependencies": [],
+    "files": 1,
+    "before": "6af4998dd5193365f6e535d6889eec3ef8511329efe7c79729e47b1362cf2fe0",
+    "after": "6af4998dd5193365f6e535d6889eec3ef8511329efe7c79729e47b1362cf2fe0",
+    "changes": []
+  },
+  {
+    "number": 46,
+    "name": "lldebugger",
+    "source": "https://github.com/b0mbie/local-lua-debugger-api",
+    "revision": "0e2cc61ffe566f7f61bf1fbfdba7de3101b9f7f3",
+    "dependencies": [],
+    "files": 1,
+    "before": "7bc2c5f8d1dc1048a2a4510203942391f4d3ba7da071fa10a41822b68e00d869",
+    "after": "7bc2c5f8d1dc1048a2a4510203942391f4d3ba7da071fa10a41822b68e00d869",
+    "changes": []
+  },
+  {
+    "number": 47,
+    "name": "dkjson",
+    "source": "https://github.com/goldenstein64/dkjson-definitions",
+    "revision": "d60898da82f56bccee67fcf5a60900ee04198203",
+    "dependencies": [],
+    "files": 1,
+    "before": "2f976a1772418151b2d48a52a610134cc57c304e0ab6d49bb9a3d5b3226f466b",
+    "after": "2f976a1772418151b2d48a52a610134cc57c304e0ab6d49bb9a3d5b3226f466b",
+    "changes": []
+  },
+  {
+    "number": 48,
+    "name": "lapis",
+    "source": "https://github.com/Sylviettee/lapis-annotations",
+    "revision": "1b14281a16c0f9ca4b7d55ba6a24ad56d4bfc7e4",
+    "dependencies": [],
+    "archive": "https://archive.softwareheritage.org/api/1/revision/1b14281a16c0f9ca4b7d55ba6a24ad56d4bfc7e4/",
+    "directory": "33dcb17c026df17c9ce9c370a958cb55efefe0c9",
+    "files": 22,
+    "before": "f86e65d3e2b95a4b157dc9fc35024ba64f71ca1e34f4c3af6f0b26c000a30234",
+    "after": "e3f9b1b455e50bcd7737f7291e5184b0936446b879134ecf9625e2f44506165a",
+    "changes": [
+      {
+        "file": "library/lapis/db/init.lua",
+        "before": "1b694030ffc2498aeaa12d560790e9189e7a8cc1e9d3e267c563b9046431bbc4",
+        "after": "7cc1141fb46921fc0873f8ecb824d8c7e2b73ea3184a73d6263b1474aadb1037"
+      },
+      {
+        "file": "library/lapis/util.lua",
+        "before": "1efa3716957b9266355bea947edcaa5236ccfdce83c5939ad0c1f1491eb95272",
+        "after": "724ae484c32dd8bd3c30eb5901da0f4e9ecae934c679445294fc864a5d2f1292"
+      }
+    ],
+    "patch": "lapis.patch",
+    "sha256": "b242b7929bba3f1adb6dcc989471736579a1d6752b6f5cb570182c821a310f3a"
+  },
+  {
+    "number": 49,
+    "name": "lua-cjson",
+    "source": "https://github.com/goldenstein64/lua-cjson-definitions",
+    "revision": "1d3ef3d10e3a36ebcbab0bc7d4bfa67c92ba3934",
+    "dependencies": [],
+    "files": 2,
+    "before": "8d112852cefd5e383580dc6efcbc92870d82dec7b1a5188e0133c9ba5931f478",
+    "after": "8d112852cefd5e383580dc6efcbc92870d82dec7b1a5188e0133c9ba5931f478",
+    "changes": []
+  },
+  {
+    "number": 50,
+    "name": "ao",
+    "source": "https://github.com/martonlederer/ao-definitions",
+    "revision": "be10064eb23ea2208dae6e559e2f70a8e1b54b06",
+    "dependencies": [],
+    "files": 12,
+    "before": "2bd89fce322d04b3e8462789c0d49a332a0b6e55a3e5dbc088cc2ba23b215422",
+    "after": "7908d440ef4d3ed0baab3fe2e8e74cb48505f269a7163c218808b064e9d96877",
+    "changes": [
+      {
+        "file": "library/types.lua",
+        "before": "82e025c85bfae886d1f71b2e9b4447a4d367690613316a29c5a5e1bece8da099",
+        "after": "f0ec01ebcb4f8cfdae8f132ba27b2c6f50351f83b7f8cfc1654c26ec0926408a"
+      }
+    ],
+    "patch": "ao.patch",
+    "sha256": "49ef07d0d30f0089e8e02f637014e0bfc39afccb302133686c3afec97180ac65"
+  },
+  {
+    "number": 51,
+    "name": "RavenscriptIDEA",
+    "source": "https://github.com/RavenfieldCommunity/RavenscriptIDEA",
+    "revision": "e6bdff5064afe2377f711822073165c18d153874",
+    "dependencies": [],
+    "files": 206,
+    "before": "22a6af1fcac7a29f8dbfe428408558c0c8fa5cc9794ef902036ffc4053ae640b",
+    "after": "39749b85131b88d84a236ad659214803ad5e9d5fa0ab208640e7fc55c35bfc0f",
+    "changes": [
+      {
+        "file": "library/Ray.lua",
+        "before": "341b056dfe0e701516c7882a32d3b8910b4d2461238fcdffdaea0d22ba67765f",
+        "after": "f701e192eb16bcaabd91ac493d6dadb627b887a1498a428b78c67db67f5c91a2"
+      }
+    ],
+    "patch": "RavenscriptIDEA.patch",
+    "sha256": "5fe39b150f635e94762b6027e64ca957a20a3d9d5f4709751c916d6614d007fe"
+  },
+  {
+    "number": 52,
+    "name": "TTSLua",
+    "source": "https://github.com/bavalpey/TTSLua",
+    "revision": "765887cebb1777e51182d9faa38351b6a3dece01",
+    "dependencies": [],
+    "files": 55,
+    "before": "226b59a469718d6e33178072015bd3a6b90d1f04d0f792ff28914be1102e7cf7",
+    "after": "8bff56fd2bf0ef2bbd57f4dd63eb51eb872f4d7d806dcd34731566d3cb2d10fa",
+    "changes": [
+      {
+        "file": "library/Color.lua",
+        "before": "51e1af3bb82a69eec72dd6b19de60b5a784e6499a52e47977542f3e16880efc3",
+        "after": "04082508643069e2708b7cc3c86dfc0578848be49b012d6c3344d88bcc520ebc"
+      },
+      {
+        "file": "library/Misc/States.lua",
+        "before": "bfbae61d0ca5420fb13465d493845f56edcb58ec47c42c97e042a41cc4125cb9",
+        "after": "c1443b9b011e4fd6c97395abc375bc2f927a1814b8d569abcd894ec7dfe9dbfe"
+      },
+      {
+        "file": "library/Object Behaviors/Container.lua",
+        "before": "3a010b3ebd8445880f5cef35fd48e89461d654be45b6d86fc9fe58ef4a6d728a",
+        "after": "835bf29b93ee3f4a8e819f4ec3f46d8952c3f0b3a1bdf9a644e711cf7b20b83c"
+      },
+      {
+        "file": "library/Object.lua",
+        "before": "c690601ab423507bcecc79995aa12a8172a789c61bc383b2dec9e938aefb044e",
+        "after": "8a269da66f4f5a51bac3bc20c1f27aea6745376761f2299cf80faadd9b98dc21"
+      },
+      {
+        "file": "library/Spawnable Objects/Built-in.lua",
+        "before": "a5a02a4738bc736c38d1451bbb6e524aeef5cc4258f2d8cb1fe736e16943eba6",
+        "after": "ace5f8feb0e1efa470b376c07bc1cee2f6746d7c2b3acadf6175065d13350832"
+      },
+      {
+        "file": "library/Tables.lua",
+        "before": "5363dde9e4a8d9513531e3dd0067e326768da6dfc44060e2dce6838b6cbf770e",
+        "after": "687a745f1fb389e9d31fe4d45ffe83118ff55a9370b7617b7762da4a039369f1"
+      },
+      {
+        "file": "library/_JSON.lua",
+        "before": "b785c77b69d0690c37c6633490101ce4413bba24ad3da99a364186ecaed08284",
+        "after": "e9bb1c3ddddca6768278d6dc9984562da21d36400f18a41a12e3c14b1a64d0fc"
+      }
+    ],
+    "patch": "TTSLua.patch",
+    "sha256": "0fb4c4a981863a801b330f7c7d517c97eaa932546c63a689f7477f4a01f74b50"
+  },
+  {
+    "number": 53,
+    "name": "StormworksAddonLua",
+    "source": "https://github.com/Ierdna100/StormworksAddonLua",
+    "revision": "443f7c5de47af4072a0174331b8c8cafa7b89f0e",
+    "dependencies": [],
+    "files": 9,
+    "before": "44e2e06f3d983d1060c6ee6372fecbbda7f79498a330dd544309ec5a59a4f768",
+    "after": "c6a3a0973b04ac8f00ac2f1f0abed4fb9a63415f4e5a3ba91c5bf7416ccfe448",
+    "changes": [
+      {
+        "file": "library/objects.lua",
+        "before": "0ddd9314fa0cf732ea585eacca1dff05256fb5d0581fff119351cb0bc6934bfe",
+        "after": "ab313bbd6b46e7bac8d705ec2ba5d34929f6c98e96049f0ef75f7c58a2be163b"
+      }
+    ],
+    "patch": "StormworksAddonLua.patch",
+    "sha256": "f7a747fc62418513508aa6f3e0a695b0f99ed7d022413a6e26bef18c28623bd4"
+  },
+  {
+    "number": 54,
+    "name": "umbrella",
+    "source": "https://github.com/demiurgeQuantified/UmbrellaAddon",
+    "revision": "81e2229beafe14ce7109718eead98f88ae4c20e1",
+    "dependencies": [],
+    "files": 1473,
+    "before": "9b90fbebf9f2ee964f987f83e777e278a18974268b315d274ddc4ed3c3a98605",
+    "after": "0e47827fea24fa8934b88c883cf6a97bd808b2187fe8f71c7195186430e10c96",
+    "changes": [
+      {
+        "file": "library/Candle/java.util/ArrayList.lua",
+        "before": "fb3a2b95f57dab83363cbc952aedc545d35ac82241185d5ac434b5338ed0cec8",
+        "after": "53c17c2bbef89b457a1ac7b4233f29148a53332b90bc418936afb7cf04b89eda"
+      },
+      {
+        "file": "library/Candle/umbrella-host-types.lua",
+        "before": null,
+        "after": "51436a461316291e4c42f142d983e7f47b1cee1aaf87f9bf4d5bf084ff26f8d2"
+      },
+      {
+        "file": "library/Events/Events-deprecated.lua",
+        "before": "a118bce05b89f07c70ae9eeca13440ea2fbc99e4c40f3f4e8e90f7e774cae99f",
+        "after": "f6968c201ddf162f2a62dcc48089897496313607b97bb7e6a2b258beb9548d22"
+      },
+      {
+        "file": "library/Events/Events.lua",
+        "before": "06f3e2c63cbaeab0ce6e94ecad6025b6619b4a1c14ace70a90e00d4396587fbb",
+        "after": "567bd9f8891c3b9c84185acec3e2f0d3b0199055980952dbff3b4d066095ff9e"
+      },
+      {
+        "file": "library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua",
+        "before": "f77da26b95db8b048ce8b2f7170a6321e79e6c7187b092366a865a7f149e171c",
+        "after": "caac7e6afadf7dabf7d0d2e2622a75be331a7cb782e8f5fbc16c8e0bffe826c3"
+      },
+      {
+        "file": "library/Lua/shared/Fishing/fishing_properties.lua",
+        "before": "d21551ceb128301d0da1681db128ac50b7b51be8b7cc2cc6932be3891b46ea9b",
+        "after": "aaa111956dcde075b391f726ede4b48dde4ea78dab21429af72af95906f39c9b"
+      },
+      {
+        "file": "library/Lua/shared/NPCs/ZombiesZoneDefinition.lua",
+        "before": "997c73d06ccb88da48a13577ec3feb851705b442af6658bd4362881d07d9e208",
+        "after": "4246fa67ce98c330aa8fda13f1fc4fd5bfea269f74265568dd73c573018466e1"
+      }
+    ],
+    "patch": "umbrella.patch",
+    "sha256": "d7161d3aab1c86ceffc9040776dd8a538e9f513121b5ba9b216a6ed2609e56b9"
+  },
+  {
+    "number": 55,
+    "name": "powder-toy",
+    "source": "https://github.com/Maticzpl/TPT-LuaAPI-Addon",
+    "revision": "00e37a93344e84c72faf809109246d358c21769b",
+    "dependencies": [],
+    "files": 13,
+    "before": "edb3dba05d5800e6f90f4e6858159f382a2538ba9eb6ac1f22d20ca28062ba93",
+    "after": "0d8fd51271e677d19c56720bfb81786b8a00b443de4279672d4cdf801bb2dc11",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "01e63ad4a9f5e1622c62f6b0e0d6299e207bcc24b2b9dcacadead37ec24e884a",
+        "after": "ffc90c4ecefbc53e76a99e41e36a5a8ec857b8a7159b880f4ae7c722170c8f82"
+      },
+      {
+        "file": "library/sim.lua",
+        "before": "bc1ce24a6c67601a390bd19a067a130e954e935c014eac1666438fe851ec98e3",
+        "after": "82040b10e94e69174ca2d375f952c9bf7e5d07c2d8c51dbbeaba08028f37b050"
+      },
+      {
+        "file": "library/ui.lua",
+        "before": "66159b66e9223dcb713dcb33c8cc345232fff13a27dfa8418005a053cd5b48dd",
+        "after": "cd5f90b1451877d235515d019ac9f3e9ecf36546f14f3f1455e79b9d21d74ed9"
+      }
+    ],
+    "patch": "powder-toy.patch",
+    "sha256": "a1ceac0550ea97a470946042ce3be7a11beaafe6674c078322fbb1103c7da2a4"
+  },
+  {
+    "number": 56,
+    "name": "RavenscriptIDEA_withRavenM",
+    "source": "https://github.com/RavenfieldCommunity/ravenscriptidea",
+    "revision": "401a959757f26a77f36340fffd207081e42ea881",
+    "dependencies": [
+      "RavenscriptIDEA"
+    ],
+    "files": 6,
+    "before": "e8fd5070c3fc437fb39aa455c3c561637cb0d59bef945aa310673bfc632cbd1c",
+    "after": "bcc0cedb07ce0f6708c78009674a518ad179fd8634798b2da157d7c18a1bcbd4",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "1000b9e9ea7d2ab15d49c8b279f3f6d571ba80235d992d5e36ba0c81976b64ec",
+        "after": "cffdc8ddbd01fe7edb798f1659a9c68a3aa65a59950b8ea6ff1c2adc692aa37c"
+      }
+    ],
+    "patch": "RavenscriptIDEA_withRavenM.patch",
+    "sha256": "1fd2cbe8680229815b46ed0df6126df136eae41aa7e57bb95d7d9019422e7c52"
+  },
+  {
+    "number": 57,
+    "name": "fenster",
+    "source": "https://github.com/jonasgeiler/lua-fenster-type-definitions",
+    "revision": "5a7e9cd25954df5d858cc6d97e6afd1d7378574c",
+    "dependencies": [],
+    "files": 1,
+    "before": "710128b7b9ff0e5e2f4abd7f061aa37dceb834b5306b253331f020c39b1821fc",
+    "after": "710128b7b9ff0e5e2f4abd7f061aa37dceb834b5306b253331f020c39b1821fc",
+    "changes": []
+  },
+  {
+    "number": 58,
+    "name": "starfallex",
+    "source": "https://github.com/Periapsises/Starfall-LLS",
+    "revision": "98d815cfad55470e174904968f49b70d260d66db",
+    "dependencies": [],
+    "files": 78,
+    "before": "9d637d389fcb620ef925b7ba18905a2a25503df11c40befe783474778c2213bb",
+    "after": "7856ce3fe5545f798a0428eee696dfba4a8837091e51c5ae33cc2f3ebbe3a41e",
+    "changes": [
+      {
+        "file": "library/hooks/hooks.lua",
+        "before": "edc60b5a87d780f46e939b1ec0e3e37a8eee91e4ce2db36256aa101169a88bac",
+        "after": "c6e22213e3c5241a5e0664323c3ef3eb2f98c549583b30e95b1c5784c468b28b"
+      },
+      {
+        "file": "library/types/Entity.lua",
+        "before": "e9ed7d68ecb15c06d425f719e6b3042d5ceaf2ad36d953f43c5c166fb4abdf23",
+        "after": "1b590f7d6e6957b9b600c24856d058981d626ce9976d72bbc000939598f1ea0e"
+      }
+    ],
+    "patch": "starfallex.patch",
+    "sha256": "04951b006da6e9b83d968b3bf9df415201614cf7be9ee5b5ef2c2b00b71066fd"
+  },
+  {
+    "number": 59,
+    "name": "smbx2-lunalua",
+    "source": "https://github.com/Wild-W/smbx2-lunalua-luacats",
+    "revision": "ea6ebc3a730462717159994e6ae2ee85d67146c5",
+    "dependencies": [],
+    "files": 119,
+    "before": "631c0660407405d99b64bd18c32c50005ba436befe0229cd53c4f2a9baafa022",
+    "after": "9a6957d2a136bc106101822ae897ea20d1744a2ad1d055f49d587eb4e098b943",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "4ed49f27e30aacd721e08067d4a76d4c4e9acbca5eeec9365e8efb1722a97f8f",
+        "after": "3b9018b6edf5bf89e5233d1aa6b68637dcd256529255092b3b3a0264e9298d51"
+      },
+      {
+        "file": "library/__internal/Classes/API.lua",
+        "before": "6a7dc72011ebd0d827be58516326931e8e113a02a7b11e85aa147513c084737f",
+        "after": "50b533eae015f97ce808fdcefdcd6a80fea85e921ce96b7600d34bfe757076e1"
+      },
+      {
+        "file": "library/__internal/Classes/Background.lua",
+        "before": "665235c9f29c16ec6e2ddefaf3e7e35c8222b0f9572d1aeabade9bd6d7a40719",
+        "after": "d52924ff03c94adfb05a75c4283ab980de37906630f7e33692875b2c547d09c7"
+      },
+      {
+        "file": "library/__internal/Classes/Checkpoint.lua",
+        "before": "c534798b62bc1762fe1429df0442cf7ec519c694b0dfa70f749e0c646d3557cf",
+        "after": "5bbf31515ed5366bb65be7dd1ea297a65d753d4d0321b169e893cc3e23900c9e"
+      },
+      {
+        "file": "library/__internal/Classes/Colliders.lua",
+        "before": "16872062cf890eb0b6a9fd3f5170ed987cb02d217a2141f8aba546a250ac3f80",
+        "after": "2dd65eaf4741a965532d1debfaecd88db29e533e14bfa8846b0d744a8f2d1c2f"
+      },
+      {
+        "file": "library/__internal/Classes/Darkness.lua",
+        "before": "3dca68c34c8aa84c4e7aebe44557b95c6dbe7d9d20b3c5e1f2b99056f85b0368",
+        "after": "1dbd5c2c2fe534edf935a15724231575d5e2416d51797421d3eb70ce52c7d440"
+      },
+      {
+        "file": "library/__internal/Classes/Data.lua",
+        "before": "c175fc183792dd3b8a52cb45e9c69da1240973e5278b5cb183383da29df84dcc",
+        "after": "07289eec46e9c104d1b2777dd4eda71317571bc29a8936f089592c1998499bc4"
+      },
+      {
+        "file": "library/__internal/Classes/Effect.lua",
+        "before": "9691dbca3d5453c5fb1fb212917f93cc52d3e1d7dabe0682bfa8b49495e2ee57",
+        "after": "66cd54d41dbfe49bf8dee32f322d693cf32a3157db1e3075d5cc8e20bc8a05bd"
+      },
+      {
+        "file": "library/__internal/Classes/EventManager.lua",
+        "before": "28eea0f24ebc1b7dbcd6d308d9d77ba3eb097cbb2ba372a172df8ab0a6261f08",
+        "after": "c4e9669545c6dff6e456afa030edb19c6b284b7a4f448f9c27199093a64e3f36"
+      },
+      {
+        "file": "library/__internal/Classes/Graphics.lua",
+        "before": "682a19798d67d02be7c93b5ca783ecb017a1e4fb1313fd78731dd1ac0368ed4f",
+        "after": "128aa4b0b0ad41665cc8174f697b569a2cff8c30ae56d04501f91ca340e3067a"
+      },
+      {
+        "file": "library/__internal/Classes/Layer.lua",
+        "before": "77bbc2f31ae65f0617ef3ad3d1bfd3b3783000e9d15e02d1d6ba7e6d5a2beae8",
+        "after": "7e5b90e2b575f678e34ed9754725ebf717b00db296ba515daa5991432caa87da"
+      },
+      {
+        "file": "library/__internal/Classes/Musicbox.lua",
+        "before": "648d1e098c3cebba3ac58a5eb30f2b82eb9fc99043d081c3c721f0fb7907ebcf",
+        "after": "0029ae9e3ff645bb08fb1f6fbf951382845aac4fb7ad8bea4cb4e7aea5f630a5"
+      },
+      {
+        "file": "library/__internal/Classes/NPCConfig.lua",
+        "before": "f7bb391c24e0b0abaa3ee610296d46a844e14a27c9938c5958b09aec9f9fed22",
+        "after": "5c0d0958cb15ba881c50093460c2ef8858d1b4c7f90e921aba56367e37a94b50"
+      },
+      {
+        "file": "library/__internal/Classes/Section.lua",
+        "before": "e7b0c231f45313458a78fb6d3173733c2c221fbb7f35209a2b56bf522e80bef0",
+        "after": "6b7891626f6cfe4985a0ae60d9a1ee3168656b0512842632f94b357431758724"
+      },
+      {
+        "file": "library/__internal/Classes/Shader.lua",
+        "before": "2db612b9a697003d8c867e69be26756ab66fb1ed2988a41210fbe9655303f29f",
+        "after": "b8d629dc71a3c04057f398c8dbc767172704d53c7b0b1370dd587a81bcb1b26d"
+      },
+      {
+        "file": "library/__internal/Classes/Sprite.lua",
+        "before": "e38d7d5466991ec3f08659ebb4f81d82f5d65ab724671aa183d12ca55c21ecc9",
+        "after": "2b4a815b90d43d00d8d2b0ea667abb82e690c391483b6b14985adc9264a3a631"
+      },
+      {
+        "file": "library/__internal/Classes/Tile.lua",
+        "before": "42d8d0085d5faf715b165e9d573d12bf36c4a174efd107111575b6b3a64c966d",
+        "after": "c479826cc4855c772ab8cc388f8c56c5d29107890395b0699e32ea8d80b8a1d2"
+      },
+      {
+        "file": "library/__internal/Classes/Transform.lua",
+        "before": "0da4fccc9269fc5beedf2365057a2b9fefcfb5c7675b60ab3f5734904e10d924",
+        "after": "a83e8da16805ca296eb3d107291c3e6012fdeed069060ac91fdbd39f62284add"
+      },
+      {
+        "file": "library/__internal/Classes/Vector.lua",
+        "before": "de1399b8b7b78ebdecedbe4b7769b7888f8b6ba8511dcbb9de9015f8238d7f8e",
+        "after": "ab9d354c10dcf3fb7ba66042aa5ad1ae7f0f7fcb0557e19516f504573bc62903"
+      },
+      {
+        "file": "library/__internal/Classes/require_utils.lua",
+        "before": "749d27e45c08644756805240735316091aa2b108c6046d665734ef36a6f1a2a6",
+        "after": "359a3a382abfa94eb8c762116ee0ad21babfc121b9e2e86264dacd193d613aaa"
+      },
+      {
+        "file": "library/__internal/Classes/table.lua",
+        "before": "7ff3f837c8446a1d0b4e959742f79be47c70ee86ac6a6cd502c837dab4b16ef1",
+        "after": "ab7700335e0ed9d3ee5270ac945f3b3bb10e799a9b3d347cbe7c565c81041975"
+      },
+      {
+        "file": "library/__internal/DeprecatedGlobals.lua",
+        "before": "fc643e322a0517d5f269df531b8e5f672f87562f9dfa6cdb88756fc896b3056b",
+        "after": "fa34705d91d32d57d292bc26b561327f43ccd98edb06b28f84dedc5c68220d6a"
+      },
+      {
+        "file": "library/__internal/Enums/CharacterType.lua",
+        "before": "646a7b771716477c59ca2aae5d5ccdc85513a3bc8e32419a5be07791d69183c3",
+        "after": "bceb6a58a8ac0bd10208ccda41106dd25ead569952f269020a1308b1479e62c1"
+      },
+      {
+        "file": "library/__internal/Enums/DirectionType.lua",
+        "before": "74f8bdec29e5793e7b0628675a095c2597558529bd53c822de910049afb3523a",
+        "after": "68e02f9989e623a7712be68cd22ebab3e4078c5ff5e67f5f1347dee119d7acac"
+      },
+      {
+        "file": "library/__internal/Enums/EnemyHarmType.lua",
+        "before": "093ffd3a8302cd5fc0e5dd588700be1fe842d55348a851751ea0eca411c77e69",
+        "after": "a35f69fb3bd3a70d8fc706201bc1514e9a4f27eb3aa7a604be9acf7e34f930f8"
+      },
+      {
+        "file": "library/__internal/Enums/ForcedState.lua",
+        "before": "6484b6629da38feac6048cce03498f05b134fd7f45f0370c54076749229eb051",
+        "after": "99f2b56070d8b697ca8897abd496f50fda1491005f30f25798851c76238b0d4a"
+      },
+      {
+        "file": "library/__internal/Enums/KeyCode.lua",
+        "before": "5e447a207d8a0831e3f55c4f11057c222ac2639c1875fe194c9b7acdafb088bc",
+        "after": "0705b4f00ce2430860b97fc32a6eaa71b39469d9229b2aed69ffc567122e3d2a"
+      },
+      {
+        "file": "library/__internal/Enums/LevelVictoryType.lua",
+        "before": "1dd04082d6c9520f83cca94ad306374e57f3ba6f1a699d6f11255ca71be5bb2a",
+        "after": "cb1dde1845e43b2eece401e86a4cace59805ec399130b7b9504667837586ea3d"
+      },
+      {
+        "file": "library/__internal/Enums/MemoryFieldType.lua",
+        "before": "59c7ebbbbc0b5af667741d5c3da61716a3a0be5fc03092291a1b2ff12a00f951",
+        "after": "db7f95d99996b517307bd60edeb36b3e3735da5d73018f0dbf84d8c1f2426f99"
+      },
+      {
+        "file": "library/__internal/Enums/MountType.lua",
+        "before": "064bc5e584019b8d71fafce50a2c41edb3f74336b4db104a9ee018756a2d5004",
+        "after": "77f4a7dbda776b8559c06b96933ebc16448e38c686345d1b6c394effafee23e8"
+      },
+      {
+        "file": "library/__internal/Enums/PlayerKeyStateType.lua",
+        "before": "2ddbdebd159a0ddd8757a62f8eda821e36f05533edb9c1e3aa1e884868da81e1",
+        "after": "a9a0c8f957a70df0672c1b1edb7c714612e3944e15c4f8736ad413a3ab1b2c03"
+      },
+      {
+        "file": "library/__internal/Enums/PowerupType.lua",
+        "before": "9041a8f6ad8c9ea587110b5006a65092ff0aa834c5df7e13ee3cef42141767bc",
+        "after": "c7cb28f1b5eacc572c55ba6248f101620c46784949acd9fe55677756b92d1172"
+      },
+      {
+        "file": "library/__internal/Enums/RenderType.lua",
+        "before": "90728d6f30faa214a7f26d311538ece7f5aa521804151c2d0eaa255c0c39dff0",
+        "after": "936755bf5bcf0089dab7090e424120f15274805a8ea521e1c147902be749cbe4"
+      },
+      {
+        "file": "library/__internal/Enums/SMBXVersion.lua",
+        "before": "128357d76320b142189a4ced75b7fb7078b75d8c98677c24f5389ddd894c4991",
+        "after": "45ae65f6e6b7ee5d01c234ae7b50586e1f2d00e6d0e78be195f4e462712e8684"
+      },
+      {
+        "file": "library/__internal/Enums/ScoreType.lua",
+        "before": "cfd6a60d081ac63ef27961a3615c851470ef3a461aeed4fc38ad1ff4d6671780",
+        "after": "5aa402f01a1ff68ebcfd616bb30c7e9d672fc2adb0df1287f2debcb7f42cedb2"
+      },
+      {
+        "file": "library/__internal/Enums/ScreenEffect.lua",
+        "before": "dfbc0263b3cd3730872bb8398d4285d9af09e68027c4e239c92eebe0df2249f5",
+        "after": "580e66a2931d148f08644d20b3f7da3b50689ed3ae358036f4820e2703c0e1a1"
+      },
+      {
+        "file": "library/__internal/Enums/VirtualKeyCode.lua",
+        "before": "c13b38a0ab9f7e63251db482e7a702c89f091e420bbb3d31fa196b1b4dd64900",
+        "after": "3929a1f8ba2dfbd95c70ed954aa884a4668be1c943a13ca58e558d37694fe389"
+      },
+      {
+        "file": "library/__internal/Enums/WeatherEffect.lua",
+        "before": "6afbee7507a07b7c04f1fec9c8f68611df2e6ec0263b2e599a7131ebda9b43a4",
+        "after": "a6c99dbb2272cc343989a1775d526906be8a6ad6ff6c4a576b50cb3ccd116119"
+      },
+      {
+        "file": "library/__internal/Enums/WorldHudStateType.lua",
+        "before": "54b4ad17740bcc6e7bb9787042b809a93f750d9d0b37818dc7c87472c3b2150a",
+        "after": "dda6380cb342334e30542e994d67f24663cd74923cdceaa5608a7da07ba03865"
+      }
+    ],
+    "patch": "smbx2-lunalua.patch",
+    "sha256": "d3cdc783aa1b288fc5f69f33bf8714e5db732f46aef382becb7b2d7dfa4755dd"
+  },
+  {
+    "number": 60,
+    "name": "toml-edit",
+    "source": "https://github.com/nvim-neorocks/toml-edit-lua-ls-addon",
+    "revision": "574c6f96b44078f07464991eb67c48971c9a3cbe",
+    "dependencies": [],
+    "files": 1,
+    "before": "584ee8bdf3db52369fa3ab1c655ad1f376fb77ec533df53a6aee4072a954400d",
+    "after": "584ee8bdf3db52369fa3ab1c655ad1f376fb77ec533df53a6aee4072a954400d",
+    "changes": []
+  },
+  {
+    "number": 61,
+    "name": "trilogyloader",
+    "source": "https://github.com/fokichevskiy/TrilogySnippets",
+    "revision": "741f760fda3927d256eca079b7c841e158319eba",
+    "dependencies": [],
+    "files": 1,
+    "before": "269203ae19eb36be7ae6a24778adfd61cfea2666a633f07225cc248e99fe8a60",
+    "after": "f05c080c2c7b6a294d0e1c01bdbbbeeaba61b94b05759103c53a2a43b9dffc6e",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "029ffc943f7dfc7c05b5fa1e976bc3741e33d76757f89e719b67f1a9eb0b620c",
+        "after": "9baa1e30a3b63b43164ab6a3adc2b60051cfa0618d7f17a9e25bd8177c271437"
+      },
+      {
+        "file": "library/trilogysnippets.lua",
+        "before": "3e8f0e12bb61a43dd7b17e5f1511e0ba6f3c0588944d993d14cfd9c39271c244",
+        "after": "ea1b0046b45d1ee0ef7e15ec85e03f4917fbe124351361c6b6a35a2d112cfbda"
+      }
+    ],
+    "patch": "trilogyloader.patch",
+    "sha256": "c2d64575e65ba9770848d4f3353ddd9b59bc0191cc457172c82dd48ec9eefba2"
+  },
+  {
+    "number": 62,
+    "name": "devilspie2",
+    "source": "https://github.com/sparr/LuaLS-Addon-devilspie2",
+    "revision": "4883f4ceab9b7da38693cdf92ef38244e0f2551f",
+    "dependencies": [],
+    "files": 1,
+    "before": "2e2c123347dcf2ba5506f9c61f50e1793e4771a0307cff6d3882c233bf924038",
+    "after": "2e2c123347dcf2ba5506f9c61f50e1793e4771a0307cff6d3882c233bf924038",
+    "changes": []
+  },
+  {
+    "number": 63,
+    "name": "dontstarve",
+    "source": "https://github.com/LuaCATS/dontstarve",
+    "revision": "c50876bc773ee2c3aa255f6e0f6652de4d225d95",
+    "dependencies": [],
+    "files": 63,
+    "before": "b42494e7472a51687c93d1e933c485a7d616d8908a1e37d556d2655a45fac380",
+    "after": "ec447ccfc9838f2df800758f6007380a63bdd736ad71a2914efdea98d71c85b8",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "f13a17a1c0cfeac5490388446b59275ffa91a18b6a04885cf3ef57369e36a587",
+        "after": "6f94476bc365ea149b01c7cd4502fa0b8c86510f76a529ea3313b7c50df5d99f"
+      },
+      {
+        "file": "library/EntityScriptComponents.d.lua",
+        "before": "7c4954eca41edc1ad5b0942d90bed3d3c170b240323496d7b72f3b94d2b75139",
+        "after": "8841d3aba81161c1a4e57822920f9dbb75645cf12efa6b167453513b6dd6908b"
+      }
+    ],
+    "patch": "dontstarve.patch",
+    "sha256": "8c65be8e38b2750e174b173528e505fba8fec220c6e3d5913e199a36d5b403e3"
+  },
+  {
+    "number": 64,
+    "name": "scribunto",
+    "source": "https://github.com/Dianliang233/scribunto-addon",
+    "revision": "a9a4229772a1795181bf555c9dac4ad66b40ab9c",
+    "dependencies": [],
+    "files": 39,
+    "before": "013a501f8d15f18cb9488a7e425cd5098d2c7b37c5587d735aca37847eb60f00",
+    "after": "36bb6b2e2ba1ebec9f0ba9c6155c3a7e7373a047a1fc1ddc2dc20552ebe61e6a",
+    "changes": [
+      {
+        "file": "library/global/builtin/package.lua",
+        "before": "dfdf62702ec608912765290aad1521af7731e5399dd22d232598f00b01639675",
+        "after": "c6fd16368e2a8d1611fd4a0ff737b32cb37772c2e4bf71966a3ed3feff0f9a2b"
+      },
+      {
+        "file": "library/global/extensions/mw.wikibase.lexeme.lua",
+        "before": "51846eb9495160d6e020ee26f37a379dcecdff2c5d616f097a553efdcf2e798a",
+        "after": "60004b0a9bb5248e31cd488377315e29edff92ab79781ac0ab646101b9b1b4ed"
+      },
+      {
+        "file": "library/global/mw.hash.lua",
+        "before": "d1fc67f895acc44caefb4059571f5340f6dff69700d66b696288f3077815dd61",
+        "after": "dcf7f7cb513bdd6f25bde3596276e138c8a7957f974d32babf0c09aaf14d1f5b"
+      },
+      {
+        "file": "library/global/mw.language.lua",
+        "before": "f38562bc1bf0252d2c1dc44ff5eb1a644c44ae997e6afea1583fa9d829205084",
+        "after": "b2ea63fa56283ffc2f56beba0dbe37e0269c85179c2d9c418a265072da5e11b1"
+      },
+      {
+        "file": "library/loadable/libraryUtil.lua",
+        "before": "088e8d1de136beec2769d912e5daf17d72f28a96336acb8c25859f768270adf8",
+        "after": "05e9c727032a1c12447672c825d847c8c7f9c6389be0e484dd614f26d3869bac"
+      }
+    ],
+    "patch": "scribunto.patch",
+    "sha256": "87b01c2f0d270fe2f7d1ad7ba2f6e1132dc561ad6324168e95ba4d29ca1d2700"
+  },
+  {
+    "number": 65,
+    "name": "ncine",
+    "source": "https://github.com/nCine/nCine-LuaCATS",
+    "revision": "7c2081b5339a274a44806a279c9a8b5d90dfd6f5",
+    "dependencies": [],
+    "files": 45,
+    "before": "8bf95e80049d40b5dfce21e272ab019f41c39c3accc23e99b76823882f8c1627",
+    "after": "3e111dfca1ca3a342b7af61cfb2607716b55345651f1a3d794d5aee9c7f5e8fe",
+    "changes": [
+      {
+        "file": "library/particle_affector.lua",
+        "before": "236c194d1a25fa622c9202d1799d74c8ea311bd1e5d1ab5bfc1a373df35edcc6",
+        "after": "a36f00847b2ccf5e17a43ba7da2cd9733daaf4401401532ec9aeae3fad1917eb"
+      }
+    ],
+    "patch": "ncine.patch",
+    "sha256": "ad9ceba0f5bb4d89b843ec0320b7197709fdf026e66783c0f734ec938b166d14"
+  },
+  {
+    "number": 66,
+    "name": "umbrella-unstable",
+    "source": "https://github.com/demiurgeQuantified/UmbrellaAddon-Unstable",
+    "revision": "43184cbac329c61fecb4d86debe3706408b89270",
+    "dependencies": [],
+    "files": 2838,
+    "before": "2468e440e398491d63f66f6b638926ebb8f13550cc14cc5c972ab9e36fd84b20",
+    "after": "93ce482a87266752c06ab79006d51697aafefceded0b3047f644d276139c19b3",
+    "changes": [
+      {
+        "file": "library/Lua/client/Context/World/TestMarkers.lua",
+        "before": "0f16304fd1c907b1fb8e0474a982d612324c792b1ed35820e978945b7643a9a3",
+        "after": "787098bc7dba1dc17a05a892a09f3ae0fc05d100735f5a967d0de5e689d76c2d"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_ObjectProperties.lua",
+        "before": "570bb084faef7e13e417ee1598d067e263d176332958a3a6d238af38b89c4236",
+        "after": "b5c6b561dd06f57e94d98c9ae56bfc26d90975fdb3d12324617b9debf04d296d"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_SquarePanel.lua",
+        "before": "a6a0c6451b40bfc0404ebc8282b57fe28fb11d683d8d4abe3b12aa182a9c0ae6",
+        "after": "dc0f44f63f256ed721e1afab69546c695247c59f8bc5c92975a1f3685dbccc54"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugLogSettings.lua",
+        "before": "7a9fd2800e6d43314b21fa2ba515fe1482b648bd948e098b4dd8be94ea8cd59e",
+        "after": "2b9ec21c0b3a4b5982266481913fc89dd5d3f66af18a322bf4164c62f2e1f37a"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugMenu/Anims/FloatArrayPlotter.lua",
+        "before": "4e22ad2c877b31c541c6f4e19b8f214b61ece8c995c2946b7b8e81518de1cb59",
+        "after": "f6dd06a6e0e1e3456482789176bd90b1d7ba1c14dd3452f0abeca9250d861232"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugMenu/Xui/XuiDebugWindow.lua",
+        "before": "ea029b06503bfa7ad44f9847b1857cfb8112b3296bd33cc4ea30adfbce5d4b7e",
+        "after": "e9d4ebeeafbe87ab57e56e7d97b444e0cc26c31b59b59b0f5fd608ef308bd409"
+      },
+      {
+        "file": "library/Lua/client/DebugUIs/DebugOptionsWindow.lua",
+        "before": "3d9195fa76a6ca5501a3e6f22c664baa8ebf141c3d2bc1d7992b7e30b1adebb2",
+        "after": "9f971292f45900fcc5c99764d4202dc53a6458d73aa798852233d2edb3d86edf"
+      },
+      {
+        "file": "library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconListBox.lua",
+        "before": "31e53047e1589ca71fd7a4a3a4ddeb1d67c38ffafd8c0034b8b4bc9fa2733ed9",
+        "after": "b11e0840611deddd7920547ed5c7f1d3a922b9e45f942ab2e5a69ad6685929ea"
+      },
+      {
+        "file": "library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconPanel.lua",
+        "before": "980a8cdab75cbf82795f4ed1de756ba7a94826ee3b02c2b0d80c777e78b0fd8c",
+        "after": "330bdacfae00eac7c89d151649bdbf57b625f61a657ad8eaadc348d8f86fbb01"
+      },
+      {
+        "file": "library/Lua/client/Entity/ISUI/CraftRecipe/ISWidgetRecipesPanel.lua",
+        "before": "bd5ff74c19adcaafe72dd832f947333509d7ca3d93b992fc7923ae2bdc85be55",
+        "after": "d20185a64c375a836eef22bd55a40d2960518ca9825026f1484b6883c7c030ea"
+      },
+      {
+        "file": "library/Lua/client/Entity/ISUI/Layouts/ISVendorVendingLayout.lua",
+        "before": "3f12cf27ddc3196b1ff5b124dbe496a2732bc071ef7808cb01f24fdcc629546d",
+        "after": "6a1d7f156cffdc392c8d622f8e7b4b06c12074528cf09ad33d0bf95495c3e8b6"
+      },
+      {
+        "file": "library/Lua/client/Fishing/TensionUI.lua",
+        "before": "8964d43620ae4205600ae2a6602142ff8a0ae44b6fbad990daa1b5ae6638e62e",
+        "after": "96fb6ab13afdf8a1127e541a037946bdf209163d42e31b9014983c4dbb25f3f4"
+      },
+      {
+        "file": "library/Lua/client/Foraging/ISBaseIcon.lua",
+        "before": "b965aaa0870faabc3edd6bdb8b0c6f3ea1b0d75796dd461b1ec40a36c072a9fc",
+        "after": "296af42a0353f49698a2877564162b57870ece87e190c02f1fcbbb4a8857ad02"
+      },
+      {
+        "file": "library/Lua/client/Foraging/ISSearchManager.lua",
+        "before": "50d7b979355c9f499e8bdb4089a4200b4dbec9670c5accf6352c68fb98071e15",
+        "after": "973f1aa9d6d1201232e9aaf507b65024a2760ad3824c19323a18497f70561a1c"
+      },
+      {
+        "file": "library/Lua/client/Foraging/ISZoneDisplay.lua",
+        "before": "58284ec8b548444d31cd7f807e289e9eb28d839825dc161e56898b7de95ca722",
+        "after": "f9064632878fd732b0239d4b327caca562ca3d01024dada1542b0ab823f64b4d"
+      },
+      {
+        "file": "library/Lua/client/ISUI/AdminPanel/ISItemEditPanel.lua",
+        "before": "663d2845ca299de937963121386d3a658360e8ba76d76764c34a3606efacf1df",
+        "after": "7bb07ecd5eeb7b3d97df0bb6b970f2b7788533cbebdb9b23af7ed0a1cd0bd935"
+      },
+      {
+        "file": "library/Lua/client/ISUI/AdminPanel/ISServerSandboxOptionsUI.lua",
+        "before": "6cf3d015adc80ca26ecb9e8e88c3139568972f9d4d1ba3b3c2fc50f6997be63c",
+        "after": "8c5a35891e0670a08c2d29cc05976fb1960432d065cceb81e3bd222697e321f6"
+      },
+      {
+        "file": "library/Lua/client/ISUI/ISFirearmRadialMenu.lua",
+        "before": "0e390caa6524edb01fda7fb287230877f98dc38ac102cf111cf727f2e666bf0a",
+        "after": "5d3c4d5df79c78729ef4afafe92db0149a7ff1b5e6b84f4ed187f6d6d6bea9bc"
+      },
+      {
+        "file": "library/Lua/client/ISUI/ISScrollingListBox.lua",
+        "before": "08d355bfd4dab20b7e859138c6a930267e0277a972e5fce242cd1ee438e7ec7e",
+        "after": "a9787a8ecda48b40baf516a4a35e042fb3a439ab86575ce32fc3b2bacb964811"
+      },
+      {
+        "file": "library/Lua/client/ISUI/ISXuiBuilder.lua",
+        "before": "b6954beebffaba1c16e720d6d359d5bf19b0bee9442f963084a48c93f2c23e0a",
+        "after": "2ed7dab7db5b0b67555e579f5a0297fb82d34aede3cff3b43d45e22860730595"
+      },
+      {
+        "file": "library/Lua/client/ISUI/Maps/ISWorldMapSharing.lua",
+        "before": "8689af46ff4b71e483c425a2e9a9bc3714d068d836dfc559cc5191bbb24adb9b",
+        "after": "a6acc84d28b68ef821ccd99870e0bba1fc2ab7a01e22efed713a0fe45fc1e12b"
+      },
+      {
+        "file": "library/Lua/client/ISUI/Maps/ISWorldMapSymbols.lua",
+        "before": "ac4e3102b7244c8d7dbdbb0b200a43f2a392fcaa4e0f28fcb8f1164e3c2905f3",
+        "after": "01389fcf1914b5310723b3e059aabc0eba3614a945084f1351ea930d4d29996d"
+      },
+      {
+        "file": "library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseProfessionUI.lua",
+        "before": "fae0382e0c233beb4383c9e4ede7d02d2646994fcec3738061790dc0774f4f9f",
+        "after": "faecd0029eb8235aec9255a5e8d244e7f36de47c08f5fd0ebb83b86915095ebd"
+      },
+      {
+        "file": "library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseTraitUI.lua",
+        "before": "7d958bf373081269241325640d9622f7f57d80d161b525ca262615fba6171469",
+        "after": "6bb8c7f471e225a86544b757dfd65be163dce18a43b001bed8bb20ede321e9f4"
+      },
+      {
+        "file": "library/Lua/client/ISUI/PlayerStats/ISPlayerStatsSuspicionActivityUI.lua",
+        "before": "16a62729bd8933c918a0fe4654c26ef6d90fb0dbb8818d62ca3ea2d2a7dc67ef",
+        "after": "ca869e6afa92372f07c47c752781979098cda3190c6e750fd70d4c7ee545d58e"
+      },
+      {
+        "file": "library/Lua/client/ISUI/PlayerStats/ISPlayerStatsUI.lua",
+        "before": "9c23f412f9f565577d1da333bd51f26a881a7c2b1b41236ee475b8496a49e883",
+        "after": "4b6b36e90e13fb395907c51e61d47e127b328a8a10749f0f073df8de16699925"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/CharacterCreationMain.lua",
+        "before": "59262690c9bfdb9a54f2033098eee968dc765bde3ac65f6066edd44fdeb8d5cf",
+        "after": "cbd9dbb3ced17baf74f981a6125d8b9389f0aaa06b2ccaab25c47d99c01ded4e"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/CharacterCreationProfession.lua",
+        "before": "61a2cfcc6ef61f54339ca5ce311a5da27b668153705bbbcebf6e56cebb9d3218",
+        "after": "29a604d16d63b0f39cd7077ed8fb09e0808629607d8074eda5cc1697f04293fe"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/CoopOptionsScreen.lua",
+        "before": "691440f0503896741bb9a0811004d166c10477ccd7d1e1a3afc39ae15b612841",
+        "after": "61337041d50e4891837729ec01935d50168c746f34e7cd79e4ccc0f675ebb7c3"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ISGameSounds.lua",
+        "before": "63dde05b514f7c8b9324ea7e44cd3403498365fd133cee9550c07fed26ac8e99",
+        "after": "3b4ac5a498cb4b0b82de5271533ebbf66e6ababf5b84240a2b8bea9d7b2f1477"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/LoadGameScreen.lua",
+        "before": "eb0ca9ea75772209733746d9cf9ddc345486caead7b471d315e14cd50d2f682b",
+        "after": "7bc267b5ff2adb771470af78549201c0a5811f98eddb9ff04e6793f45351b3d2"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/MainOptions.lua",
+        "before": "a694e2cd39933078255350e469a89e5ecbf5a8f7aa86907b33c656faa808f439",
+        "after": "955fa706aa2aa6301100a952400d7aacf17f2f3c84a8111b5beb865c27c53a2f"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/MapOrderListBox.lua",
+        "before": "fe73e01196115d145fc49ba49c31b1ee1dfdb08449209a8bc5f14d8fdabe2261",
+        "after": "e5c17b2d74d202f3bcc3fde3dd55ac1081b2442d0782fb8eccab27fb7558a755"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/MapOrderUI.lua",
+        "before": "545f6c144c5147dd49b2339af4911427b19e70ddecb58f2b3bfdb8f2817bc9c7",
+        "after": "b7bd3115d96dd18584f9aecfa1408386b892227a75e310708702929fe154fcf4"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/MissedModsPanel.lua",
+        "before": "370ec67ebf347e1bb8cfcce5c4e387b283bc242ef88f3a1e6facb30c576c3e04",
+        "after": "a6ecd54b8d0a680eef9abe5b5f8e497feb803cdb3f2160fb1c91f18b6399b457"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModInfoPanelDesc.lua",
+        "before": "2557b321ed15bf710ab3b5fff6eddf636d75b4ee6320a831501e0b037c394095",
+        "after": "f79d223476c1be411d589ed9a5a381f214bdeaf11b079e0c8ed70c3f53276c8d"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModInfoPanelInteractionParam.lua",
+        "before": "b75481378a004ea1bad5e3420ca95563ecf8dd4f6266598bc34d1545ce2b3620",
+        "after": "73543700924dda04b4f5fd2beb05f65a92a2d987184db969c128057158ca49c5"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModInfoPanelParam.lua",
+        "before": "18fbb4ad504dc7c23621ce8ea7f29557f9de0723b8f75a9fbe280ef63dacd0be",
+        "after": "86a989943556597e7c08426e8f881f6235471871fac72145d8f8d83f7e4e4fb2"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModInfoPanelThumbnail.lua",
+        "before": "7a72c90de900ef2a7fa07ec40ca9568e8cc4a7f6243b781395356757f49229f9",
+        "after": "ddc2e814d3ba1593d3d096b6872f81d898f1fe8b79048ac34dc3e245af85c36a"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModInfoPanelTitle.lua",
+        "before": "ccf8654ff322ef36562b63f3a06872879b6ea83af5a14339c8a66bd11e548b18",
+        "after": "e094f8692de7bef665738044eb1415e81f2b628c085197ce35d0ef6bc2969442"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModListBox.lua",
+        "before": "f93fdc806897d8a7327aa957ef13b05ac68e11ac2a55036dee3a38f1246a108f",
+        "after": "610673d39a747b83cf18f469607719c4922047fba4d0ede8af8fcff19662af44"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModListPanel.lua",
+        "before": "f4ebd2fd0b74de20aaab8f1f5f6df9b256d4cf03a993ef708089b5e89493e667",
+        "after": "1bb33b25676aa08da9f8b46684e24543fcdf09d9e2fb952743dac8d7f07bc9bb"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModLoadOrderPanel.lua",
+        "before": "8ac13e06ebdb07f5aedf503296312214661eecfab32804558f4db248080b2134",
+        "after": "387207d19bd44af7f10142ee8dee754671e0c892c3bbfc9f48617e37c5923dae"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ModSelector/ModOrderListBox.lua",
+        "before": "5a799e06609ba44179339f0732873f6bb17dfae039708b42ffefa1db7bb3c312",
+        "after": "22b2f8ec49df99e0c7c690dfa78d53fe09c2bd45df3b7e299fc538c2114778ce"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/NewGameScreen.lua",
+        "before": "d1b04ab94728b75f3277c10d2d08e738864d0adbc87f9a52d46d9d4b811f5f3d",
+        "after": "968b7fa35ec4039bb09ebef581e41323c0435b371d422236437c731a94f6fc17"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/SandboxOptions.lua",
+        "before": "f7f92af89e497b5be1df234b0b6033c088e81db07962731147a5384dad02281f",
+        "after": "fe8d045ce8d8bd8eb72a07949d00299d283f42ba65d5cc1af90d6ab3d24a603d"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ServerSettingsScreen.lua",
+        "before": "8a973c3ea8d9e04a73f4326789a1e3787ce8ca2afca477f46403f82ebfe21210",
+        "after": "2fb6c56c7f6f3670d8ae5506bfecca66e2f853af554205a37e889463308e1acb"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/ServerWorkshopItemScreen.lua",
+        "before": "8b4f2486baed1d1cbb80f24e8f7f444e38adbdc98741b0f20b91d7e89ba9d6a4",
+        "after": "6f33809b0e64a89b8cfa0f9e22fd1c9a01b96656ea7934e4b206e636d7345b68"
+      },
+      {
+        "file": "library/Lua/client/OptionScreens/WorkshopSubmitScreen.lua",
+        "before": "0ffe4ce2d9b704221214f8f098cb957fd048d605d8b7e3b3c874db48b25c2a1d",
+        "after": "c6737e76ccaedf76a41289a21b4b08fbe4fc60ced9a24b14401be02cd6aa0808"
+      },
+      {
+        "file": "library/Lua/client/TimedActions/WalkToTimedAction.lua",
+        "before": "aeded1f64d5cbcf5685cc3360783dbce20c9f2929a8f2e765b3e4cbc6250a4cc",
+        "after": "91ac11f4b043cde768b4dd475dc8cd335758e9ca8560f232ea67bf87c05e44c8"
+      },
+      {
+        "file": "library/Lua/client/TimedActions/WalkToTimedActionF.lua",
+        "before": "98e2347196dd7ba10cf118e37e2fe4d5ee8f243346656c503d211c4510c8548a",
+        "after": "35f46ed477f0a80d1bff144eb38b88f7437b49c0e5b4e51dabb10c8bc820804f"
+      },
+      {
+        "file": "library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua",
+        "before": "9b4520ada71ef24095b20e97a9dd84f17f96cc20c9fff0595c4a8fc6b7ea2f23",
+        "after": "06e8d42f33a02dd4acd234de182ef93022b824979855e257db35b8aba1e11634"
+      },
+      {
+        "file": "library/Lua/client/XpSystem/ISUI/ISCharacterScreen.lua",
+        "before": "d016da64da6d41d3bb8312573ce2cb1d2f32af252c005d3d8a194e7bc1fa5590",
+        "after": "8bcced038b06ea8a2126c895733aed6d5aeec2dd57da1ec793cec8f8942a257a"
+      },
+      {
+        "file": "library/Lua/client/XpSystem/ISUI/ISHealthPanel.lua",
+        "before": "5413cd26e251e921ce1859794366fb6bb98fc8f1271c02ab24632a16123e6293",
+        "after": "a09adcc1b81629f29db6bdffbfdd6e92d90ff6ca6b24df1ee180c1761409ec4e"
+      },
+      {
+        "file": "library/Lua/shared/Definitions/AttachedWeaponDefinitions.lua",
+        "before": "fa5e5033dd498dfe45248de44bed6f639cd2392e95196d87bfc21014b37a11b3",
+        "after": "0e3b9f9095787c6901b15d9dd2a1e26b871f775e49c8bdf0cd13a55cc9361c6a"
+      },
+      {
+        "file": "library/Lua/shared/Definitions/animal/AnimalPartsDefinitions.lua",
+        "before": "473011b11e1926867d5714a30ffd5828cc8c61f52aa6e30e09e788c9021a448a",
+        "after": "1f37d88dd516a6b8fae3eb8fb0ae1bff8151916d5f7b3dfc422663d70b1aa521"
+      },
+      {
+        "file": "library/Lua/shared/JoyPad/JoyPadSetup.lua",
+        "before": "a0b813d217f1f645e47d700b46f8a9aee02cd03bb8b9d862f7f817ede83dd5a1",
+        "after": "31c04befa18222d56c5ae24b4b55eb990d85fbbf363519e155db27765e2485ff"
+      },
+      {
+        "file": "library/Lua/shared/NPCs/MainCreationMethods.lua",
+        "before": "f3356099c390b569e0976adde69a8e888bb9bfab207290b2200143d2f5ba5942",
+        "after": "1c5cdbeab21c28830e519815e49b7eb20f36efa3555e8703bff1dbfb28987e55"
+      },
+      {
+        "file": "library/Lua/shared/NPCs/SurvivorSwap.lua",
+        "before": "d3566aebd888f6e886874e70b196b2bb899d248f90be7f053e1095d8ac61d893",
+        "after": "2059db1cbe75f9b2d2142286f2fc7d9a9ac17a9ed3c1a8ecfc8ff81e5ac2b4a5"
+      },
+      {
+        "file": "library/Lua/shared/TimedActions/ISInventoryTransferUtil.lua",
+        "before": "614986ba6b7d2e2bac25c309f681012ac1d9288efdc685ed76f020c91f6cabce",
+        "after": "814ab26fccacaa29a8709d94694fed6019c2382f2b8a97a99f075e5c32586213"
+      },
+      {
+        "file": "library/Lua/shared/env.lua",
+        "before": "3a0c28498a26fbddf963b1c3f31ef3d6b7cc9412fbe36098a0bbf688beace63f",
+        "after": "ffa473947b5c5ca3ac36225fd11242c0f33ea2e6018c58ca31afa4578d3f4ee4"
+      },
+      {
+        "file": "library/events.lua",
+        "before": "502161884717b7b3b9de04a0d937ad036b2e56e4321758132823f70e9f756186",
+        "after": "5448a73f33986dc4f25ccd6ed7b190498d473d070aa11e5d82ec6383158d7cc5"
+      },
+      {
+        "file": "library/java/java/util/ArrayList.lua",
+        "before": "8fa4e3bf24484906aff4627d1d8d31c5262c3ff0a8e036c3b716a0d29e51f379",
+        "after": "3531039e6cdf7d1e0af0725fac7b80beda7f1322b5d06c108bf843113c0fd207"
+      },
+      {
+        "file": "library/java/java/util/EnumMap.lua",
+        "before": "e1dd7030fc2a155a2f3b2d8e4f8482e07c85372c5477983590e8e4c535fe3d52",
+        "after": "a33b94188220bcb10638650f4c041e19115e2efdaabe85f8ada4f000484766a7"
+      },
+      {
+        "file": "library/java/java/util/HashMap.lua",
+        "before": "bab72e8ab8dae22ad18840b04d2aef7115645facd620a182a4a69d7f9d3a4a4e",
+        "after": "98db21e09e94c694c2c9b9d1c0748d53d73218dfd183c442cbb11db085db7875"
+      },
+      {
+        "file": "library/java/java/util/HashSet.lua",
+        "before": "af41187c9ab25b37a84ed7c50c4b89641b2512ae3bc73be1b4fe9c69cfd48d6b",
+        "after": "80e69724112e86f73d8d5a7f9fd60291b0a87a108248977456e4c37f456fa30a"
+      },
+      {
+        "file": "library/java/java/util/Iterator.lua",
+        "before": "8513b4953f2d6523178dda541603c24879afef16163b2d64c15e41655c575df8",
+        "after": "88cfcbe1b18986985ceb292d3f0e165f9cd1c71821acf3cb722c3e0c9d2d79c1"
+      },
+      {
+        "file": "library/java/java/util/LinkedHashMap.lua",
+        "before": "6fe866462d6f03f23e814721cffa36fbd4d0e2557efa681e804a871574ccaee0",
+        "after": "147debf485cad1f7af17b200fc57cdef8f673c5c50fdc37eebea127f91205b6b"
+      },
+      {
+        "file": "library/java/java/util/LinkedList.lua",
+        "before": "41064ffe00e0134214a2320e9c9b0f21ac3eb2b67920ce2c34e3fdddde319396",
+        "after": "161ccb42f353aed1e99087417c5b158cbb9a6c3f69b8f6b308156e3f5c6c0b90"
+      },
+      {
+        "file": "library/java/java/util/List.lua",
+        "before": "0a482a89b78faca1a3530112ddd9bfbcdd30b4360394bfd7f01e1fca124e7ed3",
+        "after": "831c6913ab20d0f9988671408f3383e0c62a9c605e8e4cea92c01b263f7b34bd"
+      },
+      {
+        "file": "library/java/java/util/Stack.lua",
+        "before": "cce359ddc48e211f899f1e5f637845e34d14466142e34df3b688e5e50e2c8e5f",
+        "after": "70dde3840827228576b0d2cf2fb67cd06b43c27716b87f637245a95eb4e18eb9"
+      },
+      {
+        "file": "library/java/java/util/Vector.lua",
+        "before": "abd7fbe482c745ba370100170b1bac8629e054b0bd071bd6622b1b5d233dbcd1",
+        "after": "cb0cf52ba5f487ad5fcc20403a2df73e347aa631d250721b8925a237e914de2b"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeContainer.lua",
+        "before": "9d14692b8fc3a6729dddf85ddd11780cbbf9e67609e6b215a9977c9de1f3fc96",
+        "after": "da4762809de06ed639f43f9fd56f4d739513379655721ea5b44f10829ecdbb78"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeInstance.Enum.lua",
+        "before": "f7d65c3622d739f53539f8dd3a0fe5d4d09681c2e9fb1876cc2146fb32fa3185",
+        "after": "4d1fd637916d8c3883775700d3190c4ed31d89e7c860bbae070288d6d1ce98a2"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeInstance.EnumSet.lua",
+        "before": "e355d98e100cadbe01997da5c53385f0c2de42bfee30c72df142475c74b2e742",
+        "after": "fa0b7f50188490dbca7826bf040d27085d6f14ef3d13f87fcda5967250ec5a48"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeInstance.EnumStringSet.lua",
+        "before": "c23d301aa8b309b0c21e62d2b59dc20b6276bac146a79fc22992ea27eb7c09d7",
+        "after": "3157440309e9c8f192a4a331755de147d47cb8340b88593ee43476781218b61f"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeInstance.Numeric.lua",
+        "before": "879add36fc869f712c547f3457e4316e3c2ecaec57995ba9f4a470a67a073fc2",
+        "after": "4d469c9acb9f469bee17e224892c800411736b13d1dbb0a98e6d24122b03c9d2"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeInstance.lua",
+        "before": "edceff7235d771284b676a686abe72af1d139ecd6f39167790cc050014288f10",
+        "after": "f0c622b0f5570d09af3806f9e14abb9fa0a92324b1c822d5dc843597b8665ee8"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeType.Enum.lua",
+        "before": "c9ca2b4cfab22a7258ffbed5b33c839a4df055402220f179d086571f63a5ff8f",
+        "after": "69c96c008ea3e65468cd90caabbd21c37666dbcf9f4c9005336af90d69cc6880"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeType.EnumSet.lua",
+        "before": "c7dbb902d37fce115a1f5260787602f228fee75af1cc0cf9f7e8d15de6529b0c",
+        "after": "2681387175247e854212b2a599baf449c96b8cf14c0052bcd6c8f845e1762c85"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeType.EnumStringSet.lua",
+        "before": "edb02f3ef340c0952711f15307e5af9b791c91115e5ded231971792be0fb8ba8",
+        "after": "22d0651c2693ec5579d38ba3f5c67cd8f96dbdf2e2aaaa49426b49be25263084"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeType.Numeric.lua",
+        "before": "e485e52f10edb1d48bfc52e122e6f7306d679ec03ace485d6737327692740d04",
+        "after": "b1ea51ad97a23b9beeda024df97e734806a5d7f185c185bdd8b734a36c57c2a1"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/AttributeUtil.lua",
+        "before": "422ae9569804f8b1bf3aa8b0b1f9a0dfca63e3601f1c1c780c70ca41ddeac8b6",
+        "after": "bdb0222e8e15b47a74349034670058b924fb2ddd61645678b64873672cf59ca8"
+      },
+      {
+        "file": "library/java/zombie/entity/components/attributes/EnumStringObj.lua",
+        "before": "4c73aa5c1897260f8249fb39a894956a3def4dff755ccdea02746878ddc01deb",
+        "after": "1da812e8a861a26c64d95dd93ed883f8bc95c1916e063e346cd8b83f780b9c81"
+      },
+      {
+        "file": "library/java/zombie/entity/util/Array.lua",
+        "before": "187d23c8a8052f8e4b0d4a543ce18e39997e055d8af6d9dc7d7d82056092813b",
+        "after": "10622c994f232bd2dfc549820a72c3d7465dce91fbbdb8d90dc9a338d1534ea0"
+      },
+      {
+        "file": "library/java/zombie/entity/util/ImmutableArray.lua",
+        "before": "72529a97ef1793660db507c983ce6ff5f023d1961fa3b314943033e1f94709ef",
+        "after": "74a7579ca9b0d30f837985e77cf98a94b9762cb7f075b687097dfe4ed7c95c63"
+      },
+      {
+        "file": "library/java/zombie/entity/util/assoc/AssocArray.lua",
+        "before": "cce4c00c07184b4e7825b3365b4c242ddf4e1ce6c06de48fbc757ecd55314773",
+        "after": "a551e4f01496d5bd7693394b5fc9a20250ba310c955747c2d6750e901443724f"
+      },
+      {
+        "file": "library/java/zombie/entity/util/assoc/AssocEnumArray.lua",
+        "before": "8cf1415f0764f0f568cc2761ea5c59222d4bec3440911884d90e2a300efe4e1b",
+        "after": "75252199c3f5c566567c246fb75fb8c419f85118d70b92fc5169aee9671708a5"
+      },
+      {
+        "file": "library/java/zombie/entity/util/enums/__package.lua",
+        "before": "d53d2d84dabdc85c1d539438216375e4b6c3446ef13906894449b970e18c7c26",
+        "after": "32d9dfb8712ccedfeb59ef6adc4b01b6ab158854e113c02fe5ed9239ee643f21"
+      },
+      {
+        "file": "library/java/zombie/scripting/objects/Registry.lua",
+        "before": "2df85a01525d5a757a13a016e460d54147baa3c90abf3199609a6be948574526",
+        "after": "6336431c4e2cee72a0957e236ce891aaf742f4055df35ac3db501534e59048e5"
+      },
+      {
+        "file": "library/java/zombie/scripting/ui/XuiLuaStyle.XuiVar.lua",
+        "before": "8f13ae6e93b8fabc17d93bf134c16a8f96bc9f6a0b29cbbb8f65433876f62404",
+        "after": "6b0d71f5213f7d3e38fdc42c1fc28fa9f5bd0f68a35fb16e0a42425f091c1434"
+      },
+      {
+        "file": "library/java/zombie/scripting/ui/XuiScript.XuiVar.lua",
+        "before": "6f72b6c3fa05c628e335589f2bd667edcab64f88e4b938535ab05d795e2694d3",
+        "after": "b1315795bcee36f51fdba587011987772cc68e53355b62f77bafe19e3008a23b"
+      },
+      {
+        "file": "library/java/zombie/util/list/PZArrayList.lua",
+        "before": "40f1aadabe790b51db095fb25f6d2d0097925f6db6d9d4c3d436eda2b7e83d58",
+        "after": "db9a2dcf43c8beb8a5f51b46ce68a14f17fc7961795ce311e1e9e6a2d8a00950"
+      },
+      {
+        "file": "library/java/zombie/util/list/PZUnmodifiableList.lua",
+        "before": "72723b9da2cfd20a79f8273e41ec38715d08d346e90300e83072b346935f2697",
+        "after": "0a411bda559fe5f3c5a4da0b7f9e29d77cc12c4e2cd4549fcf86e876b7663244"
+      },
+      {
+        "file": "library/umbrella-host-types.lua",
+        "before": null,
+        "after": "2cadf0cfc94973e3882f47cf0b0879389056b84b6d65861f01851dc1e173bc58"
+      }
+    ],
+    "patch": "umbrella-unstable.patch",
+    "sha256": "0847dbf1ecb630e8e497f6db928bf1f778cdc2287b4099ed19e0fb4447a59098"
+  },
+  {
+    "number": 67,
+    "name": "HLA-VScript",
+    "source": "https://github.com/FrostSource/HLA-VScript",
+    "revision": "cb8fbc8fae61e8450dfb97939377055dd2901d4a",
+    "dependencies": [],
+    "files": 48,
+    "before": "614d86a08d713f6a2798031ad9ec3a69f59cb22946dc5e75eb8f30d9b16324d0",
+    "after": "b4f4f683e4d59dd763e3a43f768451a886c2e29f9257bf9c179c67c91bdd53d9",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "06df5ab94eace303432770de0f34a4123279430610ebcb5a453ae1ae90bb5a71",
+        "after": "5ebe28b0ac7b10bd13b3142bb027088d22faeb19f34d6acdecf1b18efde9b44a"
+      },
+      {
+        "file": "library/classes/CDebugOverlayScriptHelper.lua",
+        "before": "3dfb49e09ed7aea7a1bbcaacc83758a58ee33b277bf5f294ddacf603e1431b94",
+        "after": "db6b71679080757650761534c5b6a6d9af9bc777e085494d19faaaf032bd478b"
+      },
+      {
+        "file": "library/classes/CNativeOutputs.lua",
+        "before": "134808dce61277b6ea8f05347582e94aaae719910bc0c230fedb6a5dbcdab35f",
+        "after": "4ee723b3e2b856704966e92cb49219a1e0ef3aef3f77c6b66c8b4bd840b8ac57"
+      }
+    ],
+    "patch": "HLA-VScript.patch",
+    "sha256": "e2e0febfd19a50f778aa5b669868883669df2c9f977cb2af501fbb264c244454"
+  },
+  {
+    "number": 68,
+    "name": "pico8",
+    "source": "https://github.com/ahai64/pico8",
+    "revision": "b2be49393ada9b637cf71bd66486624e04849092",
+    "dependencies": [],
+    "files": 15,
+    "before": "a543bc0dedea4dd9db9ea5c6190cefee9715088fd0d80facc1d370ef60da9cfa",
+    "after": "eb0e0aaafc0eafd2af2dfc77d50e6018b59acd7d272a2e83066cca61ecc8739d",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "ac11a3b2470d20d3fb8e5c00ec77e8c2245a98cb1f2e0b420d4e88d74436b29a",
+        "after": "4fac416a00e5c1a30a52b548033131119cf8f3266e0d54e1cbfddffa5d46198d"
+      },
+      {
+        "file": "library/table.lua",
+        "before": "0bd9c19d808c8d478c90df4e2fc279c7db5d89517d6468de27ea8013fe02cca9",
+        "after": "499880012def50f686593e23034da2b38bdd6c614a215a5a91c5662b33707510"
+      }
+    ],
+    "patch": "pico8.patch",
+    "sha256": "56903e6c0d8c6840620f58db6729d4738030ae977393b45eba5650da93e54d1c"
+  },
+  {
+    "number": 69,
+    "name": "picotron",
+    "source": "https://github.com/ahai64/picotron",
+    "revision": "4d72239728930551f340311efe2aa47af57333cc",
+    "dependencies": [],
+    "files": 16,
+    "before": "770672ed1db48bec6c5ac635219bd8dcef94b739f4855c9d7a9525ad859d9b2c",
+    "after": "226c1b8dc845a706649e370c407ff3a13b525eb184ad172b55b29dd3e6876569",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "c108a4cb80a5e34da02a6e3350d085c1ed99b5abe793b1c469c5a69146b778ef",
+        "after": "789b3aa17f87506b8cdff2a1f5928df460252018fca48e7f407c3e42d868bf93"
+      },
+      {
+        "file": "library/picotron.lua",
+        "before": "cd09e15c9329859094a5243efeca4779f6a7031a46c28c94694964f6b39393d9",
+        "after": "a29ce634347ef31df3dfaa856692789a8de389dbbc7a85845f43826b1e41bfa7"
+      }
+    ],
+    "patch": "picotron.patch",
+    "sha256": "31269c57a266858fff42b7f2fd1e77c1d957c1ded7f1922e5955dc276eedc230"
+  },
+  {
+    "number": 70,
+    "name": "lua-enet",
+    "source": "https://github.com/masakk1/LuaCATS-lua-enet",
+    "revision": "4a99b86a34d17764def2ed1c3e2204d5df322a69",
+    "dependencies": [],
+    "files": 1,
+    "before": "80f4c7d4756010c0f416cce137a711dab9aad9a6eaa8ff4a73388d3b25674cd2",
+    "after": "80f4c7d4756010c0f416cce137a711dab9aad9a6eaa8ff4a73388d3b25674cd2",
+    "changes": []
+  },
+  {
+    "number": 71,
+    "name": "lsqlite3",
+    "source": "https://github.com/KaitlynEthylia/LuaSQLite3-annotations",
+    "revision": "0df638da32f0a2a6f9da26e1dbc09a7a34c57c11",
+    "dependencies": [],
+    "files": 7,
+    "before": "7ef0b321b9ffbe6672aeba2667d5cc8f934559f715a55e8ed3b93b9d37c7996b",
+    "after": "431c18377c8bbcacd2b1a99b346019f79c530beaaff637929d415bddf6315cbc",
+    "changes": [
+      {
+        "file": "library/database.lua",
+        "before": "45cb4b3a90b772384e2658cf49db9e6cf615e89bc27a57421515ed358c40fd13",
+        "after": "58b7e5e0d2716509742a213bfde57168d0518e2cd825e977db2c0a5be4db9d24"
+      }
+    ],
+    "patch": "lsqlite3.patch",
+    "sha256": "6ef913682d5a670dc1955bfab8feb217c26c7a9fafe2de4d3f966c267842fbb2"
+  },
+  {
+    "number": 72,
+    "name": "X4",
+    "source": "https://github.com/chemodun/X4-LuaLSAddon",
+    "revision": "996a927c1e40c5c19c509e5171857b253cd4ad20",
+    "dependencies": [],
+    "files": 6,
+    "before": "2186c702c8dfad62e5ad3eb6aa099b7a1bbd8896f48aec2c54ec8f766926dbf9",
+    "after": "5c332b13c0739567b1721240f5934f1509522feb40a3034ae9c305de403730d8",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "bc83826042e4dfb02fc67f920f73c0550e3d84fcc86cf738951d9949e6c76034",
+        "after": "ee7ce0489705e2a6dc299f45be11e461001d76eecb84150bf911f46edb29af7c"
+      },
+      {
+        "file": "library/X4FFIAPI.lua",
+        "before": "1f34efcd3352f6ec5cf4bafab867e0196b13a2bd5bb0926eecf28c994c42fc90",
+        "after": "2a606a2fce221e2346acc1671fbc4a706479cbe9b3896ba559c3b64fdac6b28d"
+      },
+      {
+        "file": "library/X4FFITypes.lua",
+        "before": "5f7d30cca4d95eb5f079b8bb7e7c4db88df77c87ff58b614b57d19ad6111694e",
+        "after": "a60edaa1c26a00db93d553ee707cc7c27ef1293dacdf69ccdcf9ba27ae369bc1"
+      },
+      {
+        "file": "library/X4HelperAPI.lua",
+        "before": "5f37db89df660f946a2a7fdc4016e9b226ad894b0e6858b61a0e5a5446cdca98",
+        "after": "5fc65cf9c76390ca1a05ec38945b9b720a59199d25b0c651877e9b866e05034b"
+      },
+      {
+        "file": "library/X4LuaAPI.lua",
+        "before": "ca178ce6f460c71b03abeaba0118c17486d0bfd2ce5656ffdddaaf0be3c29ab6",
+        "after": "25ce97c12afb15654073ec85d7823608dbfbb1a4127d03d35ecc8c8860c82a0c"
+      },
+      {
+        "file": "library/X4UndocumentedAPI.lua",
+        "before": "31fc5a6e5d5f433cd8efab9e06178c1ce785b64770a84267cd5fbecc1ff7801b",
+        "after": "4dc5be3becf87739c2fe5daa2c66c648356040d52f6148fda75cecf7eab6d226"
+      }
+    ],
+    "patch": "X4.patch",
+    "sha256": "32493e066e63f81bb991c35478e125637b1b868a1907b108418d43f558bb247d"
+  },
+  {
+    "number": 73,
+    "name": "ftl-hyperspace",
+    "source": "https://github.com/ranhai613/ftl-hs-lua-lls-addon",
+    "revision": "f953a8c4e3747b848f7776061ade808b28a6fc99",
+    "dependencies": [],
+    "files": 5,
+    "before": "ef307a404bf6df7a67dd8dc65ab12bd7394e9baea94eeb6e317f6b8a6a6bbfad",
+    "after": "3d882a6e8415c45e7644531cc2120def264597a3300e47eac903242641697af9",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "0aa09270df265eaf9247a1603eda3a65f847d48f201611d8bf344a2f7ccdd44a",
+        "after": "f3f0a7c4e01611953e670e72a716d7c8f7f0b6ff30126558ee9a02e035a70fa3"
+      },
+      {
+        "file": "library/generated/eventhooks.lua",
+        "before": "bec1416616aaf8a9ce7537a9c28726b3f7bddac49323b0cdad3410e622760ced",
+        "after": "173e9e05b78936dd65f1e41527dda1d4d4908612c2c8ed889dac57eb9a4b481a"
+      },
+      {
+        "file": "library/generated/hs.lua",
+        "before": "8d55eede680a022b625a62d3de346d24560c5206d348531b8ca9678a956ce33e",
+        "after": "51233005c7a8b2ffeb8690475683db2dfd17c2d2bab62d68d76c0ef1495febf6"
+      },
+      {
+        "file": "library/hs_aux.lua",
+        "before": "ab11440a60fc206b842b21d719b021d298cd3ea284a4fccf98243ce612f61a91",
+        "after": "6e10d5abae01a858405cdc3b7ec6ee03fd0568514a8a05a2922fc0a9ac5ea9f9"
+      },
+      {
+        "file": "library/rapidxml.lua",
+        "before": "98f63943920b7440985f6c095d47f536b7ad849c83b10a8769c5c8cea01b7d66",
+        "after": "ceb33b7da7f2f154af3840d2db6cd1fbfb70a93d09feea3dcf8239672ffc4376"
+      }
+    ],
+    "patch": "ftl-hyperspace.patch",
+    "sha256": "ddcef15c20a3f7ae77dbfd75dcc244030852d0c693f11aace13dd05f45510896"
+  },
+  {
+    "number": 74,
+    "name": "luaposix",
+    "source": "https://github.com/kayibea/luaposix-annotations",
+    "revision": "83af5c70b9e4c0142bb8638a10e955410f6c7fe0",
+    "dependencies": [],
+    "files": 27,
+    "before": "d5fbf1903810ffdf9d27d80a8e9366008f0cf98eef5e597f951e46ba27582013",
+    "after": "be0432267dee037660235bc542e76830c746f03d58f97d3f515bd5c7fc8a8571",
+    "changes": [
+      {
+        "file": "library/posix/stdio.lua",
+        "before": "947bf4c6b194658ddcae606ac5579f5344a100b2b61cb356ce434b32f17ac379",
+        "after": "effed8d46a3199a3558892f933f0b8b1ab65671357e5e754e0efe093245ac331"
+      }
+    ],
+    "patch": "luaposix.patch",
+    "sha256": "636b5713372198a143cbb1f8312ac9075cbc1c0d1e80c543f9d2c2f0bb28b050"
+  },
+  {
+    "number": 75,
+    "name": "LuaPlayerYT",
+    "source": "https://github.com/antim0118/LuaPlayerYTDocs",
+    "revision": "a694120c4aede342fda4691ce5d3d04101a91a81",
+    "dependencies": [],
+    "previous": {
+      "source": "https://github.com/antim0118/lpyt-lls-addon",
+      "revision": "aefae4947f54638e7474145d6d6881dd2f33e5e6"
+    },
+    "libraryPath": "public/LLS/0.5_beta_4",
+    "version": "0.5_beta_4",
+    "files": 11,
+    "before": "996057804318876beae9111623a8d7d1c52011d4af5934cb341f9e9f84b71b76",
+    "after": "262c59bbbd9eaf280a6f2d191a8efec6fec41118b298f5aecd1babcefe8e60ae",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": null,
+        "after": "f39a910ff8e1876176c1fbeda7a23f21f14244d63b60534fb27686d9a480bd13"
+      },
+      {
+        "file": "library/Color.lua",
+        "before": "bfcdc091560811dc72e9106d7a3e9e1216b6bf0e4ef37e695ad5ee5a96b93132",
+        "after": "1ce66f6ea3f8597e5d0e84a00bf9f6c1a9783a98d8117cb365f46f7f8ce269f2"
+      },
+      {
+        "file": "library/Image.lua",
+        "before": "0e226470777d0b7665a1f2b61231d1940d540061d26044827c263c01730a44e3",
+        "after": "7bd8ec14748b94fc2154f34eeaec3fb7e312f26a7a015a24a76643742aa5480b"
+      },
+      {
+        "file": "library/PMP.lua",
+        "before": "1da04c9b52894a5e3a207906bd7702054d21d215c26842ea1b3d2904044cfe47",
+        "after": "3dfbd7ace44fa0b5bfcb70d80e83176e50dfb80b7ab2371cb05d30f1c8122d37"
+      },
+      {
+        "file": "library/System.lua",
+        "before": "e35c682eba51267061d98c036735bf197730dc7fc9146b2a0ceca1c02107e822",
+        "after": "c5bb04b39fc9acef65b8d31c553b12fe4408efc887d39e72b879977ed8744ebc"
+      },
+      {
+        "file": "library/intraFont.lua",
+        "before": "6d747d67d1bfa0d651873b13cadb976a0ec56ee79fd7a488a26615da0f588d25",
+        "after": "6133b7ca791bb9953e22cb2c0cc80ce717afc08785c1d63e4d1ee0479f1cc434"
+      },
+      {
+        "file": "library/timer.lua",
+        "before": "23aa791970c1a9296cb724ed6d1c1deed38f1b4e86647a0d2a858ab3dd766d9d",
+        "after": "47b61bdc40fb09ee682cd3b8354c3347dca65b815214251bd792cde2c140e4ff"
+      }
+    ],
+    "patch": "LuaPlayerYT.patch",
+    "sha256": "61ff497d6a3013b9bccbfdc339bbb853c762ec7287a7be604b3f5cd90e5ca966"
+  },
+  {
+    "number": 76,
+    "name": "castlexyz",
+    "source": "https://github.com/trobukan/castlexyz",
+    "revision": "777c10db03582e4083a96912d6d8efefdbc46bae",
+    "dependencies": [],
+    "files": 3,
+    "before": "b441a8656c2d8e46cc281cf8a168cf58b781f6cea1df38fec2d41e23e021f95a",
+    "after": "a88ecb919da5a2dfd8e6ac1bc081cf945dc0ee5a2a8c2a4a5db5052a20ea4978",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "e68e8f22d1a5f2587eef7e95e239bbc7c78a0f0d8d0d5f4697825c181c92e22f",
+        "after": "f2bc44f391108b8b3d9856bc5eac641235af5157a637b99c8c5f5021a8b0c09c"
+      },
+      {
+        "file": "library/actor.lua",
+        "before": "3ceed6e33739c663bb5f4099c6c8c4c7e013c6b9271c62b205f7f4f702775c7b",
+        "after": "798a0fed2db9572ce85ef11d3872a1cfff7e5a8aef34b21ac80897c708c89ca8"
+      }
+    ],
+    "patch": "castlexyz.patch",
+    "sha256": "1e8efcaddeb8663a375ac7e1b03450c46633be0e2c771da978a71d928188a6dc"
+  },
+  {
+    "number": 77,
+    "name": "darkrp",
+    "source": "https://github.com/EmekC/darkrp-luals",
+    "revision": "eea96bcb80be20c2ed59a8f8fb01157fc1509db8",
+    "dependencies": [
+      "garrysmod"
+    ],
+    "files": 4,
+    "before": "b6a4ffdea7479cb74ba1eb11a0ccd1fd72e81629078a6b1517155abe06980a02",
+    "after": "df73cb3bab9cbfa288b5100f3576030e2ae77da03508bad7f1990d4337ddf1bb",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "b119319d8bd6b584a0c7511d668cba8980536318f99988911329cc830e0a7435",
+        "after": "35f297a8e4dd5f648731cf356e2f8fb44fa55c36fef6c89017433213ab810200"
+      },
+      {
+        "file": "library/darkrp.lua",
+        "before": "7a92ecca2fcc644b443e770c7cbd1d20c8a688a6f8c15fd25fd3ce7562263c8e",
+        "after": "111d4dc74330c1d08d74535910a8fe189286b37c3a1ecb22a8f76b40c68e2ad3"
+      },
+      {
+        "file": "library/darkrp_hooks.lua",
+        "before": "a9192771eec411028b977152d51aa093f7122cbf968deeb44cfa16c5ef764324",
+        "after": "e4fdc81a56c2e335735eee124dc83c0ac7e6cf10134e598b0a5ab63ffbcbb99a"
+      }
+    ],
+    "patch": "darkrp.patch",
+    "sha256": "a2125e9ada1808cb1c6ef04ad2ecd0c1f6f2b5340e5140198ce87f808bdf4b27"
+  },
+  {
+    "number": 78,
+    "name": "celeste-bosses-helper",
+    "source": "https://github.com/TheDavSmasher/bosses-helper-addon",
+    "revision": "b2f4c990471498442165d747bc0d0b1978047ee5",
+    "dependencies": [],
+    "files": 43,
+    "before": "5023599d48d11cae75887c7c244c17f0b920d6380f001be7cd3ac7e07ed88c6d",
+    "after": "201bd8858027a20a9bd3bf5442b469f1d5d9518348b621c94a3e5b0c66f3638f",
+    "changes": [
+      {
+        "file": "library/helper_functions_meta.lua",
+        "before": "238d58ebb495038ab299c02fe17af81f84e89811456badb865863fddc4fc03ed",
+        "after": "99edb57407d50c44d691f25699df471c3fbaa9d320a1b1a08c50366656a14068"
+      },
+      {
+        "file": "library/modules/celeste/_celeste.lua",
+        "before": "c087f3d2bfb2854310351543e6c7ef67d9e7b9ca9227e5976856d8085a9429c1",
+        "after": "2cd9ad2c5e9aaba32affc737b7a1136e9a692055ea7c1ec7c1bc3b9b45d8cfbe"
+      },
+      {
+        "file": "library/modules/celeste/mod/_mod.lua",
+        "before": "852dbc8ef39e6883a39aaeb7b288d4549d42feb04ce100302ee299ce27b4a7ed",
+        "after": "f369cb993fdcb2be71c70f46d3ba8719bc672d84f4b0356122d7d16d04f2fb09"
+      },
+      {
+        "file": "library/modules/celeste/mod/bossesHelper/_bossesHelper.lua",
+        "before": "a236fa66ef65e1b61d7da356381e9e4a38d51d7e95a7662ed7e761544658a100",
+        "after": "1b8441d42c1290172877b92c499c11b14018e5003c1c238487b966f33f542570"
+      },
+      {
+        "file": "library/modules/celeste/mod/bossesHelper/code/_code.lua",
+        "before": "1e70c150bb61b48b9f730cabf8ce94fbdae24821d240359a690f6a9e4822267a",
+        "after": "ab1d8d9d05beee4abcf8b652f2dff7bca66cfea4fe541e0fe12956ee61884491"
+      },
+      {
+        "file": "library/modules/celeste/mod/bossesHelper/code/helpers/_helpers.lua",
+        "before": "28aab8493b877cfeb2ead1415e1c74e91094170ecc1911c58fe5f4d70699e3b5",
+        "after": "6c7c6994cb2c0a6493365cf4aa4738ae566b1c219bf244275451bada45911374"
+      },
+      {
+        "file": "library/modules/celeste/mod/bossesHelper/code/helpers/lua/_lua.lua",
+        "before": "0d73fe56c8d3ed598c9f84bd34962d14463b3f17f8ca664f883c0080492268dd",
+        "after": "8a68800c1f7befc9580dedc960811bc38f0eff7249817df8f5c2d8d70927d4a0"
+      },
+      {
+        "file": "library/modules/celeste/mod/bossesHelper/code/helpers/lua/luaMethodWrappers.lua",
+        "before": "75656b94d1356c54f698e25e5551aaa8303c391f5424e62e2926a07abb0410fc",
+        "after": "0fa87bc7d8ecfe5c6c47b5ffa5752c2301c1725a39fec4366f34879ecbcfb627"
+      },
+      {
+        "file": "library/modules/microsoft.xna.framework/_microsoft.xna.framework.lua",
+        "before": "b41e6fcd1795fe018dd2bfe3cf0335353ea04b50a5d5370d8a2548c71dcddc05",
+        "after": "c54f414351689ae5f63ba8f15014dcc2b7ca58807485ee7a1ca4db613274b3b3"
+      },
+      {
+        "file": "library/modules/monocle/_monocle.lua",
+        "before": "0b32ed2527ed692dbee11f2a13cf0c2abf72fafbedf006e536ddfc00a7ce6997",
+        "after": "cf9d0b80743cedd08244c1a360532dc52a19379c575d12b2483a4b4010215945"
+      },
+      {
+        "file": "library/modules/system/_system.lua",
+        "before": "b775728722de81820202305f7db8b6c7c605ac52a742dac3316010e90eed8409",
+        "after": "e417f2669e87067f1bf2967270cf5c638d6a1a4c488358912dcee7837f6c4b82"
+      }
+    ],
+    "patch": "celeste-bosses-helper.patch",
+    "sha256": "7eeb18b47b9a2c4ffa9c080c4d3bbd401211859543bfea9e57398294d11cf3e6"
+  },
+  {
+    "number": 79,
+    "name": "qsys",
+    "source": "https://github.com/alvaroyurrita/Q-SYS-Addon-for-LuaLS",
+    "revision": "3659bed9b40deb579da8861bf317054cff454caa",
+    "dependencies": [],
+    "files": 36,
+    "before": "2de5b06f49b6654faf378440b6edb87b4903df7e9f3b4247e6e1065962c1007b",
+    "after": "01df679b281a2fd2a7450bcead8b3f06094c3a5c7c44a2932e0e9d8bd92bf30a",
+    "changes": [
+      {
+        "file": "library/LuaXML.lua",
+        "before": "6517ca5a6893cc4876e2cd5315c81c7a5055ee488a8bfc6a4b92ca7c0e2f2f17",
+        "after": "39e017d531490275ec567059d33a5e7bca19b07db5c093f4b831ea310f798457"
+      },
+      {
+        "file": "library/crypto.lua",
+        "before": "7d8733b1de756b8be4b9d148a7a09314bdbd5cbb58ab53a26c1e88b2670ccf0e",
+        "after": "5bbcfb0abcdcc3572476f4c9f73b2600be57f1bc0c248278ee933840f046a280"
+      },
+      {
+        "file": "library/lpeg.lua",
+        "before": "d5fdc9e3d10949d20e65013885f586852e9f27a6d7a1e9513cace04e8e645d6d",
+        "after": "682e4157f17994430af7319ae12bc154edcee1a2fb807a7438d87951c149f40d"
+      },
+      {
+        "file": "library/luaBitstring.lua",
+        "before": "a3fc434f1b6ea3cf58e23a15315a9f2065d3a8b9ff34801a374ea288ba89d186",
+        "after": "2d55dcff7d070f1251ac73c9dd3c503f1238d788a73c70ddb67ecadfc1ccefa2"
+      }
+    ],
+    "patch": "qsys.patch",
+    "sha256": "359e3ffa70666b14ba4fef88dbc38880b21b3b2d4fa5ac0dc6d129461075068f"
+  },
+  {
+    "number": 80,
+    "name": "osm2pgsql",
+    "source": "https://github.com/FreemapSlovakia/osm2pgsql-lua-definitions",
+    "revision": "a8549fcfba2a56df3dd070fa9b25d7d836dd6a5d",
+    "dependencies": [],
+    "files": 1,
+    "before": "11a62d68faaa4f83e77116a7d163f75ffb7dcb13ff14304da27924aa412dc754",
+    "after": "11a62d68faaa4f83e77116a7d163f75ffb7dcb13ff14304da27924aa412dc754",
+    "changes": []
+  },
+  {
+    "number": 81,
+    "name": "sucata",
+    "source": "https://github.com/sucataengine/sucata-lua-addon",
+    "revision": "f867726c44a1e206b654bc2251ff4bbe282a1c03",
+    "dependencies": [],
+    "files": 13,
+    "before": "7f9ca3a569f7c63c22a54525d6873eeb30877add58dd4c4f7acc89b559393c7d",
+    "after": "a3165f2cc6218c344d8d1cdfe70a000e1308c6f4204891d65308c0160dad2b7b",
+    "changes": [
+      {
+        "file": "library/sucata/window.lua",
+        "before": "68f79ed97847a9e6e33de7a0da1b16efb5667b2a337e5a68d5efef28c9a15c36",
+        "after": "2d2b82beddfa52a8f550aeaa8da52dbee7eb6b934b5d79b58751b41f72ec282f"
+      }
+    ],
+    "patch": "sucata.patch",
+    "sha256": "c47b05186b91edbf4028dd6853f11730528566835d0c3f0f6ccfb44456f18712"
+  },
+  {
+    "number": 82,
+    "name": "ficsit-network",
+    "source": "https://github.com/fensoft/LuaLS-FicsIt-Networks",
+    "revision": "2f67d887a07a25888ee8537412c27eb7fb667d51",
+    "dependencies": [],
+    "files": 1,
+    "before": "4532f820946d8cff943d6b7bc9d50a387f63ab79d4b659892050dc38d47bbc0f",
+    "after": "c0384a5ce41cda420f95ef5366e0639131d87668bc254409258e6afd25fad6fe",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "6105d5acb12ca320754d7c3980e6e372cddfd69b8c056994aeef525e194a1512",
+        "after": "ffb2bd8aad6e3dec635531112489b37a67341d2a14d9b1f8cc9ca58d3b3c3370"
+      },
+      {
+        "file": "library/FINLuaDocumentation.lua",
+        "before": "828f2f0e2b3f63413fe11f1df4a3961632ce7168e52ecdbcea44d7f2034ccf0b",
+        "after": "18476a2098240239bc6b6ccb21f9552d9510677d9b48fc0f21a6b831933efe4a"
+      }
+    ],
+    "patch": "ficsit-network.patch",
+    "sha256": "8a88e1a8eace014ee7ec66f22b1802e701aca7e87dadc187d094760f20faf9d2"
+  },
+  {
+    "number": 83,
+    "name": "rapidjson",
+    "source": "https://github.com/saspivey98/rapidjson-definitions",
+    "revision": "4acc8c172f1cd70905cd5252e4095d0d1ac312b5",
+    "dependencies": [],
+    "files": 1,
+    "before": "86fa4d8fc463cd5be503ce5c489b8b9cfc26d397f060dd00fab1b19d32e7faaf",
+    "after": "86fa4d8fc463cd5be503ce5c489b8b9cfc26d397f060dd00fab1b19d32e7faaf",
+    "changes": []
+  },
+  {
+    "number": 84,
+    "name": "luasql",
+    "source": "https://github.com/saspivey98/luasql-definitions",
+    "revision": "8c6fcf16250e7f307ce36d598ea9d028b174177c",
+    "dependencies": [],
+    "files": 1,
+    "before": "c248559c1a7d9b1809d98c0821d588c7ceee96d744c36ac939f81ba3f24e7533",
+    "after": "c248559c1a7d9b1809d98c0821d588c7ceee96d744c36ac939f81ba3f24e7533",
+    "changes": []
+  },
+  {
+    "number": 85,
+    "name": "ethos",
+    "source": "https://github.com/flyingeek/ethos-lua-definitions",
+    "revision": "fc634ec91350c3cdbd3d9afdc992cd7c79f2b543",
+    "dependencies": [],
+    "files": 1,
+    "before": "5ce54186b5e6e25dc683ec6cff420dbef67c504403b8d7e1ce98e47d3c2b0c0a",
+    "after": "5ce54186b5e6e25dc683ec6cff420dbef67c504403b8d7e1ce98e47d3c2b0c0a",
+    "changes": []
+  },
+  {
+    "number": 86,
+    "name": "lua-bint",
+    "source": "https://github.com/Yue-bin/lua-bint-type",
+    "revision": "b740d6b2843c9170e929779629fce7da18defca1",
+    "dependencies": [],
+    "files": 1,
+    "before": "4a4f5ab78710f509b8e686410007877ced48104feeaa39b7b20e7999b008e9ae",
+    "after": "4a4f5ab78710f509b8e686410007877ced48104feeaa39b7b20e7999b008e9ae",
+    "changes": []
+  },
+  {
+    "number": 87,
+    "name": "forts",
+    "source": "https://github.com/TretinV3/LuaFortsAPI",
+    "revision": "08fc97b1beebdb91db59311ee431cce24c2aa856",
+    "dependencies": [],
+    "files": 5,
+    "before": "891cbb60c40b3432e5aaa30650a06b49ae3e485c761b7ca2e789cb754876a314",
+    "after": "891cbb60c40b3432e5aaa30650a06b49ae3e485c761b7ca2e789cb754876a314",
+    "changes": []
+  },
+  {
+    "number": 88,
+    "name": "luastg-flux",
+    "source": "https://github.com/RulHolos/LuaSTG-Flux-LuaLS",
+    "revision": "36005a11b311d5ce4d72a031e5888c46531615d2",
+    "dependencies": [],
+    "files": 114,
+    "before": "c8e2ae31246519abde8c2d1c450fbbfc61c1ba4be013f5b2294779b959d6e6fc",
+    "after": "bfff5304abd05491ef96e2c8c3bfee0481863123078d8d9037b47f2b6c360655",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "ee8950816c364bd27191d7663f8cb5f081bb589d954db2eda3abc6b6dfbb4e05",
+        "after": "7a4fe52945a4f6bb15c0f690f97b581447348897460746e5532337adf9bea2d1"
+      },
+      {
+        "file": "library/LW_Color.lua",
+        "before": "c3f637019416568dac840ee970ce670ce511cf9ca18a7efc485c34ffd45e4faf",
+        "after": "dc7eefd1de54cfdbcc16087cf0555d911768c7565cb70afe390b2dd36377c531"
+      },
+      {
+        "file": "library/LW_LuaSTG.lua",
+        "before": "0c3d9a3c426fee9d6e77200fd247b7a2230abb67c7268362a3a9ca75f0489720",
+        "after": "fdc08a88412cf72dcd408ca088d68a854d97bccc6ad8237b8016e5e672f09104"
+      },
+      {
+        "file": "library/LW_Renderer.lua",
+        "before": "8cbae045e84ddce4d8d4610534d9d0da94d65526945c92e0028bbd92f842d1a1",
+        "after": "fdf113dc041f4931ad5d1f838f7a871ec191642e44acb85a68b5f7f785eff041"
+      },
+      {
+        "file": "library/LW_ResourceMgr.lua",
+        "before": "f217e86b552378bcc399115ab73b75c0ccabe3927a0188f971add949e68d87e6",
+        "after": "97961202a0dd46de9d3141637d746dbd96fb7ee8953db340459101e2d0567c89"
+      },
+      {
+        "file": "library/imgui/ImGuiStyle.lua",
+        "before": "1927f640ff9697a76db2f9e23d8b09601d12a5cfa5ce3596b2891aaecba4c803",
+        "after": "0e43ec9ae06ce4cca772f75566623d0dda734fc7b60e8df764e2acb15455bfe5"
+      },
+      {
+        "file": "library/imgui/ImGuiTextBuffer.lua",
+        "before": "aeb94fc23f2f280cba4b0651eab1cd5f843082fca00beadcfedff465a22237e4",
+        "after": "aa608b6cf59398d215c302921ec28220f5ad7cafca2fe7be754c5c11317f3d96"
+      },
+      {
+        "file": "library/imgui/ImTextureRef.lua",
+        "before": "4dce2bc6f7604d17f95b4b5c1f048ebb09b1ad1aaae27e82a346da126e12952e",
+        "after": "16756425984f8d847212da4e2dad5859157a4f34a6d2c1f9d6e45964581f3272"
+      },
+      {
+        "file": "library/imgui/ImVec2.lua",
+        "before": "8d3642a84511076add110a9236d894422150ffcb1b5cfb936cc0ee78a51f67fd",
+        "after": "d1dd35bc9a0b56e165bd95dbf990d89e7af5c854f1c5fa8c84723d6dc711a605"
+      },
+      {
+        "file": "library/imgui/ImVec4.lua",
+        "before": "8cd1dcb2198afac32ee1c725f4975d3fc400d20b428db76e660b23a7c03f1999",
+        "after": "8c946bb315d5984a0a9480da6e09fe0f158a87b39c08d128fe147a6e33a8a236"
+      },
+      {
+        "file": "library/imgui/Widgets/38-DragAndDrop.lua",
+        "before": "2ec833a00f9fbcdf56a05ccbfc7d76be70bd59506e551bd21ec5e12e9cbbb8d8",
+        "after": "292b0703e48890e2d1ec1afb729757fe06569c41c8f56143982dad430ef53bd5"
+      },
+      {
+        "file": "library/imgui/init.lua",
+        "before": "8815a2119cb0b4a677505d51b511143985520815b8b6b77d812900b25eb805e7",
+        "after": "4b824496b9659fcc36b535111aff3a5df6e79ecdebeb347b8c77a1f373c85943"
+      },
+      {
+        "file": "library/lstg/AsyncSprite.lua",
+        "before": "9b12c4133a620680d3363599d0a24d42079e4b96e5161395cf0b56a9f02f77b3",
+        "after": "14cc2876df09e731c22a062f676eb2ed0e7c0500d8cc45d6f5e8f63f8a81ad34"
+      },
+      {
+        "file": "library/lstg/AsyncTexture2D.lua",
+        "before": "063ce8da91b5eba9d6b80b98998bb79b5a7823bbbab9adf50f5497123d19a691",
+        "after": "a6db0e9ce0f5989d27644a3c75aac8b600583394635d58e7d0ae5a254379f8cf"
+      },
+      {
+        "file": "library/lstg/Clipboard.lua",
+        "before": "6a5efc24c0a24ffc9baaba5f5ccea8bac1935af46b2c1035fecf0179940d17f3",
+        "after": "31080ce3e2815137c464a838064fb63717c3f432c500cb4c6dde10f869692d14"
+      },
+      {
+        "file": "library/lstg/CurveLaser.lua",
+        "before": "f535e0a9d60867b729e0bd97c917f78fe74fec7c95d8c1347990090e50586419",
+        "after": "3f5803e30df00eaeef6f5cedc0ed52a7879c339f6665e71cda66932991604d55"
+      },
+      {
+        "file": "library/lstg/DiscordRPC.lua",
+        "before": "9ea26c258279bad62f7ddae901ca6503f4af788ce6074d1ba27ba6bd1e81bcaa",
+        "after": "d36c5d87699aef9fa3478a5ee909de4624212e087c6200d3bb40513621cd64fb"
+      },
+      {
+        "file": "library/lstg/Display.lua",
+        "before": "50f667bfdbaa45cc0fa3eb23263b28935a022ba682158b7e70bbaef4a24e8933",
+        "after": "127e54a7ac73b326fa3a68220acab98fd1a65594d0bdb4be444bb60dc6072aeb"
+      },
+      {
+        "file": "library/lstg/FileSystemWatcher.lua",
+        "before": "bdb292af6a32f70018dd620e89479900c35687a3ccc6e72d5450ce51b8cab27b",
+        "after": "a737cf619991cce472c83ddbdd155d24704dcfb8f901b1cc329ebcf607188872"
+      },
+      {
+        "file": "library/lstg/Matrix.lua",
+        "before": "ba43bae41b00e8e2e31391357a08e1e708b3946acca14cdce2433968cf44988b",
+        "after": "83faf6618b338fc297c2d77db56d222c341ed9ea9a5e98d042527374a3ebd9cd"
+      },
+      {
+        "file": "library/lstg/Mesh.lua",
+        "before": "8692ec359786d4241976196914bfd4bd9bf28324f613730ad3536e24904029b4",
+        "after": "c154d2f90cd3439f3565df73b9da970c19d1dff0a3c48e9892f360fce79f7708"
+      },
+      {
+        "file": "library/lstg/MeshRenderer.lua",
+        "before": "bb27cef961fbb23ef713e24d867830f8ce09d4b07bb1af21f9e6274e328e3333",
+        "after": "2f0c323b917ef8ad3f65cf0b478bb8df138e939e6a099b00aa29efb6b68faf98"
+      },
+      {
+        "file": "library/lstg/ParticleSystem.lua",
+        "before": "a632a47c469521bed8ff36d2ed6dd48ea2b86963bf4fc3f4d637d00529df890f",
+        "after": "09aae6078940e1c46f19ecd35023c198304a959a26eac5583abceca17838a3dc"
+      },
+      {
+        "file": "library/lstg/Rand.lua",
+        "before": "9b0c927928eb56c63ee60277a6c6431b4528b286172cf0ca658e9ad39ba80d8d",
+        "after": "8951700ae6d8d0ca40c87ad97d7e7391742b8357fa1578b0c3db7c34f0d4b3ba"
+      },
+      {
+        "file": "library/lstg/Sprite.lua",
+        "before": "941b9dcf184114d934087e2c6d33b5355a5fc70d9a8aaaa6846a8ce5c0eaac66",
+        "after": "adfc0cdf59a52cd9916b749e57f71b296717956f3059cc83ef7afc67d541982d"
+      },
+      {
+        "file": "library/lstg/SpriteRenderer.lua",
+        "before": "dcd07e042ce07081cd3119e55c6077126e0f403acf7e06439a621769d0ec6360",
+        "after": "c431c3da85b6750f326edb1ae4291e88f7d0ace8eeddb6c2e228fb352e0452c5"
+      },
+      {
+        "file": "library/lstg/StopWatch.lua",
+        "before": "89be6be1cda0bc4dd813c16cf5e6fd18050dd539a73d60e9b4afca3697c7f5c6",
+        "after": "9063e0554602bf3f291ccb8f9e1de0fda64f913f2b1490239b64893aad7aa732"
+      },
+      {
+        "file": "library/lstg/SwapChain.lua",
+        "before": "6ab3e6529fa01e6bf1555a16995da7b34a45669cafdeb1fae8b1ecea4f8aefff",
+        "after": "fff308a46b7ae0e3fcdce39c2123270b6a8991e40ce62fbe5d54bfeae9339a91"
+      },
+      {
+        "file": "library/lstg/Texture2D.lua",
+        "before": "f9b4be0b4c94e3f2987c65abfe4196d2b28a754d35a5c46036503b895f720365",
+        "after": "45e03a84e88b1bac5b3e0a88bcf5add16220153fb2c99d3c616689cce3ba0e6c"
+      },
+      {
+        "file": "library/lstg/Vector2.lua",
+        "before": "dec11936f13b4809a1b5556642d9be6014c1adbf90f357b4b0b62ec1e9a32de1",
+        "after": "1dfff67ebc81a677787d591f8c398175101dd55193e2df3dab839197213f0bd7"
+      },
+      {
+        "file": "library/lstg/Vector3.lua",
+        "before": "999e3b1816b2d7a06742306e7a880647468cca7d47b3d42f0d7386cbc6c819d6",
+        "after": "f362d87440a683af8bd7f00b53f09c7a5b476dcf3fc95357ee31cefdd2809e9e"
+      },
+      {
+        "file": "library/lstg/Vector4.lua",
+        "before": "37cd04a456c0eb1ab21bdbce5cb6d6ff84ca801b85b132ecfa432931e4502fd0",
+        "after": "f1fa0eecc8e7a8e9f842e68a608ad34cfdf376797326676c4a1da2a5e6f05a57"
+      },
+      {
+        "file": "library/lstg/Window.lua",
+        "before": "e75bb68741082c92977ece0e55afeb6b1ab8f66ae1491dcb59b267f3007fbb07",
+        "after": "89bb9173ac31b4aa4db8a83e4076762dca4ad4ecf3bd6ceda7bbff952d567993"
+      },
+      {
+        "file": "library/sqlite.lua",
+        "before": "ce941a3fa9b56311721e83d56a556c1672b74cee282f628691946a2a37ac4bc1",
+        "after": "5d563d9f4b3fc7740e160e02c26e972ebf6e49aee47d9eab2b788ea46155f701"
+      }
+    ],
+    "patch": "luastg-flux.patch",
+    "sha256": "c327d715da4b66f2013ece87e0b375d2bc7994692930c755ad4eb211f4697d38"
+  },
+  {
+    "number": 89,
+    "name": "hc",
+    "source": "https://github.com/natroute/hc-definitions",
+    "revision": "141fae19167043165fbcccb51bfddf58b4603eb1",
+    "dependencies": [
+      "love2d"
+    ],
+    "files": 3,
+    "before": "b373d0ca33548eb8a228041048a1f6b6ac8c3caae7ff5b73446927971769d826",
+    "after": "0b950424ec4086b98fe4a3f712fd2e26e644137dd2b8fd240efe6e78ffc2882e",
+    "changes": [
+      {
+        "file": "config.json",
+        "before": "f98e01e3852f7972a849d434faff76a35c263b40bc15a217be6334e8ef3f42c6",
+        "after": "8b37e6ada539722056948b3d3f9a18ce966235efe9fbc5b0988ab7350def4bc6"
+      }
+    ],
+    "patch": "hc.patch",
+    "sha256": "f9b4620eb956edeb9756b9b7af272d4869583d29e26059e32dda484a7d5f56be"
+  },
+  {
+    "number": 90,
+    "name": "drive-by-sable",
+    "source": "https://github.com/GuilleX7/Drive-By-Sable-CC-API",
+    "revision": "ce47ad6d1c7c3d7c7b95879a707728f0c6fc5d7c",
+    "dependencies": [],
+    "files": 8,
+    "before": "cbd0ed67fb350ebb97d64ada7d514f6e62bfc951a685187fd4a7b59d72ae59ae",
+    "after": "0bb8e10ddd1fc3b44412a533d959dba77aef9451eeb765c1a74284c4130d2e13",
+    "changes": [
+      {
+        "file": "library/types/objects/peripheral/IntegratedSensorBus.lua",
+        "before": "9b0afb6d9451c8a8c6cc6fa66f302fee957a8812bfd2528e55156639c6ebba0e",
+        "after": "083f15f9c56f712bd1f477559e6968a2c9e556caadbe8bfcacc0faf9cdfdeae8"
+      },
+      {
+        "file": "library/types/objects/peripheral/IntermediateCableHub.lua",
+        "before": "9309f4d716efbd1cf9171c2532a03e9a736baa5b9e0ad3f41ddacac17f25a9ed",
+        "after": "13ebe1cbd9761448bc467ddbbe30d0403227fb7449fd9fad10719240f4f2c67b"
+      },
+      {
+        "file": "library/types/objects/peripheral/LinkedTypewriterHub.lua",
+        "before": "dae71e7b9257dfa52a06ffc975d4dd09e4a661a8a8d72e3d87881905a17e2b06",
+        "after": "af01b59ffdef13dba1a91eca78209b830622a61d89047d3fbe9fcb8f40d3a0c5"
+      },
+      {
+        "file": "library/types/objects/peripheral/RadioKineticTransceiver.lua",
+        "before": "65d5448ed237c631204d71980066774d4d9c4e5015900132476f2bc0e1e22407",
+        "after": "12e100d0c4e0a167b0fdde8f9bc6e7cac648c34326f3f693ab8b0e620c0c27c1"
+      },
+      {
+        "file": "library/types/peripheral.lua",
+        "before": "d9b7fcd5199c2254e5c4944ea83d6b490848a165af16efd7f192424e7f542308",
+        "after": "80957ab138adf773a496f1cb7d0e62597ff50e572f8bf6bd1952649e477f9532"
+      }
+    ],
+    "patch": "drive-by-sable.patch",
+    "sha256": "131206012145f81427dc6501adaa279e944da74241450e19a7c12ed8c1853f53"
+  },
+  {
+    "number": 91,
+    "name": "lpp-vita",
+    "source": "https://github.com/fcr--/lpp-vita-annotations",
+    "revision": "0dc7cd8d81216b85c30a03410cfdfbf5cf2029d8",
+    "dependencies": [],
+    "files": 1,
+    "before": "eb4a7f4a948bb29858582e5c94bb086e850b7200f85ed858fb0a9bb4c3614a23",
+    "after": "2baf7002d5cfac45dd3cdbac8a7b478923396f2d6e1da4674701170a5f29ef34",
+    "changes": [
+      {
+        "file": "library/lpp-vita.lua",
+        "before": "a3183cd5ad3cca8418aa2cd8657e67afbfb9eba58929cebfd0a281b46d032767",
+        "after": "a5b690b300342d5f79f6f33ccb64024748a5c3b8dd9b81b38bfe505b2c16b441"
+      }
+    ],
+    "patch": "lpp-vita.patch",
+    "sha256": "fae975424621d93a1364eb3cabdfff153fb943cce361de43cb355ade84d7a721"
+  }
+]

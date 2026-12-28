@@ -1,0 +1,21 @@
+diff --git a/library/cfx-runtime/luaglm.lua b/library/cfx-runtime/luaglm.lua
+--- a/library/cfx-runtime/luaglm.lua
++++ b/library/cfx-runtime/luaglm.lua
+@@ -208,7 +208,7 @@
+ function cross(x, y) end
+ 
+ ---Returns the quaternion inverse, or inverse of a squared matrix.
+----@generic T: matrix | quat
++---@generic T: matrix<number> | quat
+ ---@param v T
+ ---@return T
+ function inverse(v) end
+@@ -243,7 +243,7 @@
+ ---@overload fun(): quat
+ ---@overload fun(xyz: vector3, target: vector3): quat
+ ---@overload fun(angle: number, axis: vector3): quat
+----@overload fun(matrix: matrix): quat
++---@overload fun(matrix: matrix<number>): quat
+ function quat(w, x, y, z) end
+ 
+ ---Returns the current time in nanoseconds.

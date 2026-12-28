@@ -1,0 +1,21 @@
+diff --git a/library/particle_affector.lua b/library/particle_affector.lua
+--- a/library/particle_affector.lua
++++ b/library/particle_affector.lua
+@@ -24,7 +24,7 @@
+ ---A step of a `SIZE` particle affector.
+ ---
+ ---It is an array of two elements, an age value and a uniform scale factor.
+----@class (exact) affector_size_step
++---@class (exact) affector_size_step_factor
+ ---@field [1] number # Age
+ ---@field [2] number # Scale
+ affector_size_step_factor = {}
+@@ -32,7 +32,7 @@
+ ---A step of a `SIZE` particle affector.
+ ---
+ ---It is an array of two elements, an age value and a scale vector for the two dimensions.
+----@class (exact) affector_size_step
++---@class (exact) affector_size_step_vector
+ ---@field [1] number # Age
+ ---@field [2] ncine.vec2 # Scale
+ affector_size_step_vector = {}

@@ -1,0 +1,3079 @@
+diff --git a/library/Lua/client/Context/World/TestMarkers.lua b/library/Lua/client/Context/World/TestMarkers.lua
+--- a/library/Lua/client/Context/World/TestMarkers.lua
++++ b/library/Lua/client/Context/World/TestMarkers.lua
+@@ -2,7 +2,7 @@
+ 
+ ---@class TestMarkers
+ TestMarkers = {}
+-TestMarkers.loc = nil ---@type type<integer, umbrella.TestMarkers.Loc>
++TestMarkers.loc = nil ---@table table<integer, umbrella.TestMarkers.Loc>
+ TestMarkers.index = 1
+ TestMarkers.enabled = false
+ 
+diff --git a/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_ObjectProperties.lua b/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_ObjectProperties.lua
+--- a/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_ObjectProperties.lua
++++ b/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_ObjectProperties.lua
+@@ -46,7 +46,7 @@
+ ---@class DebugChunkState_ObjectProperties.OPH_render : DebugChunkStateUI_ObjPropsHandler
+ ---@field object IsoObject?
+ local __debugChunkState_ObjectProperties_OPH_render =
+-	DebugChunkStateUI_ObjPropsHandler:derive("DebugChunkStateUI_OPH_render")
++	{}
+ __debugChunkState_ObjectProperties_OPH_render.Type = "DebugChunkStateUI_OPH_render"
+ 
+ function __debugChunkState_ObjectProperties_OPH_render:render1() end
+@@ -58,7 +58,7 @@
+ ---@class DebugChunkState_ObjectProperties.OPH_overlaySprite : DebugChunkStateUI_ObjPropsHandler
+ ---@field object IsoObject?
+ local __debugChunkState_ObjectProperties_OPH_overlaySprite =
+-	DebugChunkStateUI_ObjPropsHandler:derive("DebugChunkStateUI_OPH_overlaySprite")
++	{}
+ __debugChunkState_ObjectProperties_OPH_overlaySprite.Type = "DebugChunkStateUI_OPH_overlaySprite"
+ 
+ function __debugChunkState_ObjectProperties_OPH_overlaySprite:render1() end
+@@ -70,7 +70,7 @@
+ ---@class DebugChunkState_ObjectProperties.OPH_AttachedAnimSprite : DebugChunkStateUI_ObjPropsHandler
+ ---@field object IsoObject?
+ local __debugChunkState_ObjectProperties_OPH_AttachedAnimSprite =
+-	DebugChunkStateUI_ObjPropsHandler:derive("DebugChunkStateUI_OPH_AttachedAnimSprite")
++	{}
+ __debugChunkState_ObjectProperties_OPH_AttachedAnimSprite.Type = "DebugChunkStateUI_OPH_AttachedAnimSprite"
+ 
+ function __debugChunkState_ObjectProperties_OPH_AttachedAnimSprite:render1() end
+@@ -82,7 +82,7 @@
+ ---@class DebugChunkState_ObjectProperties.OPH_ModData : DebugChunkStateUI_ObjPropsHandler
+ ---@field object IsoObject?
+ local __debugChunkState_ObjectProperties_OPH_ModData =
+-	DebugChunkStateUI_ObjPropsHandler:derive("DebugChunkStateUI_OPH_ModData")
++	{}
+ __debugChunkState_ObjectProperties_OPH_ModData.Type = "DebugChunkStateUI_OPH_ModData"
+ 
+ function __debugChunkState_ObjectProperties_OPH_ModData:render1() end
+@@ -94,7 +94,7 @@
+ ---@class DebugChunkState_ObjectProperties.OPH_SpriteProperties : DebugChunkStateUI_ObjPropsHandler
+ ---@field object IsoObject?
+ local __debugChunkState_ObjectProperties_OPH_SpriteProperties =
+-	DebugChunkStateUI_ObjPropsHandler:derive("DebugChunkStateUI_OPH_SpriteProperties")
++	{}
+ __debugChunkState_ObjectProperties_OPH_SpriteProperties.Type = "DebugChunkStateUI_OPH_SpriteProperties"
+ 
+ function __debugChunkState_ObjectProperties_OPH_SpriteProperties:render1() end
+diff --git a/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_SquarePanel.lua b/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_SquarePanel.lua
+--- a/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_SquarePanel.lua
++++ b/library/Lua/client/DebugUIs/DebugChunkState/DebugChunkState_SquarePanel.lua
+@@ -44,7 +44,7 @@
+ ---@class DebugChunkState_SquarePanel.SPH_misc : DebugChunkStateUI_SquarePropsHandler
+ ---@field vehicleZone VehicleZone?
+ ---@field zones ArrayList<Zone>
+-local __debugChunkState_SquarePanel_SPH_misc = DebugChunkStateUI_SquarePropsHandler:derive("DebugChunkStateUI_SPH_misc")
++local __debugChunkState_SquarePanel_SPH_misc = {}
+ __debugChunkState_SquarePanel_SPH_misc.Type = "DebugChunkStateUI_SPH_misc"
+ 
+ function __debugChunkState_SquarePanel_SPH_misc:render1() end
+@@ -58,7 +58,7 @@
+ 
+ ---@class DebugChunkState_SquarePanel.SPH_modData : DebugChunkStateUI_SquarePropsHandler
+ local __debugChunkState_SquarePanel_SPH_modData =
+-	DebugChunkStateUI_SquarePropsHandler:derive("DebugChunkStateUI_SPH_modData")
++	{}
+ __debugChunkState_SquarePanel_SPH_modData.Type = "DebugChunkStateUI_SPH_modData"
+ 
+ function __debugChunkState_SquarePanel_SPH_modData:render1() end
+@@ -72,7 +72,7 @@
+ 
+ ---@class DebugChunkState_SquarePanel.SPH_properties : DebugChunkStateUI_SquarePropsHandler
+ local __debugChunkState_SquarePanel_SPH_properties =
+-	DebugChunkStateUI_SquarePropsHandler:derive("DebugChunkStateUI_SPH_properties")
++	{}
+ __debugChunkState_SquarePanel_SPH_properties.Type = "DebugChunkStateUI_SPH_properties"
+ 
+ function __debugChunkState_SquarePanel_SPH_properties:render1() end
+@@ -88,7 +88,7 @@
+ ---@field font UIFont
+ ---@field fontHgt number
+ local __debugChunkState_SquarePanel_SPH_matrix =
+-	DebugChunkStateUI_SquarePropsHandler:derive("DebugChunkStateUI_SPH_matrix")
++	{}
+ __debugChunkState_SquarePanel_SPH_matrix.Type = "DebugChunkStateUI_SPH_matrix"
+ 
+ ---@param x number
+diff --git a/library/Lua/client/DebugUIs/DebugLogSettings.lua b/library/Lua/client/DebugUIs/DebugLogSettings.lua
+--- a/library/Lua/client/DebugUIs/DebugLogSettings.lua
++++ b/library/Lua/client/DebugUIs/DebugLogSettings.lua
+@@ -31,7 +31,7 @@
+ function DebugLogSettings:new(x, y, width, height) end
+ 
+ ---@class DebugLogSettings.HorizontalLine : ISPanel
+-local __debugLogSettings_HorizontalLine = ISPanel:derive("HorizontalLine")
++local __debugLogSettings_HorizontalLine = {}
+ __debugLogSettings_HorizontalLine.Type = "HorizontalLine"
+ 
+ function __debugLogSettings_HorizontalLine:prerender() end
+diff --git a/library/Lua/client/DebugUIs/DebugMenu/Anims/FloatArrayPlotter.lua b/library/Lua/client/DebugUIs/DebugMenu/Anims/FloatArrayPlotter.lua
+--- a/library/Lua/client/DebugUIs/DebugMenu/Anims/FloatArrayPlotter.lua
++++ b/library/Lua/client/DebugUIs/DebugMenu/Anims/FloatArrayPlotter.lua
+@@ -1,7 +1,7 @@
+ ---@meta
+ 
+ ---@class FloatArrayPlotter : ISPanel
+----@field data ArrayList?
++---@field data ArrayList<unknown>?
+ ---@field doGridLines boolean
+ ---@field greyCol umbrella.RGBA
+ ---@field gridColor umbrella.RGBA
+@@ -23,7 +23,7 @@
+ 
+ function FloatArrayPlotter:render() end
+ 
+----@param _data ArrayList?
++---@param _data ArrayList<unknown>?
+ function FloatArrayPlotter:setData(_data) end
+ 
+ ---@param value number
+diff --git a/library/Lua/client/DebugUIs/DebugMenu/Xui/XuiDebugWindow.lua b/library/Lua/client/DebugUIs/DebugMenu/Xui/XuiDebugWindow.lua
+--- a/library/Lua/client/DebugUIs/DebugMenu/Xui/XuiDebugWindow.lua
++++ b/library/Lua/client/DebugUIs/DebugMenu/Xui/XuiDebugWindow.lua
+@@ -66,7 +66,7 @@
+ ---@param _name string
+ ---@param _value string
+ ---@param _order number
+----@param _var XuiScript.XuiVar?
++---@param _var XuiScript.XuiVar<unknown, unknown>?
+ ---@return table
+ function XuiDebugWindow:createVarItem(_name, _value, _order, _var) end
+ 
+diff --git a/library/Lua/client/DebugUIs/DebugOptionsWindow.lua b/library/Lua/client/DebugUIs/DebugOptionsWindow.lua
+--- a/library/Lua/client/DebugUIs/DebugOptionsWindow.lua
++++ b/library/Lua/client/DebugUIs/DebugOptionsWindow.lua
+@@ -33,7 +33,7 @@
+ function DebugOptionsWindow:new(x, y, width, height) end
+ 
+ ---@class DebugOptionsWindow.TickBox : ISTickBox
+-local __debugOptionsWindow_TickBox = ISTickBox:derive("DebugOptionsWindow_TickBox")
++local __debugOptionsWindow_TickBox = {}
+ __debugOptionsWindow_TickBox.Type = "DebugOptionsWindow_TickBox"
+ 
+ ---@param index integer
+@@ -41,7 +41,7 @@
+ function __debugOptionsWindow_TickBox:getTextColor(index, color) end
+ 
+ ---@class DebugOptionsWindow.ListBox : ISScrollingListBox
+-local __debugOptionsWindow_ListBox = ISScrollingListBox:derive("DebugOptionsWindow_ListBox")
++local __debugOptionsWindow_ListBox = {}
+ __debugOptionsWindow_ListBox.Type = "DebugOptionsWindow_ListBox"
+ 
+ ---@param y number
+diff --git a/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconListBox.lua b/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconListBox.lua
+--- a/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconListBox.lua
++++ b/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconListBox.lua
+@@ -14,7 +14,7 @@
+ ---@field columns integer
+ ---@field columnWidth number
+ ---@field currentPage integer
+----@field dataArrayList ArrayList
++---@field dataArrayList ArrayList<unknown>
+ ---@field iconHeight number
+ ---@field iconWidth number
+ ---@field isAutoFill boolean
+@@ -143,6 +143,6 @@
+ ---@param y number
+ ---@param width number
+ ---@param height number
+----@param dataList ArrayList
++---@param dataList ArrayList<unknown>
+ ---@return ISTiledIconListBox
+ function ISTiledIconListBox:new(x, y, width, height, dataList) end
+diff --git a/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconPanel.lua b/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconPanel.lua
+--- a/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconPanel.lua
++++ b/library/Lua/client/Entity/ISUI/CraftRecipe/ISTiledIconPanel.lua
+@@ -5,7 +5,7 @@
+ ---@field buttonNext ISButton?
+ ---@field buttonPrev ISButton?
+ ---@field callbackTarget unknown?
+----@field dataList ArrayList
++---@field dataList ArrayList<unknown>
+ ---@field enableSearchBox boolean
+ ---@field entryBox ISTextEntryBox?
+ ---@field isAutoFill boolean
+@@ -16,7 +16,7 @@
+ ---@field player IsoPlayer
+ ---@field searchInfoText string
+ ---@field searchText string
+----@field sourceDataList ArrayList?
++---@field sourceDataList ArrayList<unknown>?
+ ---@field tiledIconListBox ISTiledIconListBox?
+ ISTiledIconPanel = ISPanel:derive("ISTiledIconPanel")
+ ISTiledIconPanel.Type = "ISTiledIconPanel"
+@@ -39,8 +39,8 @@
+ function ISTiledIconPanel:onButtonClick(_button) end
+ 
+ ---@param _string string
+----@param _dataList ArrayList
+----@param _sourceDataList ArrayList?
++---@param _dataList ArrayList<unknown>
++---@param _sourceDataList ArrayList<unknown>?
+ function ISTiledIconPanel:onFilterData(_string, _dataList, _sourceDataList) end
+ 
+ ---@param button integer
+@@ -86,7 +86,7 @@
+ 
+ function ISTiledIconPanel:render() end
+ 
+----@param _dataList ArrayList
++---@param _dataList ArrayList<unknown>
+ function ISTiledIconPanel:setDataList(_dataList) end
+ 
+ ---@param _text string
+@@ -101,7 +101,7 @@
+ ---@param width number
+ ---@param height number
+ ---@param player IsoPlayer
+----@param dataList ArrayList?
++---@param dataList ArrayList<unknown>?
+ ---@param callbackTarget unknown?
+ ---@return ISTiledIconPanel
+ function ISTiledIconPanel:new(x, y, width, height, player, dataList, callbackTarget) end
+diff --git a/library/Lua/client/Entity/ISUI/CraftRecipe/ISWidgetRecipesPanel.lua b/library/Lua/client/Entity/ISUI/CraftRecipe/ISWidgetRecipesPanel.lua
+--- a/library/Lua/client/Entity/ISUI/CraftRecipe/ISWidgetRecipesPanel.lua
++++ b/library/Lua/client/Entity/ISUI/CraftRecipe/ISWidgetRecipesPanel.lua
+@@ -65,7 +65,7 @@
+ ---@param _recipe CraftRecipe
+ function ISWidgetRecipesPanel:onRecipeChanged(_recipe) end
+ 
+----@param _item umbrella.ISScrollingListBox.Item<CraftRecipe>
++---@param _item umbrella.ISScrollingListBox.Item
+ function ISWidgetRecipesPanel:onRecipeItemMouseHover(_item) end
+ 
+ function ISWidgetRecipesPanel:onRecipeListPanelScrolled() end
+diff --git a/library/Lua/client/Entity/ISUI/Layouts/ISVendorVendingLayout.lua b/library/Lua/client/Entity/ISUI/Layouts/ISVendorVendingLayout.lua
+--- a/library/Lua/client/Entity/ISUI/Layouts/ISVendorVendingLayout.lua
++++ b/library/Lua/client/Entity/ISUI/Layouts/ISVendorVendingLayout.lua
+@@ -24,7 +24,7 @@
+ ---@field STAGE_DROP number
+ ---@field STAGE_SPIRAL number
+ ---@field terminationY number
+-local __ISVendorVendingLayout_ISVendingAnim = ISPanel:derive("ISVendingAnim")
++local __ISVendorVendingLayout_ISVendingAnim = {}
+ __ISVendorVendingLayout_ISVendingAnim.Type = "ISVendingAnim"
+ 
+ function __ISVendorVendingLayout_ISVendingAnim:prerender() end
+diff --git a/library/Lua/client/Fishing/TensionUI.lua b/library/Lua/client/Fishing/TensionUI.lua
+--- a/library/Lua/client/Fishing/TensionUI.lua
++++ b/library/Lua/client/Fishing/TensionUI.lua
+@@ -10,7 +10,7 @@
+ ---@field playerIndex integer
+ ---@field tex Texture
+ ---@field val number
+-local __fishing_ISTensionUI = ISUIElement:derive("ISTensionUI")
++local __fishing_ISTensionUI = {}
+ __fishing_ISTensionUI.Type = "ISTensionUI"
+ 
+ function __fishing_ISTensionUI:initialise() end
+diff --git a/library/Lua/client/Foraging/ISBaseIcon.lua b/library/Lua/client/Foraging/ISBaseIcon.lua
+--- a/library/Lua/client/Foraging/ISBaseIcon.lua
++++ b/library/Lua/client/Foraging/ISBaseIcon.lua
+@@ -31,7 +31,7 @@
+ ---@field isForageable boolean
+ ---@field isKnownPoison boolean
+ ---@field isNoticed boolean
+----@field isoMarker IsoMarker?
++---@field isoMarker IsoMarkers.IsoMarker?
+ ---@field isSeen boolean
+ ---@field isSeenThisUpdate boolean
+ ---@field itemCount number
+diff --git a/library/Lua/client/Foraging/ISSearchManager.lua b/library/Lua/client/Foraging/ISSearchManager.lua
+--- a/library/Lua/client/Foraging/ISSearchManager.lua
++++ b/library/Lua/client/Foraging/ISSearchManager.lua
+@@ -37,7 +37,7 @@
+ ---@field ignoredItemCategories table<string, boolean>
+ ---@field ignoredItemTypes table<string, boolean>
+ ---@field isEffectOverlay boolean
+----@field isoMarkers table<string, IsoMarker>
++---@field isoMarkers table<string, IsoMarkers.IsoMarker>
+ ---@field isOverride boolean
+ ---@field isSearchMode boolean
+ ---@field isSpotting boolean
+diff --git a/library/Lua/client/Foraging/ISZoneDisplay.lua b/library/Lua/client/Foraging/ISZoneDisplay.lua
+--- a/library/Lua/client/Foraging/ISZoneDisplay.lua
++++ b/library/Lua/client/Foraging/ISZoneDisplay.lua
+@@ -5,7 +5,7 @@
+ ---@field alphaTarget number
+ ---@field texture Texture
+ ---@field zoneDisplay ISZoneDisplay
+-local __ISZoneDisplay_zdImage = ISPanel:derive("zdImage")
++local __ISZoneDisplay_zdImage = {}
+ __ISZoneDisplay_zdImage.Type = "zdImage"
+ 
+ ---@return number
+diff --git a/library/Lua/client/ISUI/AdminPanel/ISItemEditPanel.lua b/library/Lua/client/ISUI/AdminPanel/ISItemEditPanel.lua
+--- a/library/Lua/client/ISUI/AdminPanel/ISItemEditPanel.lua
++++ b/library/Lua/client/ISUI/AdminPanel/ISItemEditPanel.lua
+@@ -57,16 +57,16 @@
+ function ISItemEditPanel:prerender() end
+ 
+ ---@param _attributeType AttributeType
+----@param _attribute AttributeInstance
++---@param _attribute AttributeInstance<unknown, unknown>
+ ---@return umbrella.ISItemEditPanel.BooleanElement
+ function ISItemEditPanel:registerAttributeBool(_attributeType, _attribute) end
+ 
+ ---@param _attributeType AttributeType
+----@param _attribute AttributeInstance
++---@param _attribute AttributeInstance<unknown, unknown>
+ function ISItemEditPanel:registerAttributeNumber(_attributeType, _attribute) end
+ 
+ ---@param _attributeType AttributeType
+----@param _attribute AttributeInstance
++---@param _attribute AttributeInstance<unknown, unknown>
+ function ISItemEditPanel:registerAttributeString(_attributeType, _attribute) end
+ 
+ ---@param _text string
+@@ -142,7 +142,7 @@
+ function ISItemEditPanel:new(x, y, width, height, admin, item) end
+ 
+ ---@class umbrella.ISItemEditPanel.BaseElement
+----@field attribute AttributeInstance?
++---@field attribute AttributeInstance<unknown, unknown>?
+ ---@field attributeType AttributeType?
+ ---@field editable boolean
+ ---@field funcGet false | string
+diff --git a/library/Lua/client/ISUI/AdminPanel/ISServerSandboxOptionsUI.lua b/library/Lua/client/ISUI/AdminPanel/ISServerSandboxOptionsUI.lua
+--- a/library/Lua/client/ISUI/AdminPanel/ISServerSandboxOptionsUI.lua
++++ b/library/Lua/client/ISUI/AdminPanel/ISServerSandboxOptionsUI.lua
+@@ -57,7 +57,7 @@
+ function ISServerSandboxOptionsUI:new(x, y, width, height) end
+ 
+ ---@class ISServerSandboxOptionsUI.SandboxOptionsScreenListBox : ISScrollingListBox
+-local __ISServerSandboxOptionsUI_SandboxOptionsScreenListBox = ISScrollingListBox:derive("SandboxOptionsScreenListBox")
++local __ISServerSandboxOptionsUI_SandboxOptionsScreenListBox = {}
+ __ISServerSandboxOptionsUI_SandboxOptionsScreenListBox.Type = "SandboxOptionsScreenListBox"
+ 
+ ---@return number
+@@ -78,7 +78,7 @@
+ 
+ ---@class ISServerSandboxOptionsUI.SandboxOptionsScreenPanel : ISPanelJoypad
+ ---@field entryText table
+-local __ISServerSandboxOptionsUI_SandboxOptionsScreenPanel = ISPanelJoypad:derive("SandboxOptionsScreenPanel")
++local __ISServerSandboxOptionsUI_SandboxOptionsScreenPanel = {}
+ __ISServerSandboxOptionsUI_SandboxOptionsScreenPanel.Type = "SandboxOptionsScreenPanel"
+ 
+ ---@param joypadData JoypadData
+@@ -110,7 +110,7 @@
+ ---@field listbox ISScrollingListBox
+ ---@field options unknown
+ local __ISServerSandboxOptionsUI_SandboxOptionsScreenPresetPanel =
+-	ISPanelJoypad:derive("SandboxOptionsScreenPresetPanel")
++	{}
+ __ISServerSandboxOptionsUI_SandboxOptionsScreenPresetPanel.Type = "SandboxOptionsScreenPresetPanel"
+ 
+ ---@param fileName string
+@@ -138,7 +138,7 @@
+ ---@field tickBox ISTickBox
+ ---@field tickBoxLabel string
+ local __ISServerSandboxOptionsUI_SandboxOptionsScreenGroupBox =
+-	ISServerSandboxOptionsUI.SandboxOptionsScreenPanel:derive("SandboxOptionsScreenGroupBox")
++	{}
+ __ISServerSandboxOptionsUI_SandboxOptionsScreenGroupBox.Type = "SandboxOptionsScreenGroupBox"
+ 
+ function __ISServerSandboxOptionsUI_SandboxOptionsScreenGroupBox:createChildren() end
+diff --git a/library/Lua/client/ISUI/ISFirearmRadialMenu.lua b/library/Lua/client/ISUI/ISFirearmRadialMenu.lua
+--- a/library/Lua/client/ISUI/ISFirearmRadialMenu.lua
++++ b/library/Lua/client/ISUI/ISFirearmRadialMenu.lua
+@@ -58,7 +58,7 @@
+ ---@class ISFirearmRadialMenu.BaseCommand : ISBaseObject
+ ---@field character unknown
+ ---@field frm unknown
+-local __ISFirearmRadialMenu_BaseCommand = ISBaseObject:derive("BaseCommand")
++local __ISFirearmRadialMenu_BaseCommand = {}
+ __ISFirearmRadialMenu_BaseCommand.Type = "BaseCommand"
+ 
+ function __ISFirearmRadialMenu_BaseCommand:fillMenu(menu, weapon) end
+@@ -70,7 +70,7 @@
+ function __ISFirearmRadialMenu_BaseCommand:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CInsertMagazine : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CInsertMagazine = ISFirearmRadialMenu.BaseCommand:derive("CInsertMagazine")
++local __ISFirearmRadialMenu_CInsertMagazine = {}
+ __ISFirearmRadialMenu_CInsertMagazine.Type = "CInsertMagazine"
+ 
+ function __ISFirearmRadialMenu_CInsertMagazine:fillMenu(menu, weapon) end
+@@ -82,7 +82,7 @@
+ function __ISFirearmRadialMenu_CInsertMagazine:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CEjectMagazine : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CEjectMagazine = ISFirearmRadialMenu.BaseCommand:derive("CEjectMagazine")
++local __ISFirearmRadialMenu_CEjectMagazine = {}
+ __ISFirearmRadialMenu_CEjectMagazine.Type = "CEjectMagazine"
+ 
+ function __ISFirearmRadialMenu_CEjectMagazine:fillMenu(menu, weapon) end
+@@ -94,7 +94,7 @@
+ function __ISFirearmRadialMenu_CEjectMagazine:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CLoadBulletsInMagazine : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CLoadBulletsInMagazine = ISFirearmRadialMenu.BaseCommand:derive("CLoadBulletsInMagazine")
++local __ISFirearmRadialMenu_CLoadBulletsInMagazine = {}
+ __ISFirearmRadialMenu_CLoadBulletsInMagazine.Type = "CLoadBulletsInMagazine"
+ 
+ function __ISFirearmRadialMenu_CLoadBulletsInMagazine:fillMenu(menu, weapon) end
+@@ -113,7 +113,7 @@
+ function __ISFirearmRadialMenu_CLoadBulletsInMagazine:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CLoadRounds : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CLoadRounds = ISFirearmRadialMenu.BaseCommand:derive("CLoadRounds")
++local __ISFirearmRadialMenu_CLoadRounds = {}
+ __ISFirearmRadialMenu_CLoadRounds.Type = "CLoadRounds"
+ 
+ function __ISFirearmRadialMenu_CLoadRounds:fillMenu(menu, weapon) end
+@@ -128,7 +128,7 @@
+ function __ISFirearmRadialMenu_CLoadRounds:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CUnloadRounds : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CUnloadRounds = ISFirearmRadialMenu.BaseCommand:derive("CUnloadRounds")
++local __ISFirearmRadialMenu_CUnloadRounds = {}
+ __ISFirearmRadialMenu_CUnloadRounds.Type = "CUnloadRounds"
+ 
+ function __ISFirearmRadialMenu_CUnloadRounds:fillMenu(menu, weapon) end
+@@ -140,7 +140,7 @@
+ function __ISFirearmRadialMenu_CUnloadRounds:new(frm) end
+ 
+ ---@class ISFirearmRadialMenu.CRack : ISFirearmRadialMenu.BaseCommand
+-local __ISFirearmRadialMenu_CRack = ISFirearmRadialMenu.BaseCommand:derive("CRack")
++local __ISFirearmRadialMenu_CRack = {}
+ __ISFirearmRadialMenu_CRack.Type = "CRack"
+ 
+ function __ISFirearmRadialMenu_CRack:fillMenu(menu, weapon) end
+diff --git a/library/Lua/client/ISUI/ISScrollingListBox.lua b/library/Lua/client/ISUI/ISScrollingListBox.lua
+--- a/library/Lua/client/ISUI/ISScrollingListBox.lua
++++ b/library/Lua/client/ISUI/ISScrollingListBox.lua
+@@ -32,7 +32,6 @@
+ ISScrollingListBox = ISPanelJoypad:derive("ISScrollingListBox")
+ ISScrollingListBox.Type = "ISScrollingListBox"
+ ISScrollingListBox.joypadListIndex = 1
+-ISScrollingListBox.nextVisibleIndex = ISScrollingListBox.nextVisibleItem
+ 
+ ---@param a umbrella.ISScrollingListBox.Item
+ ---@param b umbrella.ISScrollingListBox.Item
+@@ -106,6 +105,7 @@
+ ---@param index integer
+ ---@return integer
+ function ISScrollingListBox:nextVisibleItem(index) end
++ISScrollingListBox.nextVisibleIndex = ISScrollingListBox.nextVisibleItem
+ 
+ function ISScrollingListBox:onJoypadDirDown() end
+ 
+diff --git a/library/Lua/client/ISUI/ISXuiBuilder.lua b/library/Lua/client/ISUI/ISXuiBuilder.lua
+--- a/library/Lua/client/ISUI/ISXuiBuilder.lua
++++ b/library/Lua/client/ISUI/ISXuiBuilder.lua
+@@ -47,7 +47,7 @@
+ ---@return ISUIElement?
+ function ISXuiBuilder.buildSingle(_xuiScript, _parent, _buildInfo, ...) end
+ 
+----@param _xuiColor XuiColor
++---@param _xuiColor XuiScript.XuiColor|XuiLuaStyle.XuiColor
+ ---@return umbrella.RGBA
+ function ISXuiBuilder.colorTable(_xuiColor) end
+ 
+diff --git a/library/Lua/client/ISUI/Maps/ISWorldMapSharing.lua b/library/Lua/client/ISUI/Maps/ISWorldMapSharing.lua
+--- a/library/Lua/client/ISUI/Maps/ISWorldMapSharing.lua
++++ b/library/Lua/client/ISUI/Maps/ISWorldMapSharing.lua
+@@ -41,7 +41,7 @@
+ ---@field selected number
+ ---@field textGap number
+ ---@field tickTexture unknown
+-local __ISWorldMapSharing_CheckList = ISScrollingListBox:derive("ISWorldMapSharing_CheckList")
++local __ISWorldMapSharing_CheckList = {}
+ __ISWorldMapSharing_CheckList.Type = "ISWorldMapSharing_CheckList"
+ 
+ ---@return number
+@@ -84,7 +84,7 @@
+ ---@field labelAuthor ISLabel
+ ---@field radioBtns ISRadioButtons
+ ---@field tickBox ISTickBox
+-local __ISWorldMapSharing_PanelMain = ISPanelJoypad:derive("ISWorldMapSharing_PanelMain")
++local __ISWorldMapSharing_PanelMain = {}
+ __ISWorldMapSharing_PanelMain.Type = "ISWorldMapSharing_PanelMain"
+ 
+ ---@param joypadData JoypadData
+diff --git a/library/Lua/client/ISUI/Maps/ISWorldMapSymbols.lua b/library/Lua/client/ISUI/Maps/ISWorldMapSymbols.lua
+--- a/library/Lua/client/ISUI/Maps/ISWorldMapSymbols.lua
++++ b/library/Lua/client/ISUI/Maps/ISWorldMapSymbols.lua
+@@ -593,7 +593,7 @@
+ ---@class umbrella.ISWorldMapSymbols.Tools
+ ---@field AddNote ISWorldMapSymbolTool_AddNote
+ ---@field AddSymbol ISWorldMapSymbolTool_AddSymbol
+----@field EditNote ISWorldMapSymbolTool_EditNote
++---@field EditNote ISWorldMapSymbolTool_EditAnnotation
+ ---@field MoveAnnotation ISWorldMapSymbolTool_MoveAnnotation
+ ---@field RemoveAnnotation ISWorldMapSymbolTool_RemoveAnnotation
+ ---@field Sharing ISWorldMapSymbolTool_Sharing?
+diff --git a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseProfessionUI.lua b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseProfessionUI.lua
+--- a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseProfessionUI.lua
++++ b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseProfessionUI.lua
+@@ -1,12 +1,12 @@
+ ---@meta
+ 
+----@alias umbrella.ISPlayerStatsChooseProfessionUI.OnClick fun(target: unknown?, button: ISButton, profession: ProfessionFactory.Profession)
++---@alias umbrella.ISPlayerStatsChooseProfessionUI.OnClick fun(target: unknown?, button: ISButton, profession: CharacterProfession)
+ 
+ ---@class ISPlayerStatsChooseProfessionUI : ISPanel
+ ---@field cancel ISButton
+ ---@field chr IsoPlayer
+ ---@field combo ISComboBox
+----@field comboList ProfessionFactory.Profession[]
++---@field comboList CharacterProfession[]
+ ---@field ok ISButton
+ ---@field onclick umbrella.ISPlayerStatsChooseProfessionUI.OnClick?
+ ---@field target unknown?
+diff --git a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseTraitUI.lua b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseTraitUI.lua
+--- a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseTraitUI.lua
++++ b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsChooseTraitUI.lua
+@@ -1,15 +1,15 @@
+ ---@meta
+ 
+----@alias umbrella.ISPlayerStatsChooseTraitUI.OnClick fun(target: unknown?, button: ISButton, trait: TraitFactory.Trait)
++---@alias umbrella.ISPlayerStatsChooseTraitUI.OnClick fun(target: unknown?, button: ISButton, trait: CharacterTrait)
+ 
+ ---@class ISPlayerStatsChooseTraitUI : ISPanel
+----@field badTraits TraitFactory.Trait[]
++---@field badTraits CharacterTrait[]
+ ---@field cancel ISButton
+ ---@field chr IsoPlayer
+ ---@field combo ISComboBox
+ ---@field comboList table
+ ---@field goodTrait table
+----@field goodTraits TraitFactory.Trait[]
++---@field goodTraits CharacterTrait[]
+ ---@field ok ISButton
+ ---@field onclick umbrella.ISPlayerStatsChooseTraitUI.OnClick?
+ ---@field target unknown?
+diff --git a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsSuspicionActivityUI.lua b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsSuspicionActivityUI.lua
+--- a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsSuspicionActivityUI.lua
++++ b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsSuspicionActivityUI.lua
+@@ -19,7 +19,7 @@
+ function ISPlayerStatsSuspicionActivityUI.populate(self) end
+ 
+ ---@param username string
+----@param userLog UserLog
++---@param userLog Userlog
+ ---@param suspiciousActivity table<string, number>
+ function ISPlayerStatsSuspicionActivityUI.receiveSuspicionActivity(username, userLog, suspiciousActivity) end
+ 
+diff --git a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsUI.lua b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsUI.lua
+--- a/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsUI.lua
++++ b/library/Lua/client/ISUI/PlayerStats/ISPlayerStatsUI.lua
+@@ -71,7 +71,7 @@
+ function ISPlayerStatsUI:initialise() end
+ 
+ ---@param button ISButton
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ function ISPlayerStatsUI:onAddTrait(button, trait) end
+ 
+ ---@param button ISButton
+@@ -96,7 +96,7 @@
+ function ISPlayerStatsUI:onChangeName(button, player, changedName) end
+ 
+ ---@param button ISButton
+----@param prof ProfessionFactory.Profession
++---@param prof CharacterProfession
+ function ISPlayerStatsUI:onChangeProfession(button, prof) end
+ 
+ ---@param button ISButton
+diff --git a/library/Lua/client/OptionScreens/CharacterCreationMain.lua b/library/Lua/client/OptionScreens/CharacterCreationMain.lua
+--- a/library/Lua/client/OptionScreens/CharacterCreationMain.lua
++++ b/library/Lua/client/OptionScreens/CharacterCreationMain.lua
+@@ -387,7 +387,7 @@
+ ---@field joypadButtons ISButton[]
+ ---@field joypadNavigate table
+ ---@field prevJoypadIndexY number
+-local __characterCreationMain_ClothingPanel = ISPanelJoypad:derive("CharacterCreationClothingPanel")
++local __characterCreationMain_ClothingPanel = {}
+ __characterCreationMain_ClothingPanel.Type = "CharacterCreationClothingPanel"
+ 
+ ---@param joypadData JoypadData
+diff --git a/library/Lua/client/OptionScreens/CharacterCreationProfession.lua b/library/Lua/client/OptionScreens/CharacterCreationProfession.lua
+--- a/library/Lua/client/OptionScreens/CharacterCreationProfession.lua
++++ b/library/Lua/client/OptionScreens/CharacterCreationProfession.lua
+@@ -9,7 +9,7 @@
+ ---@field cost integer
+ ---@field deleteBuildButton ISButton
+ ---@field fontHgt number
+----@field freeTraits TraitFactory.Trait[]
++---@field freeTraits CharacterTrait[]
+ ---@field infoBtn ISButton
+ ---@field infoRichText ISModalRichText?
+ ---@field inputModal ISTextBox
+@@ -24,7 +24,7 @@
+ ---@field pointToSpend integer
+ ---@field presetPanel ISScrollingListBox
+ ---@field previousScreen string?
+----@field profession ProfessionFactory.Profession?
++---@field profession CharacterProfession?
+ ---@field randomButton ISButton
+ ---@field removeTraitBtn ISButton
+ ---@field resetButton ISButton
+@@ -54,7 +54,7 @@
+ 
+ function CharacterCreationProfession:addGoodTrait() end
+ 
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ function CharacterCreationProfession:addTrait(trait) end
+ 
+ function CharacterCreationProfession:changeClothes() end
+@@ -69,7 +69,7 @@
+ ---@param joypadData JoypadData
+ function CharacterCreationProfession:deleteBuildStep2(button, joypadData) end
+ 
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ ---@param isRemovingTrait boolean
+ function CharacterCreationProfession:doTestForMutuallyExclusiveTraits(trait, isRemovingTrait) end
+ 
+@@ -91,10 +91,10 @@
+ ---@return number
+ function CharacterCreationProfession:drawXpBoostMap(y, item, alt) end
+ 
+----@return ProfessionFactory.Profession
++---@return CharacterProfession
+ function CharacterCreationProfession:getSelectedProf() end
+ 
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ ---@return umbrella.RGB
+ function CharacterCreationProfession:getTraitColor(trait) end
+ 
+@@ -102,20 +102,20 @@
+ 
+ function CharacterCreationProfession:instantiate() end
+ 
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ ---@return boolean
+ function CharacterCreationProfession:isTraitExcluded(trait) end
+ 
+ ---@return number
+ function CharacterCreationProfession:negativeTraitOffset() end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onDblClickBadTrait(item) end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onDblClickSelectedTrait(item) end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onDblClickTrait(item) end
+ 
+ ---@param joypadData JoypadData
+@@ -157,16 +157,16 @@
+ ---@param newh number
+ function CharacterCreationProfession:onResolutionChange(oldw, oldh, neww, newh) end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onSelectBadTrait(item) end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onSelectChosenTrait(item) end
+ 
+----@param item ProfessionFactory.Profession
++---@param item CharacterProfession
+ function CharacterCreationProfession:onSelectProf(item) end
+ 
+----@param item TraitFactory.Trait
++---@param item CharacterTrait
+ function CharacterCreationProfession:onSelectTrait(item) end
+ 
+ ---@return number
+@@ -226,7 +226,7 @@
+ 
+ ---@class CharacterCreationProfession.CharacterCreationProfessionListBox : ISScrollingListBox
+ local __characterCreationProfession_CharacterCreationProfessionListBox =
+-	ISScrollingListBox:derive("CharacterCreationProfessionListBox")
++	{}
+ __characterCreationProfession_CharacterCreationProfessionListBox.Type = "CharacterCreationProfessionListBox"
+ 
+ ---@param joypadData JoypadData
+@@ -240,7 +240,7 @@
+ 
+ ---@class CharacterCreationProfession.CharacterCreationProfessionPresetPanel : ISPanelJoypad
+ local __characterCreationProfession_CharacterCreationProfessionPresetPanel =
+-	ISPanelJoypad:derive("CharacterCreationProfessionPresetPanel")
++	{}
+ __characterCreationProfession_CharacterCreationProfessionPresetPanel.Type = "CharacterCreationProfessionPresetPanel"
+ 
+ ---@param joypadData JoypadData
+diff --git a/library/Lua/client/OptionScreens/CoopOptionsScreen.lua b/library/Lua/client/OptionScreens/CoopOptionsScreen.lua
+--- a/library/Lua/client/OptionScreens/CoopOptionsScreen.lua
++++ b/library/Lua/client/OptionScreens/CoopOptionsScreen.lua
+@@ -167,7 +167,7 @@
+ CoopConnection = {
+ 	username = "admin",
+ 	servername = "servertest",
+-	memory = is64bit() and 4096 or 1024, ---@type number?
++	memory = ..., ---@type number? # 4096 on 64-bit systems, otherwise 1024
+ }
+ CoopConnection.serverPassword = nil ---@type string?
+ 
+diff --git a/library/Lua/client/OptionScreens/ISGameSounds.lua b/library/Lua/client/OptionScreens/ISGameSounds.lua
+--- a/library/Lua/client/OptionScreens/ISGameSounds.lua
++++ b/library/Lua/client/OptionScreens/ISGameSounds.lua
+@@ -4,7 +4,7 @@
+ ---@field highlightedLabel ISLabel?
+ ---@field joypadButtons ISButton[]
+ ---@field stopSound ISSpeakerButton
+-local __ISGameSounds_MainPanel = ISPanelJoypad:derive("GameSoundsMainPanel")
++local __ISGameSounds_MainPanel = {}
+ __ISGameSounds_MainPanel.Type = "GameSoundsMainPanel"
+ 
+ ---@param joypadData JoypadData
+diff --git a/library/Lua/client/OptionScreens/LoadGameScreen.lua b/library/Lua/client/OptionScreens/LoadGameScreen.lua
+--- a/library/Lua/client/OptionScreens/LoadGameScreen.lua
++++ b/library/Lua/client/OptionScreens/LoadGameScreen.lua
+@@ -132,7 +132,7 @@
+ ---@class LoadGameScreen.SaveInfoPanel : ISPanelJoypad
+ ---@field richText ISRichTextPanel
+ ---@field richTextItem umbrella.ISScrollingListBox.Item
+-local __loadGameScreen_SaveInfoPanel = ISPanelJoypad:derive("LoadGameScreen_InfoPanel")
++local __loadGameScreen_SaveInfoPanel = {}
+ __loadGameScreen_SaveInfoPanel.Type = "LoadGameScreen_InfoPanel"
+ 
+ function __loadGameScreen_SaveInfoPanel:createChildren() end
+@@ -167,7 +167,7 @@
+ ---@field renameSavefileEntry ISTextEntryBox
+ ---@field saveFolder string
+ ---@field saveInfo umbrella.LoadGameScreen.SaveInfo
+-local __loadGameScreen_ConfigPanel = ISPanelJoypad:derive("LoadGameScreen_ConfigPanel")
++local __loadGameScreen_ConfigPanel = {}
+ __loadGameScreen_ConfigPanel.Type = "LoadGameScreen_ConfigPanel"
+ 
+ ---@param x number
+diff --git a/library/Lua/client/OptionScreens/MainOptions.lua b/library/Lua/client/OptionScreens/MainOptions.lua
+--- a/library/Lua/client/OptionScreens/MainOptions.lua
++++ b/library/Lua/client/OptionScreens/MainOptions.lua
+@@ -19,7 +19,7 @@
+ ---@field colorPicker6 ISColorPicker
+ ---@field controllerTestPanel ISControllerTestPanel
+ ---@field cover ISPanel
+----@field gameOptions GameOptions
++---@field gameOptions MainOptions.GameOptions
+ ---@field gameSounds ISGameSounds
+ ---@field goodHighColor ISButton
+ ---@field joypadButtons ISButton[]
+@@ -97,7 +97,7 @@
+ function MainOptions.upgradeKeysIni(name, key, defaultKey, version) end
+ 
+ ---@param value umbrella.MainOptions.KeyTextElement
+----@param fileOutput LuaFileWriter
++---@param fileOutput LuaManager.GlobalObject.LuaFileWriter
+ function MainOptions.writeKey(value, fileOutput) end
+ 
+ function MainOptions:addAccessibilityPanel() end
+@@ -434,7 +434,7 @@
+ ---@field name string
+ ---@field onChange function?
+ ---@field tableContains function?
+-local __mainOptions_GameOption = ISBaseObject:derive("GameOption")
++local __mainOptions_GameOption = {}
+ __mainOptions_GameOption.Type = "GameOption"
+ 
+ function __mainOptions_GameOption:apply() end
+@@ -474,7 +474,7 @@
+ ---@class MainOptions.GameOptions : ISBaseObject
+ ---@field changed boolean
+ ---@field options table
+-local __mainOptions_GameOptions = ISBaseObject:derive("GameOptions")
++local __mainOptions_GameOptions = {}
+ __mainOptions_GameOptions.Type = "GameOptions"
+ 
+ ---@param option MainOptions.GameOption
+@@ -499,7 +499,7 @@
+ function __mainOptions_GameOptions:new() end
+ 
+ ---@class MainOptions.HorizontalLine : ISPanel
+-local __mainOptions_HorizontalLine = ISPanel:derive("HorizontalLine")
++local __mainOptions_HorizontalLine = {}
+ __mainOptions_HorizontalLine.Type = "HorizontalLine"
+ 
+ function __mainOptions_HorizontalLine:prerender() end
+diff --git a/library/Lua/client/OptionScreens/ModSelector/MapOrderListBox.lua b/library/Lua/client/OptionScreens/ModSelector/MapOrderListBox.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/MapOrderListBox.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/MapOrderListBox.lua
+@@ -6,7 +6,7 @@
+ ---@field dragTexture Texture
+ ---@field mouseOverDragIcon umbrella.ModSelector.MapOrderListBoxItem?
+ ---@field selected integer
+-local __modSelector_MapOrderListBox = ISScrollingListBox:derive("MapOrderListBox")
++local __modSelector_MapOrderListBox = {}
+ __modSelector_MapOrderListBox.Type = "MapOrderListBox"
+ 
+ ---@param self ISToolTip
+diff --git a/library/Lua/client/OptionScreens/ModSelector/MapOrderUI.lua b/library/Lua/client/OptionScreens/ModSelector/MapOrderUI.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/MapOrderUI.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/MapOrderUI.lua
+@@ -9,7 +9,7 @@
+ ---@field model ModSelector.Model
+ ---@field modList ModSelector.MapOrderListBox
+ ---@field upTexture Texture
+-local __modSelector_MapOrderUI = ISPanelJoypad:derive("MapOrderUI")
++local __modSelector_MapOrderUI = {}
+ __modSelector_MapOrderUI.Type = "MapOrderUI"
+ 
+ function __modSelector_MapOrderUI:createChildren() end
+diff --git a/library/Lua/client/OptionScreens/ModSelector/MissedModsPanel.lua b/library/Lua/client/OptionScreens/ModSelector/MissedModsPanel.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/MissedModsPanel.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/MissedModsPanel.lua
+@@ -2,7 +2,7 @@
+ 
+ ---@class ModSelector.MissedModsPanel : ISPanelJoypad
+ ---@field data table<string, string>
+-local __modSelector_MissedModsPanel = ISPanelJoypad:derive("MissedModsPanel")
++local __modSelector_MissedModsPanel = {}
+ __modSelector_MissedModsPanel.Type = "MissedModsPanel"
+ 
+ function __modSelector_MissedModsPanel:createChildren() end
+@@ -24,7 +24,7 @@
+ 
+ ---@class ModSelector.MissedModsWindow : ISPanelJoypad
+ ---@field data table<string, string>
+-local __modSelector_MissedModsWindow = ISPanelJoypad:derive("MissedModsWindow")
++local __modSelector_MissedModsWindow = {}
+ __modSelector_MissedModsWindow.Type = "MissedModsWindow"
+ 
+ function __modSelector_MissedModsWindow:createChildren() end
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelDesc.lua b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelDesc.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelDesc.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelDesc.lua
+@@ -3,7 +3,7 @@
+ ---@class ModInfoPanel.Desc : ISPanelJoypad
+ ---@field richText ISRichTextPanel
+ ---@field tex Texture
+-local __modInfoPanel_Desc = ISPanelJoypad:derive("ModInfoPanelDesc")
++local __modInfoPanel_Desc = {}
+ __modInfoPanel_Desc.Type = "ModInfoPanelDesc"
+ 
+ function __modInfoPanel_Desc:createChildren() end
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelInteractionParam.lua b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelInteractionParam.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelInteractionParam.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelInteractionParam.lua
+@@ -10,7 +10,7 @@
+ ---@field padY number
+ ---@field pressed boolean
+ ---@field type string
+-local __modInfoPanel_InteractionParam = ISPanelJoypad:derive("ModInfoPanelInteractionParam")
++local __modInfoPanel_InteractionParam = {}
+ __modInfoPanel_InteractionParam.Type = "ModInfoPanelInteractionParam"
+ 
+ ---@param x number
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelParam.lua b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelParam.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelParam.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelParam.lua
+@@ -13,7 +13,7 @@
+ ---@field urlLen number
+ ---@field workshopID string
+ ---@field zomboidVersion string
+-local __modInfoPanel_Param = ISPanelJoypad:derive("ModInfoPanelParam")
++local __modInfoPanel_Param = {}
+ __modInfoPanel_Param.Type = "ModInfoPanelParam"
+ 
+ ---@param x number
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelThumbnail.lua b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelThumbnail.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelThumbnail.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelThumbnail.lua
+@@ -8,7 +8,7 @@
+ ---@field posterCount integer
+ ---@field thumbnailHeight number
+ ---@field thumbnailWidth number
+-local __modInfoPanel_Thumbnail = ISPanelJoypad:derive("ModInfoPanelThumbnail")
++local __modInfoPanel_Thumbnail = {}
+ __modInfoPanel_Thumbnail.Type = "ModInfoPanelThumbnail"
+ 
+ ---@param x number
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelTitle.lua b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelTitle.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelTitle.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModInfoPanelTitle.lua
+@@ -2,7 +2,7 @@
+ 
+ ---@class ModInfoPanel.Title : ISPanelJoypad
+ ---@field title ISLabel
+-local __modInfoPanel_Title = ISPanelJoypad:derive("ModInfoPanelTitle")
++local __modInfoPanel_Title = {}
+ __modInfoPanel_Title.Type = "ModInfoPanelTitle"
+ 
+ function __modInfoPanel_Title:createChildren() end
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModListBox.lua b/library/Lua/client/OptionScreens/ModSelector/ModListBox.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModListBox.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModListBox.lua
+@@ -12,7 +12,7 @@
+ ---@field starSetTexture Texture
+ ---@field starUnsetTexture Texture
+ ---@field tickTexture Texture
+-local __modSelector_ModListBox = ISScrollingListBox:derive("ModListBox")
++local __modSelector_ModListBox = {}
+ __modSelector_ModListBox.Type = "ModListBox"
+ 
+ ---@param y number
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModListPanel.lua b/library/Lua/client/OptionScreens/ModSelector/ModListPanel.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModListPanel.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModListPanel.lua
+@@ -12,7 +12,7 @@
+ ---@field modList ModSelector.ModListBox
+ ---@field searchEntry ISTextEntryBox
+ ---@field searchLabel ISLabel
+-local __modSelector_ModListPanel = ISPanelJoypad:derive("ModListPanel")
++local __modSelector_ModListPanel = {}
+ __modSelector_ModListPanel.Type = "ModListPanel"
+ 
+ ---@param self ISTextEntryBox
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModLoadOrderPanel.lua b/library/Lua/client/OptionScreens/ModSelector/ModLoadOrderPanel.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModLoadOrderPanel.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModLoadOrderPanel.lua
+@@ -10,7 +10,7 @@
+ ---@field model ModSelector.Model
+ ---@field modList ModSelector.ModOrderListBox
+ ---@field upTexture Texture
+-local __modSelector_ModLoadOrderPanel = ISPanelJoypad:derive("ModLoadOrderPanel")
++local __modSelector_ModLoadOrderPanel = {}
+ __modSelector_ModLoadOrderPanel.Type = "ModLoadOrderPanel"
+ 
+ ---@param button ISButton
+diff --git a/library/Lua/client/OptionScreens/ModSelector/ModOrderListBox.lua b/library/Lua/client/OptionScreens/ModSelector/ModOrderListBox.lua
+--- a/library/Lua/client/OptionScreens/ModSelector/ModOrderListBox.lua
++++ b/library/Lua/client/OptionScreens/ModSelector/ModOrderListBox.lua
+@@ -6,7 +6,7 @@
+ ---@field dragTexture Texture
+ ---@field mouseOverDragIcon umbrella.ISScrollingListBox.Item?
+ ---@field selected integer
+-local __modSelector_ModOrderListBox = ISScrollingListBox:derive("ModOrderListBox")
++local __modSelector_ModOrderListBox = {}
+ __modSelector_ModOrderListBox.Type = "ModOrderListBox"
+ 
+ ---@param self ISToolTip
+diff --git a/library/Lua/client/OptionScreens/NewGameScreen.lua b/library/Lua/client/OptionScreens/NewGameScreen.lua
+--- a/library/Lua/client/OptionScreens/NewGameScreen.lua
++++ b/library/Lua/client/OptionScreens/NewGameScreen.lua
+@@ -122,7 +122,7 @@
+ function NewGameScreen:new(x, y, width, height) end
+ 
+ ---@class NewGameScreen.HorizontalLine : ISPanel
+-local __newGameScreen_HorizontalLine = ISPanel:derive("HorizontalLine")
++local __newGameScreen_HorizontalLine = {}
+ __newGameScreen_HorizontalLine.Type = "HorizontalLine"
+ 
+ function __newGameScreen_HorizontalLine:prerender() end
+@@ -138,7 +138,7 @@
+ ---@class NewGameScreen.MainPanel : ISPanelJoypad
+ ---@field joypadButtons ISButton[]
+ ---@field lastSelectedChild ISUIElement
+-local __newGameScreen_MainPanel = ISPanelJoypad:derive("NewGameScreen_MainPanel")
++local __newGameScreen_MainPanel = {}
+ __newGameScreen_MainPanel.Type = "NewGameScreen_MainPanel"
+ 
+ function __newGameScreen_MainPanel:ensureVisible() end
+@@ -163,7 +163,7 @@
+ function __newGameScreen_MainPanel:renderActiveMods() end
+ 
+ ---@class NewGameScreen.RichText : ISRichTextPanel
+-local __newGameScreen_RichText = ISRichTextPanel:derive("NewGameScreen_RichText")
++local __newGameScreen_RichText = {}
+ __newGameScreen_RichText.Type = "NewGameScreen_RichText"
+ __newGameScreen_RichText.doRightJoystickScrolling = ISPanelJoypad.doRightJoystickScrolling
+ 
+diff --git a/library/Lua/client/OptionScreens/SandboxOptions.lua b/library/Lua/client/OptionScreens/SandboxOptions.lua
+--- a/library/Lua/client/OptionScreens/SandboxOptions.lua
++++ b/library/Lua/client/OptionScreens/SandboxOptions.lua
+@@ -157,7 +157,7 @@
+ function SandboxOptionsScreen:new(x, y, width, height) end
+ 
+ ---@class SandboxOptions.SandboxOptionsScreenListBox : ISScrollingListBox
+-local __sandboxOptions_SandboxOptionsScreenListBox = ISScrollingListBox:derive("SandboxOptionsScreenListBox")
++local __sandboxOptions_SandboxOptionsScreenListBox = {}
+ __sandboxOptions_SandboxOptionsScreenListBox.Type = "SandboxOptionsScreenListBox"
+ 
+ ---@param y number
+@@ -176,7 +176,7 @@
+ ---@class SandboxOptions.SandboxOptionsScreenPanel : ISPanelJoypad
+ ---@field entryText table<string, string>
+ ---@field joypadButtons ISButton[]
+-local __sandboxOptions_SandboxOptionsScreenPanel = ISPanelJoypad:derive("SandboxOptionsScreenPanel")
++local __sandboxOptions_SandboxOptionsScreenPanel = {}
+ __sandboxOptions_SandboxOptionsScreenPanel.Type = "SandboxOptionsScreenPanel"
+ 
+ ---@param joypadData JoypadData
+@@ -204,7 +204,7 @@
+ function __sandboxOptions_SandboxOptionsScreenPanel:render() end
+ 
+ ---@class SandboxOptions.SandboxOptionsScreenPresetPanel : ISPanelJoypad
+-local __sandboxOptions_SandboxOptionsScreenPresetPanel = ISPanelJoypad:derive("SandboxOptionsScreenPresetPanel")
++local __sandboxOptions_SandboxOptionsScreenPresetPanel = {}
+ __sandboxOptions_SandboxOptionsScreenPresetPanel.Type = "SandboxOptionsScreenPresetPanel"
+ 
+ ---@param joypadData JoypadData
+@@ -224,7 +224,7 @@
+ ---@field entry ISTextEntryBox
+ ---@field setting umbrella.ServerSettingsScreen.Setting
+ ---@field tooltip string?
+-local __sandboxOptions_SandboxAdvancedControl = ISPanel:derive("SandboxAdvancedControl")
++local __sandboxOptions_SandboxAdvancedControl = {}
+ __sandboxOptions_SandboxAdvancedControl.Type = "SandboxAdvancedControl"
+ 
+ ---@param bool boolean
+@@ -236,7 +236,7 @@
+ function __sandboxOptions_SandboxAdvancedControl:getText() end
+ 
+ ---@param combo ISComboBox
+----@param control SandboxAdvancedControl
++---@param control SandboxOptions.SandboxAdvancedControl
+ ---@param setting string
+ function __sandboxOptions_SandboxAdvancedControl:onComboBoxSelected(combo, control, setting) end
+ 
+diff --git a/library/Lua/client/OptionScreens/ServerSettingsScreen.lua b/library/Lua/client/OptionScreens/ServerSettingsScreen.lua
+--- a/library/Lua/client/OptionScreens/ServerSettingsScreen.lua
++++ b/library/Lua/client/OptionScreens/ServerSettingsScreen.lua
+@@ -77,7 +77,7 @@
+ ---@field buttonNew ISButton
+ ---@field buttonRename ISButton
+ ---@field listbox ISScrollingListBox
+-local __serverSettingsScreen_Page1 = ISPanelJoypad:derive("Page1")
++local __serverSettingsScreen_Page1 = {}
+ __serverSettingsScreen_Page1.Type = "Page1"
+ 
+ function __serverSettingsScreen_Page1:aboutToShow() end
+@@ -138,7 +138,7 @@
+ ---@field entry ISTextEntryBox
+ ---@field newFilesY number
+ ---@field nextButton ISButton
+-local __serverSettingsScreen_Page2 = BaseServerSettingsPanel:derive("Page2")
++local __serverSettingsScreen_Page2 = {}
+ __serverSettingsScreen_Page2.Type = "Page2"
+ 
+ function __serverSettingsScreen_Page2:aboutToShow() end
+@@ -180,7 +180,7 @@
+ ---@field selectedYear integer
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]?
+ ---@field tooltipPanel ISRichTextPanel
+-local __serverSettingsScreen_Page3 = ISPanelJoypad:derive("Page3")
++local __serverSettingsScreen_Page3 = {}
+ __serverSettingsScreen_Page3.Type = "Page3"
+ __serverSettingsScreen_Page3.ChooseModsWindow = nil ---@type Page3.ChooseModsWindow
+ 
+@@ -272,7 +272,7 @@
+ ---@field checkName unknown?
+ ---@field entry ISTextEntryBox
+ ---@field newFilesY number
+-local __serverSettingsScreen_Page4 = BaseServerSettingsPanel:derive("Page4")
++local __serverSettingsScreen_Page4 = {}
+ __serverSettingsScreen_Page4.Type = "Page4"
+ 
+ function __serverSettingsScreen_Page4:aboutToShow() end
+@@ -305,7 +305,7 @@
+ ---@field checkName unknown?
+ ---@field entry ISTextEntryBox
+ ---@field newFilesY number
+-local __serverSettingsScreen_Page5 = BaseServerSettingsPanel:derive("Page5")
++local __serverSettingsScreen_Page5 = {}
+ __serverSettingsScreen_Page5.Type = "Page5"
+ 
+ function __serverSettingsScreen_Page5:aboutToShow() end
+@@ -336,7 +336,7 @@
+ ---@field buttonAccept ISButton
+ ---@field buttonCancel ISButton
+ ---@field newFilesY number
+-local __serverSettingsScreen_Page6 = ISPanelJoypad:derive("Page6")
++local __serverSettingsScreen_Page6 = {}
+ __serverSettingsScreen_Page6.Type = "Page6"
+ 
+ function __serverSettingsScreen_Page6:aboutToShow() end
+@@ -371,7 +371,7 @@
+ ---@field multiColumnCurrent table
+ ---@field multiColumnIndex number
+ ---@field multiColumnUI table
+-local __serverSettingsScreen_MultiColumnPanelJoypad = ISPanelJoypad:derive("MultiColumnPanelJoypad")
++local __serverSettingsScreen_MultiColumnPanelJoypad = {}
+ __serverSettingsScreen_MultiColumnPanelJoypad.Type = "MultiColumnPanelJoypad"
+ 
+ function __serverSettingsScreen_MultiColumnPanelJoypad:addJoypadColumn(uiList) end
+@@ -400,7 +400,7 @@
+ ---@field professionLabel ISLabel
+ ---@field profListBox unknown
+ ---@field spawnPointListLabel ISLabel
+-local __serverSettingsScreen_Page7 = ServerSettingsScreen.MultiColumnPanelJoypad:derive("Page7")
++local __serverSettingsScreen_Page7 = {}
+ __serverSettingsScreen_Page7.Type = "Page7"
+ 
+ function __serverSettingsScreen_Page7:aboutToShow() end
+@@ -475,7 +475,7 @@
+ 
+ ---@class ServerSettingsScreen.ServerSettingsScreenPanel : ISPanelJoypad
+ ---@field entryText table
+-local __serverSettingsScreen_ServerSettingsScreenPanel = ISPanelJoypad:derive("ServerSettingsScreenPanel")
++local __serverSettingsScreen_ServerSettingsScreenPanel = {}
+ __serverSettingsScreen_ServerSettingsScreenPanel.Type = "ServerSettingsScreenPanel"
+ 
+ ---@param joypadData JoypadData
+@@ -502,7 +502,7 @@
+ ---@class ServerSettingsScreen.ServerSettingsScreenBaseListBox : ISScrollingListBox
+ ---@field selectedBeforeReset unknown?
+ local __serverSettingsScreen_ServerSettingsScreenBaseListBox =
+-	ISScrollingListBox:derive("ServerSettingsScreenBaseListBox")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenBaseListBox.Type = "ServerSettingsScreenBaseListBox"
+ 
+ ---@param button integer
+@@ -528,7 +528,7 @@
+ ---@field listbox unknown
+ ---@field nameFilePanel SpawnRegionsNameFilePanel
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]
+-local __serverSettingsScreen_SpawnRegionsPanel = ServerSettingsScreen.MultiColumnPanelJoypad:derive("SpawnRegionsPanel")
++local __serverSettingsScreen_SpawnRegionsPanel = {}
+ __serverSettingsScreen_SpawnRegionsPanel.Type = "SpawnRegionsPanel"
+ 
+ ---@param file string
+@@ -574,7 +574,7 @@
+ ---@field entryName ISTextEntryBox
+ ---@field scrollBarVisible unknown
+ local __serverSettingsScreen_SpawnRegionsListBox =
+-	ServerSettingsScreen.ServerSettingsScreenBaseListBox:derive("SpawnRegionsListBox")
++	{}
+ __serverSettingsScreen_SpawnRegionsListBox.Type = "SpawnRegionsListBox"
+ 
+ function __serverSettingsScreen_SpawnRegionsListBox:createChildren() end
+@@ -592,7 +592,7 @@
+ function __serverSettingsScreen_SpawnRegionsListBox:render() end
+ 
+ ---@class ServerSettingsScreen.SpawnPointsListBox : ISScrollingListBox
+-local __serverSettingsScreen_SpawnPointsListBox = ISScrollingListBox:derive("SpawnPointsListBox")
++local __serverSettingsScreen_SpawnPointsListBox = {}
+ __serverSettingsScreen_SpawnPointsListBox.Type = "SpawnPointsListBox"
+ 
+ ---@class ServerSettingsScreen.ServerSettingsScreenGroupBox : ServerSettingsScreen.ServerSettingsScreenPanel
+@@ -609,7 +609,7 @@
+ ---@field tickBoxLabel string
+ ---@field titles table
+ local __serverSettingsScreen_ServerSettingsScreenGroupBox =
+-	ServerSettingsScreen.ServerSettingsScreenPanel:derive("ServerSettingsScreenGroupBox")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenGroupBox.Type = "ServerSettingsScreenGroupBox"
+ 
+ function __serverSettingsScreen_ServerSettingsScreenGroupBox:createChildren() end
+@@ -638,7 +638,7 @@
+ ---@field modInfoByID table
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]
+ local __serverSettingsScreen_ServerSettingsScreenModsPanel =
+-	ServerSettingsScreen.MultiColumnPanelJoypad:derive("ServerSettingsScreenModsPanel")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenModsPanel.Type = "ServerSettingsScreenModsPanel"
+ 
+ function __serverSettingsScreen_ServerSettingsScreenModsPanel:aboutToShowStartScreen() end
+@@ -677,7 +677,7 @@
+ ---@class ServerSettingsScreen.ServerSettingsScreenModsListBox : ServerSettingsScreen.ServerSettingsScreenBaseListBox
+ ---@field mouseOverButtonIndex unknown?
+ local __serverSettingsScreen_ServerSettingsScreenModsListBox =
+-	ServerSettingsScreen.ServerSettingsScreenBaseListBox:derive("ServerSettingsScreenModsListBox")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenModsListBox.Type = "ServerSettingsScreenModsListBox"
+ 
+ ---@param y number
+@@ -701,7 +701,7 @@
+ ---@field listbox unknown
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]
+ local __serverSettingsScreen_ServerSettingsScreenMapsPanel =
+-	ServerSettingsScreen.MultiColumnPanelJoypad:derive("ServerSettingsScreenMapsPanel")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenMapsPanel.Type = "ServerSettingsScreenMapsPanel"
+ 
+ function __serverSettingsScreen_ServerSettingsScreenMapsPanel:addMapToList(mapFolder, index) end
+@@ -752,7 +752,7 @@
+ ---@class ServerSettingsScreen.ServerSettingsScreenMapsListBox : ServerSettingsScreen.ServerSettingsScreenBaseListBox
+ ---@field mouseOverButtonIndex unknown?
+ local __serverSettingsScreen_ServerSettingsScreenMapsListBox =
+-	ServerSettingsScreen.ServerSettingsScreenBaseListBox:derive("ServerSettingsScreenMapsListBox")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenMapsListBox.Type = "ServerSettingsScreenMapsListBox"
+ 
+ ---@param y number
+@@ -777,7 +777,7 @@
+ ---@field listbox unknown
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]
+ local __serverSettingsScreen_ServerSettingsScreenWorkshopPanel =
+-	ServerSettingsScreen.MultiColumnPanelJoypad:derive("ServerSettingsScreenWorkshopPanel")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenWorkshopPanel.Type = "ServerSettingsScreenWorkshopPanel"
+ 
+ function __serverSettingsScreen_ServerSettingsScreenWorkshopPanel:aboutToShowStartScreen() end
+@@ -829,7 +829,7 @@
+ ---@class ServerSettingsScreen.ServerSettingsScreenWorkshopListBox : ServerSettingsScreen.ServerSettingsScreenBaseListBox
+ ---@field mouseOverButtonIndex unknown?
+ local __serverSettingsScreen_ServerSettingsScreenWorkshopListBox =
+-	ServerSettingsScreen.ServerSettingsScreenBaseListBox:derive("ServerSettingsScreenWorkshopListBox")
++	{}
+ __serverSettingsScreen_ServerSettingsScreenWorkshopListBox.Type = "ServerSettingsScreenWorkshopListBox"
+ 
+ ---@param y number
+@@ -849,7 +849,7 @@
+ ---@field listbox unknown
+ ---@field settings umbrella.ServerSettingsScreen.Setting[]
+ local __serverSettingsScreen_SandboxPresetPanel =
+-	ServerSettingsScreen.MultiColumnPanelJoypad:derive("SandboxPresetPanel")
++	{}
+ __serverSettingsScreen_SandboxPresetPanel.Type = "SandboxPresetPanel"
+ 
+ ---@param fileName string
+@@ -946,7 +946,7 @@
+ ---@field buttonMods ISButton
+ ---@field listbox ISScrollingListBox
+ ---@field modInfoByID table<string, ChooseGameInfo.Mod>
+-local __page3_ChooseModsWindow = ISPanelJoypad:derive("Page3.ChooseModsWindow")
++local __page3_ChooseModsWindow = {}
+ __page3_ChooseModsWindow.Type = "Page3.ChooseModsWindow"
+ 
+ function __page3_ChooseModsWindow:aboutToShow() end
+diff --git a/library/Lua/client/OptionScreens/ServerWorkshopItemScreen.lua b/library/Lua/client/OptionScreens/ServerWorkshopItemScreen.lua
+--- a/library/Lua/client/OptionScreens/ServerWorkshopItemScreen.lua
++++ b/library/Lua/client/OptionScreens/ServerWorkshopItemScreen.lua
+@@ -48,7 +48,7 @@
+ function ServerWorkshopItemScreen:new(x, y, width, height) end
+ 
+ ---@class ServerWorkshopItemScreen.WorkshopItemList : ISScrollingListBox
+-local __serverWorkshopItemScreen_WorkshopItemList = ISScrollingListBox:derive("WorkshopItemList")
++local __serverWorkshopItemScreen_WorkshopItemList = {}
+ __serverWorkshopItemScreen_WorkshopItemList.Type = "WorkshopItemList"
+ 
+ ---@param y number
+diff --git a/library/Lua/client/OptionScreens/WorkshopSubmitScreen.lua b/library/Lua/client/OptionScreens/WorkshopSubmitScreen.lua
+--- a/library/Lua/client/OptionScreens/WorkshopSubmitScreen.lua
++++ b/library/Lua/client/OptionScreens/WorkshopSubmitScreen.lua
+@@ -51,7 +51,7 @@
+ ---@field backButton ISButton
+ ---@field listbox ISScrollingListBox
+ ---@field nextButton ISButton
+-local __workshopSubmitScreen_Page1 = ISPanelJoypad:derive("Page1")
++local __workshopSubmitScreen_Page1 = {}
+ __workshopSubmitScreen_Page1.Type = "Page1"
+ 
+ ---@param joypadData JoypadData
+@@ -99,7 +99,7 @@
+ ---@field tags WorkshopSubmitScreen.TagsList
+ ---@field titleEntry ISTextEntryBox
+ ---@field visibility ISComboBox
+-local __workshopSubmitScreen_Page2 = ISPanelJoypad:derive("Page2")
++local __workshopSubmitScreen_Page2 = {}
+ __workshopSubmitScreen_Page2.Type = "Page2"
+ 
+ ---@param joypadData JoypadData
+@@ -150,7 +150,7 @@
+ ---@field backButton ISButton
+ ---@field button1 ISButton
+ ---@field button2 ISButton
+-local __workshopSubmitScreen_Page3 = ISPanelJoypad:derive("Page3")
++local __workshopSubmitScreen_Page3 = {}
+ __workshopSubmitScreen_Page3.Type = "Page3"
+ 
+ ---@param joypadData JoypadData
+@@ -190,7 +190,7 @@
+ ---@field backButton ISButton
+ ---@field IDEntry ISTextEntryBox
+ ---@field nextButton ISButton
+-local __workshopSubmitScreen_Page4 = ISPanelJoypad:derive("Page4")
++local __workshopSubmitScreen_Page4 = {}
+ __workshopSubmitScreen_Page4.Type = "Page4"
+ 
+ ---@param joypadData JoypadData
+@@ -235,7 +235,7 @@
+ ---@field IDEntry ISTextEntryBox
+ ---@field prevPage unknown
+ ---@field titleEntry ISTextEntryBox
+-local __workshopSubmitScreen_Page5 = ISPanelJoypad:derive("Page5")
++local __workshopSubmitScreen_Page5 = {}
+ __workshopSubmitScreen_Page5.Type = "Page5"
+ 
+ ---@param joypadData JoypadData
+@@ -285,7 +285,7 @@
+ ---@field nextButton ISButton
+ ---@field prevPage unknown
+ ---@field title string
+-local __workshopSubmitScreen_Page6 = ISPanelJoypad:derive("Page6")
++local __workshopSubmitScreen_Page6 = {}
+ __workshopSubmitScreen_Page6.Type = "Page6"
+ 
+ function __workshopSubmitScreen_Page6:create() end
+@@ -327,7 +327,7 @@
+ ---@field state string?
+ ---@field updateTime number
+ ---@field updateTimeMax number
+-local __workshopSubmitScreen_Page7 = ISPanelJoypad:derive("Page7")
++local __workshopSubmitScreen_Page7 = {}
+ __workshopSubmitScreen_Page7.Type = "Page7"
+ 
+ function __workshopSubmitScreen_Page7:create() end
+@@ -367,7 +367,7 @@
+ ---@field backButton ISButton
+ ---@field error unknown
+ ---@field prevPage unknown
+-local __workshopSubmitScreen_Page8 = ISPanelJoypad:derive("Page8")
++local __workshopSubmitScreen_Page8 = {}
+ __workshopSubmitScreen_Page8.Type = "Page8"
+ 
+ function __workshopSubmitScreen_Page8:create() end
+@@ -393,7 +393,7 @@
+ ---@field button1 ISButton
+ ---@field button2 ISButton
+ ---@field button4 ISButton
+-local __workshopSubmitScreen_Page9 = ISPanelJoypad:derive("Page9")
++local __workshopSubmitScreen_Page9 = {}
+ __workshopSubmitScreen_Page9.Type = "Page9"
+ 
+ ---@param joypadData JoypadData
+@@ -425,7 +425,7 @@
+ 
+ ---@class WorkshopSubmitScreen.Page10 : ISPanelJoypad
+ ---@field backButton ISButton
+-local __workshopSubmitScreen_Page10 = ISPanelJoypad:derive("Page10")
++local __workshopSubmitScreen_Page10 = {}
+ __workshopSubmitScreen_Page10.Type = "Page10"
+ 
+ ---@param joypadData JoypadData
+@@ -452,7 +452,7 @@
+ ---@field selectedBeforeReset unknown?
+ ---@field textGap number
+ ---@field tickTexture unknown
+-local __workshopSubmitScreen_TagsList = ISScrollingListBox:derive("TagsList")
++local __workshopSubmitScreen_TagsList = {}
+ __workshopSubmitScreen_TagsList.Type = "TagsList"
+ 
+ ---@return number
+diff --git a/library/Lua/client/TimedActions/WalkToTimedAction.lua b/library/Lua/client/TimedActions/WalkToTimedAction.lua
+--- a/library/Lua/client/TimedActions/WalkToTimedAction.lua
++++ b/library/Lua/client/TimedActions/WalkToTimedAction.lua
+@@ -10,7 +10,7 @@
+ ---@field onCompleteArgs table?
+ ---@field onCompleteFunc function?
+ ---@field pathIndex number
+----@field result BehaviorResult?
++---@field result PathFindBehavior2.BehaviorResult?
+ ISWalkToTimedAction = ISBaseTimedAction:derive("ISWalkToTimedAction")
+ ISWalkToTimedAction.Type = "ISWalkToTimedAction"
+ 
+diff --git a/library/Lua/client/TimedActions/WalkToTimedActionF.lua b/library/Lua/client/TimedActions/WalkToTimedActionF.lua
+--- a/library/Lua/client/TimedActions/WalkToTimedActionF.lua
++++ b/library/Lua/client/TimedActions/WalkToTimedActionF.lua
+@@ -7,7 +7,7 @@
+ ---@field onCompleteArgs table?
+ ---@field onCompleteFunc function?
+ ---@field pathIndex number
+----@field result BehaviorResult?
++---@field result PathFindBehavior2.BehaviorResult?
+ ISWalkToTimedActionF = ISBaseTimedAction:derive("ISWalkToTimedActionF")
+ ISWalkToTimedActionF.Type = "ISWalkToTimedActionF"
+ 
+diff --git a/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua b/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
+--- a/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
++++ b/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
+@@ -63,7 +63,6 @@
+ 		imgPrefix = "stationwagon_",
+ 		x = 10,
+ 		y = 0,
+-		PartList = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"].PartList,
+ 	},
+ 	["Base.SmallCar"] = {
+ 		imgPrefix = "smallcar_",
+@@ -652,67 +651,68 @@
+ 		x = 10,
+ 		y = 0,
+ 	},
+-	["Base.CarNormalSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"],
+-	["Base.CarNormalSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"],
+-	["Base.CarNormalSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"],
+-	["Base.CarNormalSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"],
+-	["Base.PickUpVanSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"],
+-	["Base.PickUpVanSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"],
+-	["Base.PickUpVanSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"],
+-	["Base.PickUpVanSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"],
+-	["Base.CarLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarLights"],
+-	["Base.CarLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarLights"],
+-	["Base.CarLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarLights"],
+-	["Base.CarLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarLights"],
+-	["Base.ModernCarSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"],
+-	["Base.ModernCarSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"],
+-	["Base.ModernCarSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"],
+-	["Base.ModernCarSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"],
+-	["Base.CarStationWagonSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"],
+-	["Base.CarStationWagonSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"],
+-	["Base.CarStationWagonSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"],
+-	["Base.CarStationWagonSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"],
+-	["Base.CarLuxurySmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"],
+-	["Base.CarLuxurySmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"],
+-	["Base.CarLuxurySmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"],
+-	["Base.CarLuxurySmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"],
+-	["Base.OffRoadSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"],
+-	["Base.OffRoadSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"],
+-	["Base.OffRoadSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"],
+-	["Base.OffRoadSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"],
+-	["Base.PickUpTruckSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"],
+-	["Base.PickUpTruckSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"],
+-	["Base.PickUpTruckSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"],
+-	["Base.PickUpTruckSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"],
+-	["Base.PickUpTruckLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"],
+-	["Base.PickUpTruckLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"],
+-	["Base.PickUpTruckLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"],
+-	["Base.PickUpTruckLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"],
+-	["Base.PickUpVanLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"],
+-	["Base.PickUpVanLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"],
+-	["Base.PickUpVanLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"],
+-	["Base.PickUpVanLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"],
+-	["Base.CarSmallSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"],
+-	["Base.CarSmallSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"],
+-	["Base.CarSmallSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"],
+-	["Base.CarSmallSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"],
+-	["Base.CarSmall02SmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"],
+-	["Base.CarSmall02SmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"],
+-	["Base.CarSmall02SmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"],
+-	["Base.CarSmall02SmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"],
+-	["Base.StepVanSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.StepVan"],
+-	["Base.StepVanSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.StepVan"],
+-	["Base.StepVanSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.StepVan"],
+-	["Base.StepVanSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.StepVan"],
+-	["Base.StepVanMailSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"],
+-	["Base.StepVanMailSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"],
+-	["Base.StepVanMailSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"],
+-	["Base.StepVanMailSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"],
+-	["Base.SUVSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SUV"],
+-	["Base.SUVSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SUV"],
+-	["Base.SUVSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SUV"],
+-	["Base.SUVSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SUV"],
+ }
++ISCarMechanicsOverlay.CarList["Base.CarStationWagon2"].PartList = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"].PartList
++ISCarMechanicsOverlay.CarList["Base.CarNormalSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"]
++ISCarMechanicsOverlay.CarList["Base.CarNormalSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"]
++ISCarMechanicsOverlay.CarList["Base.CarNormalSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"]
++ISCarMechanicsOverlay.CarList["Base.CarNormalSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarNormal"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpVan"]
++ISCarMechanicsOverlay.CarList["Base.CarLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarLights"]
++ISCarMechanicsOverlay.CarList["Base.CarLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarLights"]
++ISCarMechanicsOverlay.CarList["Base.CarLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarLights"]
++ISCarMechanicsOverlay.CarList["Base.CarLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarLights"]
++ISCarMechanicsOverlay.CarList["Base.ModernCarSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"]
++ISCarMechanicsOverlay.CarList["Base.ModernCarSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"]
++ISCarMechanicsOverlay.CarList["Base.ModernCarSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"]
++ISCarMechanicsOverlay.CarList["Base.ModernCarSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.ModernCar"]
++ISCarMechanicsOverlay.CarList["Base.CarStationWagonSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"]
++ISCarMechanicsOverlay.CarList["Base.CarStationWagonSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"]
++ISCarMechanicsOverlay.CarList["Base.CarStationWagonSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"]
++ISCarMechanicsOverlay.CarList["Base.CarStationWagonSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarStationWagon"]
++ISCarMechanicsOverlay.CarList["Base.CarLuxurySmashedFront"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"]
++ISCarMechanicsOverlay.CarList["Base.CarLuxurySmashedRear"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"]
++ISCarMechanicsOverlay.CarList["Base.CarLuxurySmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"]
++ISCarMechanicsOverlay.CarList["Base.CarLuxurySmashedRight"] = ISCarMechanicsOverlay.CarList["Base.CarLuxury"]
++ISCarMechanicsOverlay.CarList["Base.OffRoadSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"]
++ISCarMechanicsOverlay.CarList["Base.OffRoadSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"]
++ISCarMechanicsOverlay.CarList["Base.OffRoadSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"]
++ISCarMechanicsOverlay.CarList["Base.OffRoadSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.OffRoad"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruck"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpTruckLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpTruckLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanLightsSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanLightsSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanLightsSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"]
++ISCarMechanicsOverlay.CarList["Base.PickUpVanLightsSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.PickUpVanLights"]
++ISCarMechanicsOverlay.CarList["Base.CarSmallSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"]
++ISCarMechanicsOverlay.CarList["Base.CarSmallSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"]
++ISCarMechanicsOverlay.CarList["Base.CarSmallSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"]
++ISCarMechanicsOverlay.CarList["Base.CarSmallSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SmallCar"]
++ISCarMechanicsOverlay.CarList["Base.CarSmall02SmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"]
++ISCarMechanicsOverlay.CarList["Base.CarSmall02SmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"]
++ISCarMechanicsOverlay.CarList["Base.CarSmall02SmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"]
++ISCarMechanicsOverlay.CarList["Base.CarSmall02SmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SmallCar02"]
++ISCarMechanicsOverlay.CarList["Base.StepVanSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.StepVan"]
++ISCarMechanicsOverlay.CarList["Base.StepVanSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.StepVan"]
++ISCarMechanicsOverlay.CarList["Base.StepVanSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.StepVan"]
++ISCarMechanicsOverlay.CarList["Base.StepVanSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.StepVan"]
++ISCarMechanicsOverlay.CarList["Base.StepVanMailSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"]
++ISCarMechanicsOverlay.CarList["Base.StepVanMailSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"]
++ISCarMechanicsOverlay.CarList["Base.StepVanMailSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"]
++ISCarMechanicsOverlay.CarList["Base.StepVanMailSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.StepVanMail"]
++ISCarMechanicsOverlay.CarList["Base.SUVSmashedFront"] = ISCarMechanicsOverlay.CarList["Base.SUV"]
++ISCarMechanicsOverlay.CarList["Base.SUVSmashedRear"] = ISCarMechanicsOverlay.CarList["Base.SUV"]
++ISCarMechanicsOverlay.CarList["Base.SUVSmashedLeft"] = ISCarMechanicsOverlay.CarList["Base.SUV"]
++ISCarMechanicsOverlay.CarList["Base.SUVSmashedRight"] = ISCarMechanicsOverlay.CarList["Base.SUV"]
+ ISCarMechanicsOverlay.PartList = {
+ 	Battery = {
+ 		img = "battery",
+diff --git a/library/Lua/client/XpSystem/ISUI/ISCharacterScreen.lua b/library/Lua/client/XpSystem/ISUI/ISCharacterScreen.lua
+--- a/library/Lua/client/XpSystem/ISUI/ISCharacterScreen.lua
++++ b/library/Lua/client/XpSystem/ISUI/ISCharacterScreen.lua
+@@ -10,7 +10,7 @@
+ ---@field beardButton ISButton
+ ---@field bFemale boolean
+ ---@field char IsoPlayer
+----@field displayedTraits TraitFactory.Trait[]
++---@field displayedTraits CharacterTrait[]
+ ---@field hairButton ISButton
+ ---@field joypadButtons ISButton[]
+ ---@field literatureButton ISButton
+diff --git a/library/Lua/client/XpSystem/ISUI/ISHealthPanel.lua b/library/Lua/client/XpSystem/ISUI/ISHealthPanel.lua
+--- a/library/Lua/client/XpSystem/ISUI/ISHealthPanel.lua
++++ b/library/Lua/client/XpSystem/ISUI/ISHealthPanel.lua
+@@ -260,7 +260,7 @@
+ ---@field bodyPart unknown
+ ---@field items table
+ ---@field panel unknown
+-local __ISHealthPanel_BaseHandler = ISBaseObject:derive("BaseHandler")
++local __ISHealthPanel_BaseHandler = {}
+ __ISHealthPanel_BaseHandler.Type = "BaseHandler"
+ 
+ function __ISHealthPanel_BaseHandler:addItem(items, item) end
+@@ -302,7 +302,7 @@
+ function __ISHealthPanel_BaseHandler:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HApplyBandage : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HApplyBandage = ISHealthPanel.BaseHandler:derive("HApplyBandage")
++local __ISHealthPanel_HApplyBandage = {}
+ __ISHealthPanel_HApplyBandage.Type = "HApplyBandage"
+ 
+ ---@param context ISContextMenu
+@@ -323,7 +323,7 @@
+ function __ISHealthPanel_HApplyBandage:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HRemoveBandage : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HRemoveBandage = ISHealthPanel.BaseHandler:derive("HRemoveBandage")
++local __ISHealthPanel_HRemoveBandage = {}
+ __ISHealthPanel_HRemoveBandage.Type = "HRemoveBandage"
+ 
+ ---@param context ISContextMenu
+@@ -344,7 +344,7 @@
+ ---@field actionClass table
+ ---@field itemType string
+ ---@field menuLabel string
+-local __ISHealthPanel_HApplyPoultice = ISHealthPanel.BaseHandler:derive("HApplyPoultice")
++local __ISHealthPanel_HApplyPoultice = {}
+ __ISHealthPanel_HApplyPoultice.Type = "HApplyPoultice"
+ 
+ ---@param context ISContextMenu
+@@ -367,7 +367,7 @@
+ function __ISHealthPanel_HApplyPoultice:new(panel, bodyPart, itemType, menuLabel, actionClass) end
+ 
+ ---@class ISHealthPanel.HApplyComfrey : ISHealthPanel.HApplyPoultice
+-local __ISHealthPanel_HApplyComfrey = ISHealthPanel.HApplyPoultice:derive("HApplyComfrey")
++local __ISHealthPanel_HApplyComfrey = {}
+ __ISHealthPanel_HApplyComfrey.Type = "HApplyComfrey"
+ 
+ ---@param panel ISHealthPanel
+@@ -375,7 +375,7 @@
+ function __ISHealthPanel_HApplyComfrey:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HApplyGarlic : ISHealthPanel.HApplyPoultice
+-local __ISHealthPanel_HApplyGarlic = ISHealthPanel.HApplyPoultice:derive("HApplyGarlic")
++local __ISHealthPanel_HApplyGarlic = {}
+ __ISHealthPanel_HApplyGarlic.Type = "HApplyGarlic"
+ 
+ ---@param panel ISHealthPanel
+@@ -383,7 +383,7 @@
+ function __ISHealthPanel_HApplyGarlic:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HApplyPlantain : ISHealthPanel.HApplyPoultice
+-local __ISHealthPanel_HApplyPlantain = ISHealthPanel.HApplyPoultice:derive("HApplyPlantain")
++local __ISHealthPanel_HApplyPlantain = {}
+ __ISHealthPanel_HApplyPlantain.Type = "HApplyPlantain"
+ 
+ ---@param panel ISHealthPanel
+@@ -391,7 +391,7 @@
+ function __ISHealthPanel_HApplyPlantain:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HDisinfect : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HDisinfect = ISHealthPanel.BaseHandler:derive("HDisinfect")
++local __ISHealthPanel_HDisinfect = {}
+ __ISHealthPanel_HDisinfect.Type = "HDisinfect"
+ 
+ ---@param context ISContextMenu
+@@ -412,7 +412,7 @@
+ function __ISHealthPanel_HDisinfect:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HStitch : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HStitch = ISHealthPanel.BaseHandler:derive("HStitch")
++local __ISHealthPanel_HStitch = {}
+ __ISHealthPanel_HStitch.Type = "HStitch"
+ 
+ ---@param context ISContextMenu
+@@ -434,7 +434,7 @@
+ function __ISHealthPanel_HStitch:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HRemoveStitch : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HRemoveStitch = ISHealthPanel.BaseHandler:derive("HRemoveStitch")
++local __ISHealthPanel_HRemoveStitch = {}
+ __ISHealthPanel_HRemoveStitch.Type = "HRemoveStitch"
+ 
+ ---@param context ISContextMenu
+@@ -452,7 +452,7 @@
+ function __ISHealthPanel_HRemoveStitch:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HRemoveGlass : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HRemoveGlass = ISHealthPanel.BaseHandler:derive("HRemoveGlass")
++local __ISHealthPanel_HRemoveGlass = {}
+ __ISHealthPanel_HRemoveGlass.Type = "HRemoveGlass"
+ 
+ ---@param context ISContextMenu
+@@ -473,7 +473,7 @@
+ function __ISHealthPanel_HRemoveGlass:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HSplint : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HSplint = ISHealthPanel.BaseHandler:derive("HSplint")
++local __ISHealthPanel_HSplint = {}
+ __ISHealthPanel_HSplint.Type = "HSplint"
+ 
+ ---@param context ISContextMenu
+@@ -495,7 +495,7 @@
+ function __ISHealthPanel_HSplint:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HRemoveSplint : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HRemoveSplint = ISHealthPanel.BaseHandler:derive("HRemoveSplint")
++local __ISHealthPanel_HRemoveSplint = {}
+ __ISHealthPanel_HRemoveSplint.Type = "HRemoveSplint"
+ 
+ ---@param context ISContextMenu
+@@ -513,7 +513,7 @@
+ function __ISHealthPanel_HRemoveSplint:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HRemoveBullet : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HRemoveBullet = ISHealthPanel.BaseHandler:derive("HRemoveBullet")
++local __ISHealthPanel_HRemoveBullet = {}
+ __ISHealthPanel_HRemoveBullet.Type = "HRemoveBullet"
+ 
+ ---@param context ISContextMenu
+@@ -534,7 +534,7 @@
+ function __ISHealthPanel_HRemoveBullet:new(panel, bodyPart) end
+ 
+ ---@class ISHealthPanel.HCleanBurn : ISHealthPanel.BaseHandler
+-local __ISHealthPanel_HCleanBurn = ISHealthPanel.BaseHandler:derive("HCleanBurn")
++local __ISHealthPanel_HCleanBurn = {}
+ __ISHealthPanel_HCleanBurn.Type = "HCleanBurn"
+ 
+ ---@param context ISContextMenu
+diff --git a/library/Lua/shared/Definitions/AttachedWeaponDefinitions.lua b/library/Lua/shared/Definitions/AttachedWeaponDefinitions.lua
+--- a/library/Lua/shared/Definitions/AttachedWeaponDefinitions.lua
++++ b/library/Lua/shared/Definitions/AttachedWeaponDefinitions.lua
+@@ -2416,7 +2416,6 @@
+ 			AttachedWeaponDefinitions.rifleWildWest,
+ 		},
+ 	},
+-	CostumeWildWestOutlaw = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.CostumeWildWestLawman,
+ 	Bandit = {
+ 		chance = 50,
+ 		maxitem = 1,
+@@ -2498,18 +2497,6 @@
+ 			AttachedWeaponDefinitions.handgunHolsterShoulder,
+ 		},
+ 	},
+-	Survivalist02 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist,
+-	Survivalist03 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist,
+-	Survivalist04 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist,
+-	Survivalist05 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist,
+-	Survivalist02_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid,
+-	Survivalist03_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid,
+-	Survivalist04_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid,
+-	Survivalist05_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid,
+-	Survivalist02_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late,
+-	Survivalist03_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late,
+-	Survivalist04_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late,
+-	Survivalist05_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late,
+ 	ArmorTest_Gladiator = {
+ 		chance = 80,
+ 		maxitem = 3,
+@@ -2519,10 +2506,23 @@
+ 			AttachedWeaponDefinitions.meleeInBack_Late,
+ 		},
+ 	},
+-	ArmorTest_Metal = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-	ArmorTest_Natural = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-	ArmorTest_RoadRash = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-	ArmorTest_Spikey = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-	ArmorTest_SportsBall = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-	ArmorTest_Tint = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator,
+-}
++}
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.CostumeWildWestOutlaw = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.CostumeWildWestLawman
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist02 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist03 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist04 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist05 = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist02_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist03_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist04_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist05_Mid = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Mid
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist02_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist03_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist04_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist05_Late = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.Survivalist_Late
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Metal = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Natural = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_RoadRash = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Spikey = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_SportsBall = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
++AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Tint = AttachedWeaponDefinitions.attachedWeaponCustomOutfit.ArmorTest_Gladiator
+diff --git a/library/Lua/shared/Definitions/animal/AnimalPartsDefinitions.lua b/library/Lua/shared/Definitions/animal/AnimalPartsDefinitions.lua
+--- a/library/Lua/shared/Definitions/animal/AnimalPartsDefinitions.lua
++++ b/library/Lua/shared/Definitions/animal/AnimalPartsDefinitions.lua
+@@ -3,7 +3,7 @@
+ ---@class AnimalPartsDefinitions
+ AnimalPartsDefinitions = {}
+ AnimalPartsDefinitions.animals = {
+-	henrhodeisland = AnimalPartsDefinitions.animals["henrhodeisland"] or {
++	henrhodeisland = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -12,7 +12,7 @@
+ 		skull = "Base.Chicken_Hen_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	cockerelrhodeisland = AnimalPartsDefinitions.animals["cockerelrhodeisland"] or {
++	cockerelrhodeisland = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -21,7 +21,7 @@
+ 		skull = "Base.Chicken_Rooster_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	chickrhodeisland = AnimalPartsDefinitions.animals["chickrhodeisland"] or {
++	chickrhodeisland = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -30,7 +30,7 @@
+ 		skull = "Base.Chicken_Chick_Skull",
+ 		xpPerItem = 3,
+ 	},
+-	henleghorn = AnimalPartsDefinitions.animals["henleghorn"] or {
++	henleghorn = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -39,7 +39,7 @@
+ 		skull = "Base.Chicken_Hen_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	cockerelleghorn = AnimalPartsDefinitions.animals["cockerelleghorn"] or {
++	cockerelleghorn = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -48,7 +48,7 @@
+ 		skull = "Base.Chicken_Rooster_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	chickleghorn = AnimalPartsDefinitions.animals["chickleghorn"] or {
++	chickleghorn = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -57,127 +57,127 @@
+ 		skull = "Base.Chicken_Chick_Skull",
+ 		xpPerItem = 3,
+ 	},
+-	cowangus = AnimalPartsDefinitions.animals["cowangus"] or {
+-		parts = cowangus.parts or {},
++	cowangus = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Angus_Full",
+ 		head = "Base.Cow_Head_Angus",
+ 		skull = "Base.Cow_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	bullangus = AnimalPartsDefinitions.animals["bullangus"] or {
+-		parts = bullangus.parts or {},
++	bullangus = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Angus_Full",
+ 		head = "Base.Bull_Head_Angus",
+ 		skull = "Base.Bull_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	cowcalfangus = AnimalPartsDefinitions.animals["cowcalfangus"] or {
+-		parts = cowcalfangus.parts or {},
++	cowcalfangus = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CalfLeather_Angus_Full",
+ 		head = "Base.Calf_Head_Angus",
+ 		skull = "Base.Calf_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	cowsimmental = AnimalPartsDefinitions.animals["cowsimmental"] or {
+-		parts = cowsimmental.parts or {},
++	cowsimmental = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Simmental_Full",
+ 		head = "Base.Cow_Head_Simmental",
+ 		skull = "Base.Cow_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	bullsimmental = AnimalPartsDefinitions.animals["bullsimmental"] or {
+-		parts = bullsimmental.parts or {},
++	bullsimmental = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Simmental_Full",
+ 		head = "Base.Bull_Head_Simmental",
+ 		skull = "Base.Bull_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	cowcalfsimmental = AnimalPartsDefinitions.animals["cowcalfsimmental"] or {
+-		parts = cowcalfsimmental.parts or {},
++	cowcalfsimmental = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CalfLeather_Simmental_Full",
+ 		head = "Base.Calf_Head_Simmental",
+ 		skull = "Base.Calf_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	cowholstein = AnimalPartsDefinitions.animals["cowholstein"] or {
+-		parts = cowholstein.parts or {},
++	cowholstein = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Holstein_Full",
+ 		head = "Base.Cow_Head_Holstein",
+ 		skull = "Base.Cow_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	bullholstein = AnimalPartsDefinitions.animals["bullholstein"] or {
+-		parts = bullholstein.parts or cowparts,
++	bullholstein = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CowLeather_Holstein_Full",
+ 		head = "Base.Bull_Head_Holstein",
+ 		skull = "Base.Bull_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	cowcalfholstein = AnimalPartsDefinitions.animals["cowcalfholstein"] or {
+-		parts = cowcalfholstein.parts or calfparts,
++	cowcalfholstein = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.CalfLeather_Holstein_Full",
+ 		head = "Base.Calf_Head_Holstein",
+ 		skull = "Base.Calf_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	sowlandrace = AnimalPartsDefinitions.animals["sowlandrace"] or {
+-		parts = sowlandrace.parts or {},
++	sowlandrace = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigLeather_Landrace_Full",
+ 		head = "Base.Pig_Sow_Head_Pink",
+ 		skull = "Base.Pig_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	boarlandrace = AnimalPartsDefinitions.animals["boarlandrace"] or {
+-		parts = boarlandrace.parts or {},
++	boarlandrace = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigLeather_Landrace_Full",
+ 		head = "Base.Pig_Boar_Head_Pink",
+ 		skull = "Base.Pig_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	pigletlandrace = AnimalPartsDefinitions.animals["pigletlandrace"] or {
+-		parts = pigletlandrace.parts or {},
++	pigletlandrace = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigletLeather_Landrace_Full",
+ 		head = "Base.Pig_Piglet_Head_Pink",
+ 		skull = "Base.Piglet_Skull",
+ 		xpPerItem = 12,
+ 	},
+-	sowlargeblack = AnimalPartsDefinitions.animals["sowlargeblack"] or {
+-		parts = sowlargeblack.parts or {},
++	sowlargeblack = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigLeather_Black_Full",
+ 		head = "Base.Pig_Sow_Head_Black",
+ 		skull = "Base.Pig_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	boarlargeblack = AnimalPartsDefinitions.animals["boarlargeblack"] or {
+-		parts = boarlargeblack.parts or pigparts,
++	boarlargeblack = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigLeather_Black_Full",
+ 		head = "Base.Pig_Boar_Head_Black",
+ 		skull = "Base.Pig_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	pigletlargeblack = AnimalPartsDefinitions.animals["pigletlargeblack"] or {
+-		parts = pigletlargeblack.parts or pigletparts,
++	pigletlargeblack = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.PigletLeather_Black_Full",
+ 		head = "Base.Pig_Piglet_Head_Black",
+ 		skull = "Base.Piglet_Skull",
+ 		xpPerItem = 12,
+ 	},
+-	turkeyhenmeleagris = AnimalPartsDefinitions.animals["turkeyhenmeleagris"] or {
++	turkeyhenmeleagris = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = nil, ---@type boolean
+@@ -186,7 +186,7 @@
+ 		skull = "Base.Turkey_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	gobblersmeleagris = AnimalPartsDefinitions.animals["gobblersmeleagris"] or {
++	gobblersmeleagris = {
+ 		parts = {},
+ 		bones = {},
+ 		noSkeleton = true,
+@@ -195,7 +195,7 @@
+ 		skull = "Base.Turkey_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	turkeypoultmeleagris = AnimalPartsDefinitions.animals["turkeypoultmeleagris"] or {
++	turkeypoultmeleagris = {
+ 		parts = {},
+ 		bones = {},
+ 		feather = "Base.TurkeyFeather",
+@@ -203,219 +203,211 @@
+ 		skull = "Base.Turkey_PoultSkull",
+ 		xpPerItem = 3,
+ 	},
+-	ewesuffolk = AnimalPartsDefinitions.animals["ewesuffolk"] or {
+-		parts = ewesuffolk.parts or {},
++	ewesuffolk = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ewe_Head_Black",
+ 		skull = "Base.Sheep_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	ramsuffolk = AnimalPartsDefinitions.animals["ramsuffolk"] or {
+-		parts = ramsuffolk.parts or {},
++	ramsuffolk = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ram_Head_Black",
+ 		skull = "Base.Ram_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	lambsuffolk = AnimalPartsDefinitions.animals["lambsuffolk"] or {
+-		parts = lambsuffolk.parts or {},
++	lambsuffolk = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.LambLeather_Full",
+ 		head = "Base.Sheep_Lamb_Head_Black",
+ 		skull = nil, ---@type string
+ 		xpPerItem = 6,
+ 	},
+-	ewerambouillet = AnimalPartsDefinitions.animals["ewerambouillet"] or {
+-		parts = ewerambouillet.parts or {},
++	ewerambouillet = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ewe_Head_White",
+ 		skull = "Base.Sheep_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	ramrambouillet = AnimalPartsDefinitions.animals["ramrambouillet"] or {
+-		parts = ramrambouillet.parts or {},
++	ramrambouillet = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ram_Head_White",
+ 		skull = "Base.Ram_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	lambrambouillet = AnimalPartsDefinitions.animals["lambrambouillet"] or {
+-		parts = lambrambouillet.parts or lambparts,
++	lambrambouillet = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.LambLeather_Full",
+ 		head = "Base.Sheep_Lamb_Head_White",
+ 		skull = "Base.Lamb_Skull",
+ 		xpPerItem = 6,
+ 	},
+-	ewefriesian = AnimalPartsDefinitions.animals["ewefriesian"] or {
+-		parts = ewefriesian.parts or {},
++	ewefriesian = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ewe_Head_White",
+ 		skull = "Base.Sheep_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	ramfriesian = AnimalPartsDefinitions.animals["ramfriesian"] or {
+-		parts = ramfriesian.parts or sheepparts,
++	ramfriesian = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.SheepLeather_Full",
+ 		head = "Base.Sheep_Ram_Head_White",
+ 		skull = "Base.Ram_Skull",
+ 		xpPerItem = 10,
+ 	},
+-	lambfriesian = AnimalPartsDefinitions.animals["lambfriesian"] or {
+-		parts = lambfriesian.parts or lambparts,
+-		bones = lambrambouillet.bones or {},
++	lambfriesian = {
++		parts = {},
++		bones = {},
+ 		leather = "Base.LambLeather_Full",
+ 		head = "Base.Sheep_Lamb_Head_White",
+ 		skull = "Base.Lamb_Skull",
+ 		xpPerItem = 6,
+ 	},
+-	doewhitetailed = AnimalPartsDefinitions.animals["doewhitetailed"] or {
+-		parts = doewhitetailed.parts or {},
++	doewhitetailed = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.DeerLeather_Full",
+ 		head = "Base.Deer_Doe_Head",
+ 		xpPerItem = 25,
+ 	},
+-	buckwhitetailed = AnimalPartsDefinitions.animals["buckwhitetailed"] or {
+-		parts = buckwhitetailed.parts or deerparts,
++	buckwhitetailed = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.DeerLeather_Full",
+ 		head = "Base.Deer_Buck_Head",
+ 		skull = "Base.DeerStag_Skull",
+ 		xpPerItem = 25,
+ 	},
+-	fawnwhitetailed = AnimalPartsDefinitions.animals["fawnwhitetailed"] or {
+-		parts = fawnwhitetailed.parts or fawnparts,
++	fawnwhitetailed = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.FawnLeather_Full",
+ 		head = "Base.Deer_Fawn_Head",
+ 		skull = "Base.DeerFawn_Skull",
+ 		xpPerItem = 18,
+ 	},
+-	rabdoeswamp = AnimalPartsDefinitions.animals["rabdoeswamp"] or {
+-		parts = rabdoeswamp.parts or {},
++	rabdoeswamp = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Head_Swamp",
+ 		skull = "Base.Rabbit_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	rabbuckswamp = AnimalPartsDefinitions.animals["rabbuckswamp"] or rabdoeswamp,
+-	rabkittenswamp = AnimalPartsDefinitions.animals["rabkittenswamp"] or {
+-		parts = rabkittenswamp.parts or {},
++	rabkittenswamp = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Kitten_Head_Swamp",
+ 		skull = "Base.Rabbit_KittenSkull",
+ 		xpPerItem = 3,
+ 	},
+-	rabdoeappalachian = AnimalPartsDefinitions.animals["rabdoeappalachian"] or {
+-		parts = rabdoeappalachian.parts or {},
++	rabdoeappalachian = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Head_Appalachian",
+ 		skull = "Base.Rabbit_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	rabbuckappalachian = AnimalPartsDefinitions.animals["rabbuckappalachian"] or rabdoeappalachian,
+-	rabkittenappalachian = AnimalPartsDefinitions.animals["rabkittenappalachian"] or {
+-		parts = rabkittenappalachian.parts or {},
++	rabkittenappalachian = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Kitten_Head_Appalachian",
+ 		skull = "Base.Rabbit_KittenSkull",
+ 		xpPerItem = 3,
+ 	},
+-	rabdoecottontail = AnimalPartsDefinitions.animals["rabdoecottontail"] or {
+-		parts = rabdoecottontail.parts or {},
++	rabdoecottontail = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Head_CottonTail",
+ 		skull = "Base.Rabbit_Skull",
+ 		xpPerItem = 7,
+ 	},
+-	rabbuckcottontail = AnimalPartsDefinitions.animals["rabbuckcottontail"] or rabdoecottontail,
+-	rabkittencottontail = AnimalPartsDefinitions.animals["rabkittencottontail"] or {
+-		parts = rabkittencottontail.parts or rabbitskitpart,
++	rabkittencottontail = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RabbitLeather_Full",
+ 		head = "Base.Rabbit_Kitten_Head_CottonTail",
+ 		skull = "Base.Rabbit_KittenSkull",
+ 		xpPerItem = 3,
+ 	},
+-	ratfemalegrey = AnimalPartsDefinitions.animals["ratfemalegrey"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 7,
+-	},
+-	ratgrey = AnimalPartsDefinitions.animals["ratgrey"] or ratfemalegrey,
+-	ratbabygrey = AnimalPartsDefinitions.animals["ratbabygrey"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 7,
+-	},
+-	ratfemalewhite = AnimalPartsDefinitions.animals["ratfemalewhite"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 7,
+-	},
+-	ratwhite = AnimalPartsDefinitions.animals["ratwhite"] or ratfemalewhite,
+-	ratbabywhite = AnimalPartsDefinitions.animals["ratbabywhite"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 7,
+-	},
+-	mousefemalegolden = AnimalPartsDefinitions.animals["mousefemalegolden"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	mousegolden = AnimalPartsDefinitions.animals["mousegolden"] or mousefemalegolden,
+-	mousepupsgolden = AnimalPartsDefinitions.animals["mousepupsgolden"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	mousefemaledeer = AnimalPartsDefinitions.animals["mousefemaledeer"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	mousedeer = AnimalPartsDefinitions.animals["mousedeer"] or mousefemaledeer,
+-	mousepupsdeer = AnimalPartsDefinitions.animals["mousepupsdeer"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	mousefemalewhite = AnimalPartsDefinitions.animals["mousefemalewhite"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	mousewhite = AnimalPartsDefinitions.animals["mousewhite"] or mousefemalewhite,
+-	mousepupswhite = AnimalPartsDefinitions.animals["mousepupswhite"] or {
+-		parts = {},
+-		bones = {},
+-		noSkeleton = true,
+-		xpPerItem = 5,
+-	},
+-	raccoonsowgrey = AnimalPartsDefinitions.animals["raccoonsowgrey"] or {
+-		parts = raccoonsowgrey.parts or {},
++	ratfemalegrey = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 7,
++	},
++	ratbabygrey = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 7,
++	},
++	ratfemalewhite = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 7,
++	},
++	ratbabywhite = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 7,
++	},
++	mousefemalegolden = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	mousepupsgolden = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	mousefemaledeer = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	mousepupsdeer = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	mousefemalewhite = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	mousepupswhite = {
++		parts = {},
++		bones = {},
++		noSkeleton = true,
++		xpPerItem = 5,
++	},
++	raccoonsowgrey = {
++		parts = {},
+ 		bones = {},
+ 		leather = "Base.RaccoonLeather_Grey_Full",
+ 		head = "Base.Raccoon_Sow_Head",
+@@ -423,8 +415,8 @@
+ 		noSkeleton = true,
+ 		xpPerItem = 10,
+ 	},
+-	raccoonboargrey = AnimalPartsDefinitions.animals["raccoonboargrey"] or {
+-		parts = raccoonboargrey.parts or raccoonparts,
++	raccoonboargrey = {
++		parts = {},
+ 		bones = {},
+ 		head = "Base.Raccoon_Boar_Head",
+ 		skull = "Base.Raccoon_Skull",
+@@ -432,9 +424,9 @@
+ 		noSkeleton = true,
+ 		xpPerItem = 10,
+ 	},
+-	raccoonkitgrey = AnimalPartsDefinitions.animals["raccoonkitgrey"] or {
+-		parts = raccoonkitgrey.parts or raccoonkitparts,
+-		bones = rabkittencottontail.bones or {},
++	raccoonkitgrey = {
++		parts = {},
++		bones = {},
+ 		leather = "Base.RaccoonLeather_Grey_Full",
+ 		head = "Base.Raccoon_Kit_Head",
+ 		skull = "Base.Raccoon_Skull",
+@@ -442,6 +434,14 @@
+ 		xpPerItem = 10,
+ 	},
+ }
++AnimalPartsDefinitions.animals.rabbuckswamp = AnimalPartsDefinitions.animals.rabdoeswamp
++AnimalPartsDefinitions.animals.rabbuckappalachian = AnimalPartsDefinitions.animals.rabdoeappalachian
++AnimalPartsDefinitions.animals.rabbuckcottontail = AnimalPartsDefinitions.animals.rabdoecottontail
++AnimalPartsDefinitions.animals.ratgrey = AnimalPartsDefinitions.animals.ratfemalegrey
++AnimalPartsDefinitions.animals.ratwhite = AnimalPartsDefinitions.animals.ratfemalewhite
++AnimalPartsDefinitions.animals.mousegolden = AnimalPartsDefinitions.animals.mousefemalegolden
++AnimalPartsDefinitions.animals.mousedeer = AnimalPartsDefinitions.animals.mousefemaledeer
++AnimalPartsDefinitions.animals.mousewhite = AnimalPartsDefinitions.animals.mousefemalewhite
+ AnimalPartsDefinitions.meat = {
+ 	["Base.Beef"] = {
+ 		variants = {},
+diff --git a/library/Lua/shared/JoyPad/JoyPadSetup.lua b/library/Lua/shared/JoyPad/JoyPadSetup.lua
+--- a/library/Lua/shared/JoyPad/JoyPadSetup.lua
++++ b/library/Lua/shared/JoyPad/JoyPadSetup.lua
+@@ -139,9 +139,9 @@
+ 	View = getTexture(
+ 		"media/ui/controller/" .. ((getCore():getOptionControllerButtonStyle() == 1) and "XBOX" or "PS4") .. "_View.png"
+ 	),
+-	Back = Joypad.Texture.View,
+-	Start = Joypad.Texture.Menu,
+ }
++Joypad.Texture.Back = Joypad.Texture.View
++Joypad.Texture.Start = Joypad.Texture.Menu
+ 
+ ---@class joypad
+ joypad = {}
+diff --git a/library/Lua/shared/NPCs/MainCreationMethods.lua b/library/Lua/shared/NPCs/MainCreationMethods.lua
+--- a/library/Lua/shared/NPCs/MainCreationMethods.lua
++++ b/library/Lua/shared/NPCs/MainCreationMethods.lua
+@@ -28,14 +28,14 @@
+ 
+ function BaseGameCharacterDetails.DoTrouserColor() end
+ 
+----@param prof ProfessionFactory.Profession
++---@param prof CharacterProfession
+ function BaseGameCharacterDetails.SetProfessionDescription(prof) end
+ 
+----@param trait TraitFactory.Trait
++---@param trait CharacterTrait
+ function BaseGameCharacterDetails.SetTraitDescription(trait) end
+ 
+----@param metalworker TraitFactory.Trait
++---@param metalworker CharacterTrait
+ function doMetalWorkerRecipes(metalworker) end
+ 
+----@param tailor TraitFactory.Trait
++---@param tailor CharacterTrait
+ function doTailorRecipes(tailor) end
+diff --git a/library/Lua/shared/NPCs/SurvivorSwap.lua b/library/Lua/shared/NPCs/SurvivorSwap.lua
+--- a/library/Lua/shared/NPCs/SurvivorSwap.lua
++++ b/library/Lua/shared/NPCs/SurvivorSwap.lua
+@@ -29,7 +29,7 @@
+ ---@field profession string?
+ ---@field skinTexture integer?
+ ---@field surname string?
+----@field traits TraitFactory.Trait[]?
++---@field traits CharacterTrait[]?
+ ---@field voicePitch integer?
+ ---@field voiceType integer?
+ ---@field weight integer?
+diff --git a/library/Lua/shared/TimedActions/ISInventoryTransferUtil.lua b/library/Lua/shared/TimedActions/ISInventoryTransferUtil.lua
+--- a/library/Lua/shared/TimedActions/ISInventoryTransferUtil.lua
++++ b/library/Lua/shared/TimedActions/ISInventoryTransferUtil.lua
+@@ -11,7 +11,7 @@
+ function ISInventoryTransferUtil.isCharacterGrabbingCorpseItem(character, item, srcContainer, destContainer) end
+ 
+ ---@param character IsoGameCharacter
+----@return TypeGuard<IsoPlayer>
++---@return boolean
+ function ISInventoryTransferUtil.isPlayerCharacter(character) end
+ 
+ ---@param playerNum integer
+diff --git a/library/Lua/shared/env.lua b/library/Lua/shared/env.lua
+--- a/library/Lua/shared/env.lua
++++ b/library/Lua/shared/env.lua
+@@ -5,7 +5,7 @@
+ ---@return number
+ function round(num, idp) end
+ 
+----@param _t ArrayList | table
++---@param _t ArrayList<unknown> | table
+ ---@return fun(): integer?, unknown?
+ function xpairs(_t) end
+ 
+diff --git a/library/events.lua b/library/events.lua
+--- a/library/events.lua
++++ b/library/events.lua
+@@ -773,7 +773,7 @@
+ }
+ 
+ ---roomType - Distribution type of the room the container is in, or the type of the vehicle.<br>containerType - The type of the container that was filled.<br>container - The container that was filled. An ItemPickerContainer is sometimes passed when a sub-container is spawned and filled, and is probably a bug.<br>
+----@alias Callback_OnFillContainer fun(roomType:string,containerType:string,container:ItemContainer | ItemPickerContainer)
++---@alias Callback_OnFillContainer fun(roomType:string,containerType:string,container:ItemContainer | ItemPickerJava.ItemPickerContainer)
+ 
+ ---(Server) OnFillContainer: Triggered whenever a container is first filled with loot, or when loot respawns.
+ ---<br><br>roomType - Distribution type of the room the container is in, or the type of the vehicle.<br>containerType - The type of the container that was filled.<br>container - The container that was filled. An ItemPickerContainer is sometimes passed when a sub-container is spawned and filled, and is probably a bug.<br>
+@@ -1697,7 +1697,7 @@
+ }
+ 
+ ---sender - The player who sent the item list. Nil if it was sent by the server.<br>items - The list of items.<br>receiver - The specific local player the list was sent to. Nil if it was sent by a client to the server, or by the server to all clients.<br>transferID - Arbitrary string associated with the message. Defaults to -1 if none was given.<br>custom - Arbitrary string associated with the message. Nil if none was given.<br>
+----@alias Callback_OnReceiveItemListNet fun(sender:IsoPlayer | nil,items:ArrayList,receiver:IsoPlayer | nil,transferID:string,custom:string | nil)
++---@alias Callback_OnReceiveItemListNet fun(sender:IsoPlayer | nil,items:ArrayList<unknown>,receiver:IsoPlayer | nil,transferID:string,custom:string | nil)
+ 
+ ---(Multiplayer) OnReceiveItemListNet: Triggered when receiving a list of items sent with sendItemListNet. This is not used by vanilla, it is provided for mods to use. Item lists sent by clients cannot be longer than 50 items and all of the items must be in the player's inventory.
+ ---<br><br>sender - The player who sent the item list. Nil if it was sent by the server.<br>items - The list of items.<br>receiver - The specific local player the list was sent to. Nil if it was sent by a client to the server, or by the server to all clients.<br>transferID - Arbitrary string associated with the message. Defaults to -1 if none was given.<br>custom - Arbitrary string associated with the message. Nil if none was given.<br>
+@@ -1709,7 +1709,7 @@
+ }
+ 
+ ---suspiciousActivity - Key is name of anticheat, value is number of times triggered (as a string for some reason).<br>
+----@alias Callback_OnReceiveUserlog fun(username:string,logs:ArrayList,suspiciousActivity:table<string, string>)
++---@alias Callback_OnReceiveUserlog fun(username:string,logs:ArrayList<unknown>,suspiciousActivity:table<string, string>)
+ 
+ ---(Multiplayer) (Client) OnReceiveUserlog: Triggered when receiving another client's Userlogs.
+ ---<br><br>suspiciousActivity - Key is name of anticheat, value is number of times triggered (as a string for some reason).<br>
+@@ -1841,7 +1841,7 @@
+ }
+ 
+ ---
+----@alias Callback_OnScoreboardUpdate fun(usernames:ArrayList,displayNames:ArrayList,steamIDs:ArrayList)
++---@alias Callback_OnScoreboardUpdate fun(usernames:ArrayList<unknown>,displayNames:ArrayList<unknown>,steamIDs:ArrayList<unknown>)
+ 
+ ---(Multiplayer) (Client) OnScoreboardUpdate: Triggered when the client receives an update to the in-game scoreboard.
+ ---<br><br>
+@@ -1925,7 +1925,7 @@
+ }
+ 
+ ---
+----@alias Callback_OnServerWorkshopItems fun(type:string,items:ArrayList,error:string | integer | nil,maxSize:integer | nil)
++---@alias Callback_OnServerWorkshopItems fun(type:string,items:ArrayList<unknown>,error:string | integer | nil,maxSize:integer | nil)
+ 
+ ---(Multiplayer) (Client) OnServerWorkshopItems: Triggered when receiving an update about the server's Steam Workshop items while connecting. Has a very variable signature depending on the type.
+ ---<br><br>
+@@ -2657,7 +2657,7 @@
+ }
+ 
+ ---bannedIPs - List of banned ip database entries.<br>
+----@alias Callback_ViewBannedIPs fun(bannedIPs:ArrayList)
++---@alias Callback_ViewBannedIPs fun(bannedIPs:ArrayList<unknown>)
+ 
+ ---(Multiplayer) (Client) ViewBannedIPs: Triggered when receiving the response to a request from getBannedIPs().
+ ---<br><br>bannedIPs - List of banned ip database entries.<br>
+@@ -2669,7 +2669,7 @@
+ }
+ 
+ ---result - List of banned steam ids.<br>
+----@alias Callback_ViewBannedSteamIDs fun(result:ArrayList)
++---@alias Callback_ViewBannedSteamIDs fun(result:ArrayList<unknown>)
+ 
+ ---ViewBannedSteamIDs: Triggered when receving the response to a request from getBannedSteamIDs().
+ ---<br><br>result - List of banned steam ids.<br>
+@@ -2681,7 +2681,7 @@
+ }
+ 
+ ---
+----@alias Callback_ViewTickets fun(tickets:ArrayList)
++---@alias Callback_ViewTickets fun(tickets:ArrayList<unknown>)
+ 
+ ---(Multiplayer) (Client) ViewTickets: Triggered when receiving the list of tickets from the server.
+ ---<br><br>
+diff --git a/library/java/java/util/ArrayList.lua b/library/java/java/util/ArrayList.lua
+--- a/library/java/java/util/ArrayList.lua
++++ b/library/java/java/util/ArrayList.lua
+@@ -354,7 +354,7 @@
+ ---@return ArrayList<E>
+ function ArrayList.new(c) end
+ 
+----@type Class<ArrayList>
++---@type Class<ArrayList<unknown>>
+ ArrayList.class = nil
+ 
+ __classmetatables[ArrayList.class] = { __index = __ArrayList }
+diff --git a/library/java/java/util/EnumMap.lua b/library/java/java/util/EnumMap.lua
+--- a/library/java/java/util/EnumMap.lua
++++ b/library/java/java/util/EnumMap.lua
+@@ -146,22 +146,22 @@
+ ---@generic V
+ ---Creates an empty enum map with the specified key type.
+ ---@param keyType Class<K> the class object of the key type for this enum map
+----@return EnumMap<K: Enum<K>, V>
++---@return EnumMap<K, V>
+ function EnumMap.new(keyType) end
+ 
+ ---@generic K: Enum<K>
+ ---@generic V
+ ---@param arg0 EnumMap<K, V>
+----@return EnumMap<K: Enum<K>, V>
++---@return EnumMap<K, V>
+ function EnumMap.new(arg0) end
+ 
+ ---@generic K: Enum<K>
+ ---@generic V
+ ---@param arg0 Map<K, V>
+----@return EnumMap<K: Enum<K>, V>
++---@return EnumMap<K, V>
+ function EnumMap.new(arg0) end
+ 
+----@type Class<EnumMap>
++---@type Class<EnumMap<unknown, unknown>>
+ EnumMap.class = nil
+ 
+ __classmetatables[EnumMap.class] = { __index = __EnumMap }
+diff --git a/library/java/java/util/HashMap.lua b/library/java/java/util/HashMap.lua
+--- a/library/java/java/util/HashMap.lua
++++ b/library/java/java/util/HashMap.lua
+@@ -273,7 +273,7 @@
+ ---@return HashMap<K, V>
+ function HashMap.new(arg0) end
+ 
+----@type Class<HashMap>
++---@type Class<HashMap<unknown, unknown>>
+ HashMap.class = nil
+ 
+ __classmetatables[HashMap.class] = { __index = __HashMap }
+diff --git a/library/java/java/util/HashSet.lua b/library/java/java/util/HashSet.lua
+--- a/library/java/java/util/HashSet.lua
++++ b/library/java/java/util/HashSet.lua
+@@ -156,7 +156,7 @@
+ ---@return HashSet<E>
+ function HashSet.new(initialCapacity) end
+ 
+----@type Class<HashSet>
++---@type Class<HashSet<unknown>>
+ HashSet.class = nil
+ 
+ __classmetatables[HashSet.class] = { __index = __HashSet }
+diff --git a/library/java/java/util/Iterator.lua b/library/java/java/util/Iterator.lua
+--- a/library/java/java/util/Iterator.lua
++++ b/library/java/java/util/Iterator.lua
+@@ -30,7 +30,7 @@
+ 
+ Iterator = {}
+ 
+----@type Class<Iterator>
++---@type Class<Iterator<unknown>>
+ Iterator.class = nil
+ 
+ __classmetatables[Iterator.class] = { __index = __Iterator }
+diff --git a/library/java/java/util/LinkedHashMap.lua b/library/java/java/util/LinkedHashMap.lua
+--- a/library/java/java/util/LinkedHashMap.lua
++++ b/library/java/java/util/LinkedHashMap.lua
+@@ -232,7 +232,7 @@
+ ---@return LinkedHashMap<K, V>
+ function LinkedHashMap.new(initialCapacity, loadFactor, accessOrder) end
+ 
+----@type Class<LinkedHashMap>
++---@type Class<LinkedHashMap<unknown, unknown>>
+ LinkedHashMap.class = nil
+ 
+ __classmetatables[LinkedHashMap.class] = { __index = __LinkedHashMap }
+diff --git a/library/java/java/util/LinkedList.lua b/library/java/java/util/LinkedList.lua
+--- a/library/java/java/util/LinkedList.lua
++++ b/library/java/java/util/LinkedList.lua
+@@ -359,7 +359,7 @@
+ ---@return LinkedList<E>
+ function LinkedList.new(c) end
+ 
+----@type Class<LinkedList>
++---@type Class<LinkedList<unknown>>
+ LinkedList.class = nil
+ 
+ __classmetatables[LinkedList.class] = { __index = __LinkedList }
+diff --git a/library/java/java/util/List.lua b/library/java/java/util/List.lua
+--- a/library/java/java/util/List.lua
++++ b/library/java/java/util/List.lua
+@@ -312,7 +312,7 @@
+ ---@return List<E>
+ function List.of(arg0) end
+ 
+----@type Class<List>
++---@type Class<List<unknown>>
+ List.class = nil
+ 
+ __classmetatables[List.class] = { __index = __List }
+diff --git a/library/java/java/util/Stack.lua b/library/java/java/util/Stack.lua
+--- a/library/java/java/util/Stack.lua
++++ b/library/java/java/util/Stack.lua
+@@ -63,7 +63,7 @@
+ ---@return Stack<E>
+ function Stack.new() end
+ 
+----@type Class<Stack>
++---@type Class<Stack<unknown>>
+ Stack.class = nil
+ 
+ __classmetatables[Stack.class] = { __index = __Stack }
+diff --git a/library/java/java/util/Vector.lua b/library/java/java/util/Vector.lua
+--- a/library/java/java/util/Vector.lua
++++ b/library/java/java/util/Vector.lua
+@@ -520,7 +520,7 @@
+ ---@return Vector<E>
+ function Vector.new(c) end
+ 
+----@type Class<Vector>
++---@type Class<Vector<unknown>>
+ Vector.class = nil
+ 
+ __classmetatables[Vector.class] = { __index = __Vector }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeContainer.lua b/library/java/zombie/entity/components/attributes/AttributeContainer.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeContainer.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeContainer.lua
+@@ -20,26 +20,26 @@
+ ---@return AttributeContainer
+ function __AttributeContainer:copy() end
+ 
+----@param action BiConsumer<AttributeType, AttributeInstance>
++---@param action BiConsumer<AttributeType, AttributeInstance<unknown, unknown>>
+ function __AttributeContainer:forEach(action) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.Enum<E>
+ ---@return E
+ function __AttributeContainer:get(type) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.Enum<E>
+ ---@param defaultTo E
+ ---@return E
+ function __AttributeContainer:get(type, defaultTo) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumSet<E>
+ ---@return EnumSet<E>
+ function __AttributeContainer:get(type) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumStringSet<E>
+ ---@return EnumStringObj<E>
+ function __AttributeContainer:get(type) end
+@@ -117,18 +117,18 @@
+ function __AttributeContainer:get(arg0, arg1) end
+ 
+ ---@param arg0 integer
+----@return AttributeInstance
++---@return AttributeInstance<unknown, unknown>
+ function __AttributeContainer:getAttribute(arg0) end
+ 
+ ---@param arg0 AttributeType
+----@return AttributeInstance
++---@return AttributeInstance<unknown, unknown>
+ function __AttributeContainer:getAttribute(arg0) end
+ 
+----@param arg0 AttributeType.Numeric
++---@param arg0 AttributeType.Numeric<unknown, unknown>
+ ---@return number
+ function __AttributeContainer:getFloatValue(arg0) end
+ 
+----@param arg0 AttributeType.Numeric
++---@param arg0 AttributeType.Numeric<unknown, unknown>
+ ---@param arg1 number
+ ---@return number
+ function __AttributeContainer:getFloatValue(arg0, arg1) end
+@@ -145,17 +145,17 @@
+ ---@param arg1 integer
+ function __AttributeContainer:load(arg0, arg1) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.Enum<E>
+ ---@param value E
+ function __AttributeContainer:put(type, value) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumSet<E>
+ ---@param value EnumSet<E>
+ function __AttributeContainer:put(type, value) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumStringSet<E>
+ ---@param value EnumStringObj<E>
+ function __AttributeContainer:put(type, value) end
+@@ -192,7 +192,7 @@
+ ---@param arg1 integer
+ function __AttributeContainer:put(arg0, arg1) end
+ 
+----@param arg0 AttributeType.Numeric
++---@param arg0 AttributeType.Numeric<unknown, unknown>
+ ---@param arg1 number
+ function __AttributeContainer:putFloatValue(arg0, arg1) end
+ 
+@@ -207,17 +207,17 @@
+ ---@param arg0 ByteBuffer
+ function __AttributeContainer:save(arg0) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.Enum<E>
+ ---@param value E
+ function __AttributeContainer:set(type, value) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumSet<E>
+ ---@param value EnumSet<E>
+ function __AttributeContainer:set(type, value) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param type AttributeType.EnumStringSet<E>
+ ---@param value EnumStringObj<E>
+ function __AttributeContainer:set(type, value) end
+@@ -254,7 +254,7 @@
+ ---@param arg1 integer
+ function __AttributeContainer:set(arg0, arg1) end
+ 
+----@param arg0 AttributeType.Numeric
++---@param arg0 AttributeType.Numeric<unknown, unknown>
+ ---@param arg1 number
+ function __AttributeContainer:setFloatValue(arg0, arg1) end
+ 
+diff --git a/library/java/zombie/entity/components/attributes/AttributeInstance.Enum.lua b/library/java/zombie/entity/components/attributes/AttributeInstance.Enum.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeInstance.Enum.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeInstance.Enum.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeInstance.Enum<E: Enum<E>, IOEnum>: AttributeInstance<AttributeInstance.Enum<E>, AttributeType.Enum<E>>
++---@class AttributeInstance.Enum<E: Enum<E> & IOEnum>: AttributeInstance<AttributeInstance.Enum<E>, AttributeType.Enum<E>>
+ local __Enum = {}
+ 
+ ---@return AttributeInstance.Enum<E>
+@@ -31,11 +31,11 @@
+ 
+ Enum = {}
+ 
+----@generic E: Enum<E>, IOEnum
+----@return AttributeInstance.Enum<E: Enum<E>, IOEnum>
++---@generic E: Enum<E> & IOEnum
++---@return AttributeInstance.Enum<E>
+ function Enum.new() end
+ 
+----@type Class<AttributeInstance.Enum>
++---@type Class<AttributeInstance.Enum<unknown>>
+ Enum.class = nil
+ 
+ __classmetatables[Enum.class] = { __index = __Enum }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeInstance.EnumSet.lua b/library/java/zombie/entity/components/attributes/AttributeInstance.EnumSet.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeInstance.EnumSet.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeInstance.EnumSet.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeInstance.EnumSet<E: Enum<E>, IOEnum>: AttributeInstance<AttributeInstance.EnumSet<E>, AttributeType.EnumSet<E>>
++---@class AttributeInstance.EnumSet<E: Enum<E> & IOEnum>: AttributeInstance<AttributeInstance.EnumSet<E>, AttributeType.EnumSet<E>>
+ local __EnumSet = {}
+ 
+ ---@param arg0 string
+@@ -40,11 +40,11 @@
+ 
+ EnumSet = {}
+ 
+----@generic E: Enum<E>, IOEnum
+----@return AttributeInstance.EnumSet<E: Enum<E>, IOEnum>
++---@generic E: Enum<E> & IOEnum
++---@return AttributeInstance.EnumSet<E>
+ function EnumSet.new() end
+ 
+----@type Class<AttributeInstance.EnumSet>
++---@type Class<AttributeInstance.EnumSet<unknown>>
+ EnumSet.class = nil
+ 
+ __classmetatables[EnumSet.class] = { __index = __EnumSet }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeInstance.EnumStringSet.lua b/library/java/zombie/entity/components/attributes/AttributeInstance.EnumStringSet.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeInstance.EnumStringSet.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeInstance.EnumStringSet.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeInstance.EnumStringSet<E: Enum<E>, IOEnum>: AttributeInstance<AttributeInstance.EnumStringSet<E>, AttributeType.EnumStringSet<E>>
++---@class AttributeInstance.EnumStringSet<E: Enum<E> & IOEnum>: AttributeInstance<AttributeInstance.EnumStringSet<E>, AttributeType.EnumStringSet<E>>
+ local __EnumStringSet = {}
+ 
+ ---@param arg0 string
+@@ -47,11 +47,11 @@
+ 
+ EnumStringSet = {}
+ 
+----@generic E: Enum<E>, IOEnum
+----@return AttributeInstance.EnumStringSet<E: Enum<E>, IOEnum>
++---@generic E: Enum<E> & IOEnum
++---@return AttributeInstance.EnumStringSet<E>
+ function EnumStringSet.new() end
+ 
+----@type Class<AttributeInstance.EnumStringSet>
++---@type Class<AttributeInstance.EnumStringSet<unknown>>
+ EnumStringSet.class = nil
+ 
+ __classmetatables[EnumStringSet.class] = { __index = __EnumStringSet }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeInstance.Numeric.lua b/library/java/zombie/entity/components/attributes/AttributeInstance.Numeric.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeInstance.Numeric.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeInstance.Numeric.lua
+@@ -26,7 +26,7 @@
+ 
+ Numeric = {}
+ 
+----@type Class<AttributeInstance.Numeric>
++---@type Class<AttributeInstance.Numeric<unknown, unknown>>
+ Numeric.class = nil
+ 
+ __classmetatables[Numeric.class] = { __index = __Numeric }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeInstance.lua b/library/java/zombie/entity/components/attributes/AttributeInstance.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeInstance.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeInstance.lua
+@@ -58,7 +58,7 @@
+ 
+ AttributeInstance = {}
+ 
+----@type Class<AttributeInstance>
++---@type Class<AttributeInstance<unknown, unknown>>
+ AttributeInstance.class = nil
+ 
+ __classmetatables[AttributeInstance.class] = { __index = __AttributeInstance }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeType.Enum.lua b/library/java/zombie/entity/components/attributes/AttributeType.Enum.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeType.Enum.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeType.Enum.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeType.Enum<E: Enum<E>, IOEnum>: AttributeType
++---@class AttributeType.Enum<E: Enum<E> & IOEnum>: AttributeType
+ local __Enum = {}
+ 
+ ---@param arg0 integer
+@@ -19,7 +19,7 @@
+ 
+ Enum = {}
+ 
+----@type Class<AttributeType.Enum>
++---@type Class<AttributeType.Enum<unknown>>
+ Enum.class = nil
+ 
+ __classmetatables[Enum.class] = { __index = __Enum }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeType.EnumSet.lua b/library/java/zombie/entity/components/attributes/AttributeType.EnumSet.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeType.EnumSet.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeType.EnumSet.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeType.EnumSet<E: Enum<E>, IOEnum>: AttributeType
++---@class AttributeType.EnumSet<E: Enum<E> & IOEnum>: AttributeType
+ local __EnumSet = {}
+ 
+ ---@param arg0 integer
+@@ -19,7 +19,7 @@
+ 
+ EnumSet = {}
+ 
+----@type Class<AttributeType.EnumSet>
++---@type Class<AttributeType.EnumSet<unknown>>
+ EnumSet.class = nil
+ 
+ __classmetatables[EnumSet.class] = { __index = __EnumSet }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeType.EnumStringSet.lua b/library/java/zombie/entity/components/attributes/AttributeType.EnumStringSet.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeType.EnumStringSet.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeType.EnumStringSet.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class AttributeType.EnumStringSet<E: Enum<E>, IOEnum>: AttributeType
++---@class AttributeType.EnumStringSet<E: Enum<E> & IOEnum>: AttributeType
+ local __EnumStringSet = {}
+ 
+ ---@param arg0 integer
+@@ -19,7 +19,7 @@
+ 
+ EnumStringSet = {}
+ 
+----@type Class<AttributeType.EnumStringSet>
++---@type Class<AttributeType.EnumStringSet<unknown>>
+ EnumStringSet.class = nil
+ 
+ __classmetatables[EnumStringSet.class] = { __index = __EnumStringSet }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeType.Numeric.lua b/library/java/zombie/entity/components/attributes/AttributeType.Numeric.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeType.Numeric.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeType.Numeric.lua
+@@ -24,7 +24,7 @@
+ 
+ Numeric = {}
+ 
+----@type Class<AttributeType.Numeric>
++---@type Class<AttributeType.Numeric<unknown, unknown>>
+ Numeric.class = nil
+ 
+ __classmetatables[Numeric.class] = { __index = __Numeric }
+diff --git a/library/java/zombie/entity/components/attributes/AttributeUtil.lua b/library/java/zombie/entity/components/attributes/AttributeUtil.lua
+--- a/library/java/zombie/entity/components/attributes/AttributeUtil.lua
++++ b/library/java/zombie/entity/components/attributes/AttributeUtil.lua
+@@ -32,7 +32,7 @@
+ ---@return number
+ function AttributeUtil.convertAttributeToUnit(arg0, arg1) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param arg0 Class<E>
+ ---@param arg1 string
+ ---@return E
+@@ -59,7 +59,7 @@
+ ---@param arg0 ArrayList<InventoryItem>
+ function AttributeUtil.releaseItemList(arg0) end
+ 
+----@generic E: Enum<E>, IOEnum
++---@generic E: Enum<E> & IOEnum
+ ---@param arg0 Class<E>
+ ---@param arg1 string
+ ---@return E
+diff --git a/library/java/zombie/entity/components/attributes/EnumStringObj.lua b/library/java/zombie/entity/components/attributes/EnumStringObj.lua
+--- a/library/java/zombie/entity/components/attributes/EnumStringObj.lua
++++ b/library/java/zombie/entity/components/attributes/EnumStringObj.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@class EnumStringObj<E: Enum<E>, IOEnum>
++---@class EnumStringObj<E: Enum<E> & IOEnum>
+ local __EnumStringObj = {}
+ 
+ ---@param arg0 E
+@@ -65,7 +65,7 @@
+ 
+ EnumStringObj = {}
+ 
+----@type Class<EnumStringObj>
++---@type Class<EnumStringObj<unknown>>
+ EnumStringObj.class = nil
+ 
+ __classmetatables[EnumStringObj.class] = { __index = __EnumStringObj }
+diff --git a/library/java/zombie/entity/util/Array.lua b/library/java/zombie/entity/util/Array.lua
+--- a/library/java/zombie/entity/util/Array.lua
++++ b/library/java/zombie/entity/util/Array.lua
+@@ -250,7 +250,7 @@
+ ---@return Array<T>
+ function Array.new(arg0, arg1, arg2, arg3) end
+ 
+----@type Class<Array>
++---@type Class<Array<unknown>>
+ Array.class = nil
+ 
+ __classmetatables[Array.class] = { __index = __Array }
+diff --git a/library/java/zombie/entity/util/ImmutableArray.lua b/library/java/zombie/entity/util/ImmutableArray.lua
+--- a/library/java/zombie/entity/util/ImmutableArray.lua
++++ b/library/java/zombie/entity/util/ImmutableArray.lua
+@@ -66,7 +66,7 @@
+ ---@return ImmutableArray<T>
+ function ImmutableArray.new(arg0) end
+ 
+----@type Class<ImmutableArray>
++---@type Class<ImmutableArray<unknown>>
+ ImmutableArray.class = nil
+ 
+ __classmetatables[ImmutableArray.class] = { __index = __ImmutableArray }
+diff --git a/library/java/zombie/entity/util/assoc/AssocArray.lua b/library/java/zombie/entity/util/assoc/AssocArray.lua
+--- a/library/java/zombie/entity/util/assoc/AssocArray.lua
++++ b/library/java/zombie/entity/util/assoc/AssocArray.lua
+@@ -112,7 +112,7 @@
+ ---@return AssocArray<K, V>
+ function AssocArray.new() end
+ 
+----@type Class<AssocArray>
++---@type Class<AssocArray<unknown, unknown>>
+ AssocArray.class = nil
+ 
+ __classmetatables[AssocArray.class] = { __index = __AssocArray }
+diff --git a/library/java/zombie/entity/util/assoc/AssocEnumArray.lua b/library/java/zombie/entity/util/assoc/AssocEnumArray.lua
+--- a/library/java/zombie/entity/util/assoc/AssocEnumArray.lua
++++ b/library/java/zombie/entity/util/assoc/AssocEnumArray.lua
+@@ -48,17 +48,17 @@
+ ---@generic K: Enum<K>
+ ---@generic V
+ ---@param arg0 Class<K>
+----@return AssocEnumArray<K: Enum<K>, V>
++---@return AssocEnumArray<K, V>
+ function AssocEnumArray.new(arg0) end
+ 
+ ---@generic K: Enum<K>
+ ---@generic V
+ ---@param arg0 Class<K>
+ ---@param arg1 integer
+----@return AssocEnumArray<K: Enum<K>, V>
++---@return AssocEnumArray<K, V>
+ function AssocEnumArray.new(arg0, arg1) end
+ 
+----@type Class<AssocEnumArray>
++---@type Class<AssocEnumArray<unknown, unknown>>
+ AssocEnumArray.class = nil
+ 
+ __classmetatables[AssocEnumArray.class] = { __index = __AssocEnumArray }
+diff --git a/library/java/zombie/entity/util/enums/__package.lua b/library/java/zombie/entity/util/enums/__package.lua
+--- a/library/java/zombie/entity/util/enums/__package.lua
++++ b/library/java/zombie/entity/util/enums/__package.lua
+@@ -1,4 +1,4 @@
+ ---@meta _
+ 
+ ---(Not exposed)
+----@class EnumBitStore<E: Enum<E>, IOEnum>
++---@class EnumBitStore<E: Enum<E> & IOEnum>
+diff --git a/library/java/zombie/scripting/objects/Registry.lua b/library/java/zombie/scripting/objects/Registry.lua
+--- a/library/java/zombie/scripting/objects/Registry.lua
++++ b/library/java/zombie/scripting/objects/Registry.lua
+@@ -39,7 +39,7 @@
+ ---@return Registry<T>
+ function Registry.new(name) end
+ 
+----@type Class<Registry>
++---@type Class<Registry<unknown>>
+ Registry.class = nil
+ 
+ __classmetatables[Registry.class] = { __index = __Registry }
+diff --git a/library/java/zombie/scripting/ui/XuiLuaStyle.XuiVar.lua b/library/java/zombie/scripting/ui/XuiLuaStyle.XuiVar.lua
+--- a/library/java/zombie/scripting/ui/XuiLuaStyle.XuiVar.lua
++++ b/library/java/zombie/scripting/ui/XuiLuaStyle.XuiVar.lua
+@@ -36,7 +36,7 @@
+ 
+ XuiVar = {}
+ 
+----@type Class<XuiLuaStyle.XuiVar>
++---@type Class<XuiLuaStyle.XuiVar<unknown, unknown>>
+ XuiVar.class = nil
+ 
+ __classmetatables[XuiVar.class] = { __index = __XuiVar }
+diff --git a/library/java/zombie/scripting/ui/XuiScript.XuiVar.lua b/library/java/zombie/scripting/ui/XuiScript.XuiVar.lua
+--- a/library/java/zombie/scripting/ui/XuiScript.XuiVar.lua
++++ b/library/java/zombie/scripting/ui/XuiScript.XuiVar.lua
+@@ -57,7 +57,7 @@
+ 
+ XuiVar = {}
+ 
+----@type Class<XuiScript.XuiVar>
++---@type Class<XuiScript.XuiVar<unknown, unknown>>
+ XuiVar.class = nil
+ 
+ __classmetatables[XuiVar.class] = { __index = __XuiVar }
+diff --git a/library/java/zombie/util/list/PZArrayList.lua b/library/java/zombie/util/list/PZArrayList.lua
+--- a/library/java/zombie/util/list/PZArrayList.lua
++++ b/library/java/zombie/util/list/PZArrayList.lua
+@@ -119,7 +119,7 @@
+ ---@return PZArrayList<E>
+ function PZArrayList.new(elementType, initialCapacity) end
+ 
+----@type Class<PZArrayList>
++---@type Class<PZArrayList<unknown>>
+ PZArrayList.class = nil
+ 
+ __classmetatables[PZArrayList.class] = { __index = __PZArrayList }
+diff --git a/library/java/zombie/util/list/PZUnmodifiableList.lua b/library/java/zombie/util/list/PZUnmodifiableList.lua
+--- a/library/java/zombie/util/list/PZUnmodifiableList.lua
++++ b/library/java/zombie/util/list/PZUnmodifiableList.lua
+@@ -65,7 +65,7 @@
+ ---@return List<T>
+ function PZUnmodifiableList.wrap(arg0) end
+ 
+----@type Class<PZUnmodifiableList>
++---@type Class<PZUnmodifiableList<unknown>>
+ PZUnmodifiableList.class = nil
+ 
+ __classmetatables[PZUnmodifiableList.class] = { __index = __PZUnmodifiableList }
+diff --git a/library/umbrella-host-types.lua b/library/umbrella-host-types.lua
+new file mode 100644
+--- /dev/null
++++ b/library/umbrella-host-types.lua
+@@ -0,0 +1,11 @@
++---@meta _
++
++---@class CircleIsoMarker
++
++---@class Recipe.GetItemTypes
++
++---@class Recipe.OnCanPerform
++
++---@class Recipe.OnGiveXP
++
++---@class Recipe.OnTest

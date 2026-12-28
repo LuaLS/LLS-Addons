@@ -1,0 +1,16 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,7 +1,7 @@
+ {
+-	"settings": {
+-		"Lua.workspace.library": [
+-			"${3rd}/luassert/library"
+-		]
+-	}
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/luassert/library"
++    ]
++  }
+ }

@@ -1,0 +1,688 @@
+diff --git a/library/Candle/java.util/ArrayList.lua b/library/Candle/java.util/ArrayList.lua
+--- a/library/Candle/java.util/ArrayList.lua
++++ b/library/Candle/java.util/ArrayList.lua
+@@ -1,6 +1,6 @@
+ --- @meta
+ 
+---- @class ArrayList: AbstractList
++--- @class ArrayList<T = Object>: AbstractList
+ --- @field public class any
+ --- @implement List
+ --- @implement RandomAccess
+@@ -92,8 +92,8 @@
+ 
+ --- @public
+ --- @param arg0 int
+---- @return Object
+---- @overload fun(self: ArrayList, arg0: int): Object
++--- @return T
++--- @overload fun(self: ArrayList<T>, arg0: int): T
+ function ArrayList:get(arg0) end
+ 
+ --- @public
+diff --git a/library/Candle/umbrella-host-types.lua b/library/Candle/umbrella-host-types.lua
+new file mode 100644
+--- /dev/null
++++ b/library/Candle/umbrella-host-types.lua
+@@ -0,0 +1,529 @@
++---@meta _
++
++---@alias PerkFactory.Perk Perk
++
++---@class AStarPathFinderResult
++
++---@class AbstractStyle
++
++---@class ActionContext
++
++---@class ActionStateSnapshot
++
++---@class AdvancedAnimator
++
++---@class Anim
++
++---@class AnimEvent
++
++---@class AnimLayer
++
++---@class AnimationPlayer
++
++---@class AnimationPlayerRecorder
++
++---@class AnimationTrack
++
++---@class AnimationVariableHandle
++
++---@class AnimationVariableSource
++
++---@class AnimationsMesh
++
++---@class Appendable
++
++---@class ArrayDeque
++
++---@class AssetManager
++
++---@class AssetManagers
++
++---@class AssetParams
++
++---@class AssetPath
++
++---@class AssetType
++
++---@class AttackVars
++
++---@class AttributedCharacterIterator
++
++---@class Audio
++
++---@class Authorization
++
++---@class BiConsumer
++
++---@class BiFunction
++
++---@class BitSet
++
++---@class BodyPartLast
++
++---@class BooleanGrid
++
++---@class BooleanSupplier
++
++---@class Buffer
++
++---@class BufferedImage
++
++---@class BufferedInputStream
++
++---@class BufferedRandomAccessFile
++
++---@class BuildingSearchCriteria
++
++---@class ByteBuffer
++
++---@class ByteBufferWriter
++
++---@class CRC32
++
++---@class Calendar
++
++---@class CallbackGetStrongTyped
++
++---@class CallbackSetStrongTyped
++
++---@class CarController
++
++---@class CellGetSquare
++
++---@class CharBuffer
++
++---@class CharSequence
++
++---@class CharacterMask
++
++---@class ChatElement
++
++---@class ChatMode
++
++---@class ChatSettings
++
++---@class ChatTab
++
++---@class ChatType
++
++---@class Chunk
++
++---@class Class
++
++---@class ClickObject
++
++---@class ClothingItemReference
++
++---@class ClothingWetness
++
++---@class Collection
++
++---@class Comparator
++
++---@class ConcurrentLinkedQueue
++
++---@class ConnectToServerState
++
++---@class Consumer
++
++---@class Coroutine
++
++---@class Cursor
++
++---@class CustomSandboxOption
++
++---@class DataInput
++
++---@class Date
++
++---@class DateFormatSymbols
++
++---@class DebugLogStream
++
++---@class Descriptor
++
++---@class Dimension
++
++---@class Door
++
++---@class Element
++
++---@class Entry
++
++---@class Enumeration
++
++---@class Event
++
++---@class Exception
++
++---@class ExplosionMode
++
++---@class FMODFootstep
++
++---@class FMODParameter
++
++---@class FMODParameterList
++
++---@class FMODVoice
++
++---@class FMOD_STUDIO_PARAMETER_DESCRIPTION
++
++---@class Field
++
++---@class FieldPosition
++
++---@class File
++
++---@class FileSystem
++
++---@class FloatBuffer
++
++---@class FrameState
++
++---@class Function
++
++---@class GameClient
++
++---@class GameMode
++
++---@class GameStateMachine
++
++---@class GenericDrawer
++
++---@class GetSquare
++
++---@class GibletType
++
++---@class GregorianCalendar
++
++---@class HUDButton
++
++---@class HashSet
++
++---@class HitInfo
++
++---@class HitReactionNetworkAI
++
++---@class HitVars
++
++---@class IAnimationVariableSlot
++
++---@class IChunkRegion
++
++---@class IDebugOption
++
++---@class IDebugOptionGroup
++
++---@class IHumanVisual
++
++---@class IReplace
++
++---@class IReplaceProvider
++
++---@class IStatePermissions
++
++---@class ITexture
++
++---@class IWorldRegion
++
++---@class Input
++
++---@class IntFunction
++
++---@class IsoAnim
++
++---@class IsoGridOcclusionData
++
++---@class IsoObjectFactory
++
++---@class IsoPuddlesGeometry
++
++---@class IsoRainSplash
++
++---@class IsoRaindrop
++
++---@class ItemPickerContainer
++
++---@class ItemPickerRoom
++
++---@class ItemReplacement
++
++---@class Iterable
++
++---@class KahluaTableImpl
++
++---@class KahluaThread
++
++---@class KeyEventQueue
++
++---@class KnownBlockedEdges
++
++---@class LightBar
++
++---@class LightInfo
++
++---@class Line
++
++---@class LinkedHashMap
++
++---@class ListIterator
++
++---@class LocalDateTime
++
++---@class Locale
++
++---@class LogSeverity
++
++---@class LotHeader
++
++---@class LuaCallFrame
++
++---@class LuaClosure
++
++---@class Mask
++
++---@class Material
++
++---@class Matrix2dc
++
++---@class Matrix2fc
++
++---@class Matrix3dc
++
++---@class Matrix3fc
++
++---@class Matrix3x2fc
++
++---@class Matrix4dc
++
++---@class Matrix4f
++
++---@class Matrix4fc
++
++---@class Matrix4x3fc
++
++---@class Method
++
++---@class MinMaxPosition
++
++---@class ModelInstance
++
++---@class ModelInstanceTextureCreator
++
++---@class ModelManager
++
++---@class ModelSlot
++
++---@class MoveDeltaModifiers
++
++---@class MoveableRecipe
++
++---@class Mover
++
++---@class NetworkCharacterAI
++
++---@class NetworkTeleport
++
++---@class NonBlockingHashMap
++
++---@class NumberFormat
++
++---@class ObjectInput
++
++---@class ObjectOutput
++
++---@class ObjectOutputStream
++
++---@class ObjectPool
++
++---@class ObserverCallback
++
++---@class OnceEvery
++
++---@class Optional
++
++---@class Outfit
++
++---@class PZFileformat
++
++---@class ParameterCharacterMovementSpeed
++
++---@class ParsePosition
++
++---@class Path
++
++---@class PerObjectLogic
++
++---@class PerPlayerRender
++
++---@class Plane
++
++---@class Platform
++
++---@class PlayerCamera
++
++---@class PlayerRenderSettings
++
++---@class Point
++
++---@class PointOnPath
++
++---@class Predicate
++
++---@class PrintWriter
++
++---@class Prototype
++
++---@class Quaternion
++
++---@class Quaternionf
++
++---@class Quaternionfc
++
++---@class RandomAccessFile
++
++---@class Ray
++
++---@class ReentrantLock
++
++---@class RenderEffectType
++
++---@class ResultBiggestSound
++
++---@class RingBuffer
++
++---@class Runnable
++
++---@class SandboxOption
++
++---@class ServerOption
++
++---@class Set
++
++---@class Shader
++
++---@class SharedVertexBufferObjects
++
++---@class SideOfLine
++
++---@class Skin
++
++---@class SleepingEventData
++
++---@class SoundTimelineScript
++
++---@class Sounds
++
++---@class Spliterator
++
++---@class SpriteRenderState
++
++---@class Square
++
++---@class StateAction
++
++---@class StateMachine
++
++---@class StoryEmitter
++
++---@class Stream
++
++---@class StringBuffer
++
++---@class SurroundVehicle
++
++---@class SurvivorGroup
++
++---@class SwitchSeat
++
++---@class TFloatArrayList
++
++---@class THashMap
++
++---@class TIntArrayList
++
++---@class TestResults
++
++---@class TextDrawHorizontal
++
++---@class TextureAssetParams
++
++---@class TextureFBO
++
++---@class TextureID
++
++---@class TexturePackTextures
++
++---@class Thread
++
++---@class ThreadLocal
++
++---@class Throwable
++
++---@class Thumpable
++
++---@class TimeZone
++
++---@class Transform
++
++---@class TransmissionNumber
++
++---@class TreeSoundManager
++
++---@class URI
++
++---@class UdpConnection
++
++---@class UnaryOperator
++
++---@class Updater
++
++---@class Vector2d
++
++---@class Vector2dc
++
++---@class Vector2fc
++
++---@class Vector2i
++
++---@class Vector2ic
++
++---@class Vector3d
++
++---@class Vector3dc
++
++---@class Vector3fc
++
++---@class Vector3i
++
++---@class Vector3ic
++
++---@class Vector4f
++
++---@class VehicleEngineRPM
++
++---@class VehiclePoly
++
++---@class VehicleStorySpawnData
++
++---@class VehicleStorySpawner
++
++---@class VehicleTemplate
++
++---@class VisionResult
++
++---@class WallShaderTexRender
++
++---@class WallShaperWhole
++
++---@class WaveSignalDevice
++
++---@class Window
++
++---@class WorldMapSymbols
++
++---@class WrappedBuffer
++
++---@class ZomboidBitFlag
++
++---@class ZoneGeometryType
+diff --git a/library/Events/Events-deprecated.lua b/library/Events/Events-deprecated.lua
+--- a/library/Events/Events-deprecated.lua
++++ b/library/Events/Events-deprecated.lua
+@@ -37,18 +37,18 @@
+ ---@field type string
+ 
+ ---@alias PlayerDamageType
+----| '"POISON"' # Damage from poison.
+----| '"HUNGRY"' # Damage from hunger.
+----| '"SICK"' # Damage from sickness.
+----| '"BLEEDING"' # Damage from bleeding wounds.
+----| '"THIRST"' # Damage from thirst.
+----| '"HEAVYLOAD"' # Damage from over encumbrance.
+----| '"INFECTION"' # Damage from zombie infection.
+----| '"LOWWEIGHT"' # Damage from being severely underweight.
+----| '"FALLDOWN"' # Damage from falling.
+----| '"WEAPONHIT"' # Damage from being hit by weapons.
+----| '"CARHITDAMAGE"' # Damage from being hit by a car.
+----| '"CARCRASHDAMAGE"' # Damage from being inside a car when it crashes.
++---| "POISON" # Damage from poison.
++---| "HUNGRY" # Damage from hunger.
++---| "SICK" # Damage from sickness.
++---| "BLEEDING" # Damage from bleeding wounds.
++---| "THIRST" # Damage from thirst.
++---| "HEAVYLOAD" # Damage from over encumbrance.
++---| "INFECTION" # Damage from zombie infection.
++---| "LOWWEIGHT" # Damage from being severely underweight.
++---| "FALLDOWN" # Damage from falling.
++---| "WEAPONHIT" # Damage from being hit by weapons.
++---| "CARHITDAMAGE" # Damage from being hit by a car.
++---| "CARCRASHDAMAGE" # Damage from being inside a car when it crashes.
+ 
+ Events = {}
+ 
+diff --git a/library/Events/Events.lua b/library/Events/Events.lua
+--- a/library/Events/Events.lua
++++ b/library/Events/Events.lua
+@@ -37,18 +37,18 @@
+ ---@field type string
+ 
+ ---@alias PlayerDamageType
+----| '"POISON"' # Damage from poison.
+----| '"HUNGRY"' # Damage from hunger.
+----| '"SICK"' # Damage from sickness.
+----| '"BLEEDING"' # Damage from bleeding wounds.
+----| '"THIRST"' # Damage from thirst.
+----| '"HEAVYLOAD"' # Damage from over encumbrance.
+----| '"INFECTION"' # Damage from zombie infection.
+----| '"LOWWEIGHT"' # Damage from being severely underweight.
+----| '"FALLDOWN"' # Damage from falling.
+----| '"WEAPONHIT"' # Damage from being hit by weapons.
+----| '"CARHITDAMAGE"' # Damage from being hit by a car.
+----| '"CARCRASHDAMAGE"' # Damage from being inside a car when it crashes.
++---| "POISON" # Damage from poison.
++---| "HUNGRY" # Damage from hunger.
++---| "SICK" # Damage from sickness.
++---| "BLEEDING" # Damage from bleeding wounds.
++---| "THIRST" # Damage from thirst.
++---| "HEAVYLOAD" # Damage from over encumbrance.
++---| "INFECTION" # Damage from zombie infection.
++---| "LOWWEIGHT" # Damage from being severely underweight.
++---| "FALLDOWN" # Damage from falling.
++---| "WEAPONHIT" # Damage from being hit by weapons.
++---| "CARHITDAMAGE" # Damage from being hit by a car.
++---| "CARCRASHDAMAGE" # Damage from being inside a car when it crashes.
+ 
+ Events = {}
+ 
+diff --git a/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua b/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
+--- a/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
++++ b/library/Lua/client/Vehicles/ISUI/ISCarMechanicsOverlay.lua
+@@ -42,6 +42,7 @@
+ 	imgPrefix = "stationwagon_",
+ 	x = 10,
+ 	y = 0,
++	PartList = {},
+ }
+ ISCarMechanicsOverlay.CarList["Base.CarStationWagon2"] = {
+ 	imgPrefix = "stationwagon_",
+diff --git a/library/Lua/shared/Fishing/fishing_properties.lua b/library/Lua/shared/Fishing/fishing_properties.lua
+--- a/library/Lua/shared/Fishing/fishing_properties.lua
++++ b/library/Lua/shared/Fishing/fishing_properties.lua
+@@ -2,9 +2,9 @@
+ 
+ ---@class Fishing
+ Fishing = Fishing or {}
+-trashItems = Fishing.trashItems or {}
+-fishes = Fishing.fishes or {}
+-lure = Fishing.lure or {}
++trashItems = {}
++fishes = {}
++lure = {}
+ Fishing.fishes = fishes
+ Fishing.lure = lure
+ Fishing.trashItems = trashItems
+diff --git a/library/Lua/shared/NPCs/ZombiesZoneDefinition.lua b/library/Lua/shared/NPCs/ZombiesZoneDefinition.lua
+--- a/library/Lua/shared/NPCs/ZombiesZoneDefinition.lua
++++ b/library/Lua/shared/NPCs/ZombiesZoneDefinition.lua
+@@ -662,10 +662,10 @@
+ 		name = "Golfer",
+ 		chance = 15,
+ 	},
+-	Classy = {
+-		name = "Classy",
+-		chance = 20,
+-	},
++-- 	Classy = {
++-- 		name = "Classy",
++-- 		chance = 20,
++-- 	},
+ 	Gym = {
+ 		name = "FitnessInstructor",
+ 		chance = 150,
+@@ -754,12 +754,12 @@
+ 		name = "Doctor",
+ 		chance = 2,
+ 	},
+-	Priest = {
+-		name = "Priest",
+-		toSpawn = 1,
+-		gender = "male",
+-		mandatory = "true",
+-	},
++-- 	Priest = {
++-- 		name = "Priest",
++-- 		toSpawn = 1,
++-- 		gender = "male",
++-- 		mandatory = "true",
++-- 	},
+ 	Doctor2 = {
+ 		name = "Doctor",
+ 		chance = 20,

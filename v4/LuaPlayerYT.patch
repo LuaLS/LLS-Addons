@@ -1,0 +1,83 @@
+diff --git a/config.json b/config.json
+new file mode 100644
+--- /dev/null
++++ b/config.json
+@@ -0,0 +1,6 @@
++{
++  "name": "LuaPlayer by YuliaTeam 0.5_beta_4",
++  "settings": {
++    "Lua.runtime.version": "Lua 5.1"
++  }
++}
+diff --git a/library/Color.lua b/library/Color.lua
+--- a/library/Color.lua
++++ b/library/Color.lua
+@@ -14,7 +14,7 @@
+     Обновлено: 27 февраля 2026
+ ]]
+ 
+----@alias ColorInstance userdata
++---@class ColorInstance: userdata
+ 
+ ---@class Color
+ Color = {};
+diff --git a/library/Image.lua b/library/Image.lua
+--- a/library/Image.lua
++++ b/library/Image.lua
+@@ -14,7 +14,7 @@
+     Обновлено: 27 февраля 2026
+ ]]
+ 
+----@alias ImageInstance userdata
++---@class ImageInstance: userdata
+ 
+ ---@class Image
+ Image = {
+diff --git a/library/PMP.lua b/library/PMP.lua
+--- a/library/PMP.lua
++++ b/library/PMP.lua
+@@ -14,7 +14,7 @@
+     Обновлено: 27 февраля 2026
+ ]]
+ 
+----@alias PMPPointer userdata
++---@class PMPPointer: userdata
+ 
+ ---@class PMP
+ PMP = {};
+diff --git a/library/System.lua b/library/System.lua
+--- a/library/System.lua
++++ b/library/System.lua
+@@ -172,7 +172,7 @@
+ ---@nodiscard
+ function System.AutoLoad(AutoSaveFolder) end;
+ 
+----@alias FilePointer userdata
++---@class FilePointer: userdata
+ 
+ ---Загружает файл в память и возвращает указатель (pointer).
+ ---@param file string Путь до файла
+diff --git a/library/intraFont.lua b/library/intraFont.lua
+--- a/library/intraFont.lua
++++ b/library/intraFont.lua
+@@ -14,7 +14,7 @@
+     Обновлено: 27 февраля 2026
+ ]]
+ 
+----@alias intraFontInstance userdata
++---@class intraFontInstance: userdata
+ 
+ ---@class intraFont
+ intraFont = {
+diff --git a/library/timer.lua b/library/timer.lua
+--- a/library/timer.lua
++++ b/library/timer.lua
+@@ -14,7 +14,7 @@
+     Обновлено: 27 февраля 2026
+ ]]
+ 
+----@alias TimerInstance userdata
++---@class TimerInstance: userdata
+ 
+ ---@class timer
+ timer = {};

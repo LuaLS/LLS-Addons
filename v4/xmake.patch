@@ -1,0 +1,26 @@
+diff --git a/library/plugin_task.lua b/library/plugin_task.lua
+--- a/library/plugin_task.lua
++++ b/library/plugin_task.lua
+@@ -62,6 +62,9 @@
+ ---@return nil
+ function on_run(name) end
+ 
++---@class xmake.TaskModule
++local taskModule = {}
++
+ ---
+ ---Run a task
+ ---
+@@ -71,4 +74,11 @@
+ ---@param args_menu? table Args for task menu option
+ ---@param ... any Args for task entry main
+ ---@return nil
+-function task.run(name, args_menu, ...) end
++function taskModule.run(name, args_menu, ...) end
++
++---[Import a module](https://xmake.io/api/scripts/extension-modules/core/base/task.html)
++---@overload fun(name: 'core.base.task', options?: table): xmake.TaskModule
++---@param name string
++---@param options? table
++---@return any
++function import(name, options) end

@@ -1,0 +1,94 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,38 +1,37 @@
+ {
+-    "name": "Castlexyz",
+-    "settings": {
+-        "Lua.diagnostics.globals": [
+-            "castle",
+-            "my"
+-        ],
+-        "Lua.runtime.version": "Lua 5.1",
+-        "Lua.workspace.checkThirdParty": false,
+-        "Lua.diagnostics.disable": [
+-            "lowercase-global",
+-            "undefined-doc-param"
+-        ],
+-        "Lua.runtime.nonstandardSymbol": [
+-            "!=",
+-            "+=",
+-            "-=",
+-            "*=",
+-            "/=",
+-            "%=",
+-            "^=",
+-            "|=",
+-            "&=",
+-            "<<=",
+-            ">>=",
+-            "//"
+-        ],
+-        "Lua.runtime.builtin": {
+-            "os": "disable",
+-            "debug": "disable",
+-            "bit": "disable",
+-            "bit32": "disable",
+-            "ffi": "disable",
+-            "jit": "disable",
+-            "utf8": "disable"
+-        }
++  "name": "Castlexyz",
++  "settings": {
++    "Lua.diagnostics.globals": [
++      "castle",
++      "my"
++    ],
++    "Lua.runtime.version": "Lua 5.1",
++    "Lua.diagnostics.disable": [
++      "lowercase-global",
++      "cats-undefined-param"
++    ],
++    "Lua.runtime.nonstandardSymbol": [
++      "!=",
++      "+=",
++      "-=",
++      "*=",
++      "/=",
++      "%=",
++      "^=",
++      "|=",
++      "&=",
++      "<<=",
++      ">>=",
++      "//"
++    ],
++    "Lua.runtime.builtin": {
++      "os": "disable",
++      "debug": "disable",
++      "bit": "disable",
++      "bit32": "disable",
++      "ffi": "disable",
++      "jit": "disable",
++      "utf8": "disable"
+     }
+-}
+\ No newline at end of file
++  }
++}
+diff --git a/library/actor.lua b/library/actor.lua
+--- a/library/actor.lua
++++ b/library/actor.lua
+@@ -1,3 +1,5 @@
++---@meta
++
+ ---@class Actor.Layout
+ ---@field x? number The X position
+ ---@field y? number The Y position
+@@ -213,4 +215,4 @@
+ --- [View Official Documentation](https://docs.castle.xyz/docs/scripts/actor-reference#getCollidingActors)
+ ---@param tag? string
+ ---@return Actor[]
+-function Actor:getCollidingActors(tag) end
+\ No newline at end of file
++function Actor:getCollidingActors(tag) end

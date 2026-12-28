@@ -1,0 +1,515 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,9 +1,12 @@
+- {
++{
+   "name": "The Powder Toy (TPT) Lua API",
+-  "words": ["elem%.allocate", "elements%.allocate", "event%.register", "evt%.register"],
++  "words": [
++    "elem%.allocate",
++    "elements%.allocate",
++    "event%.register",
++    "evt%.register"
++  ],
+   "settings": {
+-    "runtime": {
+-      "version": "LuaJIT"
+-    }
++    "Lua.runtime.version": "LuaJIT"
+   }
+ }
+diff --git a/library/sim.lua b/library/sim.lua
+--- a/library/sim.lua
++++ b/library/sim.lua
+@@ -21,6 +21,37 @@
+ 
+ ---@alias Sign { id: integer, text: string?, x: integer?, y: integer?, justification: integer}
+ 
++-- Don't think the others can be enums cause they would redefine sim table
++
++---@alias ColorSpace
++---|`sim.DECOSPACE_SRGB`
++---|`sim.DECOSPACE_LINEAR`
++---|`sim.DECOSPACE_GAMMA22`
++---|`sim.DECOSPACE_GAMMA18`
++
++---@alias GravityMode
++---|`sim.GRAV_VERTICAL`
++---|`sim.GRAV_OFF`
++---|`sim.GRAV_RADIAL`
++---|`sim.GRAV_CUSTOM`
++
++---@alias AirMode
++---|`sim.AIR_ON`
++---|`sim.AIR_PRESSUREOFF`
++---|`sim.AIR_VELOCITYOFF`
++---|`sim.AIR_OFF`
++---|`sim.AIR_NOUPDATE`
++
++---@alias CanMoveMethod
++---|0 Bounce off the obstacle
++---|1 Swap places with the obstacle
++---|2 Move over the obstacle
++
++---@alias GOL {name: string, rulestr: string, rule: number, color1: number, color2: number}
++
++--The Simulation API allows for modifying the state and properties of particles, air and gravity
++simulation = {}
++
+ ---@enum JustModes
+ simulation.signs = {
+ 	JUSTMODE_LEFT = 0,
+@@ -28,37 +59,6 @@
+ 	JUSTMODE_RIGHT = 2,
+ 	JUSTMODE_NONE = 3,
+ }
+-
+--- Don't think the others can be enums cause they would redefine sim table
+-
+----@alias ColorSpace
+----|`sim.DECOSPACE_SRGB`
+----|`sim.DECOSPACE_LINEAR`
+----|`sim.DECOSPACE_GAMMA22`
+----|`sim.DECOSPACE_GAMMA18`
+-
+----@alias GravityMode
+----|`sim.GRAV_VERTICAL`
+----|`sim.GRAV_OFF`
+----|`sim.GRAV_RADIAL`
+----|`sim.GRAV_CUSTOM`
+-
+----@alias AirMode
+----|`sim.AIR_ON`
+----|`sim.AIR_PRESSUREOFF`
+----|`sim.AIR_VELOCITYOFF`
+----|`sim.AIR_OFF`
+----|`sim.AIR_NOUPDATE`
+-
+----@alias CanMoveMethod
+----|0 Bounce off the obstacle
+----|1 Swap places with the obstacle
+----|2 Move over the obstacle
+-
+----@alias GOL {name: string, rulestr: string, rule: number, color1: number, color2: number}
+-
+---The Simulation API allows for modifying the state and properties of particles, air and gravity
+-simulation = {}
+ 
+ --```
+ --number[] sim.partNeighbors(number x, number y, number radius, [number type])
+@@ -1511,7 +1511,7 @@
+ simulation.NUM_DEFAULTBRUSHES = 3
+ --Number of total brushes, including any custom brushes<br>
+ ---@type integer
+-simulation.BRUSH_NUM = nil
++simulation.NUM_BRUSHES = nil
+ 
+ simulation.EDGE_VOID = 0
+ simulation.EDGE_SOLID = 1
+diff --git a/library/ui.lua b/library/ui.lua
+--- a/library/ui.lua
++++ b/library/ui.lua
+@@ -80,7 +80,7 @@
+ 
+ --Extends Component, fires "action" when clicked<br>
+ ---@class Button : Component
+-interface.button = {}
++local _interface_button = {}
+ 
+ --```
+ --button = interface.button(x, y, width, height, [text], [tooltip])
+@@ -122,20 +122,20 @@
+ --interface.addComponent(newButton)
+ --```
+ ---@param callback ButtonCallback
+-function interface.button:action(callback) end
++function _interface_button:action(callback) end
+ 
+ --```
+ --text = Button:text()
+ --```
+ --  - `text`: The button text<br>
+ ---@return string
+-function interface.button:text() end
++function _interface_button:text() end
+ --```
+ --Button:text(text)
+ --```
+ --  - `text`: The button text<br>
+ ---@param text string
+-function interface.button:text(text) end
++function _interface_button:text(text) end
+ 
+ --```
+ --flag = Button:enabled()
+@@ -143,14 +143,14 @@
+ --  - `flag`: Whether or not the button is enabled<br>
+ --Controls the enabled flag of the button. Buttons that are disabled cannot be clicked, change to gray, and don't respond to mousemove events either.<br>
+ ---@return boolean
+-function interface.button:enabled() end
++function _interface_button:enabled() end
+ --```
+ --Button:enabled(flag)
+ --```
+ --  - `flag`: Whether or not the button is enabled<br>
+ --Controls the enabled flag of the button. Buttons that are disabled cannot be clicked, change to gray, and don't respond to mousemove events either.<br>
+ ---@param enabled boolean
+-function interface.button:enabled(enabled) end
++function _interface_button:enabled(enabled) end
+ --#endregion
+ 
+ --ProgressBar
+@@ -162,7 +162,7 @@
+ 
+ --Extends Component, used to indicate progress for long running tasks<br>
+ ---@class ProgressBar : Component
+-interface.progressBar = {}
++local _interface_progressBar = {}
+ 
+ --```
+ --progressBar = interface.progressBar(x, y, width, height, [progress], [status])
+@@ -193,7 +193,7 @@
+ --
+ --Gets or sets the current progress. Progress ranges from 0 to 100, but a special case of <tt>-1</tt> will change the behavior of the progress bar to intermediate (constantly scrolling to indicate progress)<br>
+ ---@return integer
+-function interface.progressBar:progress() end
++function _interface_progressBar:progress() end
+ --```
+ --ProgressBar:progress(progress)
+ --```
+@@ -201,7 +201,7 @@
+ --
+ --Gets or sets the current progress. Progress ranges from 0 to 100, but a special case of <tt>-1</tt> will change the behavior of the progress bar to intermediate (constantly scrolling to indicate progress)<br>
+ ---@param progress integer
+-function interface.progressBar:progress(progress) end
++function _interface_progressBar:progress(progress) end
+ 
+ --```
+ --text = ProgressBar:status()
+@@ -210,7 +210,7 @@
+ --
+ --Status is simply a text representation of the current action being performed, for example, "Working" or just a percentage<br>
+ ---@return string
+-function interface.progressBar:status() end
++function _interface_progressBar:status() end
+ --```
+ --ProgressBar:status(text)
+ --```
+@@ -218,7 +218,7 @@
+ --
+ --Status is simply a text representation of the current action being performed, for example, "Working" or just a percentage<br>
+ ---@param status string
+-function interface.progressBar:status(status) end
++function _interface_progressBar:status(status) end
+ --#endregion
+ 
+ --Slider
+@@ -230,7 +230,7 @@
+ 
+ --Extends Component, fires "onValueChanged" when the value is changed (i.e used by the user)<br>
+ ---@class Slider : Component
+-interface.slider = {}
++local _interface_slider = {}
+ 
+ --```
+ --slider = interface.slider(x, y, width, height, steps)
+@@ -260,33 +260,33 @@
+ --
+ --Called whenever the slider value changes due to a change by the user. Changes made to the value from Lua don't trigger the callback.<br>
+ ---@param callback SliderCallback
+-function interface.slider:onValueChanged(callback) end
++function _interface_slider:onValueChanged(callback) end
+ 
+ --```
+ --value = Slider:value()
+ --```
+ --  - `value`: The value of the slider, which is a number in the range [0, steps]<br>
+ ---@return integer
+-function interface.slider:value() end
++function _interface_slider:value() end
+ --```
+ --Slider:value(value)
+ --```
+ --  - `value`: The value of the slider, which is a number in the range [0, steps]<br>
+ ---@param value integer
+-function interface.slider:value(value) end
++function _interface_slider:value(value) end
+ 
+ --```
+ --steps = Slider:steps()
+ --```
+ --  - `steps`: The number of steps the slider has. Must be a positive number. If the current slider position is greater than the new number of steps, the slider position will be set to the new max.<br>
+ ---@return integer
+-function interface.slider:steps() end
++function _interface_slider:steps() end
+ --```
+ --Slider:steps(steps)
+ --```
+ --  - `steps`: The number of steps the slider has. Must be a positive number. If the current slider position is greater than the new number of steps, the slider position will be set to the new max.<br>
+ ---@param steps integer
+-function interface.slider:steps(steps) end
++function _interface_slider:steps(steps) end
+ --#endregion
+ 
+ --Checkbox
+@@ -298,7 +298,7 @@
+ 
+ --Extends Component, fires "action" when the checkbox is checked or unchecked<br>
+ ---@class Checkbox : Component
+-interface.checkbox = {}
++local _interface_checkbox = {}
+ 
+ --```
+ --checkbox = interface.checkbox(x, y, width, height, [text])
+@@ -328,7 +328,7 @@
+ --
+ --Called whenever the checkbox state is toggled due to a change by the user.<br>
+ ---@param callback CheckboxCallback
+-function interface.checkbox:action(callback) end
++function _interface_checkbox:action(callback) end
+ 
+ --```
+ --text = Checkbox:text()
+@@ -337,7 +337,7 @@
+ --
+ --Text is drawn to the right of the checkbox, see for example the options menu. The text that responds to mouseover events is part of the checkbox itself. (The text underneath is a separate Label)<br>
+ ---@return string
+-function interface.checkbox:text() end
++function _interface_checkbox:text() end
+ --```
+ --Checkbox:text(text)
+ --```
+@@ -345,20 +345,20 @@
+ --
+ --Text is drawn to the right of the checkbox, see for example the options menu. The text that responds to mouseover events is part of the checkbox itself. (The text underneath is a separate Label)<br>
+ ---@param text string
+-function interface.checkbox:text(text) end
++function _interface_checkbox:text(text) end
+ 
+ --```
+ --flag = Checkbox:checked()
+ --```
+ --  - `flag`: The checked state of the checkbox, a boolean true / false flag<br>
+ ---@return boolean
+-function interface.checkbox:checked() end
++function _interface_checkbox:checked() end
+ --```
+ --Checkbox:checked(flag)
+ --```
+ --  - `flag`: The checked state of the checkbox, a boolean true / false flag<br>
+ ---@param checked boolean
+-function interface.checkbox:checked(checked) end
++function _interface_checkbox:checked(checked) end
+ --#endregion
+ 
+ --Label
+@@ -370,7 +370,7 @@
+ 
+ --Extends Component, is a simple selectable, readonly text field<br>
+ ---@class Label : Component
+-interface.label = {}
++local _interface_label = {}
+ 
+ --```
+ --label = interface.label(x, y, width, height, text)
+@@ -397,13 +397,13 @@
+ --```
+ --  - `text`: The label text<br>
+ ---@return string
+-function interface.label:text() end
++function _interface_label:text() end
+ --```
+ --Label:text(text)
+ --```
+ --  - `text`: The label text<br>
+ ---@param text string
+-function interface.label:text(text) end
++function _interface_label:text(text) end
+ --#endregion
+ 
+ --Textbox
+@@ -415,7 +415,7 @@
+ 
+ --Extends Component, is a text input field, the placeholder text is shown if the component is no focused and contains no text<br>
+ ---@class Textbox : Component
+-interface.textbox = {}
++local _interface_textbox = {}
+ 
+ --```
+ --textbox = interface.textbox(x, y, width, height, [text], [placeholder])
+@@ -446,7 +446,7 @@
+ --
+ --Called whenever the textbox is changed due to an action by the user. For example, typing or deleting a character, cutting or pasting text. Changes via Lua do not trigger this callback.<br>
+ ---@param callback TextboxCallback
+-function interface.textbox:onTextChanged(callback) end
++function _interface_textbox:onTextChanged(callback) end
+ 
+ --```
+ --text = Textbox:text()
+@@ -455,7 +455,7 @@
+ --
+ --When setting text, the old selection is cleared, the text is replaced, and the cursor is set to the end.<br>
+ ---@return string
+-function interface.textbox:text() end
++function _interface_textbox:text() end
+ --```
+ --Textbox:text(text)
+ --```
+@@ -463,7 +463,7 @@
+ --
+ --When setting text, the old selection is cleared, the text is replaced, and the cursor is set to the end.<br>
+ ---@param text string
+-function interface.textbox:text(text) end
++function _interface_textbox:text(text) end
+ 
+ --```
+ --flag Textbox:readonly()
+@@ -472,7 +472,7 @@
+ --
+ --readonly textboxes can't have their text changed in any way. The only possible user interaction is moving the cursor and text selection operations.<br>
+ ---@return boolean
+-function interface.textbox:readonly() end
++function _interface_textbox:readonly() end
+ --```
+ --Textbox:readonly(flag)
+ --```
+@@ -480,7 +480,7 @@
+ --
+ --readonly textboxes can't have their text changed in any way. The only possible user interaction is moving the cursor and text selection operations.<br>
+ ---@param readonly boolean
+-function interface.textbox:readonly(readonly) end
++function _interface_textbox:readonly(readonly) end
+ --#endregion
+ 
+ --Window
+@@ -492,7 +492,7 @@
+ 
+ --A modal form to display components, using -1 for either x or y values will centre the Window on that axis.<br>
+ ---@class Window
+-interface.window = {}
++local _interface_window = {}
+ 
+ --```
+ --window = interface.window(x, y, width, height)
+@@ -516,20 +516,20 @@
+ -- Sets the window position. Both coordinates must be greater or equal to 1
+ ---@param x integer
+ ---@param y integer
+-function interface.window:position(x, y) end
++function _interface_window:position(x, y) end
+ 
+ -- Gets the window position
+ ---@return integer x, integer y
+-function interface.window:position() end
++function _interface_window:position() end
+ 
+ -- Sets the window size. Both arguments must be greater or equal to 10
+ ---@param w integer
+ ---@param h integer
+-function interface.window:size(w, h) end
++function _interface_window:size(w, h) end
+ 
+ -- Gets the window size
+ ---@return integer w, integer h
+-function interface.window:size() end
++function _interface_window:size() end
+ 
+ --```
+ --Window:addComponent(component)
+@@ -538,7 +538,7 @@
+ --
+ --Adds a component to the window. The component must not have already been added to another Window object.<br>
+ ---@param newComponent Component
+-function interface.window:addComponent(newComponent) end
++function _interface_window:addComponent(newComponent) end
+ 
+ --```
+ --Window:removeComponent(component)
+@@ -547,52 +547,52 @@
+ --
+ --Remove a component from the window. If this component isn't part of the window, does nothing.<br>
+ ---@param component Component
+-function interface.window:removeComponent(component) end
++function _interface_window:removeComponent(component) end
+ 
+ -- TODO: descriptions for callbacks below
+ 
+ -- Triggers every frame that the window is drawn. Allows for using gfx together with ui
+ ---@param listener fun()
+-function interface.window:onDraw(listener) end
++function _interface_window:onDraw(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onInitialized(listener) end
++function _interface_window:onInitialized(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onExit(listener) end
++function _interface_window:onExit(listener) end
+ 
+ ---@param listener fun(deltaTime :number?)
+-function interface.window:onTick(listener) end
++function _interface_window:onTick(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onFocus(listener) end
++function _interface_window:onFocus(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onBlur(listener) end
++function _interface_window:onBlur(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onTryExit(listener) end
++function _interface_window:onTryExit(listener) end
+ 
+ ---@param listener fun()
+-function interface.window:onTryOkay(listener) end
++function _interface_window:onTryOkay(listener) end
+ 
+ ---@param listener MouseMoveCallback
+-function interface.window:onMouseMove(listener) end
++function _interface_window:onMouseMove(listener) end
+ 
+ ---@param listener MouseDownCallback
+-function interface.window:onMouseDown(listener) end
++function _interface_window:onMouseDown(listener) end
+ 
+ ---@param listener MouseDownCallback
+-function interface.window:onMouseUp(listener) end
++function _interface_window:onMouseUp(listener) end
+ 
+ ---@param listener MouseWheelCallback
+-function interface.window:onMouseWheel(listener) end
++function _interface_window:onMouseWheel(listener) end
+ 
+ ---@param listener KeyPressCallback
+-function interface.window:onKeyPress(listener) end
++function _interface_window:onKeyPress(listener) end
+ 
+ ---@param listener KeyPressCallback
+-function interface.window:onKeyRelease(listener) end
++function _interface_window:onKeyRelease(listener) end
+ 
+ ---@param listener MouseWheelCallback
+ function Window:onMouseWheel(listener) end
+@@ -885,7 +885,7 @@
+ --     - `sim.BRUSH_SQUARE`: Square brush<br>
+ --     - `sim.BRUSH_TRIANGLE`: Triangle brush<br>
+ --     - `sim.NUM_DEFAULTBRUSHES`: Number of default brushes, excluding custom brushes
+----@param brushIndex Brush
++---@param brushIndex integer
+ function interface.brushID(brushIndex) end
+ --```
+ --brushIndex = interface.brushID()
+@@ -896,7 +896,8 @@
+ --     - `sim.BRUSH_SQUARE`: Square brush<br>
+ --     - `sim.BRUSH_TRIANGLE`: Triangle brush<br>
+ --     - `sim.NUM_DEFAULTBRUSHES`: Number of default brushes, excluding custom brushes
+----@return number|Brush
++---@nodiscard
++---@return integer
+ function interface.brushID() end
+ 
+ --```

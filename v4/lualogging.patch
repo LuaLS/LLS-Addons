@@ -1,0 +1,12 @@
+diff --git a/library/logging.lua b/library/logging.lua
+--- a/library/logging.lua
++++ b/library/logging.lua
+@@ -253,7 +253,7 @@
+ ---```
+ function logging.buildLogPatterns(logPatterns, default) end
+ 
+----@class logging.osdate : osdate
++---@class logging.osdate : Lua.OsDate
+ ---@field secf number -- the number of seconds below 1
+ 
+ ---Compatible with standard Lua `os.date()` function, but supports second

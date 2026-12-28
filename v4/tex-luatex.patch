@@ -1,0 +1,353 @@
+diff --git a/library/callback.lua b/library/callback.lua
+--- a/library/callback.lua
++++ b/library/callback.lua
+@@ -85,7 +85,7 @@
+ ---|"open_read_file"
+ ---|"page_order_index"
+ ---|"post_linebreak_filter"
+----|"pre_dump
++---|"pre_dump"
+ ---|"pre_linebreak_filter"
+ ---|"pre_output_filter"
+ ---|"process_input_buffer"
+@@ -116,7 +116,7 @@
+ ---|"stop_run"
+ ---|"vpack_filter"
+ ---|"vpack_quality"
+----|"wrapup_run
++---|"wrapup_run"
+ 
+ ---
+ ---__Reference:__
+diff --git a/library/fio.lua b/library/fio.lua
+--- a/library/fio.lua
++++ b/library/fio.lua
+@@ -82,7 +82,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L114-L122](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L114-L122)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 1 byte unsigned integer
+ ---
+@@ -111,7 +111,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L137-L147](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L137-L147)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 2 byte unsigned integer
+ ---
+@@ -140,7 +140,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L187-L198](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L187-L198)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 3 byte unsigned integer
+ ---
+@@ -170,7 +170,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L241-L253](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L241-L253)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 4 byte unsigned integer.
+ ---
+@@ -182,7 +182,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L299-363](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L299-363)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param n integer
+ ---@param b integer
+ ---
+@@ -196,7 +196,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L137-L147](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L137-L147)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -212,7 +212,7 @@
+ ---
+ ---little endian variant
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -228,7 +228,7 @@
+ ---
+ ---little endian variant
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -244,7 +244,7 @@
+ ---
+ ---little endian variant
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -258,7 +258,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L432-L442](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L432-L442)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 1 byte signed integer.
+ ---
+@@ -272,7 +272,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L460-L471](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L460-L471)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 2 byte signed integer.
+ ---
+@@ -286,7 +286,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L518-530](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L518-530)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 3 byte signed integer.
+ ---
+@@ -300,7 +300,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L580-593](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L580-593)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer # A 4 byte signed integer.
+ ---
+@@ -312,7 +312,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L472-483](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L472-483)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param n integer
+ ---@param b integer
+ ---
+@@ -326,7 +326,7 @@
+ ---
+ ---little endian variant
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -340,7 +340,7 @@
+ ---
+ ---little endian variant
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -354,7 +354,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L531-543](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L531-543)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -368,7 +368,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L594-607](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L594-607)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return integer
+ ---
+@@ -380,7 +380,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L802-813](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L802-813)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return number # a 2 byte float (used in font files)
+ ---
+@@ -392,7 +392,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L830-843](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L830-843)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return number # a 4 byte float (used in font files)
+ ---
+@@ -404,7 +404,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L862-874](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L862-874)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return number # a 2 byte float (used in font files)
+ ---
+@@ -418,7 +418,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L901-910](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L901-910)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param p integer
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/luatex/fio.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+@@ -431,7 +431,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L891-899](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L891-899)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/luatex/fio.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+ function fio.getposition(file) end
+@@ -443,7 +443,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L912-921](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L912-921)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param n integer
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/luatex/fio.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+@@ -476,7 +476,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L967-980](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L967-980)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param number integer
+ ---
+ ---@return integer ...
+@@ -511,7 +511,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L923-943](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L923-943)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---@param number integer # How many bytes should be read.
+ ---
+ ---@return integer[]
+@@ -538,7 +538,7 @@
+ ---
+ ---* Corresponding C source code: [liolibext.c#L1003-1032](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/lua/liolibext.c#L1003-1032)
+ ---
+----@param file file* # A file handle.
++---@param file Lua.File # A file handle.
+ ---
+ ---@return string
+ ---
+diff --git a/library/fontloader.lua b/library/fontloader.lua
+--- a/library/fontloader.lua
++++ b/library/fontloader.lua
+@@ -596,7 +596,7 @@
+ ---* Corresponding C source code: [luafflib.c#L2035-L2039](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/luafontloader/src/luafflib.c#L2035-L2039)
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/luatex/fontloader.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+----@alias FontloaderPrivate string<string, string>
++---@alias FontloaderPrivate table<string, string>
+ 
+ ---
+ ---CID fonts (Character Identifier Fonts) were developed by Adobe to
+@@ -915,7 +915,7 @@
+ ---* Corresponding C source code: [luafflib.c#L2159-L2169](https://gitlab.lisn.upsaclay.fr/texlive/luatex/-/blob/f52b099f3e01d53dc03b315e1909245c3d5418d3/source/texk/web2c/luatexdir/luafontloader/src/luafflib.c#L2159-L2169)
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/luatex/fontloader.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+----@alias FontloaderMarkClasses string<string, string>
++---@alias FontloaderMarkClasses table<string, string>
+ 
+ ---
+ ---The math table has the variables that are also discussed in the chapter about
+diff --git a/library/lfs.lua b/library/lfs.lua
+--- a/library/lfs.lua
++++ b/library/lfs.lua
+@@ -85,8 +85,8 @@
+ Locks a file or a part of it. This function works on open files; the file handle should be specified as the first argument. The string mode could be either r (for a read/shared lock) or w (for a write/exclusive lock). The optional arguments start and length can be used to specify a starting point and its length; both should be numbers.
+ Returns true if the operation was successful; in case of error, it returns nil plus an error string.
+ ]]
+----@param filehandle file*
+----@param mode openmode
++---@param filehandle Lua.File
++---@param mode Lua.OpenMode
+ ---@param start? integer
+ ---@param length? integer
+ ---@return boolean, string
+@@ -147,7 +147,7 @@
+ Unlocks a file or a part of it. This function works on open files; the file handle should be specified as the first argument. The optional arguments start and length can be used to specify a starting point and its length; both should be numbers.
+ Returns true if the operation was successful; in case of error, it returns nil plus an error string.
+ ]]
+----@param filehandle file*
++---@param filehandle Lua.File
+ ---@param start? integer
+ ---@param length? integer
+ ---@return boolean, string
+diff --git a/library/lpeg.lua b/library/lpeg.lua
+--- a/library/lpeg.lua
++++ b/library/lpeg.lua
+@@ -64,7 +64,7 @@
+ 
+ ---
+ ---😱 [Types](https://github.com/LuaCATS/lpeg/blob/main/library/lpeg.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/LuaCATS/lpeg/pulls)
+----@alias Capture Pattern
++---@class Capture: Pattern
+ ---@operator len: Pattern
+ ---@operator add(Capture): Pattern
+ ---@operator mul(Capture): Pattern
+diff --git a/library/pdfe.lua b/library/pdfe.lua
+--- a/library/pdfe.lua
++++ b/library/pdfe.lua
+@@ -259,7 +259,7 @@
+ ---
+ ---@param doc PdfeDocument # Pdfe document.
+ ---
+----@return table< PdfeDictionary > table # Lua table.
++---@return PdfeDictionary[] table # Lua table.
+ ---Each item of the returned table is a PdfeDictionary of one page of the pdf.
+ ---
+ ---__Reference:__
+@@ -630,7 +630,7 @@
+ ---
+ ---@param dict PdfeDictionary # Pdfe dictionary.
+ ---
+----@return table<string, table<integer, any, any> > table # Lua table
++---@return table<string, table<integer, any> > table # Lua table
+ -- This function returns a lua table. Its keys are the keys of the pdfe dictionary and its values are what `pdfe.getfromdictionary(dict, key)` returns.
+ ---
+ ---__Reference:__
+@@ -645,7 +645,7 @@
+ ---
+ ---@param array PdfeArray # Pdfe array.
+ ---
+----@return table<integer, table<integer, any, any> > table # Lua table
++---@return table<integer, table<integer, any> > table # Lua table
+ -- This function returns a lua table. Its indices are the indices of the pdfe array and its values are what `pdfe.getfromarray(array, index)` returns.
+ ---
+ ---__Reference:__

@@ -1,0 +1,31 @@
+diff --git a/library/types.lua b/library/types.lua
+--- a/library/types.lua
++++ b/library/types.lua
+@@ -22,21 +22,12 @@
+ ---@field Tags table<string, string> Message tags in "key = value" format
+ ---@field reply fun(message: MessageParam): OutgoingMessage Reply to this message
+ ---@field forward fun(target: string, message: MessageParam) Forward this message to another target
+-local Message = {
+-	-- Block height of the message transaction
+-	---@type number
+-	["Block-Height"] = 0,
+-	-- The message that initiated this message
+-	---@type string
+-	["Pushed-For"] = "",
+-	-- The process forwarding the message
+-	---@type string
+-	["Forwarded-By"] = "",
+-	---@type string
+-	["Hash-Chain"] = "",
+-	---@type boolean
+-	["Read-Only"] = false,
+-}
++---@field ["Block-Height"] number # Block height of the message transaction
++---@field ["Pushed-For"] string # The message that initiated this message
++---@field ["Forwarded-By"] string # The process forwarding the message
++---@field ["Hash-Chain"] string
++---@field ["Read-Only"] boolean
++local Message = {}
+ 
+ -- Message with optional fields
+ ---@class MessageParam: { [string]: string }

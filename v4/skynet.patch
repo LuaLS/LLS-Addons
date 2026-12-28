@@ -1,0 +1,107 @@
+diff --git a/library/skynet.lua b/library/skynet.lua
+--- a/library/skynet.lua
++++ b/library/skynet.lua
+@@ -1,17 +1,17 @@
+ ---@meta
+ ---@alias MESSAGENAME
+----|+'"lua"'
+----|+'"socket"'
+----|+'"client"'
+----|+'"response"'
+----|+'"muliticast"'
+----|+'"system"'
+----|+'"harbor"'
+----|+'"error"'
+----|+'"queue"'
+----|+'"debug"'
+----|+'"trace"'
+----@alias SERVICEADDR '".servicename"' | '":0000000C"' | integer
++---| "lua"
++---| "socket"
++---| "client"
++---| "response"
++---| "muliticast"
++---| "system"
++---| "harbor"
++---| "error"
++---| "queue"
++---| "debug"
++---| "trace"
++---@alias SERVICEADDR ".servicename" | ":0000000C" | integer
+ ---@alias MESSAGEHANDLER fun(session:integer, source:integer, cmd:string, ...)
+ local skynet = {
+ 	-- read skynet.h
+diff --git a/library/skynet/netpack.lua b/library/skynet/netpack.lua
+--- a/library/skynet/netpack.lua
++++ b/library/skynet/netpack.lua
+@@ -17,7 +17,7 @@
+ function netpack.filter(queue, msg, sz) end
+ ---从队列中弹出一条消息
+ ---@param queue userdata
+----@return fd, msg, sz
++---@return integer? fd, lightuserdata? msg, integer? sz
+ function netpack.pop(queue) end
+ ---* 把一个字符串（或一个 C 指针加一个长度）打包成带 2 字节包头的数据块。
+ ---* 这和我们我们用 string.pack('>I2') 打包字符串长度，再连上字符串是一样的，不过，这样打包后是在，string pack 是在 Lua 管理，而不是 C 管理
+diff --git a/library/skynet/socket.lua b/library/skynet/socket.lua
+--- a/library/skynet/socket.lua
++++ b/library/skynet/socket.lua
+@@ -26,7 +26,7 @@
+ ---* 当有数据事件到达时，就会 skynet.wakeup 协程来
+ ---@param id number @skynet套接字索引
+ ---@param accept? fun(...) @事件回调函数，监听字才需要这个
+----@return number | nil, error
++---@return number | nil, string? error
+ function socket.start(id, accept) end
+ 
+ ---* 暂停收发一个套接字上的数据
+@@ -54,12 +54,12 @@
+ 
+ ---* 从一个 socket 上读所有的数据，直到 socket 主动断开，或在其它 coroutine 用 socket.close 关闭它。
+ ---@param id number @skynet套接字索引
+----@return buffer | nil, buffer
++---@return string | nil, string? buffer
+ function socket.readall(id) end
+ 
+ ---* 从一个 socket 上读一行数据。sep 指行分割符。默认的 sep 为 "\n"。读到的字符串是不包含这个分割符的。
+ ---@param id number @skynet套接字索引
+----@return buffer | nil, buffer
++---@return string | nil, string? buffer
+ function socket.readline(id, sep) end
+ 
+ ---* 等待一个 socket 可读
+@@ -110,7 +110,7 @@
+ ---* 把字符串写入低优先级队列。如果正常的写队列还有写操作未完成时，低优先级队列上的数据永远不会被发出。只有在正常写队列为空时，才会处理低优先级队列。但是，每次写的字符串都可以看成原子操作。不会只发送一半，然后转去发送正常写队列的数据。
+ ---@param id number @skynet套接字索引
+ ---@param msg string @数据
+-function socket.lwrite() end
++function socket.lwrite(id, msg) end
+ 
+ function socket.header() end
+ 
+diff --git a/library/skynet/socketdriver.lua b/library/skynet/socketdriver.lua
+--- a/library/skynet/socketdriver.lua
++++ b/library/skynet/socketdriver.lua
+@@ -46,7 +46,7 @@
+ ---@param id number @skynet对套接字描述符的表示
+ ---@param msg table | lightuserdata | userdata | string @要传输的数据
+ ---@param sz number | nil @长度
+-function socketdriver.lsend() end
++function socketdriver.lsend(id, msg, sz) end
+ ---绑定系统套接字到一个skynet的索引
+ ---@param fd number
+ ---@return number @skynet索引
+diff --git a/library/skynet/stm.lua b/library/skynet/stm.lua
+--- a/library/skynet/stm.lua
++++ b/library/skynet/stm.lua
+@@ -1,9 +1,9 @@
+ ---@meta
+ --- stm 构造的内存对象
+ ---@class stmobj :userdata
++---@overload fun(pointer: userdata|string, sz: number)
+ ---@deprecated
+ local stmobj = {}
+-setmetatable(stmobj, stmobj)
+ ---* 更新对象，实际上就是重新替换一个序列化对象
+ stmobj.__call = function(pointer, sz) end
+ 

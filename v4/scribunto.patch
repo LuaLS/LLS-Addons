@@ -1,0 +1,132 @@
+diff --git a/library/global/builtin/package.lua b/library/global/builtin/package.lua
+--- a/library/global/builtin/package.lua
++++ b/library/global/builtin/package.lua
+@@ -11,7 +11,7 @@
+ 
+ ---[View documents](command:extension.lua.doc?["en-us/51/manual.html/pdf-package"])
+ ---
+----@class packagelib
++---@class Lua.PackageLib
+ ---
+ ---A table used by `require` to control which modules are already loaded.
+ ---
+diff --git a/library/global/extensions/mw.wikibase.lexeme.lua b/library/global/extensions/mw.wikibase.lexeme.lua
+--- a/library/global/extensions/mw.wikibase.lexeme.lua
++++ b/library/global/extensions/mw.wikibase.lexeme.lua
+@@ -22,6 +22,8 @@
+ function mw.wikibase.lexeme.splitLexemeId(id) end
+ 
+ ---Lexeme entity methods.
++mw.wikibase.lexeme.entity = {}
++
+ ---@class mw.wikibase.lexeme.entity.lexeme
+ mw.wikibase.lexeme.entity.lexeme = {}
+ 
+diff --git a/library/global/mw.hash.lua b/library/global/mw.hash.lua
+--- a/library/global/mw.hash.lua
++++ b/library/global/mw.hash.lua
+@@ -10,7 +10,7 @@
+ function mw.hash.hashValue(algo, value) end
+ 
+ ---Lists the available hash algorithms.
+----@return table<string> #A list of available hash algorithms.
++---@return string[] #A list of available hash algorithms.
+ function mw.hash.listAlgorithms() end
+ 
+ return mw.hash
+diff --git a/library/global/mw.language.lua b/library/global/mw.language.lua
+--- a/library/global/mw.language.lua
++++ b/library/global/mw.language.lua
+@@ -50,7 +50,7 @@
+ ---
+ ---@param code string The language code to check.
+ ---@param mode? `mw.language.FALLBACK_MESSAGES` | `mw.language.FALLBACK_STRICT` The fallback mode to use. By default, the final implicit fallback to 'en' (English) is included; set to [`mw.language.FALLBACK_STRICT`](lua://mw.language.FALLBACK_STRICT) to exclude it.
+----@return table<MwLanguage> #A list of fallback language codes.
++---@return string[] #A list of fallback language codes.
+ function mw.language.getFallbacksFor(code, mode) end
+ 
+ ---Checks whether a language code is known to MediaWiki.
+@@ -119,7 +119,7 @@
+ ---Equivalent to `mw.language.getFallbacksFor(lang:getCode())`.
+ ---
+ ---@param mode? `mw.language.FALLBACK_MESSAGES` | `mw.language.FALLBACK_STRICT` The fallback mode to use. By default, the final implicit fallback to 'en' (English) is included; set to [`mw.language.FALLBACK_STRICT`](lua://mw.language.FALLBACK_STRICT) to exclude it.
+----@return table<MwLanguage> #A list of fallback language codes.
++---@return string[] #A list of fallback language codes.
+ function MwLanguage:getFallbackLanguages(mode) end
+ 
+ ---Returns `true` if the language is written right-to-left, `false` if it is written left-to-right.
+@@ -196,7 +196,7 @@
+ ---Formats a duration in a human-readable way.
+ ---
+ ---@param seconds number The duration in seconds.
+----@param chosenIntervals? table<'millennia' | 'centuries' | 'decades' | 'years' | 'weeks' | 'days' | 'hours' | 'minutes' | 'seconds'> The interval units to use in the response.
++---@param chosenIntervals? ('millennia' | 'centuries' | 'decades' | 'years' | 'weeks' | 'days' | 'hours' | 'minutes' | 'seconds')[] The interval units to use in the response.
+ ---@return string #The formatted duration.
+ function MwLanguage:formatDuration(seconds, chosenIntervals) end
+ 
+@@ -221,7 +221,7 @@
+ ---@return string #The appropriate grammatical form.
+ function MwLanguage:convertPlural(n, forms) end
+ 
+-mw.language.plural = mw.language.convertPlural
++MwLanguage.plural = MwLanguage.convertPlural
+ 
+ ---Chooses the appropriate inflected form of word for the given inflection code case.
+ ---
+@@ -249,7 +249,7 @@
+ ---
+ ---@overload fun(what: string, masculine: string, feminine: string, neutral: string): string
+ ---@param what "male" | "female" | string Either "male", "female", or a registered user name. Gender of this string determines which string is chosen.
+----@param forms table<string> The masculine, feminine, neutral forms.
++---@param forms string[] The masculine, feminine, neutral forms.
+ ---@return string #The appropriate form based on gender.
+ function MwLanguage:gender(what, forms) end
+ 
+@@ -281,7 +281,7 @@
+ ---Breaks a duration in seconds into more human-readable units, e.g. 12345 to 3 hours, 25 minutes and 45 seconds, returning the result as a table mapping unit names to numbers.
+ ---
+ ---@param seconds number The duration in seconds.
+----@param chosenIntervals? table<'millennia' | 'centuries' | 'decades' | 'years' | 'weeks' | 'days' | 'hours' | 'minutes' | 'seconds'> The interval units to use in the response.
++---@param chosenIntervals? ('millennia' | 'centuries' | 'decades' | 'years' | 'weeks' | 'days' | 'hours' | 'minutes' | 'seconds')[] The interval units to use in the response.
+ ---@return table<string, number> #A table mapping unit names to numbers.
+ function MwLanguage:getDurationIntervals(seconds, chosenIntervals) end
+ 
+diff --git a/library/loadable/libraryUtil.lua b/library/loadable/libraryUtil.lua
+--- a/library/loadable/libraryUtil.lua
++++ b/library/loadable/libraryUtil.lua
+@@ -10,7 +10,7 @@
+ --- @param name string The name of the calling function.
+ --- @param argIdx number The position of the argument in the argument list.
+ --- @param arg any The argument to check.
+---- @param expectType type The expected type of the argument.
++--- @param expectType Lua.Type The expected type of the argument.
+ --- @param nilOk? boolean Whether nil is an acceptable value for the argument.
+ function libraryUtil.checkType(name, argIdx, arg, expectType, nilOk) end
+ 
+@@ -21,7 +21,7 @@
+ --- @param name string The name of the calling function.
+ --- @param argIdx number The position of the argument in the argument list.
+ --- @param arg any The argument to check.
+---- @param expectTypes type[] The array of expected types for the argument.
++--- @param expectTypes Lua.Type[] The array of expected types for the argument.
+ function libraryUtil.checkTypeMulti(name, argIdx, arg, expectTypes) end
+ 
+ --- Checks the type of a value for a given index and raises an error if it does not match the expected type.
+@@ -32,7 +32,7 @@
+ ---
+ --- @param index any The index being assigned to.
+ --- @param value any The value being assigned.
+---- @param expectType type The expected type of the value.
++--- @param expectType Lua.Type The expected type of the value.
+ function libraryUtil.checkTypeForIndex(index, value, expectType) end
+ 
+ --- Checks the type of a named argument and raises an error if it does not match the expected type.
+@@ -44,7 +44,7 @@
+ --- @param name string The name of the calling function.
+ --- @param argName string The name of the argument.
+ --- @param arg any The argument to check.
+---- @param expectType type The expected type of the argument.
++--- @param expectType Lua.Type The expected type of the argument.
+ --- @param nilOk? boolean Whether nil is an acceptable value for the argument.
+ function libraryUtil.checkTypeForNamedArg(name, argName, arg, expectType, nilOk) end
+ 

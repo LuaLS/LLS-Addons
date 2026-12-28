@@ -1,6 +1,8 @@
 
 # Lua Language Server Addons
 
+> **V4 preview** — [Build and verify the V4 declarations](v4/README.md). This branch keeps the catalog pins and carries the migration as per-package patches.
+
 ![Addons count](https://img.shields.io/github/directory-file-count/LuaLS/LLS-Addons/addons?label=Addons&type=dir&color=097aba)
 ![Contributors](https://img.shields.io/github/contributors/LuaLS/LLS-Addons?label=Contributors)
 

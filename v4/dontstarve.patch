@@ -1,0 +1,1343 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,10 +1,9 @@
+ {
+-    "name": "dontstave",
+-    "settings": {
+-        "Lua.runtime.plugin": "${addons}/dontstave/plugin/dontstave.lua",
+-        "Lua.runtime.version": "Lua 5.1",
+-        "Lua.runtime.builtin": {
+-            "bit": "enable"
+-        }
++  "name": "dontstarve",
++  "settings": {
++    "Lua.runtime.version": "Lua 5.1",
++    "Lua.runtime.builtin": {
++      "bit": "enable"
+     }
+-}
+\ No newline at end of file
++  }
++}
+diff --git a/library/EntityScriptComponents.d.lua b/library/EntityScriptComponents.d.lua
+--- a/library/EntityScriptComponents.d.lua
++++ b/library/EntityScriptComponents.d.lua
+@@ -1320,3 +1320,1317 @@
+ EntityScriptComponentReplicas.sanity = {}
+ ---@type stackable_replica
+ EntityScriptComponentReplicas.stackable = {}
++
++---@class (local) acidlevel
++
++---@class (local) activatable
++
++---@class (local) age
++
++---@class (local) ambientlighting
++
++---@class (local) ambientsound
++
++---@class (local) amorphous
++
++---@class (local) amphibiouscreature
++
++---@class (local) anchor
++
++---@class (local) aoespell
++
++---@class (local) aoetargeting
++
++---@class (local) aoeweapon_base
++
++---@class (local) aoeweapon_leap
++
++---@class (local) aoeweapon_lunge
++
++---@class (local) appraisable
++
++---@class (local) archivemanager
++
++---@class (local) areaaware
++
++---@class (local) areatrigger
++
++---@class (local) areaunlock
++
++---@class (local) armor
++
++---@class (local) attackdodger
++
++---@class (local) attunable
++
++---@class (local) attuner
++
++---@class (local) aura
++
++---@class (local) autosaver
++
++---@class (local) autoterraformer
++
++---@class (local) bait
++
++---@class (local) balloonmaker
++
++---@class (local) bathbomb
++
++---@class (local) bathbombable
++
++---@class (local) battery
++
++---@class (local) batteryuser
++
++---@class (local) battleborn
++
++---@class (local) beard
++
++---@class (local) beargerspawner
++
++---@class (local) beaverness
++
++---@class (local) bedazzlement
++
++---@class (local) bedazzler
++
++---@class (local) beefalometrics
++
++---@class (local) birdattractor
++
++---@class (local) birdspawner
++
++---@class (local) blinkstaff
++
++---@class (local) bloomer
++
++---@class (local) bloomness
++
++---@class (local) blowinwind
++
++---@class (local) boatai
++
++---@class (local) boatcannon
++
++---@class (local) boatcannonuser
++
++---@class (local) boatcrew
++
++---@class (local) boatdrag
++
++---@class (local) boatdrifter
++
++---@class (local) boatleak
++
++---@class (local) boatmagnet
++
++---@class (local) boatmagnetbeacon
++
++---@class (local) boatpatch
++
++---@class (local) boatphysics
++
++---@class (local) boatring
++
++---@class (local) boatringdata
++
++---@class (local) boatrotator
++
++---@class (local) boattrail
++
++---@class (local) boattrailmover
++
++---@class (local) book
++
++---@class (local) brightmarespawner
++
++---@class (local) brush
++
++---@class (local) brushable
++
++---@class (local) builder
++
++---@class (local) builder_replica
++
++---@class (local) bundlemaker
++
++---@class (local) bundler
++
++---@class (local) burnable
++
++---@class (local) butterflyspawner
++
++---@class (local) canopylightrays
++
++---@class (local) canopyshadows
++
++---@class (local) carefulwalker
++
++---@class (local) carnivaldecor
++
++---@class (local) carnivaldecorranker
++
++---@class (local) carnivalevent
++
++---@class (local) carnivalgamefeedable
++
++---@class (local) carnivalgameitem
++
++---@class (local) carnivalgameshooter
++
++---@class (local) carnivalhostsummon
++
++---@class (local) catcher
++
++---@class (local) cattoy
++
++---@class (local) caveins
++
++---@class (local) caveweather
++
++---@class (local) channelable
++
++---@class (local) channelcastable
++
++---@class (local) channelcaster
++
++---@class (local) charliecutscene
++
++---@class (local) chessunlocks
++
++---@class (local) childspawner
++
++---@class (local) circler
++
++---@class (local) circuitnode
++
++---@class (local) clock
++
++---@class (local) coach
++
++---@class (local) colouradder
++
++---@class (local) colouraddersync
++
++---@class (local) colourcube
++
++---@class (local) colourtweener
++
++---@class (local) combat
++
++---@class (local) combat_replica
++
++---@class (local) commander
++
++---@class (local) complexprojectile
++
++---@class (local) compostingbin
++
++---@class (local) constructionbuilder
++
++---@class (local) constructionbuilderuidata
++
++---@class (local) constructionplans
++
++---@class (local) constructionsite
++
++---@class (local) constructionsite_replica
++
++---@class (local) container
++
++---@class (local) container_replica
++
++---@class (local) containerproxy
++
++---@class (local) cookable
++
++---@class (local) cookbookupdater
++
++---@class (local) cooker
++
++---@class (local) cookiecutterdrill
++
++---@class (local) cooldown
++
++---@class (local) crabkingspawner
++
++---@class (local) craftingstation
++
++---@class (local) crewmember
++
++---@class (local) crittertraits
++
++---@class (local) crop
++
++---@class (local) cursable
++
++---@class (local) curseditem
++
++---@class (local) custombuildmanager
++
++---@class (local) cyclable
++
++---@class (local) damagereflect
++
++---@class (local) damagetracker
++
++---@class (local) damagetypebonus
++
++---@class (local) damagetyperesist
++
++---@class (local) dataanalyzer
++
++---@class (local) daywalkerspawner
++
++---@class (local) debuff
++
++---@class (local) debuffable
++
++---@class (local) debugger
++
++---@class (local) decay
++
++---@class (local) deciduoustreeupdater
++
++---@class (local) deerclopsspawner
++
++---@class (local) deerherding
++
++---@class (local) deerherdspawner
++
++---@class (local) deployable
++
++---@class (local) deployhelper
++
++---@class (local) desolationspawner
++
++---@class (local) despawnfader
++
++---@class (local) digester
++
++---@class (local) disappears
++
++---@class (local) discoverable
++
++---@class (local) diseaseable
++
++---@class (local) distancefade
++
++---@class (local) distancetracker
++
++---@class (local) dockmanager
++
++---@class (local) domesticatable
++
++---@class (local) drawable
++
++---@class (local) drawingtool
++
++---@class (local) drownable
++
++---@class (local) dryable
++
++---@class (local) dryer
++
++---@class (local) dsp
++
++---@class (local) dumbbelllifter
++
++---@class (local) dynamicmusic
++
++---@class (local) eater
++
++---@class (local) edible
++
++---@class (local) efficientuser
++
++---@class (local) electricattacks
++
++---@class (local) embarker
++
++---@class (local) emitter
++
++---@class (local) entitytracker
++
++---@class (local) epicscare
++
++---@class (local) equippable
++
++---@class (local) equippable_replica
++
++---@class (local) erasablepaper
++
++---@class (local) experiencecollector
++
++---@class (local) expertsailor
++
++---@class (local) explosive
++
++---@class (local) explosiveresist
++
++---@class (local) fader
++
++---@class (local) fan
++
++---@class (local) farming_manager
++
++---@class (local) farmplantable
++
++---@class (local) farmplantstress
++
++---@class (local) farmplanttendable
++
++---@class (local) farmsoildrinker
++
++---@class (local) farmtiller
++
++---@class (local) feasts
++
++---@class (local) fencerotator
++
++---@class (local) fertilizable
++
++---@class (local) fertilizer
++
++---@class (local) fertilizerresearchable
++
++---@class (local) fillable
++
++---@class (local) finiteuses
++
++---@class (local) firebug
++
++---@class (local) firedetector
++
++---@class (local) firefx
++
++---@class (local) fishable
++
++---@class (local) fishingnet
++
++---@class (local) fishingnetvisualizer
++
++---@class (local) fishingrod
++
++---@class (local) fishingrod_replica
++
++---@class (local) fishschool
++
++---@class (local) floater
++
++---@class (local) flotationdevice
++
++---@class (local) flotsamgenerator
++
++---@class (local) focalpoint
++
++---@class (local) follower
++
++---@class (local) follower_replica
++
++---@class (local) followerherder
++
++---@class (local) foodaffinity
++
++---@class (local) foodmemory
++
++---@class (local) forcecompostable
++
++---@class (local) forestpetrification
++
++---@class (local) forestresourcespawner
++
++---@class (local) forgerepair
++
++---@class (local) forgerepairable
++
++---@class (local) formationfollower
++
++---@class (local) formationleader
++
++---@class (local) freezable
++
++---@class (local) friendlevels
++
++---@class (local) frograin
++
++---@class (local) frostybreather
++
++---@class (local) fuel
++
++---@class (local) fueled
++
++---@class (local) fueler
++
++---@class (local) fuelmaster
++
++---@class (local) furnituredecor
++
++---@class (local) furnituredecortaker
++
++---@class (local) ghostlybond
++
++---@class (local) ghostlyelixir
++
++---@class (local) ghostlyelixirable
++
++---@class (local) giftreceiver
++
++---@class (local) gingerbreadhunter
++
++---@class (local) grogginess
++
++---@class (local) groomer
++
++---@class (local) grottowarmanager
++
++---@class (local) grottowaterfallsoundcontroller
++
++---@class (local) groundcreep
++
++---@class (local) groundpounder
++
++---@class (local) groundshadowhandler
++
++---@class (local) grouptargeter
++
++---@class (local) growable
++
++---@class (local) grower
++
++---@class (local) grue
++
++---@class (local) guardian
++
++---@class (local) gym
++
++---@class (local) halloweenmoonmutable
++
++---@class (local) halloweenpotionmoon
++
++---@class (local) hallucinations
++
++---@class (local) harvestable
++
++---@class (local) hatchable
++
++---@class (local) hauntable
++
++---@class (local) healer
++
++---@class (local) health
++
++---@class (local) health_replica
++
++---@class (local) healthbar
++
++---@class (local) healthsyncer
++
++---@class (local) healthtrigger
++
++---@class (local) heater
++
++---@class (local) heavyobstaclephysics
++
++---@class (local) heavyobstacleusetarget
++
++---@class (local) herd
++
++---@class (local) herdmember
++
++---@class (local) hideandseeker
++
++---@class (local) hideandseekgame
++
++---@class (local) hideandseekhider
++
++---@class (local) hideandseekhidingspot
++
++---@class (local) hideout
++
++---@class (local) highlight
++
++---@class (local) highlightchild
++
++---@class (local) hitchable
++
++---@class (local) hitcher
++
++---@class (local) homeseeker
++
++---@class (local) hounded
++
++---@class (local) houndedtarget
++
++---@class (local) hudindicatable
++
++---@class (local) hudindicatablemanager
++
++---@class (local) hudindicatorwatcher
++
++---@class (local) hull
++
++---@class (local) hullhealth
++
++---@class (local) hunger
++
++---@class (local) hunger_replica
++
++---@class (local) hunter
++
++---@class (local) incrementalproducer
++
++---@class (local) inkable
++
++---@class (local) inspectable
++
++---@class (local) instrument
++
++---@class (local) insulator
++
++---@class (local) inventory
++
++---@class (local) inventory_replica
++
++---@class (local) inventoryitem
++
++---@class (local) inventoryitem_replica
++
++---@class (local) inventoryitemholder
++
++---@class (local) inventoryitemmoisture
++
++---@class (local) itemaffinity
++
++---@class (local) itemweigher
++
++---@class (local) key
++
++---@class (local) kitcoon
++
++---@class (local) kitcoonden
++
++---@class (local) klaussackkey
++
++---@class (local) klaussacklock
++
++---@class (local) klaussackloot
++
++---@class (local) klaussackspawner
++
++---@class (local) knownlocations
++
++---@class (local) kramped
++
++---@class (local) lavaarenaeventstate
++
++---@class (local) lavaarenamobtracker
++
++---@class (local) lavaarenamusic
++
++---@class (local) leader
++
++---@class (local) lighter
++
++---@class (local) lightningblocker
++
++---@class (local) lighttweener
++
++---@class (local) lock
++
++---@class (local) locomotor
++
++---@class (local) lootdropper
++
++---@class (local) lordfruitflytrigger
++
++---@class (local) lunarhailmanager
++
++---@class (local) lunarplant_tentacle_weapon
++
++---@class (local) lunarriftmutationsmanager
++
++---@class (local) lunarthrall_plantspawner
++
++---@class (local) lureplantspawner
++
++---@class (local) machine
++
++---@class (local) madsciencelab
++
++---@class (local) magician
++
++---@class (local) magiciantool
++
++---@class (local) malbatrossspawner
++
++---@class (local) maprecorder
++
++---@class (local) maprevealable
++
++---@class (local) maprevealer
++
++---@class (local) mapspotrevealer
++
++---@class (local) markable
++
++---@class (local) markable_proxy
++
++---@class (local) mast
++
++---@class (local) maxhealer
++
++---@class (local) maxlightspawner
++
++---@class (local) maxwelltalker
++
++---@class (local) mermcandidate
++
++---@class (local) mermkingmanager
++
++---@class (local) messagebottlemanager
++
++---@class (local) meteorshower
++
++---@class (local) miasmamanager
++
++---@class (local) miasmawatcher
++
++---@class (local) mightiness
++
++---@class (local) mightydumbbell
++
++---@class (local) mightygym
++
++---@class (local) migrationpetowner
++
++---@class (local) mine
++
++---@class (local) minigame
++
++---@class (local) minigameparticipator
++
++---@class (local) minigamespectator
++
++---@class (local) minionspawner
++
++---@class (local) moisture
++
++---@class (local) moisture_replica
++
++---@class (local) moistureimmunity
++
++---@class (local) mood
++
++---@class (local) moonaltarlink
++
++---@class (local) moonaltarlinktarget
++
++---@class (local) moonbeastspawner
++
++---@class (local) moonrelic
++
++---@class (local) moonstormlightningmanager
++
++---@class (local) moonstormmanager
++
++---@class (local) moonstorms
++
++---@class (local) moonstormwatcher
++
++---@class (local) moontrader
++
++---@class (local) moosespawner
++
++---@class (local) murderable
++
++---@class (local) named
++
++---@class (local) named_replica
++
++---@class (local) nightmareclock
++
++---@class (local) nis
++
++---@class (local) npc_talker
++
++---@class (local) nutrients_visual_manager
++
++---@class (local) oar
++
++---@class (local) oasis
++
++---@class (local) objectspawner
++
++---@class (local) occupiable
++
++---@class (local) occupier
++
++---@class (local) ocean
++
++---@class (local) oceancolor
++
++---@class (local) oceanfishable
++
++---@class (local) oceanfishinghook
++
++---@class (local) oceanfishingrod
++
++---@class (local) oceanfishingrod_replica
++
++---@class (local) oceanfishingtackle
++
++---@class (local) oceanicemanager
++
++---@class (local) oceanthrowable
++
++---@class (local) oceantrawler
++
++---@class (local) oldager
++
++---@class (local) papereraser
++
++---@class (local) parryweapon
++
++---@class (local) penguinspawner
++
++---@class (local) periodicspawner
++
++---@class (local) perishable
++
++---@class (local) pethealthbar
++
++---@class (local) petleash
++
++---@class (local) petrifiable
++
++---@class (local) pickable
++
++---@class (local) pinnable
++
++---@class (local) piratespawner
++
++---@class (local) placer
++
++---@class (local) planardamage
++
++---@class (local) planardefense
++
++---@class (local) planarentity
++
++---@class (local) plantable
++
++---@class (local) plantregistryupdater
++
++---@class (local) plantregrowth
++
++---@class (local) plantresearchable
++
++---@class (local) playbill
++
++---@class (local) playbill_lecturn
++
++---@class (local) playeractionpicker
++
++---@class (local) playeravatardata
++
++---@class (local) playercontroller
++
++---@class (local) playerhearing
++
++---@class (local) playerinspectable
++
++---@class (local) playerlightningtarget
++
++---@class (local) playermetrics
++
++---@class (local) playerprox
++
++---@class (local) playerspawner
++
++---@class (local) playertargetindicator
++
++---@class (local) playervision
++
++---@class (local) playervoter
++
++---@class (local) pocketwatch
++
++---@class (local) pocketwatch_dismantler
++
++---@class (local) pointofinterest
++
++---@class (local) pollinator
++
++---@class (local) poppable
++
++---@class (local) portablestructure
++
++---@class (local) positionalwarp
++
++---@class (local) possessedaxe
++
++---@class (local) preservative
++
++---@class (local) preserver
++
++---@class (local) projectile
++
++---@class (local) propagator
++
++---@class (local) prophider
++
++---@class (local) prototyper
++
++---@class (local) quagmire_hangriness
++
++---@class (local) quagmire_music
++
++---@class (local) quagmire_recipebook
++
++---@class (local) quagmire_recipeprices
++
++---@class (local) quaker
++
++---@class (local) questowner
++
++---@class (local) raindome
++
++---@class (local) raindomewatcher
++
++---@class (local) rainimmunity
++
++---@class (local) rampingspawner
++
++---@class (local) reader
++
++---@class (local) recallmark
++
++---@class (local) rechargeable
++
++---@class (local) recipestockpile
++
++---@class (local) regrowthmanager
++
++---@class (local) reloaditem
++
++---@class (local) repairable
++
++---@class (local) repairer
++
++---@class (local) repellent
++
++---@class (local) replayproxy
++
++---@class (local) researchpointconverter
++
++---@class (local) resistance
++
++---@class (local) reticule
++
++---@class (local) retrofitcavemap_anr
++
++---@class (local) retrofitforestmap_anr
++
++---@class (local) revivablecorpse
++
++---@class (local) rideable
++
++---@class (local) rider
++
++---@class (local) rider_replica
++
++---@class (local) riftspawner
++
++---@class (local) rooted
++
++---@class (local) ruinsshadelingspawner
++
++---@class (local) saddler
++
++---@class (local) saltlicker
++
++---@class (local) sandstorms
++
++---@class (local) sandstormwatcher
++
++---@class (local) sanity
++
++---@class (local) sanity_replica
++
++---@class (local) sanityaura
++
++---@class (local) savedrotation
++
++---@class (local) savedscale
++
++---@class (local) scaler
++
++---@class (local) scenariorunner
++
++---@class (local) schoolspawner
++
++---@class (local) scrapbookable
++
++---@class (local) seamlessplayerswapper
++
++---@class (local) seasons
++
++---@class (local) selfstacker
++
++---@class (local) sentientaxe
++
++---@class (local) setbonus
++
++---@class (local) sewing
++
++---@class (local) shadowcreaturespawner
++
++---@class (local) shadowdominance
++
++---@class (local) shadowhandspawner
++
++---@class (local) shadowlevel
++
++---@class (local) shadowsubmissive
++
++---@class (local) shadowthrallmanager
++
++---@class (local) shard_autosaver
++
++---@class (local) shard_clock
++
++---@class (local) shard_players
++
++---@class (local) shard_seasons
++
++---@class (local) shard_sinkholes
++
++---@class (local) shard_worldreset
++
++---@class (local) shard_worldvoter
++
++---@class (local) shardstate
++
++---@class (local) sharkboimanager
++
++---@class (local) sharkboimanagerhelper
++
++---@class (local) sharklistener
++
++---@class (local) shatterfx
++
++---@class (local) shaveable
++
++---@class (local) shaver
++
++---@class (local) shedder
++
++---@class (local) shelf
++
++---@class (local) sheltered
++
++---@class (local) sheltered_replica
++
++---@class (local) shop
++
++---@class (local) simplebook
++
++---@class (local) simplemagicgrower
++
++---@class (local) singable
++
++---@class (local) singinginspiration
++
++---@class (local) singingshellmanager
++
++---@class (local) singingshelltrigger
++
++---@class (local) sinkholespawner
++
++---@class (local) sisturnregistry
++
++---@class (local) sittable
++
++---@class (local) sizetweener
++
++---@class (local) skeletonsweeper
++
++---@class (local) skilltreeupdater
++
++---@class (local) skinner
++
++---@class (local) skinner_beefalo
++
++---@class (local) sleeper
++
++---@class (local) sleepingbag
++
++---@class (local) sleepingbaguser
++
++---@class (local) slipperyfeet
++
++---@class (local) smotherer
++
++---@class (local) soul
++
++---@class (local) souleater
++
++---@class (local) spawner
++
++---@class (local) spawnfader
++
++---@class (local) specialeventsetup
++
++---@class (local) spectatorcorpse
++
++---@class (local) spell
++
++---@class (local) spellbook
++
++---@class (local) spellbookcooldowns
++
++---@class (local) spellcaster
++
++---@class (local) spidermutator
++
++---@class (local) spooked
++
++---@class (local) squadmember
++
++---@class (local) squidspawner
++
++---@class (local) stackable
++
++---@class (local) stackable_replica
++
++---@class (local) staffsanity
++
++---@class (local) stageactingprop
++
++---@class (local) stageactor
++
++---@class (local) steeringwheel
++
++---@class (local) steeringwheeluser
++
++---@class (local) stewer
++
++---@class (local) stormwatcher
++
++---@class (local) storyteller
++
++---@class (local) storytellingprop
++
++---@class (local) stretcher
++
++---@class (local) strongman
++
++---@class (local) stuckdetection
++
++---@class (local) stunnable
++
++---@class (local) submersible
++
++---@class (local) summoningitem
++
++---@class (local) symbolswapdata
++
++---@class (local) tackler
++
++---@class (local) tacklesketch
++
++---@class (local) talkable
++
++---@class (local) talker
++
++---@class (local) targettracker
++
++---@class (local) teacher
++
++---@class (local) teamattacker
++
++---@class (local) teamleader
++
++---@class (local) teleportedoverride
++
++---@class (local) teleporter
++
++---@class (local) temperature
++
++---@class (local) temperatureoverrider
++
++---@class (local) terraformer
++
++---@class (local) thief
++
++---@class (local) timer
++
++---@class (local) toadstoolspawner
++
++---@class (local) toggleableitem
++
++---@class (local) tool
++
++---@class (local) touchstonetracker
++
++---@class (local) townportalregistry
++
++---@class (local) tradable
++
++---@class (local) trader
++
++---@class (local) transformer
++
++---@class (local) transparentonsanity
++
++---@class (local) trap
++
++---@class (local) treasuremarked
++
++---@class (local) treegrowthsolution
++
++---@class (local) tributable
++
++---@class (local) trophyscale
++
++---@class (local) uianim
++
++---@class (local) undertile
++
++---@class (local) unevenground
++
++---@class (local) uniqueid
++
++---@class (local) uniqueprefabids
++
++---@class (local) unsaddler
++
++---@class (local) unwrappable
++
++---@class (local) updatelooper
++
++---@class (local) upgradeable
++
++---@class (local) upgrademodule
++
++---@class (local) upgrademoduleowner
++
++---@class (local) upgrademoduleremover
++
++---@class (local) upgrader
++
++---@class (local) useableitem
++
++---@class (local) useabletargeteditem
++
++---@class (local) vanish_on_sleep
++
++---@class (local) vase
++
++---@class (local) vasedecoration
++
++---@class (local) wagpunkmanager
++
++---@class (local) walkableplatform
++
++---@class (local) walkableplatformmanager
++
++---@class (local) walkableplatformplayer
++
++---@class (local) walkingplank
++
++---@class (local) walkingplankuser
++
++---@class (local) wardrobe
++
++---@class (local) waterphysics
++
++---@class (local) waterproofer
++
++---@class (local) watersource
++
++---@class (local) wateryprotection
++
++---@class (local) wavemanager
++
++---@class (local) wax
++
++---@class (local) waxable
++
++---@class (local) weapon
++
++---@class (local) weather
++
++---@class (local) weighable
++
++---@class (local) werebeast
++
++---@class (local) wereeater
++
++---@class (local) wereness
++
++---@class (local) wildfires
++
++---@class (local) winch
++
++---@class (local) winchtarget
++
++---@class (local) winter_treeseed
++
++---@class (local) wintersfeasttable
++
++---@class (local) wintertreegiftable
++
++---@class (local) wisecracker
++
++---@class (local) witherable
++
++---@class (local) workable
++
++---@class (local) worker
++
++---@class (local) workmultiplier
++
++---@class (local) worldcharacterselectlobby
++
++---@class (local) worlddeciduoustreeupdater
++
++---@class (local) worldmeteorshower
++
++---@class (local) worldmigrator
++
++---@class (local) worldoverseer
++
++---@class (local) worldreset
++
++---@class (local) worldsettings
++
++---@class (local) worldsettingstimer
++
++---@class (local) worldtemperature
++
++---@class (local) worldvoter
++
++---@class (local) worldwind
++
++---@class (local) writeable
++
++---@class (local) writeable_replica
++
++---@class (local) yotb_sewer
++
++---@class (local) yotb_skinunlocker
++
++---@class (local) yotb_stagemanager
++
++---@class (local) yotb_stager
++
++---@class (local) yotc_racecompetitor
++
++---@class (local) yotc_raceprizemanager
++
++---@class (local) yotc_racestart
++
++---@class (local) yotc_racestats

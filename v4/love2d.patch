@@ -1,0 +1,49 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,10 +1,9 @@
+ {
+-    "name"   : "LÖVE",
+-    "words"  : ["love%.%w+"],
+-    "settings" : {
+-        "Lua.runtime.version" : "LuaJIT",
+-        "Lua.runtime.special" : {
+-            "love.filesystem.load" : "loadfile"
+-        }
+-    }
++  "name": "LÖVE",
++  "words": [
++    "love%.%w+"
++  ],
++  "settings": {
++    "Lua.runtime.version": "LuaJIT"
++  }
+ }
+diff --git a/library/love.lua b/library/love.lua
+--- a/library/love.lua
++++ b/library/love.lua
+@@ -452,7 +452,7 @@
+ ---
+ ---[Open in Browser](https://love2d.org/wiki/Data:getFFIPointer)
+ ---
+----@return ffi.cdata* pointer # A raw void* pointer to the Data, or nil if FFI is unavailable.
++---@return Lua.FfiCData pointer # A raw void* pointer to the Data, or nil if FFI is unavailable.
+ function Data:getFFIPointer() end
+ 
+ ---
+diff --git a/library/love/filesystem.lua b/library/love/filesystem.lua
+--- a/library/love/filesystem.lua
++++ b/library/love/filesystem.lua
+@@ -217,9 +217,9 @@
+ ---
+ ---[Open in Browser](https://love2d.org/wiki/love.filesystem.load)
+ ---
+----@param name string # The name (and path) of the file.
+----@return function chunk # The loaded chunk.
+----@return string errormsg # The error message if file could not be opened.
++---@generic T: Lua.FilePath
++---@param name T # The name (and path) of the file.
++---@return ...Lua.LoadResult<Lua.FileReturns<T>> # Loaded chunk or an error message.
+ function love.filesystem.load(name) end
+ 
+ ---

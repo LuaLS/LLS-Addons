@@ -1,0 +1,101 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,30 +1,24 @@
+ {
+-    "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-    "name": "raksamplite",
+-    "settings": {
+-      "Lua.workspace.checkThirdParty": false,
+-      "Lua.runtime.version": "LuaJIT",
+-      "Lua.semantic.enable": false,
+-      "Lua.diagnostics.disable": [
+-        "lowercase-global",
+-        "deprecated",
+-        "different-requires"
+-      ],
+-      "Lua.runtime.path": [
+-        "lib/?.lua",
+-        "lib/?/init.lua",
+-        "libstd/?.lua",
+-        "libstd/?/init.lua",
+-        "?.lua"
+-      ],
+-      "Lua.workspace.ignoreDir": ["luajit/", "luarocks/"],
+-      "[lua]": {
+-        "files.encoding": "windows1251",
+-        "files.autoGuessEncoding": true,
+-        "editor.tabSize": 4,
+-        "editor.formatOnSave": true,
+-        "editor.defaultFormatter": "JohnnyMorganz.stylua"
+-      }
+-    }
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "name": "raksamplite",
++  "settings": {
++    "Lua.runtime.version": "LuaJIT",
++    "Lua.semantic.enable": false,
++    "Lua.diagnostics.disable": [
++      "lowercase-global",
++      "deprecated",
++      "different-requires"
++    ],
++    "Lua.runtime.path": [
++      "lib/?.lua",
++      "lib/?/init.lua",
++      "libstd/?.lua",
++      "libstd/?/init.lua",
++      "?.lua"
++    ],
++    "Lua.workspace.ignoreDir": [
++      "luajit/",
++      "luarocks/"
++    ]
+   }
+-  
+\ No newline at end of file
++}
+diff --git a/library/raksamplite.lua b/library/raksamplite.lua
+--- a/library/raksamplite.lua
++++ b/library/raksamplite.lua
+@@ -57,23 +57,23 @@
+ --// EVENT TYPES
+ 
+ ---@alias EventName
+----| '"onLoad"' # no parameters, no return value
+----| '"onUnload"' # no parameters, no return value
+----| '"onUpdate"' # no parameters, no return value
+----| '"onRequestConnect"' # returns boolean to allow/deny connection
+----| '"onConnect"' # no parameters, no return value
+----| '"onDisconnect"' # no parameters, no return value
+----| '"onProxyConnect"' # no parameters, no return value
+----| '"onProxyDisconnect"' # no parameters, no return value
+----| '"onProxyError"' # no parameters, no return value
+----| '"onCoordStart"' # no parameters, no return value
+----| '"onCoordStop"' # no parameters, no return value
+----| '"onRunCommand"' # cmd: string, returns boolean to prevent default handling
+----| '"onPrintLog"' # text: string, returns boolean to prevent default log output
+----| '"onSendPacket"' # id: integer, bs: BitStream, returns boolean to prevent packet from being sent
+----| '"onReceivePacket"' # id: integer, bs: BitStream, returns boolean to prevent packet processing
+----| '"onSendRPC"' # id: integer, bs: BitStream, returns boolean to prevent RPC from being sent
+----| '"onReceiveRPC"' # id: integer, bs: BitStream, returns boolean to prevent RPC processing
++---| "onLoad" # no parameters, no return value
++---| "onUnload" # no parameters, no return value
++---| "onUpdate" # no parameters, no return value
++---| "onRequestConnect" # returns boolean to allow/deny connection
++---| "onConnect" # no parameters, no return value
++---| "onDisconnect" # no parameters, no return value
++---| "onProxyConnect" # no parameters, no return value
++---| "onProxyDisconnect" # no parameters, no return value
++---| "onProxyError" # no parameters, no return value
++---| "onCoordStart" # no parameters, no return value
++---| "onCoordStop" # no parameters, no return value
++---| "onRunCommand" # cmd: string, returns boolean to prevent default handling
++---| "onPrintLog" # text: string, returns boolean to prevent default log output
++---| "onSendPacket" # id: integer, bs: BitStream, returns boolean to prevent packet from being sent
++---| "onReceivePacket" # id: integer, bs: BitStream, returns boolean to prevent packet processing
++---| "onSendRPC" # id: integer, bs: BitStream, returns boolean to prevent RPC from being sent
++---| "onReceiveRPC" # id: integer, bs: BitStream, returns boolean to prevent RPC processing
+ 
+ ---@alias EventHandler fun(...): boolean?
+ 

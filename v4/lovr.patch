@@ -1,0 +1,522 @@
+diff --git a/library/audio.lua b/library/audio.lua
+--- a/library/audio.lua
++++ b/library/audio.lua
+@@ -110,7 +110,7 @@
+ ---
+ ---@param vertices table A table of vertices in the mesh.  Can be a table of tables (each with 3 numbers) or a table of numbers (every 3 numbers form a 3D vertex).
+ ---@param indices table A table of triangle indices representing how the vertices are connected together into triangles.
+----@param material? AudioMaterial | {AudioMaterial} The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
++---@param material? AudioMaterial | AudioMaterial[] The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
+ ---@return AudioMesh audioMesh The new AudioMesh.
+ function lovr.audio.newAudioMesh(vertices, indices, material) end
+ 
+@@ -123,7 +123,7 @@
+ ---The AudioMesh will start out enabled, and it will be located at the origin.
+ ---
+ ---@param modelData ModelData A ModelData to use for the mesh data.
+----@param material? AudioMaterial | {AudioMaterial} The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
++---@param material? AudioMaterial | AudioMaterial[] The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
+ ---@return AudioMesh audioMesh The new AudioMesh.
+ function lovr.audio.newAudioMesh(modelData, material) end
+ 
+@@ -136,7 +136,7 @@
+ ---The AudioMesh will start out enabled, and it will be located at the origin.
+ ---
+ ---@param mesh Mesh A Mesh to use for the mesh data.  It must use the `cpu` storage mode.
+----@param material? AudioMaterial | {AudioMaterial} The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
++---@param material? AudioMaterial | AudioMaterial[] The material the audio mesh is made out of.  Can be a single `AudioMaterial` to apply to the whole mesh, or a table of `AudioMaterial` values, one for each triangle.
+ ---@return AudioMesh audioMesh The new AudioMesh.
+ function lovr.audio.newAudioMesh(mesh, material) end
+ 
+diff --git a/library/data.lua b/library/data.lua
+--- a/library/data.lua
++++ b/library/data.lua
+@@ -202,7 +202,7 @@
+ ---Only one thread can read from the stream at a time.
+ ---
+ ---@param count? number The number of frames to read.  When nil, reads all of the data in the stream.
+----@return {number} table A table of audio samples.
++---@return number[] table A table of audio samples.
+ function AudioStream:read(count) end
+ 
+ ---Reads data from the AudioStream.
+@@ -239,7 +239,7 @@
+ ---
+ ---Only one thread can write to the stream at a time.
+ ---
+----@param table {number} A table containing audio samples to write to the stream.
++---@param table number[] A table containing audio samples to write to the stream.
+ ---@return number n The number of audio frames that were actually written to the stream.
+ function AudioStream:write(table) end
+ 
+@@ -383,7 +383,7 @@
+ ---Writes 32-bit floating point numbers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 32-bit floats (each taking up 4 bytes).
++---@param table number[] A table of numbers to write to the blob as 32-bit floats (each taking up 4 bytes).
+ function Blob:setF32(offset, table) end
+ 
+ ---Writes 64-bit floating point numbers to the Blob.
+@@ -395,7 +395,7 @@
+ ---Writes 64-bit floating point numbers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 64-bit floating point numbers (each taking up 8 bytes).
++---@param table number[] A table of numbers to write to the blob as 64-bit floating point numbers (each taking up 8 bytes).
+ function Blob:setF64(offset, table) end
+ 
+ ---Writes 16-bit signed integers to the Blob.
+@@ -408,7 +408,7 @@
+ ---Writes 16-bit signed integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 16-bit signed integers (each taking up 2 bytes, ranging from -32768 to 32767).
++---@param table number[] A table of numbers to write to the blob as 16-bit signed integers (each taking up 2 bytes, ranging from -32768 to 32767).
+ function Blob:setI16(offset, table) end
+ 
+ ---Writes 32-bit signed integers to the Blob.
+@@ -421,7 +421,7 @@
+ ---Writes 32-bit signed integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 32-bit signed integers (each taking up 4 bytes, ranging from -2147483648 to 2147483647).
++---@param table number[] A table of numbers to write to the blob as 32-bit signed integers (each taking up 4 bytes, ranging from -2147483648 to 2147483647).
+ function Blob:setI32(offset, table) end
+ 
+ ---Writes 8-bit signed integers to the Blob.
+@@ -434,7 +434,7 @@
+ ---Writes 8-bit signed integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 8-bit signed integers (each taking up 1 byte, ranging from -127 to 128).
++---@param table number[] A table of numbers to write to the blob as 8-bit signed integers (each taking up 1 byte, ranging from -127 to 128).
+ function Blob:setI8(offset, table) end
+ 
+ ---Writes 16-bit unsigned integers to the Blob.
+@@ -446,7 +446,7 @@
+ ---Writes 16-bit unsigned integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 16-bit unsigned integers (each taking up 2 bytes, ranging from 0 to 65535).
++---@param table number[] A table of numbers to write to the blob as 16-bit unsigned integers (each taking up 2 bytes, ranging from 0 to 65535).
+ function Blob:setU16(offset, table) end
+ 
+ ---Writes 32-bit unsigned integers to the Blob.
+@@ -458,7 +458,7 @@
+ ---Writes 32-bit unsigned integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 32-bit unsigned integers (each taking up 4 bytes, ranging from 0 to 4294967296).
++---@param table number[] A table of numbers to write to the blob as 32-bit unsigned integers (each taking up 4 bytes, ranging from 0 to 4294967296).
+ function Blob:setU32(offset, table) end
+ 
+ ---Writes 8-bit unsigned integers to the Blob.
+@@ -470,7 +470,7 @@
+ ---Writes 8-bit unsigned integers to the Blob.
+ ---
+ ---@param offset number A non-negative byte offset to start writing at.
+----@param table {number} A table of numbers to write to the blob as 8-bit unsigned integers (each taking up 1 byte, ranging from 0 to 255).
++---@param table number[] A table of numbers to write to the blob as 8-bit unsigned integers (each taking up 1 byte, ranging from 0 to 255).
+ function Blob:setU8(offset, table) end
+ 
+ ---An Image stores raw 2D pixel info for `Texture`s.  It has a width, height, and format.  The Image can be initialized with the contents of an image file or it can be created with uninitialized contents.  The supported image formats are `png`, `jpg`, `hdr`, `dds`, `ktx`, and `astc`.
+@@ -1096,7 +1096,7 @@
+ ---Given a parent node, this function returns a table with the indices of its children.
+ ---
+ ---@param node string | number The name or index of the parent node.
+----@return {number} children A table containing the node index of each child of the parent node.
++---@return number[] children A table containing the node index of each child of the parent node.
+ ---@deprecated
+ function ModelData:getNodeChildren(node) end
+ 
+@@ -1475,7 +1475,7 @@
+ ---
+ ---Compressed sounds will automatically be decoded.
+ ---@param srcOffset? number A frame offset to apply to the sound when reading frames.
+----@return {number} t A table containing audio frames.
++---@return number[] t A table containing audio frames.
+ ---@return number count The number of frames read.
+ function Sound:getFrames(count, srcOffset) end
+ 
+@@ -1487,7 +1487,7 @@
+ ---Compressed sounds will automatically be decoded.
+ ---@param srcOffset? number A frame offset to apply to the sound when reading frames.
+ ---@param dstOffset? number An offset to apply to the destination when writing frames (indices for tables, bytes for Blobs, frames for Sounds).
+----@return {number} t A table containing audio frames.
++---@return number[] t A table containing audio frames.
+ ---@return number count The number of frames read.
+ function Sound:getFrames(t, count, srcOffset, dstOffset) end
+ 
+diff --git a/library/event.lua b/library/event.lua
+--- a/library/event.lua
++++ b/library/event.lua
+@@ -203,7 +203,7 @@
+ ---The right bracket key.
+ ---| "]"
+ ---The backslash key.
+----| "\"
++---| "\\"
+ ---The semicolon key.
+ ---| ";"
+ ---The single quote key.
+diff --git a/library/filesystem.lua b/library/filesystem.lua
+--- a/library/filesystem.lua
++++ b/library/filesystem.lua
+@@ -68,7 +68,7 @@
+ ---This function calls `table.sort` to sort the results, so if `table.sort` is not available in the global scope the results are not guaranteed to be sorted.
+ ---
+ ---@param path string The directory.
+----@return {string} items A table with a string for each file and subfolder in the directory.
++---@return string[] items A table with a string for each file and subfolder in the directory.
+ function lovr.filesystem.getDirectoryItems(path) end
+ 
+ ---Returns the absolute path of the LÖVR executable.
+diff --git a/library/graphics.lua b/library/graphics.lua
+--- a/library/graphics.lua
++++ b/library/graphics.lua
+@@ -648,7 +648,7 @@
+ ---
+ ---The non-texture material properties can be accessed in shaders using `Material.<property>`, where the property is the same as the Lua table key.  The textures use capitalized names in shader code, e.g. `ColorTexture`.
+ ---
+----@param properties {color: {number}, glow: {number}, uvShift: {number}, uvScale: {number}, metalness: number, roughness: number, clearcoat: number, clearcoatRoughness: number, occlusionStrength: number, normalScale: number, alphaCutoff: number, texture: Texture, glowTexture: Texture, metalnessTexture: Texture, roughnessTexture: Texture, clearcoatTexture: Texture, occlusionTexture: Texture, normalTexture: Texture} Material properties.
++---@param properties {color: number[], glow: number[], uvShift: number[], uvScale: number[], metalness: number, roughness: number, clearcoat: number, clearcoatRoughness: number, occlusionStrength: number, normalScale: number, alphaCutoff: number, texture: Texture, glowTexture: Texture, metalnessTexture: Texture, roughnessTexture: Texture, clearcoatTexture: Texture, occlusionTexture: Texture, normalTexture: Texture} Material properties.
+ ---@return Material material The new material.
+ function lovr.graphics.newMaterial(properties) end
+ 
+@@ -1093,7 +1093,7 @@
+ ---If image data is provided, mipmaps will be generated for any missing mipmap levels.
+ ---
+ ---@param file string | Blob A filename or Blob containing an image file to load.
+----@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: {TextureUsage}, label: string} Texture options.
++---@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: TextureUsage[], label: string} Texture options.
+ ---@return Texture texture The new Texture.
+ function lovr.graphics.newTexture(file, options) end
+ 
+@@ -1127,7 +1127,7 @@
+ ---
+ ---@param width number The width of the Texture, in pixels.
+ ---@param height number The height of the Texture, in pixels.
+----@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: {TextureUsage}, label: string} Texture options.
++---@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: TextureUsage[], label: string} Texture options.
+ ---@return Texture texture The new Texture.
+ function lovr.graphics.newTexture(width, height, options) end
+ 
+@@ -1162,7 +1162,7 @@
+ ---@param width number The width of the Texture, in pixels.
+ ---@param height number The height of the Texture, in pixels.
+ ---@param layers number The number of layers in the Texture.
+----@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: {TextureUsage}, label: string} Texture options.
++---@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: TextureUsage[], label: string} Texture options.
+ ---@return Texture texture The new Texture.
+ function lovr.graphics.newTexture(width, height, layers, options) end
+ 
+@@ -1195,7 +1195,7 @@
+ ---If image data is provided, mipmaps will be generated for any missing mipmap levels.
+ ---
+ ---@param image string An Image object holding pixel data to load into the Texture.
+----@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: {TextureUsage}, label: string} Texture options.
++---@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: TextureUsage[], label: string} Texture options.
+ ---@return Texture texture The new Texture.
+ function lovr.graphics.newTexture(image, options) end
+ 
+@@ -1227,8 +1227,8 @@
+ ---
+ ---If image data is provided, mipmaps will be generated for any missing mipmap levels.
+ ---
+----@param images {string | Blob | Image} A table of filenames or Images to load into the Texture.
+----@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: {TextureUsage}, label: string} Texture options.
++---@param images (string | Blob | Image)[] A table of filenames or Images to load into the Texture.
++---@param options {type: TextureType, format: TextureFormat, linear: boolean, samples: number, mipmaps: boolean | number, usage: TextureUsage[], label: string} Texture options.
+ ---@return Texture texture The new Texture.
+ function lovr.graphics.newTexture(images, options) end
+ 
+@@ -1294,7 +1294,7 @@
+ ---
+ ---Using the background color to clear the display is expected to be more efficient than manually clearing after a render pass begins, especially on mobile GPUs.
+ ---
+----@param table {number} A table containing 3 or 4 color components.
++---@param table number[] A table containing 3 or 4 color components.
+ function lovr.graphics.setBackgroundColor(table) end
+ 
+ ---Enables or disables timing stats.  When enabled, `Pass:getStats` will return `submitTime` and `gpuTime` durations.  Timing is enabled by default when `t.graphics.debug` is set in `lovr.conf`.  Timing has a small amount of overhead, so it should only be enabled when needed.
+@@ -1338,7 +1338,7 @@
+ ---
+ ---It is valid to submit zero passes.  This will send an empty batch of work to the GPU.
+ ---
+----@param t {Pass | boolean} A table of passes to submit.  Falsy values will be skipped.
++---@param t (Pass | boolean)[] A table of passes to submit.  Falsy values will be skipped.
+ ---@return boolean true Always returns true, for convenience when returning from `lovr.draw`.
+ function lovr.graphics.submit(t) end
+ 
+@@ -1978,7 +1978,7 @@
+ ---
+ ---@param string string The text to wrap.
+ ---@param wrap number The line length to wrap at.
+----@return {string} lines A table of strings, one for each wrapped line.
++---@return string[] lines A table of strings, one for each wrapped line.
+ function Font:getLines(string, wrap) end
+ 
+ ---Returns a table of wrapped lines for a piece of text, given a line length limit.
+@@ -1991,7 +1991,7 @@
+ ---
+ ---@param strings table A table of multicolor strings to wrap.  The colors aren't used for anything, this just exists to match `Pass:text`.
+ ---@param wrap number The line length to wrap at.
+----@return {string} lines A table of strings, one for each wrapped line.
++---@return string[] lines A table of strings, one for each wrapped line.
+ function Font:getLines(strings, wrap) end
+ 
+ ---Returns the pixel density of the font.  The density is a "pixels per world unit" factor that controls how the pixels in the font's texture are mapped to units in the coordinate space.
+@@ -2025,7 +2025,7 @@
+ ---@param wrap? number The maximum line length.  The units depend on the pixel density of the font, but are in meters by default.
+ ---@param halign HorizontalAlign The horizontal align.
+ ---@param valign VerticalAlign The vertical align.
+----@return {number} vertices The table of vertices.  See below for the format of each vertex.
++---@return number[] vertices The table of vertices.  See below for the format of each vertex.
+ ---@return Material material A Material to use when rendering the vertices.
+ function Font:getVertices(string, wrap, halign, valign) end
+ 
+@@ -2048,7 +2048,7 @@
+ ---@param wrap? number The maximum line length.  The units depend on the pixel density of the font, but are in meters by default.
+ ---@param halign HorizontalAlign The horizontal align.
+ ---@param valign VerticalAlign The vertical align.
+----@return {number} vertices The table of vertices.  See below for the format of each vertex.
++---@return number[] vertices The table of vertices.  See below for the format of each vertex.
+ ---@return Material material A Material to use when rendering the vertices.
+ function Font:getVertices(strings, wrap, halign, valign) end
+ 
+@@ -2192,7 +2192,7 @@
+ ---
+ ---This function returns `nil` if the mesh was created with `gpu` storage.
+ ---
+----@return {number} t A table of numbers with the 1-based vertex indices.
++---@return number[] t A table of numbers with the 1-based vertex indices.
+ function Mesh:getIndices() end
+ 
+ ---Returns the `Material` applied to the Mesh.
+@@ -2280,7 +2280,7 @@
+ ---
+ ---@param index? number The index of the first vertex to return.
+ ---@param count? number The number of vertices to return.  If nil, returns the "rest" of the vertices, based on the `index` argument.
+----@return {{number}} vertices A table of vertices.  Each vertex is a table of numbers for each vertex attribute, given by the vertex format of the Mesh.
++---@return number[][] vertices A table of vertices.  Each vertex is a table of numbers for each vertex attribute, given by the vertex format of the Mesh.
+ function Mesh:getVertices(index, count) end
+ 
+ ---Sets the base vertex of the Mesh.  This is an offset added to index buffer values before reading the vertex from the vertex buffer.
+@@ -2389,7 +2389,7 @@
+ ---
+ ---If a Mesh doesn't have vertex indices, then the vertices are rendered in order.
+ ---
+----@param t {number} A list of numbers (1-based).
++---@param t number[] A list of numbers (1-based).
+ function Mesh:setIndices(t) end
+ 
+ ---Sets or clears the vertex indices of the Mesh.  Vertex indices define the list of triangles in the mesh.  They allow vertices to be reused multiple times without duplicating all their data, which can save a lot of memory and processing time if a vertex is used for multiple triangles.
+@@ -2437,7 +2437,7 @@
+ ---
+ ---CPU meshes will write the data to CPU memory and upload any changes to the GPU before the Mesh is drawn.  GPU meshes don't store this CPU copy of the data, and will immediately upload the new vertex data to VRAM.  This means that multiple calls to this function might be slower on a `gpu` mesh.
+ ---
+----@param vertices {{number}} A table of vertices, where each vertex is a table of numbers matching the vertex format of the Mesh.
++---@param vertices number[][] A table of vertices, where each vertex is a table of numbers matching the vertex format of the Mesh.
+ ---@param index? number The index of the first vertex to set.
+ ---@param count? number The number of vertices to set.
+ function Mesh:setVertices(vertices, index, count) end
+@@ -2799,7 +2799,7 @@
+ ---If the node does not have any children, this function returns an empty table.
+ ---
+ ---@param node string | number The name or index of the parent node.
+----@return {number} children A table containing the node index of each child of the parent node.
++---@return number[] children A table containing the node index of each child of the parent node.
+ ---@deprecated
+ function Model:getNodeChildren(node) end
+ 
+@@ -4102,7 +4102,7 @@
+ ---
+ ---There is currently no way to increase line thickness.
+ ---
+----@param t {number | vector} A table of numbers or vectors (not a mix) representing points of the line.
++---@param t number[] | vector[] A table of numbers or vectors (not a mix) representing points of the line.
+ function Pass:line(t) end
+ 
+ ---Draws a line between points.  `Pass:mesh` can also be used to draw line segments using the `line` `DrawMode`.
+@@ -4491,7 +4491,7 @@
+ ---
+ ---To change the size of points, set the `pointSize` shader flag in `lovr.graphics.newShader` or write to the `PointSize` variable in the vertex shader.  Points are always the same size on the screen, regardless of distance, and the units are in pixels.
+ ---
+----@param t {number | vector} A table of numbers or vectors (not both) representing point positions.
++---@param t number[] | vector[] A table of numbers or vectors (not both) representing point positions.
+ function Pass:points(t) end
+ 
+ ---Draws points.  `Pass:mesh` can also be used to draw points using a `Buffer`.
+@@ -4529,7 +4529,7 @@
+ ---
+ ---`Mesh` objects can also be used to draw arbitrary triangle meshes.
+ ---
+----@param t {number | vector} A table of numbers or vectors (not a mix) representing vertices of the polygon.
++---@param t number[] | vector[] A table of numbers or vectors (not a mix) representing vertices of the polygon.
+ function Pass:polygon(t) end
+ 
+ ---Draws a polygon.  The 3D vertices must be coplanar (all lie on the same plane), and the polygon must be convex (does not intersect itself or have any angles between vertices greater than 180 degrees), otherwise rendering artifacts may occur.
+@@ -5089,7 +5089,7 @@
+ ---
+ ---The default color is `(1, 1, 1, 1)`.
+ ---
+----@param t {number} A table of 3 or 4 color components.
++---@param t number[] A table of 3 or 4 color components.
+ function Pass:setColor(t) end
+ 
+ ---Sets the color used for drawing.  Color components are from 0 to 1.
+@@ -5580,7 +5580,7 @@
+ ---
+ ---Setting the stencil test requires the `Pass` to have a depth texture with the `d24s8` or `d32fs8` format (the `s` means "stencil").  The `t.graphics.stencil` and `t.headset.stencil` flags in `lovr.conf` can be used to request a stencil format for the default window and headset passes, respectively.
+ ---
+----@param action StencilAction | {StencilAction} How pixels should update the stencil buffer when they are drawn.  Can also be a list of 3 stencil actions, used when a pixel fails the stencil test, fails the depth test, or passes the stencil test, respectively.
++---@param action StencilAction | StencilAction[] How pixels should update the stencil buffer when they are drawn.  Can also be a list of 3 stencil actions, used when a pixel fails the stencil test, fails the depth test, or passes the stencil test, respectively.
+ ---@param value? number When using the 'replace' action, this is the value to replace with.
+ ---@param mask? number An optional mask to apply to stencil values before writing.
+ function Pass:setStencilWrite(action, value, mask) end
+@@ -6603,7 +6603,7 @@
+ ---
+ ---When clearing a 3D texture, the `layer` and `layerCount` arguments are ignored, and all of the layers in a mipmap level will be cleared.
+ ---
+----@param t {number} A table with color components.
++---@param t number[] A table with color components.
+ ---@param layer? number The index of the first layer to clear.
+ ---@param layerCount? number The number of layers to clear.  If nil, clears the rest of the layers.
+ ---@param mipmap? number The index of the first mipmap to clear.
+diff --git a/library/headset.lua b/library/headset.lua
+--- a/library/headset.lua
++++ b/library/headset.lua
+@@ -251,7 +251,7 @@
+ ---end
+ ---```
+ ---
+----@return {Device} hands The currently tracked hand devices.
++---@return Device[] hands The currently tracked hand devices.
+ function lovr.headset.getHands() end
+ 
+ ---Returns the list of active `Layer` objects.  These are the layers that will be rendered in the headset's display.  They are rendered in order.
+@@ -262,14 +262,14 @@
+ ---
+ ---There is currently a maximum of 10 layers.
+ ---
+----@return {Layer} layers The list of layers.
++---@return Layer[] layers The list of layers.
+ function lovr.headset.getLayers() end
+ 
+ ---Returns a list of model keys.  Use model keys to create models with `lovr.headset.newModel`. There is no correspondence between a model key and a particular `Device`.
+ ---
+ ---The `lovr.modelschanged` event will be called when the list of model keys changes, providing the opportunity to create models for any new keys that appear and destroy models for keys that are no longer present.
+ ---
+----@return {lightuserdata} keys A list of model keys.
++---@return lightuserdata[] keys A list of model keys.
+ function lovr.headset.getModelKeys() end
+ 
+ ---Returns the name of the headset as a string.  The exact string that is returned depends on the hardware and VR SDK that is currently in use.
+@@ -546,7 +546,7 @@
+ ---```
+ ---
+ ---@param device Device The hand device to query (`left` or `right`).
+----@return {{number}} | nil transforms A list of joint transforms for the device.  Each transform is a table with 3 numbers for the position of the joint, 1 number for the joint radius (in meters), and 4 numbers for the angle/axis orientation of the joint.  There is also a `radius` key with the radius of the joint as well.
++---@return number[][] | nil transforms A list of joint transforms for the device.  Each transform is a table with 3 numbers for the position of the joint, 1 number for the joint radius (in meters), and 4 numbers for the angle/axis orientation of the joint.  There is also a `radius` key with the radius of the joint as well.
+ function lovr.headset.getSkeleton(device) end
+ 
+ ---Returns a list of joint transforms tracked by a device.  Currently, only hand devices are able to track joints.
+@@ -696,7 +696,7 @@
+ ---
+ ---@param device Device The hand device to query (`left` or `right`).
+ ---@param t table A table to fill with the joint transforms, instead of allocating a new one.
+----@return {{number}} | nil transforms A list of joint transforms for the device.  Each transform is a table with 3 numbers for the position of the joint, 1 number for the joint radius (in meters), and 4 numbers for the angle/axis orientation of the joint.  There is also a `radius` key with the radius of the joint as well.
++---@return number[][] | nil transforms A list of joint transforms for the device.  Each transform is a table with 3 numbers for the position of the joint, 1 number for the joint radius (in meters), and 4 numbers for the angle/axis orientation of the joint.  There is also a `radius` key with the radius of the joint as well.
+ function lovr.headset.getSkeleton(device, t) end
+ 
+ ---Returns a Texture that will be submitted to the headset display.  This will be the render target used in the headset's render pass.  The texture is not guaranteed to be the same every frame, and must be called every frame to get the current texture.
+@@ -988,7 +988,7 @@
+ ---
+ ---There is no `lovr.headset.getBackground` because LÖVR does not store the Image or Texture after setting it as a background, to save memory.
+ ---
+----@param background Image | {Image} | Texture The image(s) or texture to use for the background.  Backgrounds can either be cubemaps (6 images) or equirectangular (a single panoramic 2D image).
++---@param background Image | Image[] | Texture The image(s) or texture to use for the background.  Backgrounds can either be cubemaps (6 images) or equirectangular (a single panoramic 2D image).
+ ---
+ ---Textures can have any color format, but it will be converted to `rgba8` before getting copied to the VR runtime.  Images currently have to be `rgba8`.
+ function lovr.headset.setBackground(background) end
+@@ -1370,7 +1370,7 @@
+ ---
+ ---Not every headset system supports layer colors.  See the `layerColor` property of `lovr.headset.getFeatures` to check for support.
+ ---
+----@param t {number} A table of 3 or 4 color components.
++---@param t number[] A table of 3 or 4 color components.
+ function Layer:setColor(t) end
+ 
+ ---Sets the color of the layer.  This will tint the contents of its texture.  It can be used to fade the layer without re-rendering its texture, which is especially useful for layers created with the `static` option.
+diff --git a/library/math.lua b/library/math.lua
+--- a/library/math.lua
++++ b/library/math.lua
+@@ -26,7 +26,7 @@
+ 
+ ---Converts a color from gamma space to linear space.
+ ---
+----@param color {number} A table containing the components of a gamma-space color.
++---@param color number[] A table containing the components of a gamma-space color.
+ ---@return number lr The red component of the resulting linear-space color.
+ ---@return number lg The green component of the resulting linear-space color.
+ ---@return number lb The blue component of the resulting linear-space color.
+@@ -58,7 +58,7 @@
+ 
+ ---Converts a color from linear space to gamma space.
+ ---
+----@param color {number} A table containing the components of a linear-space color.
++---@param color number[] A table containing the components of a linear-space color.
+ ---@return number gr The red component of the resulting gamma-space color.
+ ---@return number gg The green component of the resulting gamma-space color.
+ ---@return number gb The blue component of the resulting gamma-space color.
+@@ -459,7 +459,7 @@
+ ---@param n? number The number of points to use.
+ ---@param t1? number How far along the curve to start rendering.
+ ---@param t2? number How far along the curve to stop rendering.
+----@return {number} t A (flat) table of 3D points along the curve.
++---@return number[] t A (flat) table of 3D points along the curve.
+ function Curve:render(n, t1, t2) end
+ 
+ ---Changes the position of a control point on the Curve.
+diff --git a/library/physics.lua b/library/physics.lua
+--- a/library/physics.lua
++++ b/library/physics.lua
+@@ -2669,7 +2669,7 @@
+ 
+ ---Returns a list of colliders in the world.  This includes sleeping and disabled colliders.
+ ---
+----@return {Collider} colliders The list of `Collider` objects in the World.
++---@return Collider[] colliders The list of `Collider` objects in the World.
+ function World:getColliders() end
+ 
+ ---Returns the World's gravity.  Gravity is a constant acceleration applied to all colliders.  The default is `(0, -9.81, 0)` meters per second squared, causing colliders to fall downward.
+@@ -2692,7 +2692,7 @@
+ 
+ ---Returns a table with all the joints in the World.  This includes disabled joints.
+ ---
+----@return {Joint} joints The list of `Joint` objects in the World.
++---@return Joint[] joints The list of `Joint` objects in the World.
+ function World:getJoints() end
+ 
+ ---Returns the linear damping parameters of the World.  Linear damping is similar to drag or air resistance, slowing down colliders over time as they move.
+@@ -2726,7 +2726,7 @@
+ 
+ ---Returns the list of collision tags that were specified when the World was created.  Tags are assigned to colliders using `Collider:setTag`, and collision can be enabled/disabled for pairs of tags with `World:enableCollisionBetween` and `World:disableCollisionBetween`.
+ ---
+----@return {string} tags A table of collision tags (strings).
++---@return string[] tags A table of collision tags (strings).
+ function World:getTags() end
+ 
+ ---Returns the tightness of joints in the World.
+diff --git a/library/task.lua b/library/task.lua
+--- a/library/task.lua
++++ b/library/task.lua
+@@ -185,6 +185,6 @@
+ ---print(lovr.task.wait(a, b, c)) --> true, 1, 4, 7, 8, 9
+ ---```
+ ---
+----@param t {thread} A table of tasks to wait for.
++---@param t thread[] A table of tasks to wait for.
+ ---@return * ... The values the tasks returned.  This follows the same rules as Lua for collapsing multiple return values: the first return value of each function is used, except for the last function, which gets to return all of its results.
+ function lovr.task.wait(t) end

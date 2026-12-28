@@ -1,0 +1,15 @@
+diff --git a/library/sucata/window.lua b/library/sucata/window.lua
+--- a/library/sucata/window.lua
++++ b/library/sucata/window.lua
+@@ -108,8 +108,8 @@
+ 
+ ---Set the cursor of your game window
+ ---@param cursor CursorType The cursor will be displayed in your game
+-function sucata.window.set_cursor(path) end
++function sucata.window.set_cursor(cursor) end
+ 
+ ---Get the current cursor from window
+ ---@return string CursorType The current cursor
+-function sucata.window.get_cursor() end
+\ No newline at end of file
++function sucata.window.get_cursor() end

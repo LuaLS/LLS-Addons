@@ -1,0 +1,12 @@
+diff --git a/library/lpeg.lua b/library/lpeg.lua
+--- a/library/lpeg.lua
++++ b/library/lpeg.lua
+@@ -60,7 +60,7 @@
+ 
+ ---
+ ---😱 [Types](https://github.com/LuaCATS/lpeg/blob/main/library/lpeg.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/LuaCATS/lpeg/pulls)
+----@alias Capture Pattern
++---@class Capture: Pattern
+ ---@operator len: Pattern
+ ---@operator add(Capture): Pattern
+ ---@operator mul(Capture): Pattern

@@ -1,0 +1,12 @@
+diff --git a/library/core.lua b/library/core.lua
+--- a/library/core.lua
++++ b/library/core.lua
+@@ -332,7 +332,7 @@
+ ---------------
+ 
+ ---@param textdomain string?
+----@return function(str : string, ... : string) : string
++---@return fun(str: string, ...: string): string
+ ---@nodiscard
+ function core.get_translator(textdomain) end
+ 

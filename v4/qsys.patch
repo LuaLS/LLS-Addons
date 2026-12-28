@@ -1,0 +1,142 @@
+diff --git a/library/LuaXML.lua b/library/LuaXML.lua
+--- a/library/LuaXML.lua
++++ b/library/LuaXML.lua
+@@ -52,10 +52,10 @@
+ ---1	<Tag2_2 id="ho">bar</Tag2_2>
+ --- ```
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+----@param tag? string (Optional) XML tag to be matched
+----@param key? string (Optional) Attribute key to be matched
+----@param value? any (Optional) Attribute value to be matched
+----@param maxdepth? number (Optional) Maximum depth allowed, defaults to 1 (only immediate children). You can pass 0 or true to iterate all children recursively.
++---@param tag? string # (Optional) XML tag to be matched
++---@param key? string # (Optional) Attribute key to be matched
++---@param value? any # (Optional) Attribute value to be matched
++---@param maxdepth? number # (Optional) Maximum depth allowed, defaults to 1 (only immediate children). You can pass 0 or true to iterate all children recursively.
+ ---@return fun(): string, any #A Lua iterator function and initial state (Lua-internal use) – suitable for a for loop a if successful.
+ function XmlObject:children(tag, key, value, maxdepth) end
+ ---Iterates an XmlObject, invoking a callback function for all matching (sub)elements.
+@@ -88,12 +88,12 @@
+ --- ```
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+ ---@param cb fun(var: XmlObject, depth: number) will be called for each matching element. The function may return false to request a stop; if its result is any other value (including nil), the iteration will continue.
+----@param tag? string (Optional) XML tag to be matched.
+----@param key? string (Optional) Attribute key to be matched.
+----@param value? any (Optional) Attribute value to be matched.
+----@param r? boolean (Optional) Recursive operation. If true, also iterate over the subelements of var.
+----@param max? number (Optional) Maximum depth allowed.
+----@param d? number (Optional) Initial depth value, defaults to 0.
++---@param tag? string # (Optional) XML tag to be matched.
++---@param key? string # (Optional) Attribute key to be matched.
++---@param value? any # (Optional) Attribute value to be matched.
++---@param r? boolean # (Optional) Recursive operation. If true, also iterate over the subelements of var.
++---@param max? number # (Optional) Maximum depth allowed.
++---@param d? number # (Optional) Initial depth value, defaults to 0.
+ ---@return number counter  representing the number of elements that were successfully matched (and processed)
+ ---@return boolean completion  completion flag. true for an exhaustive iteration, and false if was stopped from the callback.
+ function XmlObject:iterate( cb, tag, key, value, r, max, d) end
+@@ -117,9 +117,9 @@
+ ---This will print:
+ ---``` text 
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+----@param tag? string (Optional) If set, has to match the XML tag (i.e. must be equal to the tag(var, nil) result).
+----@param key? string (Optional) If set, a corresponding attribute key needs to be present (exact name match).
+----@param value? any (Optional) Arbitrary Lua value. If set, the attribute value for key has to match it.
++---@param tag? string # (Optional) If set, has to match the XML tag (i.e. must be equal to the tag(var, nil) result).
++---@param key? string # (Optional) If set, a corresponding attribute key needs to be present (exact name match).
++---@param value? any # (Optional) Arbitrary Lua value. If set, the attribute value for key has to match it.
+ ---@return XmlObject|nil #Returns the var argument converted to an XmlObject, equivalent to LuaXML.new(var) if successful.
+ function XmlObject.match( tag, key, value) end
+ ---Sets the tag of an XmlObject.</br>
+@@ -146,7 +146,7 @@
+ ---```
+ ---
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+----@param tag string (Optional) The new tag to be set.
++---@param tag string # (Optional) The new tag to be set.
+ ---@return XmlObject #Returns modified XmlObject.
+ function XmlObject:tag(tag) end
+ ---Returns tag of an XmlObject.</br>
+@@ -177,8 +177,8 @@
+ ---Converts a Lua table into a string
+ ---
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+----@param indent? number (Optional) The current level of indentation for pretty output.
+----@param tag? string (Optional) The tag to be used for a table without tag.
++---@param indent? number # (Optional) The current level of indentation for pretty output.
++---@param tag? string # (Optional) The tag to be used for a table without tag.
+ ---@return string|nil #Returns an XML string if successful.
+ function XmlObject:str(indent, tag) end
+ ---Saves a Lua var as XML file.
+@@ -230,9 +230,9 @@
+ ---```
+ ---
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-SYS/LuaXML.htm)
+----@param tag? string (Optional) The XML tag to be found.
++---@param tag? string # (Optional) The XML tag to be found.
+ ---@param key? string:(Optional) The exact attribute to be found.
+----@param value? string: (Optional) The attribute value to be found.
++---@param value? string: # (Optional) The attribute value to be found.
+ ---@return XmlObject #Returns the first (sub-)table which matches the search condition.
+ function XmlObject:find( tag, key, value) end
+ 
+@@ -385,4 +385,3 @@
+ function xml.registerCode(decoded, encoded) end
+ 
+ return xml
+-
+diff --git a/library/crypto.lua b/library/crypto.lua
+--- a/library/crypto.lua
++++ b/library/crypto.lua
+@@ -13,7 +13,7 @@
+ ---
+ ---[View Documentation](https://help.qsys.com/q-sys_10.0/#Control_Scripting/Using_Lua_in_Q-Sys/Crypto.htm)
+ ---@param value string The value, enclosed within quotes, to encode to Base64.
+----@param pad? boolean (Optional) If true, the output will be padded with '=' characters to make the length a multiple of 4. Default is true.
++---@param pad? boolean # (Optional) If true, the output will be padded with '=' characters to make the length a multiple of 4. Default is true.
+ ---@return string #The Base64 encoded string.
+ function Crypto.Base64Encode(value, pad) end
+ ---Convert the Base64 of a specified value to a string.
+@@ -86,6 +86,3 @@
+ ---@param digest string Value from Crypto.Ciphers table .
+ ---@return string #The computed key derivation.
+ function Crypto.PBKDF2(password, salt, iterations, keylen, digest) end
+-
+-
+-
+diff --git a/library/lpeg.lua b/library/lpeg.lua
+--- a/library/lpeg.lua
++++ b/library/lpeg.lua
+@@ -56,7 +56,7 @@
+ ---@operator mod(function): Capture
+ local Pattern = {}
+ 
+----@alias Capture Pattern
++---@class Capture: Pattern
+ ---@operator len: Pattern
+ ---@operator add(Capture): Pattern
+ ---@operator mul(Capture): Pattern
+@@ -595,4 +595,4 @@
+ ---@return Capture
+ function lpeg.Cmt(patt, fn) end
+ 
+-return lpeg
+\ No newline at end of file
++return lpeg
+diff --git a/library/luaBitstring.lua b/library/luaBitstring.lua
+--- a/library/luaBitstring.lua
++++ b/library/luaBitstring.lua
+@@ -29,7 +29,7 @@
+ ---@class bitstring
+ bitstring = {}
+ ---A bitmatch object that can be used in place of format in pack and unpack functions.
+----@type userdata
++---@class bitmatch: userdata
+ local bitmatch
+ ---Pack one or more elements as specified by format or by bitmatch into regular Lua string.
+ ---
+@@ -106,4 +106,3 @@
+ ---@param substringEnd? integer  Substring parameter specifying end.
+ ---@return string | nil #A Returns a Lua string. nil if an error occurred.
+ function bitstring.fromhexstream(str, substringStart, substringEnd) end
+-

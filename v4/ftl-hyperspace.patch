@@ -1,0 +1,4640 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,8 +1,9 @@
+ {
+-    "name": "ftl-hyperspace",
+-    "words": [ "Hyperspace." ],
+-    "settings": {
+-        "Lua.runtime.version": "Lua 5.3",
+-        "Lua.hover.expandAlias": false
+-    }
+-}
+\ No newline at end of file
++  "name": "ftl-hyperspace",
++  "words": [
++    "Hyperspace."
++  ],
++  "settings": {
++    "Lua.runtime.version": "Lua 5.3"
++  }
++}
+diff --git a/library/generated/eventhooks.lua b/library/generated/eventhooks.lua
+--- a/library/generated/eventhooks.lua
++++ b/library/generated/eventhooks.lua
+@@ -1,4 +1,6 @@
+ ---@meta
++---@import 'hs_aux' { PowerReadyState, ShipEvent }
++
+ --- Run code every in-game tick (frame), use in combination with other events to turn logic on and off in your code that runs every tick
+ ---@param eventId 1 --[[@as Defines.InternalEvents.ON_TICK]]
+ ---@param callback fun() Callback to be called when the event occurs.
+@@ -638,4 +640,4 @@
+ ---@param preCallback fun(): chain: Defines.Chain? Callback to be called just before the event occurs.
+ ---@param postCallback fun() Callback to be called just after the event occurs.
+ ---@param priority? integer = 0. Determines the order of calling the callbacks. Priority with a greater number will be called first.
+-function script.on_render_event(eventId, preCallback, postCallback, priority) end
+\ No newline at end of file
++function script.on_render_event(eventId, preCallback, postCallback, priority) end
+diff --git a/library/generated/hs.lua b/library/generated/hs.lua
+--- a/library/generated/hs.lua
++++ b/library/generated/hs.lua
+@@ -1,30 +1,36 @@
+ ---@meta
++---@import 'hs_aux' { PowerReadyState, ShipEvent }
++---@import 'hs_aux' { Hyperspace.Path as Path, CrewTask, CrewDrone, BoarderDrone, CrewSpawn, DamageMessage, DroneAI }
++---@import 'hs_aux' { CachedImage, CachedRect, ParticleEmitter, Graphics.freetype.font_data, GL_StencilMode }
++---@import 'hs_aux' { ShipStatus, SystemControl, TouchAction, Hyperspace.Shields.ShieldAnimation, Hyperspace.Ship.DoorState }
++---@import 'hs_aux' { EventLoadList, ExplosionDefinition, SkillsDefinition, RoomAnimDef, ErosionEffect }
++
+ ---@class Hyperspace
+----@field version Hyperspace.HyperspaceVersion (Read-only)
+----@field Global_currentSeed uint (Read-only)
+----@field Global_dronePosition Hyperspace.Point (Read-only)
+----@field Global_weaponPosition Hyperspace.Point (Read-only)
++---@field version Hyperspace.HyperspaceVersion # (Read-only)
++---@field Global_currentSeed uint # (Read-only)
++---@field Global_dronePosition Hyperspace.Point # (Read-only)
++---@field Global_weaponPosition Hyperspace.Point # (Read-only)
+ ---@field metaVariables Hyperspace.playerVariableType
+ ---@field playerVariables Hyperspace.playerVariableType
+----@field Animations Hyperspace.AnimationControl (Read-only)
+----@field Blueprints Hyperspace.BlueprintManager (Read-only)
+----@field FPS Hyperspace.CFPS (Read-only)
+----@field CrewFactory Hyperspace.CrewMemberFactory (Read-only)
+----@field Event Hyperspace.EventGenerator (Read-only)
+----@field Text Hyperspace.TextLibrary (Read-only)
+----@field Mouse Hyperspace.MouseControl (Read-only)
+----@field Resources Hyperspace.ResourceControl (Read-only)
+----@field Score Hyperspace.ScoreKeeper (Read-only)
+----@field Settings Hyperspace.SettingValues (Read-only)
+----@field Sounds Hyperspace.SoundControl (Read-only)
+----@field Tutorial Hyperspace.TutorialManager (Read-only)
+----@field CustomAchievementTracker_instance Hyperspace.CustomAchievementTracker (Read-only)
++---@field Animations Hyperspace.AnimationControl # (Read-only)
++---@field Blueprints Hyperspace.BlueprintManager # (Read-only)
++---@field FPS Hyperspace.CFPS # (Read-only)
++---@field CrewFactory Hyperspace.CrewMemberFactory # (Read-only)
++---@field Event Hyperspace.EventGenerator # (Read-only)
++---@field Text Hyperspace.TextLibrary # (Read-only)
++---@field Mouse Hyperspace.MouseControl # (Read-only)
++---@field Resources Hyperspace.ResourceControl # (Read-only)
++---@field Score Hyperspace.ScoreKeeper # (Read-only)
++---@field Settings Hyperspace.SettingValues # (Read-only)
++---@field Sounds Hyperspace.SoundControl # (Read-only)
++---@field Tutorial Hyperspace.TutorialManager # (Read-only)
++---@field CustomAchievementTracker_instance Hyperspace.CustomAchievementTracker # (Read-only)
+ ---@field useAugmentReq boolean
+----@field TriggeredEventDefinition_defs vector<Hyperspace.TriggeredEventDefinition> (Read-only)
++---@field TriggeredEventDefinition_defs vector<Hyperspace.TriggeredEventDefinition> # (Read-only)
+ ---@field StatBoostDefinition_statBoostDefs vector<Hyperspace.StatBoostDefinition>
+ ---@field StatBoostDefinition_savedStatBoostDefs unordered_map<String, Hyperspace.StatBoostDefinition>
+----@field CustomShipUnlocks_instance Hyperspace.CustomShipUnlocks (Read-only)
+----@field App Hyperspace.CApp (Read-only)
++---@field CustomShipUnlocks_instance Hyperspace.CustomShipUnlocks # (Read-only)
++---@field App Hyperspace.CApp # (Read-only)
+ Hyperspace = {
+     CrewExtraCondition_BURNING = 0,
+     CrewExtraCondition_SUFFOCATING = 1,
+@@ -1323,43 +1329,37 @@
+ ---@class Hyperspace.ToggleValue_int
+ ---@field value integer
+ ---@field enabled boolean
++local _Hyperspace_ToggleValue_int = {}
++
++---@class Hyperspace.ToggleValue_int.Factory
++---@overload fun(): Hyperspace.ToggleValue_int
++---@overload fun(unknown: integer): Hyperspace.ToggleValue_int
+ Hyperspace.ToggleValue_int = {}
+-
+----@return Hyperspace.ToggleValue_int
+-function Hyperspace.ToggleValue_int() end
+-
+----@param unknown integer
+----@return Hyperspace.ToggleValue_int
+-function Hyperspace.ToggleValue_int(unknown) end
+ 
+ ---@class Hyperspace.ToggleValue_float
+ ---@field value number
+ ---@field enabled boolean
++local _Hyperspace_ToggleValue_float = {}
++
++---@class Hyperspace.ToggleValue_float.Factory
++---@overload fun(): Hyperspace.ToggleValue_float
++---@overload fun(unknown: number): Hyperspace.ToggleValue_float
+ Hyperspace.ToggleValue_float = {}
+-
+----@return Hyperspace.ToggleValue_float
+-function Hyperspace.ToggleValue_float() end
+-
+----@param unknown number
+----@return Hyperspace.ToggleValue_float
+-function Hyperspace.ToggleValue_float(unknown) end
+ 
+ ---@class Hyperspace.ToggleValue_bool
+ ---@field value boolean
+ ---@field enabled boolean
++local _Hyperspace_ToggleValue_bool = {}
++
++---@class Hyperspace.ToggleValue_bool.Factory
++---@overload fun(): Hyperspace.ToggleValue_bool
++---@overload fun(unknown: boolean): Hyperspace.ToggleValue_bool
+ Hyperspace.ToggleValue_bool = {}
+ 
+----@return Hyperspace.ToggleValue_bool
+-function Hyperspace.ToggleValue_bool() end
+-
+----@param unknown boolean
+----@return Hyperspace.ToggleValue_bool
+-function Hyperspace.ToggleValue_bool(unknown) end
+-
+ ---@class Hyperspace.HyperspaceVersion
+----@field major uint (Read-only)
+----@field minor uint (Read-only)
+----@field patch uint (Read-only)
++---@field major uint # (Read-only)
++---@field minor uint # (Read-only)
++---@field patch uint # (Read-only)
+ Hyperspace.HyperspaceVersion = {}
+ 
+ ---@return integer
+@@ -1381,9 +1381,9 @@
+ function Hyperspace.HyperspaceVersion:__tostring() end
+ 
+ ---@class Hyperspace.Global
+----@field currentSeed uint (Read-only) **Read-only**<br>The seed for the run.
+----@field dronePosition Hyperspace.Point (Read-only) **Read-only**<br>The position of the first drone box generated by the drone system
+----@field weaponPosition Hyperspace.Point (Read-only) **Read-only**<br>The position of the first weapon box generated by the weapon system
++---@field currentSeed uint # (Read-only) **Read-only**<br>The seed for the run.
++---@field dronePosition Hyperspace.Point # (Read-only) **Read-only**<br>The position of the first drone box generated by the drone system
++---@field weaponPosition Hyperspace.Point # (Read-only) **Read-only**<br>The position of the first weapon box generated by the weapon system
+ Hyperspace.Global = {}
+ 
+ --- Returns the instance of [`ShipManager`](#ShipManager) associated with the given ID (can be 0 or 1). If a ship does not exist for the given ID, returns `nil`.
+@@ -1444,60 +1444,58 @@
+ function Hyperspace.Global.IsSeededRun() end
+ 
+ ---@class Hyperspace.CFPS
+----@field RunningTime number (Read-only)
+----@field OldTime number (Read-only)
+----@field LastTime number (Read-only)
+----@field SpeedFactor number (Read-only)
+----@field NumFrames integer (Read-only)
+----@field Frames integer (Read-only)
++---@field RunningTime number # (Read-only)
++---@field OldTime number # (Read-only)
++---@field LastTime number # (Read-only)
++---@field SpeedFactor number # (Read-only)
++---@field NumFrames integer # (Read-only)
++---@field Frames integer # (Read-only)
+ ---@field speedLevel integer
+ ---@field speedEnabled boolean
+ Hyperspace.CFPS = {}
+ 
+ ---@class Hyperspace.playerVariableType
++local _Hyperspace_playerVariableType = {}
++
++---@class Hyperspace.playerVariableType.Factory
++---@overload fun(): Hyperspace.playerVariableType
++---@overload fun(unknown: Hyperspace.playerVariableType): Hyperspace.playerVariableType
+ Hyperspace.playerVariableType = {}
+ 
+----@return Hyperspace.playerVariableType
+-function Hyperspace.playerVariableType() end
+-
+----@param unknown Hyperspace.playerVariableType
+----@return Hyperspace.playerVariableType
+-function Hyperspace.playerVariableType(unknown) end
+-
+ ---@return uint
+-function Hyperspace.playerVariableType:size() end
+-
+----@return boolean
+-function Hyperspace.playerVariableType:empty() end
++function _Hyperspace_playerVariableType:size() end
++
++---@return boolean
++function _Hyperspace_playerVariableType:empty() end
+ 
+ ---@return unknown
+-function Hyperspace.playerVariableType:clear() end
++function _Hyperspace_playerVariableType:clear() end
+ 
+ ---@param unknown String
+ ---@return integer
+-function Hyperspace.playerVariableType:get(unknown) end
++function _Hyperspace_playerVariableType:get(unknown) end
+ 
+ ---@param unknown String
+ ---@param unknown1 integer
+ ---@return unknown
+-function Hyperspace.playerVariableType:set(unknown, unknown1) end
++function _Hyperspace_playerVariableType:set(unknown, unknown1) end
+ 
+ ---@param unknown String
+ ---@return unknown
+-function Hyperspace.playerVariableType:del(unknown) end
++function _Hyperspace_playerVariableType:del(unknown) end
+ 
+ ---@param unknown String
+ ---@return boolean
+-function Hyperspace.playerVariableType:has_key(unknown) end
++function _Hyperspace_playerVariableType:has_key(unknown) end
+ 
+ ---@param unknown String
+ ---@return integer
+-function Hyperspace.playerVariableType:__getitem(unknown) end
++function _Hyperspace_playerVariableType:__getitem(unknown) end
+ 
+ ---@param unknown String
+ ---@param unknown1 integer
+ ---@return unknown
+-function Hyperspace.playerVariableType:__setitem(unknown, unknown1) end
++function _Hyperspace_playerVariableType:__setitem(unknown, unknown1) end
+ 
+ ---@class Hyperspace.GL_Texture_Pointer_Array_Size_3_Wrapper
+ Hyperspace.GL_Texture_Pointer_Array_Size_3_Wrapper = {}
+@@ -1526,43 +1524,40 @@
+ ---@class Hyperspace.Point
+ ---@field x integer
+ ---@field y integer
++local _Hyperspace_Point = {}
++
++---@class Hyperspace.Point.Factory
++---@overload fun(xx: integer, yy: integer): Hyperspace.Point
++---@overload fun(): Hyperspace.Point
+ Hyperspace.Point = {}
+-
+----@param xx integer
+----@param yy integer
+----@return Hyperspace.Point
+-function Hyperspace.Point(xx, yy) end
+-
+----@return Hyperspace.Point
+-function Hyperspace.Point() end
+ 
+ ---@param unknown Hyperspace.Point
+ ---@return Hyperspace.Point
+-function Hyperspace.Point:__add(unknown) end
++function _Hyperspace_Point:__add(unknown) end
+ 
+ ---@param unknown Hyperspace.Point
+ ---@return Hyperspace.Point
+-function Hyperspace.Point:__sub(unknown) end
++function _Hyperspace_Point:__sub(unknown) end
+ 
+ ---@param unknown integer
+ ---@return Hyperspace.Point
+-function Hyperspace.Point:__div(unknown) end
++function _Hyperspace_Point:__div(unknown) end
+ 
+ ---@param unknown integer
+ ---@return Hyperspace.Point
+-function Hyperspace.Point:__mul(unknown) end
++function _Hyperspace_Point:__mul(unknown) end
+ 
+ ---@param unknown Hyperspace.Point
+ ---@return boolean
+-function Hyperspace.Point:__lt(unknown) end
++function _Hyperspace_Point:__lt(unknown) end
+ 
+ ---@param other Hyperspace.Point
+ ---@return integer
+-function Hyperspace.Point:Distance(other) end
++function _Hyperspace_Point:Distance(other) end
+ 
+ ---@param other Hyperspace.Point
+ ---@return integer
+-function Hyperspace.Point:RelativeDistance(other) end
++function _Hyperspace_Point:RelativeDistance(other) end
+ 
+ ---@class Hyperspace.TextLibrary
+ Hyperspace.TextLibrary = {}
+@@ -1580,19 +1575,16 @@
+ ---@class Hyperspace.TextString
+ ---@field data String You can change the text by setting this value.<br>If `.isLiteral` is true, this stores the text itself, otherwise it stores the text id.
+ ---@field isLiteral boolean If true, the game will display the value of `.data`, otherwise it will refer to the text id from the value of `.data`.
++local _Hyperspace_TextString = {}
++
++---@class Hyperspace.TextString.Factory
++---@overload fun(): Hyperspace.TextString
++---@overload fun(str: String, literal: boolean): Hyperspace.TextString
+ Hyperspace.TextString = {}
+-
+----@return Hyperspace.TextString
+-function Hyperspace.TextString() end
+-
+----@param str String
+----@param literal boolean
+----@return Hyperspace.TextString
+-function Hyperspace.TextString(str, literal) end
+ 
+ --- If `.isLiteral` is true, this gets the value of `.data`, otherwise it gets the text referring to the text id from the value of `.data`.
+ ---@return string
+-function Hyperspace.TextString:GetText() end
++function _Hyperspace_TextString:GetText() end
+ 
+ ---@class Hyperspace.AnimationTracker
+ ---@field time number
+@@ -1603,34 +1595,34 @@
+ ---@field done boolean
+ ---@field loopDelay number
+ ---@field currentDelay number
+-Hyperspace.AnimationTracker = {}
++local _Hyperspace_AnimationTracker = {}
+ 
+ ---@return Hyperspace.AnimationTracker
+ function Hyperspace.AnimationTracker() end
+ 
+ ---@param reverse boolean
+ ---@return number
+-function Hyperspace.AnimationTracker:GetAlphaLevel(reverse) end
++function _Hyperspace_AnimationTracker:GetAlphaLevel(reverse) end
+ 
+ ---@param speed number
+ ---@return number
+-function Hyperspace.AnimationTracker:Progress(speed) end
++function _Hyperspace_AnimationTracker:Progress(speed) end
+ 
+ ---@param loop boolean
+ ---@param loopDelay number
+-function Hyperspace.AnimationTracker:SetLoop(loop, loopDelay) end
++function _Hyperspace_AnimationTracker:SetLoop(loop, loopDelay) end
+ 
+ ---@param time number
+-function Hyperspace.AnimationTracker:SetProgress(time) end
++function _Hyperspace_AnimationTracker:SetProgress(time) end
+ 
+ ---@param time number
+-function Hyperspace.AnimationTracker:Start(time) end
++function _Hyperspace_AnimationTracker:Start(time) end
+ 
+ ---@param time number
+-function Hyperspace.AnimationTracker:StartReverse(time) end
++function _Hyperspace_AnimationTracker:StartReverse(time) end
+ 
+ ---@param resetTime boolean
+-function Hyperspace.AnimationTracker:Stop(resetTime) end
++function _Hyperspace_AnimationTracker:Stop(resetTime) end
+ 
+ ---@class Hyperspace.AnimationDescriptor
+ ---@field numFrames integer
+@@ -1645,42 +1637,36 @@
+ ---@class Hyperspace.Pointf
+ ---@field x number
+ ---@field y number
++local _Hyperspace_Pointf = {}
++
++---@class Hyperspace.Pointf.Factory
++---@overload fun(): Hyperspace.Pointf
++---@overload fun(_x: number, _y: number): Hyperspace.Pointf
++---@overload fun(p: Hyperspace.Point): Hyperspace.Pointf
+ Hyperspace.Pointf = {}
+-
+----@return Hyperspace.Pointf
+-function Hyperspace.Pointf() end
+-
+----@param _x number
+----@param _y number
+----@return Hyperspace.Pointf
+-function Hyperspace.Pointf(_x, _y) end
+-
+----@param p Hyperspace.Point
+----@return Hyperspace.Pointf
+-function Hyperspace.Pointf(p) end
+ 
+ ---@param unknown Hyperspace.Pointf
+ ---@return Hyperspace.Pointf
+-function Hyperspace.Pointf:__add(unknown) end
++function _Hyperspace_Pointf:__add(unknown) end
+ 
+ ---@param unknown Hyperspace.Pointf
+ ---@return Hyperspace.Pointf
+-function Hyperspace.Pointf:__sub(unknown) end
++function _Hyperspace_Pointf:__sub(unknown) end
+ 
+ ---@param unknown number
+ ---@return Hyperspace.Pointf
+-function Hyperspace.Pointf:__div(unknown) end
++function _Hyperspace_Pointf:__div(unknown) end
+ 
+ ---@param unknown number
+ ---@return Hyperspace.Pointf
+-function Hyperspace.Pointf:__mul(unknown) end
++function _Hyperspace_Pointf:__mul(unknown) end
+ 
+ ---@return Hyperspace.Pointf
+-function Hyperspace.Pointf:Normalize() end
++function _Hyperspace_Pointf:Normalize() end
+ 
+ ---@param other Hyperspace.Pointf
+ ---@return number
+-function Hyperspace.Pointf:RelativeDistance(other) end
++function _Hyperspace_Pointf:RelativeDistance(other) end
+ 
+ ---@class Hyperspace.Animation
+ ---@field animationStrip Graphics.GL_Texture
+@@ -1704,59 +1690,50 @@
+ ---@field mask_y_size integer
+ ---@field primitive Graphics.GL_Primitive
+ ---@field mirroredPrimitive Graphics.GL_Primitive
++local _Hyperspace_Animation = {}
++
++---@class Hyperspace.Animation.Factory
++---@overload fun(): Hyperspace.Animation
++---@overload fun(_image: String, _length: integer, _time: number, _position: Hyperspace.Pointf, _imageWidth: integer, _imageHeight: integer, _stripStartX: integer, _numFrames: integer): Hyperspace.Animation
+ Hyperspace.Animation = {}
+-
+----@return Hyperspace.Animation
+-function Hyperspace.Animation() end
+-
+----@param _image String
+----@param _length integer
+----@param _time number
+----@param _position Hyperspace.Pointf
+----@param _imageWidth integer
+----@param _imageHeight integer
+----@param _stripStartX integer
+----@param _numFrames integer
+----@return Hyperspace.Animation
+-function Hyperspace.Animation(_image, _length, _time, _position, _imageWidth, _imageHeight, _stripStartX, _numFrames) end
+ 
+ ---@param frame integer
+ ---@param sound String
+-function Hyperspace.Animation:AddSoundQueue(frame, sound) end
+-
+----@return boolean
+-function Hyperspace.Animation:Done() end
++function _Hyperspace_Animation:AddSoundQueue(frame, sound) end
++
++---@return boolean
++function _Hyperspace_Animation:Done() end
+ 
+ ---@param fd integer
+-function Hyperspace.Animation:LoadState(fd) end
++function _Hyperspace_Animation:LoadState(fd) end
+ 
+ ---@param opacity number
+ ---@param color Graphics.GL_Color
+ ---@param mirror boolean
+-function Hyperspace.Animation:OnRender(opacity, color, mirror) end
+-
+----@return integer
+-function Hyperspace.Animation:RandomStart() end
++function _Hyperspace_Animation:OnRender(opacity, color, mirror) end
++
++---@return integer
++function _Hyperspace_Animation:RandomStart() end
+ 
+ ---@param fd integer
+-function Hyperspace.Animation:SaveState(fd) end
++function _Hyperspace_Animation:SaveState(fd) end
+ 
+ ---@param tex Graphics.GL_Texture
+-function Hyperspace.Animation:SetAnimationId(tex) end
++function _Hyperspace_Animation:SetAnimationId(tex) end
+ 
+ ---@param frame integer
+-function Hyperspace.Animation:SetCurrentFrame(frame) end
++function _Hyperspace_Animation:SetCurrentFrame(frame) end
+ 
+ ---@param progress number
+-function Hyperspace.Animation:SetProgress(progress) end
++function _Hyperspace_Animation:SetProgress(progress) end
+ 
+ ---@param reset boolean
+-function Hyperspace.Animation:Start(reset) end
++function _Hyperspace_Animation:Start(reset) end
+ 
+ ---@param reset boolean
+-function Hyperspace.Animation:StartReverse(reset) end
+-
+-function Hyperspace.Animation:Update() end
++function _Hyperspace_Animation:StartReverse(reset) end
++
++function _Hyperspace_Animation:Update() end
+ 
+ ---@class Hyperspace.WeaponMount
+ ---@field position Hyperspace.Point
+@@ -1827,17 +1804,12 @@
+ ---@field y integer
+ ---@field w integer
+ ---@field h integer
++local _Hyperspace_Rect = {}
++
++---@class Hyperspace.Rect.Factory
++---@overload fun(): Hyperspace.Rect
++---@overload fun(_x: integer, _y: integer, _w: integer, _h: integer): Hyperspace.Rect
+ Hyperspace.Rect = {}
+-
+----@return Hyperspace.Rect
+-function Hyperspace.Rect() end
+-
+----@param _x integer
+----@param _y integer
+----@param _w integer
+----@param _h integer
+----@return Hyperspace.Rect
+-function Hyperspace.Rect(_x, _y, _w, _h) end
+ 
+ ---@class Hyperspace.ArmamentBox
+ ---@field iconName String
+@@ -1883,22 +1855,18 @@
+ ---@field location Hyperspace.Point The location of the SystemBox.
+ ---@field pSystem Hyperspace.ShipSystem The ShipSystem managed by this SystemBox.
+ ---@field bPlayerUI boolean
+----@field extend Hyperspace.SystemBox_Extend (Read-only) **Read-only**<br>The SystemBox_Extend associated with this SystemBox.
++---@field extend Hyperspace.SystemBox_Extend # (Read-only) **Read-only**<br>The SystemBox_Extend associated with this SystemBox.
++local _Hyperspace_SystemBox = {}
++
++---@class Hyperspace.SystemBox.Factory
++---@overload fun(): Hyperspace.SystemBox
++---@overload fun(pos: Hyperspace.Point, sys: Hyperspace.ShipSystem, playerUI: boolean): Hyperspace.SystemBox
+ Hyperspace.SystemBox = {
+     table = {},
+ }
+ 
+----@return Hyperspace.SystemBox
+-function Hyperspace.SystemBox() end
+-
+----@param pos Hyperspace.Point
+----@param sys Hyperspace.ShipSystem
+----@param playerUI boolean
+----@return Hyperspace.SystemBox
+-function Hyperspace.SystemBox(pos, sys, playerUI) end
+-
+ ---@class Hyperspace.ShipObject
+----@field iShipId integer (Read-only)
++---@field iShipId integer # (Read-only)
+ Hyperspace.ShipObject = {}
+ 
+ --- Adds the specified augment to the ship. Works properly with hidden augments.
+@@ -1947,34 +1915,34 @@
+ ---@field currGoal number
+ ---@field loop boolean
+ ---@field running boolean
+-Hyperspace.TimerHelper = {}
++local _Hyperspace_TimerHelper = {}
+ 
+ ---@param isLoop? boolean = false
+ ---@return Hyperspace.TimerHelper
+ function Hyperspace.TimerHelper(isLoop) end
+ 
+ ---@param goal number
+-function Hyperspace.TimerHelper:Start_Float(goal) end
+-
+----@return boolean
+-function Hyperspace.TimerHelper:Done() end
++function _Hyperspace_TimerHelper:Start_Float(goal) end
++
++---@return boolean
++function _Hyperspace_TimerHelper:Done() end
+ 
+ ---@param min integer
+ ---@param max integer
+-function Hyperspace.TimerHelper:ResetMinMax(min, max) end
+-
+----@return boolean
+-function Hyperspace.TimerHelper:Running() end
++function _Hyperspace_TimerHelper:ResetMinMax(min, max) end
++
++---@return boolean
++function _Hyperspace_TimerHelper:Running() end
+ 
+ ---@param max number
+-function Hyperspace.TimerHelper:SetMaxTime(max) end
++function _Hyperspace_TimerHelper:SetMaxTime(max) end
+ 
+ ---@param goal integer
+-function Hyperspace.TimerHelper:Start(goal) end
+-
+-function Hyperspace.TimerHelper:Stop() end
+-
+-function Hyperspace.TimerHelper:Update() end
++function _Hyperspace_TimerHelper:Start(goal) end
++
++function _Hyperspace_TimerHelper:Stop() end
++
++function _Hyperspace_TimerHelper:Update() end
+ 
+ ---@class Hyperspace.ShipSystem
+ ---@field _shipObj Hyperspace.ShipObject
+@@ -2026,171 +1994,166 @@
+ ---@field bLevelBoostable boolean If the system is given an additional level when manned by a crewmember (e.g. doors, sensors).
+ ---@field bTriggerIon boolean
+ ---@field computerLevel integer
+----@field extend Hyperspace.ShipSystem_Extend (Read-only) **Since 1.4.0**
++---@field extend Hyperspace.ShipSystem_Extend # (Read-only) **Since 1.4.0**
++local _Hyperspace_ShipSystem = {}
++
++---@class Hyperspace.ShipSystem.Factory
++---@overload fun(): Hyperspace.ShipSystem
++---@overload fun(systemId: integer, roomId: integer, shipId: integer, startingPower: integer): Hyperspace.ShipSystem
+ Hyperspace.ShipSystem = {
+     table = {},
+ }
+ 
+----@return Hyperspace.ShipSystem
+-function Hyperspace.ShipSystem() end
+-
+----@param systemId integer
+----@param roomId integer
+----@param shipId integer
+----@param startingPower integer
+----@return Hyperspace.ShipSystem
+-function Hyperspace.ShipSystem(systemId, roomId, shipId, startingPower) end
+-
+ ---@param selectedState integer
+-function Hyperspace.ShipSystem:SetSelected(selectedState) end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetSelected() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:CompletelyDestroyed() end
++function _Hyperspace_ShipSystem:SetSelected(selectedState) end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetSelected() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:CompletelyDestroyed() end
+ 
+ ---@param name String
+-function Hyperspace.ShipSystem:SetName(name) end
++function _Hyperspace_ShipSystem:SetName(name) end
+ 
+ --- Not sure if this is a function called every tick to cause repairs or what, probably not useful to lua
+-function Hyperspace.ShipSystem:Repair() end
++function _Hyperspace_ShipSystem:Repair() end
+ 
+ --- Cause a partial repair of a system (opposite of partialDamage) must be called every tick or else you will not see any change
+ ---@param speed number
+ ---@param autoRepair boolean
+ ---@return boolean
+-function Hyperspace.ShipSystem:PartialRepair(speed, autoRepair) end
++function _Hyperspace_ShipSystem:PartialRepair(speed, autoRepair) end
+ 
+ --- Must be called every tick or else you will not see any change
+ ---@param amount number
+ ---@return boolean
+-function Hyperspace.ShipSystem:PartialDamage(amount) end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:NeedsRepairing() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:Functioning() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:CanBeSabotaged() end
++function _Hyperspace_ShipSystem:PartialDamage(amount) end
++
++---@return boolean
++function _Hyperspace_ShipSystem:NeedsRepairing() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:Functioning() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:CanBeSabotaged() end
+ 
+ ---@return number
+-function Hyperspace.ShipSystem:GetDamage() end
++function _Hyperspace_ShipSystem:GetDamage() end
+ 
+ ---@param damage number
+-function Hyperspace.ShipSystem:SetDamage(damage) end
++function _Hyperspace_ShipSystem:SetDamage(damage) end
+ 
+ ---@param damage number
+-function Hyperspace.ShipSystem:SetMaxDamage(damage) end
++function _Hyperspace_ShipSystem:SetMaxDamage(damage) end
+ 
+ ---@param position Hyperspace.Point
+-function Hyperspace.ShipSystem:SetLocation(position) end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetId() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:IsRoomBased() end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetRoomId() end
++function _Hyperspace_ShipSystem:SetLocation(position) end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetId() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:IsRoomBased() end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetRoomId() end
+ 
+ ---@param num integer
+ ---@return boolean
+-function Hyperspace.ShipSystem:Ioned(num) end
+-
+-function Hyperspace.ShipSystem:SetRoomId() end
++function _Hyperspace_ShipSystem:Ioned(num) end
++
++function _Hyperspace_ShipSystem:SetRoomId() end
+ 
+ ---@param hackingLevel integer
+-function Hyperspace.ShipSystem:SetHackingLevel(hackingLevel) end
++function _Hyperspace_ShipSystem:SetHackingLevel(hackingLevel) end
+ 
+ ---@param power integer
+-function Hyperspace.ShipSystem:ForceBatteryPower(power) end
+-
+-function Hyperspace.ShipSystem:RemoveBatteryPower() end
+-
+-function Hyperspace.ShipSystem:CheckMaxPower() end
++function _Hyperspace_ShipSystem:ForceBatteryPower(power) end
++
++function _Hyperspace_ShipSystem:RemoveBatteryPower() end
++
++function _Hyperspace_ShipSystem:CheckMaxPower() end
+ 
+ ---@param amount integer
+ ---@param permanentPower integer
+-function Hyperspace.ShipSystem:SetBonusPower(amount, permanentPower) end
++function _Hyperspace_ShipSystem:SetBonusPower(amount, permanentPower) end
+ 
+ ---@param amount integer
+-function Hyperspace.ShipSystem:AddDamage(amount) end
++function _Hyperspace_ShipSystem:AddDamage(amount) end
+ 
+ ---@param powerLoss integer
+ ---@return boolean
+-function Hyperspace.ShipSystem:ForceDecreasePower(powerLoss) end
++function _Hyperspace_ShipSystem:ForceDecreasePower(powerLoss) end
+ 
+ ---@param amount integer
+ ---@return boolean
+-function Hyperspace.ShipSystem:ForceIncreasePower(amount) end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:GetNeedsPower() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:Clickable() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:Powered() end
++function _Hyperspace_ShipSystem:ForceIncreasePower(amount) end
++
++---@return boolean
++function _Hyperspace_ShipSystem:GetNeedsPower() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:Clickable() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:Powered() end
+ 
+ ---@param lock integer
+-function Hyperspace.ShipSystem:AddLock(lock) end
+-
+-function Hyperspace.ShipSystem:CheckForRepower() end
+-
+-function Hyperspace.ShipSystem:ClearStatus() end
++function _Hyperspace_ShipSystem:AddLock(lock) end
++
++function _Hyperspace_ShipSystem:CheckForRepower() end
++
++function _Hyperspace_ShipSystem:ClearStatus() end
+ 
+ ---@param unk number
+ ---@return boolean
+-function Hyperspace.ShipSystem:DamageOverTime(unk) end
++function _Hyperspace_ShipSystem:DamageOverTime(unk) end
+ 
+ ---@param force boolean
+ ---@return boolean
+-function Hyperspace.ShipSystem:DecreasePower(force) end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetEffectivePower() end
+-
+----@return boolean
+-function Hyperspace.ShipSystem:GetLocked() end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetMaxPower() end
+-
+----@return integer
+-function Hyperspace.ShipSystem:GetPowerCap() end
++function _Hyperspace_ShipSystem:DecreasePower(force) end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetEffectivePower() end
++
++---@return boolean
++function _Hyperspace_ShipSystem:GetLocked() end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetMaxPower() end
++
++---@return integer
++function _Hyperspace_ShipSystem:GetPowerCap() end
+ 
+ ---@param amount integer
+ ---@param force boolean
+ ---@return boolean
+-function Hyperspace.ShipSystem:IncreasePower(amount, force) end
++function _Hyperspace_ShipSystem:IncreasePower(amount, force) end
+ 
+ ---@param amount integer
+-function Hyperspace.ShipSystem:IonDamage(amount) end
+-
+----@return integer
+-function Hyperspace.ShipSystem:IsMannedBoost() end
++function _Hyperspace_ShipSystem:IonDamage(amount) end
++
++---@return integer
++function _Hyperspace_ShipSystem:IsMannedBoost() end
+ 
+ ---@param lock integer
+-function Hyperspace.ShipSystem:LockSystem(lock) end
++function _Hyperspace_ShipSystem:LockSystem(lock) end
+ 
+ ---@param cap integer
+-function Hyperspace.ShipSystem:SetPowerCap(cap) end
++function _Hyperspace_ShipSystem:SetPowerCap(cap) end
+ 
+ ---@param power integer
+ ---@return integer
+-function Hyperspace.ShipSystem:SetPowerLoss(power) end
+-
+-function Hyperspace.ShipSystem:StopHacking() end
++function _Hyperspace_ShipSystem:SetPowerLoss(power) end
++
++function _Hyperspace_ShipSystem:StopHacking() end
+ 
+ --- Upgrading a system is basically the same as changing the max power of a system although I think max power might reset after a jump? Not sure haven't tested.<br>I think negative upgrades (downgrades) are allowed, please report if they are not.
+ ---@param amount integer
+ ---@return boolean
+-function Hyperspace.ShipSystem:UpgradeSystem(amount) end
++function _Hyperspace_ShipSystem:UpgradeSystem(amount) end
+ 
+ ---@param systemId integer
+ ---@param level integer
+@@ -2364,7 +2327,7 @@
+ ---@field target Hyperspace.Pointf
+ ---@field heading number
+ ---@field ownerId integer
+----@field selfId uint (Read-only) **read-only**
++---@field selfId uint # (Read-only) **read-only**
+ ---@field damage Hyperspace.Damage
+ ---@field lifespan number
+ ---@field destinationSpace integer
+@@ -2384,7 +2347,7 @@
+ ---@field bBroadcastTarget boolean
+ ---@field flashTracker Hyperspace.AnimationTracker
+ ---@field color Graphics.GL_Color
+----@field extend Hyperspace.Projectile_Extend (Read-only) **read-only**
++---@field extend Hyperspace.Projectile_Extend # (Read-only) **read-only**
+ Hyperspace.Projectile = {
+     table = {},
+ }
+@@ -2480,7 +2443,7 @@
+ function Hyperspace.Asteroid(pos, destinationSpace) end
+ 
+ ---@class Hyperspace.AsteroidGenerator
+----@field bRunning boolean (Read-only) **Read-only**
++---@field bRunning boolean # (Read-only) **Read-only**
+ Hyperspace.AsteroidGenerator = {}
+ 
+ ---@class Hyperspace.Description
+@@ -2500,19 +2463,19 @@
+ ---@field name String
+ ---@field desc Hyperspace.Description
+ ---@field type integer [`ShipGraph`](#ShipGraph) `.GetShipInfo(int shipId)`
+-Hyperspace.Blueprint = {}
++local _Hyperspace_Blueprint = {}
+ 
+ ---@return Hyperspace.Blueprint
+ function Hyperspace.Blueprint() end
+ 
+ ---@return string
+-function Hyperspace.Blueprint:GetNameLong() end
++function _Hyperspace_Blueprint:GetNameLong() end
+ 
+ ---@return string
+-function Hyperspace.Blueprint:GetNameShort() end
+-
+----@return integer
+-function Hyperspace.Blueprint:GetType() end
++function _Hyperspace_Blueprint:GetNameShort() end
++
++---@return integer
++function _Hyperspace_Blueprint:GetType() end
+ 
+ ---@class Hyperspace.AugmentBlueprint: Hyperspace.Blueprint
+ ---@field value number
+@@ -2520,8 +2483,8 @@
+ Hyperspace.AugmentBlueprint = {}
+ 
+ ---@class Hyperspace.GenericButton
+----@field position Hyperspace.Point (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field hitbox Hyperspace.Rect (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field position Hyperspace.Point # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field hitbox Hyperspace.Rect # (Read-only) Field is **read-only** but fields under this object may still be mutable.
+ ---@field allowAnyTouch boolean
+ ---@field touchSelectable boolean
+ ---@field bRenderOff boolean
+@@ -2575,28 +2538,28 @@
+ ---@field primitives Graphics.GL_Primitive[] length=3
+ ---@field imageSize Hyperspace.Point
+ ---@field bMirror boolean
+-Hyperspace.Button = {}
++local _Hyperspace_Button = {}
+ 
+ ---@return Hyperspace.Button
+ function Hyperspace.Button() end
+ 
+ ---@param img String
+ ---@param pos Hyperspace.Point
+-function Hyperspace.Button:OnInit(img, pos) end
+-
+-function Hyperspace.Button:OnRender() end
++function _Hyperspace_Button:OnInit(img, pos) end
++
++function _Hyperspace_Button:OnRender() end
+ 
+ ---@param texture Graphics.GL_Texture
+-function Hyperspace.Button:SetActiveImage(texture) end
++function _Hyperspace_Button:SetActiveImage(texture) end
+ 
+ ---@param imageBase String
+-function Hyperspace.Button:SetImageBase(imageBase) end
++function _Hyperspace_Button:SetImageBase(imageBase) end
+ 
+ ---@param texture Graphics.GL_Texture
+-function Hyperspace.Button:SetInactiveImage(texture) end
++function _Hyperspace_Button:SetInactiveImage(texture) end
+ 
+ ---@param pos Hyperspace.Point
+-function Hyperspace.Button:SetLocation(pos) end
++function _Hyperspace_Button:SetLocation(pos) end
+ 
+ ---@class Hyperspace.BatterySystem: Hyperspace.ShipSystem
+ ---@field bTurnedOn boolean
+@@ -2650,52 +2613,47 @@
+ ---@field bDoorTarget boolean
+ ---@field uniqueBool1 boolean
+ ---@field uniqueBool2 boolean
++local _Hyperspace_CrewAnimation = {}
++
++---@class Hyperspace.CrewAnimation.Factory
++---@overload fun(): Hyperspace.CrewAnimation
++---@overload fun(_shipId: integer, _race: String, _unk: Hyperspace.Pointf, _hostile: integer): Hyperspace.CrewAnimation
+ Hyperspace.CrewAnimation = {}
+-
+----@return Hyperspace.CrewAnimation
+-function Hyperspace.CrewAnimation() end
+-
+----@param _shipId integer
+----@param _race String
+----@param _unk Hyperspace.Pointf
+----@param _hostile integer
+----@return Hyperspace.CrewAnimation
+-function Hyperspace.CrewAnimation(_shipId, _race, _unk, _hostile) end
+ 
+ ---@param scale number
+ ---@param selectedState integer
+ ---@param outlineOnly boolean
+-function Hyperspace.CrewAnimation:OnRender(scale, selectedState, outlineOnly) end
+-
+-function Hyperspace.CrewAnimation:OnRenderProps() end
+-
+-function Hyperspace.CrewAnimation:OnUpdateEffects() end
+-
+-function Hyperspace.CrewAnimation:UpdateFiring() end
+-
+-function Hyperspace.CrewAnimation:UpdateShooting() end
+-
+----@return boolean
+-function Hyperspace.CrewAnimation:FireShot() end
+-
+----@return integer
+-function Hyperspace.CrewAnimation:GetFiringFrame() end
++function _Hyperspace_CrewAnimation:OnRender(scale, selectedState, outlineOnly) end
++
++function _Hyperspace_CrewAnimation:OnRenderProps() end
++
++function _Hyperspace_CrewAnimation:OnUpdateEffects() end
++
++function _Hyperspace_CrewAnimation:UpdateFiring() end
++
++function _Hyperspace_CrewAnimation:UpdateShooting() end
++
++---@return boolean
++function _Hyperspace_CrewAnimation:FireShot() end
++
++---@return integer
++function _Hyperspace_CrewAnimation:GetFiringFrame() end
+ 
+ ---@return string
+-function Hyperspace.CrewAnimation:GetShootingSound() end
++function _Hyperspace_CrewAnimation:GetShootingSound() end
+ 
+ ---@return string
+-function Hyperspace.CrewAnimation:GetDeathSound() end
+-
+-function Hyperspace.CrewAnimation:Restart() end
+-
+----@return boolean
+-function Hyperspace.CrewAnimation:CustomDeath() end
++function _Hyperspace_CrewAnimation:GetDeathSound() end
++
++function _Hyperspace_CrewAnimation:Restart() end
++
++---@return boolean
++function _Hyperspace_CrewAnimation:CustomDeath() end
+ 
+ ---@param name String
+ ---@param position Hyperspace.Pointf
+ ---@param enemy boolean
+-function Hyperspace.CrewAnimation:OnInit(name, position, enemy) end
++function _Hyperspace_CrewAnimation:OnInit(name, position, enemy) end
+ 
+ ---@param position Hyperspace.Pointf
+ ---@param moving boolean
+@@ -2703,12 +2661,12 @@
+ ---@param repairing boolean
+ ---@param dying boolean
+ ---@param onFire boolean
+-function Hyperspace.CrewAnimation:OnUpdate(position, moving, fighting, repairing, dying, onFire) end
++function _Hyperspace_CrewAnimation:OnUpdate(position, moving, fighting, repairing, dying, onFire) end
+ 
+ ---@param border boolean
+-function Hyperspace.CrewAnimation:RenderIcon(border) end
+-
+-function Hyperspace.CrewAnimation:SetupStrips() end
++function _Hyperspace_CrewAnimation:RenderIcon(border) end
++
++function _Hyperspace_CrewAnimation:SetupStrips() end
+ 
+ ---@class Hyperspace.CrewBlueprint: Hyperspace.Blueprint
+ ---@field crewNameLong Hyperspace.TextString
+@@ -2717,34 +2675,32 @@
+ ---@field skillLevel vector<std_pair_int_int>
+ ---@field colorLayers vector<vector<Graphics.GL_Color>>
+ ---@field colorChoices vector<integer>
++local _Hyperspace_CrewBlueprint = {}
++
++---@class Hyperspace.CrewBlueprint.Factory
++---@overload fun(): Hyperspace.CrewBlueprint
++---@overload fun(unknown: Hyperspace.CrewBlueprint): Hyperspace.CrewBlueprint
+ Hyperspace.CrewBlueprint = {}
+-
+----@return Hyperspace.CrewBlueprint
+-function Hyperspace.CrewBlueprint() end
+-
+----@param unknown Hyperspace.CrewBlueprint
+----@return Hyperspace.CrewBlueprint
+-function Hyperspace.CrewBlueprint(unknown) end
+ 
+ ---@param skill integer
+ ---@return Graphics.GL_Color
+-function Hyperspace.CrewBlueprint:GetCurrentSkillColor(skill) end
++function _Hyperspace_CrewBlueprint:GetCurrentSkillColor(skill) end
+ 
+ ---@return string
+-function Hyperspace.CrewBlueprint:GetNameShort() end
++function _Hyperspace_CrewBlueprint:GetNameShort() end
+ 
+ ---@param worldLevel integer
+-function Hyperspace.CrewBlueprint:RandomSkills(worldLevel) end
++function _Hyperspace_CrewBlueprint:RandomSkills(worldLevel) end
+ 
+ ---@param opacity number
+-function Hyperspace.CrewBlueprint:RenderIcon(opacity) end
++function _Hyperspace_CrewBlueprint:RenderIcon(opacity) end
+ 
+ ---@param x integer
+ ---@param y integer
+ ---@param length integer
+ ---@param height integer
+ ---@param skill integer
+-function Hyperspace.CrewBlueprint:RenderSkill(x, y, length, height, skill) end
++function _Hyperspace_CrewBlueprint:RenderSkill(x, y, length, height, skill) end
+ 
+ ---@class Hyperspace.SCrewStats
+ ---@field stat vector<integer> Has 5 values. `[0]` is the number of repairs, `[1]` is the number of crew combat kills, `[2]` is piloted evasions, `[3]` is jumps survived, `[4]` is skills mastered.
+@@ -2757,15 +2713,15 @@
+ function Hyperspace.SCrewStats() end
+ 
+ ---@class Hyperspace.Slot
+----@field roomId integer (Read-only) **Read-only**
+----@field slotId integer (Read-only) **Read-only**
+----@field worldLocation Hyperspace.Point (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field roomId integer # (Read-only) **Read-only**
++---@field slotId integer # (Read-only) **Read-only**
++---@field worldLocation Hyperspace.Point # (Read-only) Field is **read-only** but fields under this object may still be mutable.
+ Hyperspace.Slot = {}
+ 
+ ---@class Hyperspace.CrewMember
+ ---@field iShipId integer
+----@field x number (Read-only) **read-only**
+----@field y number (Read-only) **read-only**
++---@field x number # (Read-only) **read-only**
++---@field y number # (Read-only) **read-only**
+ ---@field size number
+ ---@field scale number
+ ---@field goal_x number
+@@ -2840,441 +2796,436 @@
+ ---@field fStunTime number
+ ---@field movementTarget CachedImage
+ ---@field bCloned boolean
+----@field extend Hyperspace.CrewMember_Extend (Read-only)
++---@field extend Hyperspace.CrewMember_Extend # (Read-only)
++local _Hyperspace_CrewMember = {}
++
++---@class Hyperspace.CrewMember.Factory
++---@overload fun(): Hyperspace.CrewMember
++---@overload fun(bp: Hyperspace.CrewBlueprint, shipId: integer, enemy: boolean, animation: Hyperspace.CrewAnimation): Hyperspace.CrewMember
+ Hyperspace.CrewMember = {
+     table = {},
+ }
+ 
+----@return Hyperspace.CrewMember
+-function Hyperspace.CrewMember() end
+-
+----@param bp Hyperspace.CrewBlueprint
++---@return Hyperspace.Point
++function _Hyperspace_CrewMember:GetPosition() end
++
++---@return number
++function _Hyperspace_CrewMember:PositionShift() end
++
++---@param roomId integer
++---@return boolean
++function _Hyperspace_CrewMember:InsideRoom(roomId) end
++
++---@param damage number
++---@return boolean
++function _Hyperspace_CrewMember:ApplyDamage(damage) end
++
++---@return integer
++function _Hyperspace_CrewMember:GetPriority() end
++
+ ---@param shipId integer
+----@param enemy boolean
+----@param animation Hyperspace.CrewAnimation
+----@return Hyperspace.CrewMember
+-function Hyperspace.CrewMember(bp, shipId, enemy, animation) end
+-
+----@return Hyperspace.Point
+-function Hyperspace.CrewMember:GetPosition() end
++---@return boolean
++function _Hyperspace_CrewMember:ValidTarget(shipId) end
++
++---@return boolean
++function _Hyperspace_CrewMember:MultiShots() end
++
++---@return boolean
++function _Hyperspace_CrewMember:ExactTarget() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsCrew() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsCloned() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsDrone() end
++
++function _Hyperspace_CrewMember:Jump() end
++
++---@return boolean
++function _Hyperspace_CrewMember:GetIntruder() end
++
++---@param fileHelper integer
++function _Hyperspace_CrewMember:SaveState(fileHelper) end
++
++---@param fileHelper integer
++function _Hyperspace_CrewMember:LoadState(fileHelper) end
++
++function _Hyperspace_CrewMember:OnLoop() end
++
++---@param outlineOnly boolean
++function _Hyperspace_CrewMember:OnRender(outlineOnly) end
++
++---@return boolean
++function _Hyperspace_CrewMember:OutOfGame() end
++
++function _Hyperspace_CrewMember:SetOutOfGame() end
++
++---@return boolean
++function _Hyperspace_CrewMember:Functional() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CountForVictory() end
++
++---@return boolean
++function _Hyperspace_CrewMember:GetControllable() end
++
++---@return boolean
++function _Hyperspace_CrewMember:ReadyToFight() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanFight() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanRepair() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanSabotage() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanMan() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanTeleport() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanHeal() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanSuffocate() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanBurn() end
++
++---@return integer
++function _Hyperspace_CrewMember:GetMaxHealth() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsDead() end
++
++---@return boolean
++function _Hyperspace_CrewMember:PermanentDeath() end
++
++---@param amount number
++---@return boolean
++function _Hyperspace_CrewMember:ShipDamage(amount) end
++
++---@return boolean
++function _Hyperspace_CrewMember:FireFightingSoundEffect() end
++
++---@return string
++function _Hyperspace_CrewMember:GetUniqueRepairing() end
++
++---@return boolean
++function _Hyperspace_CrewMember:ProvidesVision() end
+ 
+ ---@return number
+-function Hyperspace.CrewMember:PositionShift() end
++function _Hyperspace_CrewMember:GetMoveSpeedMultiplier() end
++
++---@return number
++function _Hyperspace_CrewMember:GetRepairSpeed() end
++
++---@return number
++function _Hyperspace_CrewMember:GetDamageMultiplier() end
++
++---@return boolean
++function _Hyperspace_CrewMember:ProvidesPower() end
++
++---@return string
++function _Hyperspace_CrewMember:GetSpecies() end
++
++---@return number
++function _Hyperspace_CrewMember:GetFireRepairMultiplier() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsTelepathic() end
++
++---@return pair<number, number>
++function _Hyperspace_CrewMember:GetPowerCooldown() end
++
++---@return boolean
++function _Hyperspace_CrewMember:PowerReady() end
++
++function _Hyperspace_CrewMember:ActivatePower() end
++
++---@return boolean
++function _Hyperspace_CrewMember:HasSpecialPower() end
++
++function _Hyperspace_CrewMember:ResetPower() end
++
++---@return number
++function _Hyperspace_CrewMember:GetSuffocationMultiplier() end
++
++---@return integer
++function _Hyperspace_CrewMember:BlockRoom() end
++
++---@return Hyperspace.Damage
++function _Hyperspace_CrewMember:GetRoomDamage() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsAnaerobic() end
++
++function _Hyperspace_CrewMember:UpdateRepair() end
++
++---@return boolean
++function _Hyperspace_CrewMember:CanStim() end
++
++---@return boolean
++function _Hyperspace_CrewMember:AtFinalGoal() end
++
++---@return boolean
++function _Hyperspace_CrewMember:AtGoal() end
++
++---@return boolean
++function _Hyperspace_CrewMember:BadAtCombat() end
++
++function _Hyperspace_CrewMember:CheckFighting() end
++
++function _Hyperspace_CrewMember:CheckForTeleport() end
+ 
+ ---@param roomId integer
+ ---@return boolean
+-function Hyperspace.CrewMember:InsideRoom(roomId) end
+-
+----@param damage number
+----@return boolean
+-function Hyperspace.CrewMember:ApplyDamage(damage) end
+-
+----@return integer
+-function Hyperspace.CrewMember:GetPriority() end
+-
+----@param shipId integer
+----@return boolean
+-function Hyperspace.CrewMember:ValidTarget(shipId) end
+-
+----@return boolean
+-function Hyperspace.CrewMember:MultiShots() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:ExactTarget() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsCrew() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsCloned() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsDrone() end
+-
+-function Hyperspace.CrewMember:Jump() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:GetIntruder() end
+-
+----@param fileHelper integer
+-function Hyperspace.CrewMember:SaveState(fileHelper) end
+-
+----@param fileHelper integer
+-function Hyperspace.CrewMember:LoadState(fileHelper) end
+-
+-function Hyperspace.CrewMember:OnLoop() end
+-
+----@param outlineOnly boolean
+-function Hyperspace.CrewMember:OnRender(outlineOnly) end
+-
+----@return boolean
+-function Hyperspace.CrewMember:OutOfGame() end
+-
+-function Hyperspace.CrewMember:SetOutOfGame() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:Functional() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CountForVictory() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:GetControllable() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:ReadyToFight() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanFight() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanRepair() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanSabotage() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanMan() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanTeleport() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanHeal() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanSuffocate() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanBurn() end
+-
+----@return integer
+-function Hyperspace.CrewMember:GetMaxHealth() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsDead() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:PermanentDeath() end
+-
+----@param amount number
+----@return boolean
+-function Hyperspace.CrewMember:ShipDamage(amount) end
+-
+----@return boolean
+-function Hyperspace.CrewMember:FireFightingSoundEffect() end
+-
+----@return string
+-function Hyperspace.CrewMember:GetUniqueRepairing() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:ProvidesVision() end
+-
+----@return number
+-function Hyperspace.CrewMember:GetMoveSpeedMultiplier() end
+-
+----@return number
+-function Hyperspace.CrewMember:GetRepairSpeed() end
+-
+----@return number
+-function Hyperspace.CrewMember:GetDamageMultiplier() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:ProvidesPower() end
+-
+----@return string
+-function Hyperspace.CrewMember:GetSpecies() end
+-
+----@return number
+-function Hyperspace.CrewMember:GetFireRepairMultiplier() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsTelepathic() end
+-
+----@return pair<number, number>
+-function Hyperspace.CrewMember:GetPowerCooldown() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:PowerReady() end
+-
+-function Hyperspace.CrewMember:ActivatePower() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:HasSpecialPower() end
+-
+-function Hyperspace.CrewMember:ResetPower() end
+-
+----@return number
+-function Hyperspace.CrewMember:GetSuffocationMultiplier() end
+-
+----@return integer
+-function Hyperspace.CrewMember:BlockRoom() end
+-
+----@return Hyperspace.Damage
+-function Hyperspace.CrewMember:GetRoomDamage() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsAnaerobic() end
+-
+-function Hyperspace.CrewMember:UpdateRepair() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:CanStim() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:AtFinalGoal() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:AtGoal() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:BadAtCombat() end
+-
+-function Hyperspace.CrewMember:CheckFighting() end
+-
+-function Hyperspace.CrewMember:CheckForTeleport() end
+-
+----@param roomId integer
+----@return boolean
+-function Hyperspace.CrewMember:CheckRoomPath(roomId) end
+-
+-function Hyperspace.CrewMember:CheckSkills() end
+-
+-function Hyperspace.CrewMember:Cleanup() end
+-
+-function Hyperspace.CrewMember:ClearPath() end
+-
+-function Hyperspace.CrewMember:ClearPosition() end
+-
+-function Hyperspace.CrewMember:ClearTask() end
+-
+-function Hyperspace.CrewMember:Clone() end
++function _Hyperspace_CrewMember:CheckRoomPath(roomId) end
++
++function _Hyperspace_CrewMember:CheckSkills() end
++
++function _Hyperspace_CrewMember:Cleanup() end
++
++function _Hyperspace_CrewMember:ClearPath() end
++
++function _Hyperspace_CrewMember:ClearPosition() end
++
++function _Hyperspace_CrewMember:ClearTask() end
++
++function _Hyperspace_CrewMember:Clone() end
+ 
+ ---@param door Hyperspace.Door
+-function Hyperspace.CrewMember:CloseDoorBehind(door) end
++function _Hyperspace_CrewMember:CloseDoorBehind(door) end
+ 
+ ---@param x integer
+ ---@param y integer
+ ---@return boolean
+-function Hyperspace.CrewMember:ContainsPoint(x, y) end
++function _Hyperspace_CrewMember:ContainsPoint(x, y) end
+ 
+ ---@param unk integer
+-function Hyperspace.CrewMember:CycleColorLayer(unk) end
++function _Hyperspace_CrewMember:CycleColorLayer(unk) end
+ 
+ ---@param health number
+ ---@return boolean
+-function Hyperspace.CrewMember:DirectModifyHealth(health) end
+-
+-function Hyperspace.CrewMember:EmptySlot() end
++function _Hyperspace_CrewMember:DirectModifyHealth(health) end
++
++function _Hyperspace_CrewMember:EmptySlot() end
+ 
+ ---@param roomId integer
+ ---@param slotId integer
+ ---@param closeEnough boolean
+ ---@return Hyperspace.Slot
+-function Hyperspace.CrewMember:FindSlot(roomId, slotId, closeEnough) end
++function _Hyperspace_CrewMember:FindSlot(roomId, slotId, closeEnough) end
+ 
+ ---@param force boolean
+-function Hyperspace.CrewMember:ForceMindControl(force) end
++function _Hyperspace_CrewMember:ForceMindControl(force) end
+ 
+ ---@return Hyperspace.Point
+-function Hyperspace.CrewMember:GetFinalGoal() end
+-
+----@return integer
+-function Hyperspace.CrewMember:GetIntegerHealth() end
++function _Hyperspace_CrewMember:GetFinalGoal() end
++
++---@return integer
++function _Hyperspace_CrewMember:GetIntegerHealth() end
+ 
+ ---@return Hyperspace.Point
+-function Hyperspace.CrewMember:GetLocation() end
++function _Hyperspace_CrewMember:GetLocation() end
+ 
+ ---@return string
+-function Hyperspace.CrewMember:GetLongName() end
++function _Hyperspace_CrewMember:GetLongName() end
+ 
+ ---@return number
+-function Hyperspace.CrewMember:GetMoveSpeed() end
++function _Hyperspace_CrewMember:GetMoveSpeed() end
+ 
+ ---@return string
+-function Hyperspace.CrewMember:GetName() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:GetNewGoal() end
++function _Hyperspace_CrewMember:GetName() end
++
++---@return boolean
++function _Hyperspace_CrewMember:GetNewGoal() end
+ 
+ ---@return Hyperspace.Point
+-function Hyperspace.CrewMember:GetNextGoal() end
+-
+----@return integer
+-function Hyperspace.CrewMember:GetRepairingId() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:GetResisted() end
++function _Hyperspace_CrewMember:GetNextGoal() end
++
++---@return integer
++function _Hyperspace_CrewMember:GetRepairingId() end
++
++---@return boolean
++function _Hyperspace_CrewMember:GetResisted() end
+ 
+ ---@return Hyperspace.Slot
+-function Hyperspace.CrewMember:GetSavedPosition() end
++function _Hyperspace_CrewMember:GetSavedPosition() end
+ 
+ ---@param skillId integer
+ ---@return integer
+-function Hyperspace.CrewMember:GetSkillLevel(skillId) end
++function _Hyperspace_CrewMember:GetSkillLevel(skillId) end
+ 
+ ---@param skillId integer
+ ---@return number
+-function Hyperspace.CrewMember:GetSkillModifier(skillId) end
++function _Hyperspace_CrewMember:GetSkillModifier(skillId) end
+ 
+ ---@param skillId integer
+ ---@return pair<integer, integer>
+-function Hyperspace.CrewMember:GetSkillProgress(skillId) end
++function _Hyperspace_CrewMember:GetSkillProgress(skillId) end
+ 
+ ---@return string
+-function Hyperspace.CrewMember:GetTooltip() end
++function _Hyperspace_CrewMember:GetTooltip() end
+ 
+ ---@param skillId integer
+-function Hyperspace.CrewMember:IncreaseSkill(skillId) end
+-
+-function Hyperspace.CrewMember:InitializeSkills() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsBusy() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:IsManningArtillery() end
++function _Hyperspace_CrewMember:IncreaseSkill(skillId) end
++
++function _Hyperspace_CrewMember:InitializeSkills() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsBusy() end
++
++---@return boolean
++function _Hyperspace_CrewMember:IsManningArtillery() end
+ 
+ ---@param noClone boolean
+-function Hyperspace.CrewMember:Kill(noClone) end
++function _Hyperspace_CrewMember:Kill(noClone) end
+ 
+ ---@param skillId integer
+-function Hyperspace.CrewMember:MasterSkill(skillId) end
++function _Hyperspace_CrewMember:MasterSkill(skillId) end
+ 
+ ---@param health number
+-function Hyperspace.CrewMember:ModifyHealth(health) end
++function _Hyperspace_CrewMember:ModifyHealth(health) end
+ 
+ ---@param roomId integer
+ ---@param slotId integer
+ ---@param forceMove boolean
+ ---@return boolean
+-function Hyperspace.CrewMember:MoveToRoom(roomId, slotId, forceMove) end
+-
+----@return boolean
+-function Hyperspace.CrewMember:NeedFrozenLocation() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:NeedsSlot() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:OnInit() end
+-
+-function Hyperspace.CrewMember:OnRenderHealth() end
+-
+-function Hyperspace.CrewMember:OnRenderPath() end
++function _Hyperspace_CrewMember:MoveToRoom(roomId, slotId, forceMove) end
++
++---@return boolean
++function _Hyperspace_CrewMember:NeedFrozenLocation() end
++
++---@return boolean
++function _Hyperspace_CrewMember:NeedsSlot() end
++
++---@return boolean
++function _Hyperspace_CrewMember:OnInit() end
++
++function _Hyperspace_CrewMember:OnRenderHealth() end
++
++function _Hyperspace_CrewMember:OnRenderPath() end
+ 
+ ---@param pos Hyperspace.Point
+-function Hyperspace.CrewMember:RenderSkillUpAnimation(pos) end
+-
+----@return boolean
+-function Hyperspace.CrewMember:Repairing() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:RepairingFire() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:RepairingSystem() end
+-
+-function Hyperspace.CrewMember:Restart() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:RestorePosition() end
+-
+----@return boolean
+-function Hyperspace.CrewMember:Sabotaging() end
+-
+-function Hyperspace.CrewMember:SavePosition() end
++function _Hyperspace_CrewMember:RenderSkillUpAnimation(pos) end
++
++---@return boolean
++function _Hyperspace_CrewMember:Repairing() end
++
++---@return boolean
++function _Hyperspace_CrewMember:RepairingFire() end
++
++---@return boolean
++function _Hyperspace_CrewMember:RepairingSystem() end
++
++function _Hyperspace_CrewMember:Restart() end
++
++---@return boolean
++function _Hyperspace_CrewMember:RestorePosition() end
++
++---@return boolean
++function _Hyperspace_CrewMember:Sabotaging() end
++
++function _Hyperspace_CrewMember:SavePosition() end
+ 
+ ---@return Hyperspace.Pointf
+-function Hyperspace.CrewMember:SelectSabotageTarget() end
++function _Hyperspace_CrewMember:SelectSabotageTarget() end
+ 
+ ---@param cloneReady boolean
+-function Hyperspace.CrewMember:SetCloneReady(cloneReady) end
++function _Hyperspace_CrewMember:SetCloneReady(cloneReady) end
+ 
+ ---@param shipId integer
+-function Hyperspace.CrewMember:SetCurrentShip(shipId) end
++function _Hyperspace_CrewMember:SetCurrentShip(shipId) end
+ 
+ ---@param sys Hyperspace.ShipSystem
+-function Hyperspace.CrewMember:SetCurrentSystem(sys) end
++function _Hyperspace_CrewMember:SetCurrentSystem(sys) end
+ 
+ ---@param target Hyperspace.StatBoostDefinition.CrewTarget
+ ---@param unk boolean
+-function Hyperspace.CrewMember:SetCurrentTarget(target, unk) end
++function _Hyperspace_CrewMember:SetCurrentTarget(target, unk) end
+ 
+ ---@param damageBoost number
+-function Hyperspace.CrewMember:SetDamageBoost(damageBoost) end
++function _Hyperspace_CrewMember:SetDamageBoost(damageBoost) end
+ 
+ ---@param deathNum integer
+-function Hyperspace.CrewMember:SetDeathNumber(deathNum) end
++function _Hyperspace_CrewMember:SetDeathNumber(deathNum) end
+ 
+ ---@param frozen boolean
+-function Hyperspace.CrewMember:SetFrozen(frozen) end
++function _Hyperspace_CrewMember:SetFrozen(frozen) end
+ 
+ ---@param frozenLocation boolean
+-function Hyperspace.CrewMember:SetFrozenLocation(frozenLocation) end
++function _Hyperspace_CrewMember:SetFrozenLocation(frozenLocation) end
+ 
+ ---@param healthBoost integer
+-function Hyperspace.CrewMember:SetHealthBoost(healthBoost) end
++function _Hyperspace_CrewMember:SetHealthBoost(healthBoost) end
+ 
+ ---@param health number
+-function Hyperspace.CrewMember:SetMedbay(health) end
++function _Hyperspace_CrewMember:SetMedbay(health) end
+ 
+ ---@param controlled boolean
+-function Hyperspace.CrewMember:SetMindControl(controlled) end
++function _Hyperspace_CrewMember:SetMindControl(controlled) end
+ 
+ ---@param name Hyperspace.TextString
+ ---@param force boolean
+-function Hyperspace.CrewMember:SetName(name, force) end
++function _Hyperspace_CrewMember:SetName(name, force) end
+ 
+ ---@param path Path
+ ---@return boolean
+-function Hyperspace.CrewMember:SetPath(path) end
++function _Hyperspace_CrewMember:SetPath(path) end
+ 
+ ---@param pos Hyperspace.Point
+-function Hyperspace.CrewMember:SetPosition(pos) end
++function _Hyperspace_CrewMember:SetPosition(pos) end
+ 
+ ---@param resisted boolean
+-function Hyperspace.CrewMember:SetResisted(resisted) end
++function _Hyperspace_CrewMember:SetResisted(resisted) end
+ 
+ ---@param roomId integer
+-function Hyperspace.CrewMember:SetRoom(roomId) end
++function _Hyperspace_CrewMember:SetRoom(roomId) end
+ 
+ ---@param slotId integer
+ ---@param roomId integer
+-function Hyperspace.CrewMember:SetRoomPath(slotId, roomId) end
++function _Hyperspace_CrewMember:SetRoomPath(slotId, roomId) end
+ 
+ ---@param position Hyperspace.Slot
+-function Hyperspace.CrewMember:SetSavePosition(position) end
++function _Hyperspace_CrewMember:SetSavePosition(position) end
+ 
+ ---@param male boolean
+-function Hyperspace.CrewMember:SetSex(male) end
++function _Hyperspace_CrewMember:SetSex(male) end
+ 
+ ---@param skillId integer
+ ---@param skillLevel integer
+-function Hyperspace.CrewMember:SetSkillProgress(skillId, skillLevel) end
++function _Hyperspace_CrewMember:SetSkillProgress(skillId, skillLevel) end
+ 
+ ---@param task CrewTask
+-function Hyperspace.CrewMember:SetTask(task) end
++function _Hyperspace_CrewMember:SetTask(task) end
+ 
+ ---@param toRepair Hyperspace.Repairable
+-function Hyperspace.CrewMember:StartRepair(toRepair) end
+-
+-function Hyperspace.CrewMember:StartTeleport() end
+-
+-function Hyperspace.CrewMember:StartTeleportArrive() end
+-
+-function Hyperspace.CrewMember:StopRepairing() end
+-
+-function Hyperspace.CrewMember:UpdateHealth() end
+-
+-function Hyperspace.CrewMember:UpdateMovement() end
++function _Hyperspace_CrewMember:StartRepair(toRepair) end
++
++function _Hyperspace_CrewMember:StartTeleport() end
++
++function _Hyperspace_CrewMember:StartTeleportArrive() end
++
++function _Hyperspace_CrewMember:StopRepairing() end
++
++function _Hyperspace_CrewMember:UpdateHealth() end
++
++function _Hyperspace_CrewMember:UpdateMovement() end
+ 
+ ---@param x integer
+ ---@param y integer
+ ---@param w integer
+ ---@param h integer
+ ---@return boolean
+-function Hyperspace.CrewMember:WithinRect(x, y, w, h) end
++function _Hyperspace_CrewMember:WithinRect(x, y, w, h) end
+ 
+ ---@param systemId integer
+ ---@return integer
+@@ -3282,12 +3233,12 @@
+ 
+ ---@class Hyperspace.Drone
+ ---@field iShipId integer **Read-only**
+----@field selfId integer (Read-only)
++---@field selfId integer # (Read-only)
+ ---@field powered boolean
+ ---@field powerRequired integer
+ ---@field deployed boolean
+ ---@field type integer
+----@field blueprint Hyperspace.DroneBlueprint (Read-only) **Read-only**
++---@field blueprint Hyperspace.DroneBlueprint # (Read-only) **Read-only**
+ ---@field bDead boolean
+ ---@field iBonusPower integer
+ ---@field poweredAtLocation boolean
+@@ -3378,16 +3329,16 @@
+ function Hyperspace.Drone:GetStunned() end
+ 
+ ---@class Hyperspace.DroneBlueprint: Hyperspace.Blueprint
+----@field typeName String (Read-only)
+----@field level integer (Read-only)
+----@field targetType integer (Read-only)
+----@field power integer (Read-only)
+----@field cooldown number (Read-only)
+----@field speed integer (Read-only)
+----@field dodge integer (Read-only)
+----@field weaponBlueprint String (Read-only)
+----@field droneImage String (Read-only)
+----@field combatIcon String (Read-only)
++---@field typeName String # (Read-only)
++---@field level integer # (Read-only)
++---@field targetType integer # (Read-only)
++---@field power integer # (Read-only)
++---@field cooldown number # (Read-only)
++---@field speed integer # (Read-only)
++---@field dodge integer # (Read-only)
++---@field weaponBlueprint String # (Read-only)
++---@field droneImage String # (Read-only)
++---@field combatIcon String # (Read-only)
+ Hyperspace.DroneBlueprint = {}
+ 
+ ---@class Hyperspace.BeamWeapon: Hyperspace.Projectile
+@@ -3416,7 +3367,7 @@
+ ---@field checkedCollision boolean
+ ---@field smokeAnims vector<Hyperspace.Animation>
+ ---@field lastSmokeAnim Hyperspace.Pointf
+-Hyperspace.BeamWeapon = {}
++local _Hyperspace_BeamWeapon = {}
+ 
+ ---@param _position Hyperspace.Pointf
+ ---@param _ownerId integer
+@@ -3430,7 +3381,7 @@
+ function Hyperspace.BeamWeapon(_position, _ownerId, _targetId, _target, _target2, _length, _targetable, _heading) end
+ 
+ ---@param spaceId integer
+-function Hyperspace.BeamWeapon:OnRenderSpecific(spaceId) end
++function _Hyperspace_BeamWeapon:OnRenderSpecific(spaceId) end
+ 
+ ---@class Hyperspace.EffectsBlueprint
+ ---@field launchSounds vector<String>
+@@ -3476,14 +3427,12 @@
+ ---@field maxSector integer
+ ---@field minSector integer
+ ---@field unlock Hyperspace.TextString
++local _Hyperspace_ShipBlueprint = {}
++
++---@class Hyperspace.ShipBlueprint.Factory
++---@overload fun(): Hyperspace.ShipBlueprint
++---@overload fun(unknown: Hyperspace.ShipBlueprint): Hyperspace.ShipBlueprint
+ Hyperspace.ShipBlueprint = {}
+-
+----@return Hyperspace.ShipBlueprint
+-function Hyperspace.ShipBlueprint() end
+-
+----@param unknown Hyperspace.ShipBlueprint
+----@return Hyperspace.ShipBlueprint
+-function Hyperspace.ShipBlueprint(unknown) end
+ 
+ ---@class Hyperspace.SystemTemplate
+ ---@field systemId integer
+@@ -3590,7 +3539,7 @@
+ ---@field desiredAimingAngle number
+ ---@field message DamageMessage
+ ---@field weapon_animation Hyperspace.Animation
+----@field weaponBlueprint Hyperspace.WeaponBlueprint (Read-only) **Read-only**
++---@field weaponBlueprint Hyperspace.WeaponBlueprint # (Read-only) **Read-only**
+ ---@field lifespan integer
+ ---@field bLoadedPosition boolean
+ ---@field bDisrupted boolean
+@@ -3714,7 +3663,7 @@
+ ---@field boarderDrone BoarderDrone
+ ---@field bDeliveredDrone boolean
+ ---@field diedInSpace boolean
+-Hyperspace.BoarderPodDrone = {}
++local _Hyperspace_BoarderPodDrone = {}
+ 
+ ---@param _iShipId integer
+ ---@param _selfId integer
+@@ -3723,22 +3672,22 @@
+ function Hyperspace.BoarderPodDrone(_iShipId, _selfId, _bp) end
+ 
+ ---@return boolean
+-function Hyperspace.BoarderPodDrone:CanBeDeployed() end
++function _Hyperspace_BoarderPodDrone:CanBeDeployed() end
+ 
+ ---@param start Hyperspace.Pointf
+ ---@param finish Hyperspace.Pointf
+ ---@param damage Hyperspace.Damage
+ ---@param raytrace boolean
+ ---@return Hyperspace.CollisionResponse
+-function Hyperspace.BoarderPodDrone:CollisionMoving(start, finish, damage, raytrace) end
+-
+-function Hyperspace.BoarderPodDrone:OnLoop() end
++function _Hyperspace_BoarderPodDrone:CollisionMoving(start, finish, damage, raytrace) end
++
++function _Hyperspace_BoarderPodDrone:OnLoop() end
+ 
+ ---@param _deployed boolean
+-function Hyperspace.BoarderPodDrone:SetDeployed(_deployed) end
++function _Hyperspace_BoarderPodDrone:SetDeployed(_deployed) end
+ 
+ ---@param target Hyperspace.Targetable
+-function Hyperspace.BoarderPodDrone:SetMovementTarget(target) end
++function _Hyperspace_BoarderPodDrone:SetMovementTarget(target) end
+ 
+ ---@class Hyperspace.BoardingEvent
+ ---@field type String
+@@ -3809,16 +3758,12 @@
+ ---@field type integer
+ ---@field text String
+ ---@field rewards Hyperspace.ResourceEvent
++local _Hyperspace_ChoiceText = {}
++
++---@class Hyperspace.ChoiceText.Factory
++---@overload fun(): Hyperspace.ChoiceText
++---@overload fun(_type: integer, _text: String, _rewards: Hyperspace.ResourceEvent): Hyperspace.ChoiceText
+ Hyperspace.ChoiceText = {}
+-
+----@return Hyperspace.ChoiceText
+-function Hyperspace.ChoiceText() end
+-
+----@param _type integer
+----@param _text String
+----@param _rewards Hyperspace.ResourceEvent
+----@return Hyperspace.ChoiceText
+-function Hyperspace.ChoiceText(_type, _text, _rewards) end
+ 
+ ---@class Hyperspace.ChoiceBox: Hyperspace.FocusWindow
+ ---@field mainText String
+@@ -3834,16 +3779,16 @@
+ ---@field rewards Hyperspace.ResourceEvent
+ ---@field currentTextColor Graphics.GL_Color
+ ---@field lastChoice Hyperspace.Pointf
+-Hyperspace.ChoiceBox = {}
++local _Hyperspace_ChoiceBox = {}
+ 
+ ---@return Hyperspace.ChoiceBox
+ function Hyperspace.ChoiceBox() end
+ 
+ ---@return vector<Hyperspace.ChoiceText>
+-function Hyperspace.ChoiceBox:GetChoices() end
++function _Hyperspace_ChoiceBox:GetChoices() end
+ 
+ ---@class Hyperspace.TextButton: Hyperspace.GenericButton
+-Hyperspace.TextButton = {}
++local _Hyperspace_TextButton = {}
+ 
+ ---@return Hyperspace.TextButton
+ function Hyperspace.TextButton() end
+@@ -3853,11 +3798,11 @@
+ ---@param cornerInset integer
+ ---@param buttonLabel Hyperspace.TextString
+ ---@param font integer
+-function Hyperspace.TextButton:OnInit(pos, size, cornerInset, buttonLabel, font) end
+-
+-function Hyperspace.TextButton:OnRender() end
+-
+-function Hyperspace.TextButton:ResetPrimitives() end
++function _Hyperspace_TextButton:OnInit(pos, size, cornerInset, buttonLabel, font) end
++
++function _Hyperspace_TextButton:OnRender() end
++
++function _Hyperspace_TextButton:ResetPrimitives() end
+ 
+ ---@class Hyperspace.ShipSelect
+ ---@field selectedShip integer
+@@ -3865,18 +3810,18 @@
+ Hyperspace.ShipSelect = {}
+ 
+ ---@class Hyperspace.ShipBuilder
+----@field bOpen boolean (Read-only) **read-only**
++---@field bOpen boolean # (Read-only) **read-only**
+ Hyperspace.ShipBuilder = {}
+ 
+ ---@class Hyperspace.MainMenu
+----@field bOpen boolean (Read-only) **read-only**
+----@field shipBuilder Hyperspace.ShipBuilder (Read-only) **read-only**
++---@field bOpen boolean # (Read-only) **read-only**
++---@field shipBuilder Hyperspace.ShipBuilder # (Read-only) **read-only**
+ Hyperspace.MainMenu = {}
+ 
+ ---@class Hyperspace.CApp
+ ---@field gui Hyperspace.CommandGui
+ ---@field world Hyperspace.WorldManager
+----@field menu Hyperspace.MainMenu (Read-only) **Read-only**
++---@field menu Hyperspace.MainMenu # (Read-only) **Read-only**
+ Hyperspace.CApp = {}
+ 
+ --- Close game, autosave profile and settings but not current run (current run will be on previous autosave).
+@@ -3921,7 +3866,7 @@
+ 
+ ---@class Hyperspace.WeaponControl: Hyperspace.ArmamentControl
+ ---@field armedWeapon Hyperspace.ProjectileFactory
+----@field autoFiring boolean (Read-only) **Read-only**
++---@field autoFiring boolean # (Read-only) **Read-only**
+ ---@field armedSlot integer
+ Hyperspace.WeaponControl = {}
+ 
+@@ -3949,7 +3894,7 @@
+ ---@field movingBeam boolean
+ ---@field beamMoveLast Hyperspace.Point
+ ---@field invalidBeamTouch boolean
+----@field boss_visual boolean (Read-only) **Read-only**
++---@field boss_visual boolean # (Read-only) **Read-only**
+ Hyperspace.CombatControl = {}
+ 
+ ---@class Hyperspace.CombatDrone: Hyperspace.SpaceDrone
+@@ -3961,7 +3906,7 @@
+ ---@field drone_image_charging CachedImage
+ ---@field drone_image_on CachedImage
+ ---@field engine_image CachedImage
+-Hyperspace.CombatDrone = {}
++local _Hyperspace_CombatDrone = {}
+ 
+ ---@param shipId integer
+ ---@param self integer
+@@ -3969,10 +3914,10 @@
+ ---@return Hyperspace.CombatDrone
+ function Hyperspace.CombatDrone(shipId, self, bp) end
+ 
+-function Hyperspace.CombatDrone:PickTarget() end
++function _Hyperspace_CombatDrone:PickTarget() end
+ 
+ ---@param target Hyperspace.Targetable
+-function Hyperspace.CombatDrone:SetWeaponTarget(target) end
++function _Hyperspace_CombatDrone:SetWeaponTarget(target) end
+ 
+ ---@class Hyperspace.CrewControl
+ ---@field selectedCrew vector<Hyperspace.CrewMember>
+@@ -4042,20 +3987,20 @@
+ ---@field spaceStatus Hyperspace.SpaceStatus
+ ---@field pauseTextLoc Hyperspace.Point
+ ---@field shipPosition Hyperspace.Point
+----@field choiceBox Hyperspace.ChoiceBox (Read-only) **Read-only**
+----@field outOfFuel boolean (Read-only) **Read-only**
++---@field choiceBox Hyperspace.ChoiceBox # (Read-only) **Read-only**
++---@field outOfFuel boolean # (Read-only) **Read-only**
+ ---@field bPaused boolean Only true for spacebar pauses, NOT event pauses or ESC menu pauses.<br>Modifying this variable during event pauses and ESC menu pauses does not unfreeze the game; it will only change whether or not the game remains paused when the event or ESC menu closes.
+----@field bAutoPaused boolean (Read-only) **Read-only**<br>Maybe true for event pauses and ESC menu pauses? Not sure.
+----@field menu_pause boolean (Read-only) **Read-only**<br>Probably true for ESC menu pauses.
+----@field event_pause boolean (Read-only) **Read-only**<br>True for event pauses.
+----@field equipScreen Hyperspace.Equipment (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field upgradeButton Hyperspace.Button (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field bAutoPaused boolean # (Read-only) **Read-only**<br>Maybe true for event pauses and ESC menu pauses? Not sure.
++---@field menu_pause boolean # (Read-only) **Read-only**<br>Probably true for ESC menu pauses.
++---@field event_pause boolean # (Read-only) **Read-only**<br>True for event pauses.
++---@field equipScreen Hyperspace.Equipment # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field upgradeButton Hyperspace.Button # (Read-only) Field is **read-only** but fields under this object may still be mutable.
+ ---@field bHideUI boolean
+----@field dangerLocation boolean (Read-only) **Read-only**
+----@field jumpComplete boolean (Read-only) **Read-only**
+----@field mapId integer (Read-only) **Read-only**
+----@field secretSector boolean (Read-only) **Read-only**
+----@field choiceBoxOpen boolean (Read-only) **Read-only**
++---@field dangerLocation boolean # (Read-only) **Read-only**
++---@field jumpComplete boolean # (Read-only) **Read-only**
++---@field mapId integer # (Read-only) **Read-only**
++---@field secretSector boolean # (Read-only) **Read-only**
++---@field choiceBoxOpen boolean # (Read-only) **Read-only**
+ Hyperspace.CommandGui = {}
+ 
+ ---@class Hyperspace.CrewDesc
+@@ -4068,7 +4013,7 @@
+ function Hyperspace.CrewDesc() end
+ 
+ ---@class Hyperspace.CrewMemberFactory
+----@field crewMembers vector<Hyperspace.CrewMember> (Read-only) **read-only**
++---@field crewMembers vector<Hyperspace.CrewMember> # (Read-only) **read-only**
+ Hyperspace.CrewMemberFactory = {}
+ 
+ ---@param vec vector<Hyperspace.CrewMember>
+@@ -4088,36 +4033,36 @@
+ ---@field gun_image_on CachedImage
+ ---@field engine_image CachedImage
+ ---@field currentTargetType integer
+-Hyperspace.DefenseDrone = {}
++local _Hyperspace_DefenseDrone = {}
+ 
+ ---@return Hyperspace.DefenseDrone
+ function Hyperspace.DefenseDrone() end
+ 
+ ---@return string
+-function Hyperspace.DefenseDrone:GetTooltip() end
+-
+-function Hyperspace.DefenseDrone:OnLoop() end
+-
+-function Hyperspace.DefenseDrone:PickTarget() end
++function _Hyperspace_DefenseDrone:GetTooltip() end
++
++function _Hyperspace_DefenseDrone:OnLoop() end
++
++function _Hyperspace_DefenseDrone:PickTarget() end
+ 
+ ---@param target Hyperspace.Targetable
+-function Hyperspace.DefenseDrone:SetWeaponTarget(target) end
++function _Hyperspace_DefenseDrone:SetWeaponTarget(target) end
+ 
+ ---@param target Hyperspace.Targetable
+ ---@return boolean
+-function Hyperspace.DefenseDrone:ValidTargetObject(target) end
++function _Hyperspace_DefenseDrone:ValidTargetObject(target) end
+ 
+ ---@class Hyperspace.Selectable
+ ---@field selectedState integer
+ Hyperspace.Selectable = {}
+ 
+ ---@class Hyperspace.Room: Hyperspace.Selectable
+----@field rect Hyperspace.Rect (Read-only) **Read-only**
+----@field iRoomId integer (Read-only) **Read-only**
++---@field rect Hyperspace.Rect # (Read-only) **Read-only**
++---@field iRoomId integer # (Read-only) **Read-only**
+ ---@field bBlackedOut boolean
+ ---@field highlightPrimitive Graphics.GL_Primitive
+ ---@field highlightPrimitive2 Graphics.GL_Primitive
+----@field extend Hyperspace.Room_Extend (Read-only) **Read-only**
++---@field extend Hyperspace.Room_Extend # (Read-only) **Read-only**
+ Hyperspace.Room = {
+     table = {},
+ }
+@@ -4288,18 +4233,18 @@
+ function Hyperspace.ShipGraph.GetShipInfo(shipId) end
+ 
+ ---@class Hyperspace.Door
+----@field iRoom1 integer (Read-only)
+----@field iRoom2 integer (Read-only)
++---@field iRoom1 integer # (Read-only)
++---@field iRoom2 integer # (Read-only)
+ ---@field bOpen boolean
+ ---@field iBlast integer
+ ---@field bFakeOpen boolean
+----@field width integer (Read-only) **read-only**
+----@field height integer (Read-only) **read-only**
++---@field width integer # (Read-only) **read-only**
++---@field height integer # (Read-only) **read-only**
+ ---@field outlinePrimitive Graphics.GL_Primitive
+ ---@field highlightPrimitive Graphics.GL_Primitive
+ ---@field doorAnim Hyperspace.Animation
+ ---@field doorAnimLarge Hyperspace.Animation
+----@field iDoorId integer (Read-only) **read-only**
++---@field iDoorId integer # (Read-only) **read-only**
+ ---@field baseHealth integer
+ ---@field health integer
+ ---@field forcedOpen Hyperspace.AnimationTracker
+@@ -4310,9 +4255,9 @@
+ ---@field lockedDown Hyperspace.AnimationTracker
+ ---@field lastbase number
+ ---@field iHacked integer
+----@field x integer (Read-only) **read-only**
+----@field y integer (Read-only) **read-only**
+----@field bVertical boolean (Read-only) **read-only**
++---@field x integer # (Read-only) **read-only**
++---@field y integer # (Read-only) **read-only**
++---@field bVertical boolean # (Read-only) **read-only**
+ Hyperspace.Door = {}
+ 
+ ---@param amount number
+@@ -4369,23 +4314,23 @@
+ ---@field unlockShip integer
+ ---@field unlockShipText Hyperspace.TextString
+ ---@field secretSector boolean
+-Hyperspace.LocationEvent = {}
++local _Hyperspace_LocationEvent = {}
+ 
+ ---@return Hyperspace.LocationEvent
+ function Hyperspace.LocationEvent() end
+ 
+ ---@return vector<Hyperspace.Choice>
+-function Hyperspace.LocationEvent:GetChoices() end
++function _Hyperspace_LocationEvent:GetChoices() end
+ 
+ ---@param newEvent Hyperspace.LocationEvent
+ ---@param text String
+ ---@param requirement Hyperspace.ChoiceReq
+ ---@param hiddenReward boolean
+-function Hyperspace.LocationEvent:AddChoice(newEvent, text, requirement, hiddenReward) end
++function _Hyperspace_LocationEvent:AddChoice(newEvent, text, requirement, hiddenReward) end
+ 
+ ---@param index integer
+ ---@return boolean
+-function Hyperspace.LocationEvent:RemoveChoice(index) end
++function _Hyperspace_LocationEvent:RemoveChoice(index) end
+ 
+ ---@class Hyperspace.Choice
+ ---@field event Hyperspace.LocationEvent
+@@ -4402,12 +4347,12 @@
+ 
+ ---@class Hyperspace.Sector
+ ---@field visited boolean
+----@field level integer (Read-only) **Read-only**
+----@field description Hyperspace.SectorDescription (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field level integer # (Read-only) **Read-only**
++---@field description Hyperspace.SectorDescription # (Read-only) Field is **read-only** but fields under this object may still be mutable.
+ Hyperspace.Sector = {}
+ 
+ ---@class Hyperspace.EventGenerator
+-Hyperspace.EventGenerator = {}
++local _Hyperspace_EventGenerator = {}
+ 
+ ---@return Hyperspace.EventGenerator
+ function Hyperspace.EventGenerator() end
+@@ -4416,14 +4361,14 @@
+ ---@param worldLevel integer
+ ---@param ignoreUnique boolean
+ ---@return Hyperspace.LocationEvent
+-function Hyperspace.EventGenerator:CreateEvent(name, worldLevel, ignoreUnique) end
++function _Hyperspace_EventGenerator:CreateEvent(name, worldLevel, ignoreUnique) end
+ 
+ ---@param name String
+ ---@param worldLevel integer
+ ---@param ignoreUnique boolean
+ ---@param seed integer
+ ---@return Hyperspace.LocationEvent
+-function Hyperspace.EventGenerator:GetBaseEvent(name, worldLevel, ignoreUnique, seed) end
++function _Hyperspace_EventGenerator:GetBaseEvent(name, worldLevel, ignoreUnique, seed) end
+ 
+ ---@class Hyperspace.ImageDesc
+ ---@field tex Graphics.GL_Texture
+@@ -4479,7 +4424,7 @@
+ ---@field extending Hyperspace.Animation
+ ---@field explosion Hyperspace.Animation
+ ---@field prefRoom integer
+-Hyperspace.HackingDrone = {}
++local _Hyperspace_HackingDrone = {}
+ 
+ ---@return Hyperspace.HackingDrone
+ function Hyperspace.HackingDrone() end
+@@ -4489,12 +4434,12 @@
+ ---@param damage Hyperspace.Damage
+ ---@param raytrace boolean
+ ---@return Hyperspace.CollisionResponse
+-function Hyperspace.HackingDrone:CollisionMoving(start, finish, damage, raytrace) end
+-
+-function Hyperspace.HackingDrone:OnLoop() end
++function _Hyperspace_HackingDrone:CollisionMoving(start, finish, damage, raytrace) end
++
++function _Hyperspace_HackingDrone:OnLoop() end
+ 
+ ---@param target Hyperspace.Targetable
+-function Hyperspace.HackingDrone:SetMovementTarget(target) end
++function _Hyperspace_HackingDrone:SetMovementTarget(target) end
+ 
+ ---@class Hyperspace.HackingSystem: Hyperspace.ShipSystem
+ ---@field bHacking boolean
+@@ -4546,28 +4491,20 @@
+ ---@field goal Hyperspace.Pointf The location where the shard is heading, if it is not already there.
+ ---@field speed number The rate at which the shard is moving.
+ ---@field bArrived boolean If the shard has reached its destination.
+----@field bDone boolean (Read-only) **Read-only**<br>If the shard has completed its lifetime and is marked for removal.
++---@field bDone boolean # (Read-only) **Read-only**<br>If the shard has completed its lifetime and is marked for removal.
+ ---@field lifeTime number The remaining time in seconds until this shard disappears.
+ ---@field superFreeze boolean If false, the shard will gradually complete its animation over the course of its lifetime. If true, the shard will not animation until the end of its lifetime, and will start the animation then at a faster pace.
+----@field lockingRoom integer (Read-only) **Read-only**<br>The room that this shard is locking down.
+----@field extend Hyperspace.LockdownShard_Extend (Read-only) **Read-only**<br>The associated extend object for this instance.
++---@field lockingRoom integer # (Read-only) **Read-only**<br>The room that this shard is locking down.
++---@field extend Hyperspace.LockdownShard_Extend # (Read-only) **Read-only**<br>The associated extend object for this instance.
++local _Hyperspace_LockdownShard = {}
++
++---@class Hyperspace.LockdownShard.Factory
++---@overload fun(): Hyperspace.LockdownShard
++---@overload fun(lockingRoom: integer, start: Hyperspace.Pointf, goal: Hyperspace.Point, superFreeze: boolean): Hyperspace.LockdownShard
++---@overload fun(fd: integer): Hyperspace.LockdownShard
+ Hyperspace.LockdownShard = {}
+ 
+----@return Hyperspace.LockdownShard
+-function Hyperspace.LockdownShard() end
+-
+----@param lockingRoom integer
+----@param start Hyperspace.Pointf
+----@param goal Hyperspace.Point
+----@param superFreeze boolean
+----@return Hyperspace.LockdownShard
+-function Hyperspace.LockdownShard(lockingRoom, start, goal, superFreeze) end
+-
+----@param fd integer
+----@return Hyperspace.LockdownShard
+-function Hyperspace.LockdownShard(fd) end
+-
+-function Hyperspace.LockdownShard:Update() end
++function _Hyperspace_LockdownShard:Update() end
+ 
+ ---@class Hyperspace.MedbaySystem: Hyperspace.ShipSystem
+ Hyperspace.MedbaySystem = {}
+@@ -4673,9 +4610,9 @@
+ ---@field max_oxygen number
+ ---@field oxygenLevels vector<number>
+ ---@field fTotalOxygen number
+----@field bLeakingO2 boolean (Read-only)
+----@field leakModifier number (Read-only) **Read-only**<br>A multiplier to the rate at which airlocks and breaches drain oxygen.<br>Can be changed with `CALCULATE_LEAK_MODIFIER` callback.
+-Hyperspace.OxygenSystem = {}
++---@field bLeakingO2 boolean # (Read-only)
++---@field leakModifier number # (Read-only) **Read-only**<br>A multiplier to the rate at which airlocks and breaches drain oxygen.<br>Can be changed with `CALCULATE_LEAK_MODIFIER` callback.
++local _Hyperspace_OxygenSystem = {}
+ 
+ ---@param numRooms integer
+ ---@param roomId integer
+@@ -4685,14 +4622,14 @@
+ function Hyperspace.OxygenSystem(numRooms, roomId, shipId, startingPower) end
+ 
+ ---@return number
+-function Hyperspace.OxygenSystem:GetRefillSpeed() end
++function _Hyperspace_OxygenSystem:GetRefillSpeed() end
+ 
+ ---@param roomId integer
+ ---@param value number
+-function Hyperspace.OxygenSystem:ModifyRoomOxygen(roomId, value) end
++function _Hyperspace_OxygenSystem:ModifyRoomOxygen(roomId, value) end
+ 
+ ---@param roomId integer
+-function Hyperspace.OxygenSystem:EmptyOxygen(roomId) end
++function _Hyperspace_OxygenSystem:EmptyOxygen(roomId) end
+ 
+ ---@class Hyperspace.PDSFire: Hyperspace.LaserBlast
+ ---@field startPoint Hyperspace.Pointf
+@@ -4765,41 +4702,40 @@
+ ---@field iHackLevel integer
+ ---@field goalChargeLevel integer
+ ---@field isArtillery boolean
++local _Hyperspace_ProjectileFactory = {}
++
++---@class Hyperspace.ProjectileFactory.Factory
++---@overload fun(bp: Hyperspace.WeaponBlueprint, shipId: integer): Hyperspace.ProjectileFactory
+ Hyperspace.ProjectileFactory = {
+     table = {},
+ }
+ 
+----@param bp Hyperspace.WeaponBlueprint
+----@param shipId integer
+----@return Hyperspace.ProjectileFactory
+-function Hyperspace.ProjectileFactory(bp, shipId) end
+-
+ ---@param points vector<Hyperspace.Pointf>
+ ---@param target integer
+-function Hyperspace.ProjectileFactory:Fire(points, target) end
+-
+----@return boolean
+-function Hyperspace.ProjectileFactory:FireNextShot() end
+-
+-function Hyperspace.ProjectileFactory:ForceCoolup() end
++function _Hyperspace_ProjectileFactory:Fire(points, target) end
++
++---@return boolean
++function _Hyperspace_ProjectileFactory:FireNextShot() end
++
++function _Hyperspace_ProjectileFactory:ForceCoolup() end
+ 
+ ---@return Hyperspace.Projectile
+-function Hyperspace.ProjectileFactory:GetProjectile() end
+-
+----@return boolean
+-function Hyperspace.ProjectileFactory:IsChargedGoal() end
+-
+----@return integer
+-function Hyperspace.ProjectileFactory:NumTargetsRequired() end
++function _Hyperspace_ProjectileFactory:GetProjectile() end
++
++---@return boolean
++function _Hyperspace_ProjectileFactory:IsChargedGoal() end
++
++---@return integer
++function _Hyperspace_ProjectileFactory:NumTargetsRequired() end
+ 
+ ---@param mod number
+-function Hyperspace.ProjectileFactory:SetCooldownModifier(mod) end
++function _Hyperspace_ProjectileFactory:SetCooldownModifier(mod) end
+ 
+ ---@param ship Hyperspace.Targetable
+-function Hyperspace.ProjectileFactory:SetCurrentShip(ship) end
++function _Hyperspace_ProjectileFactory:SetCurrentShip(ship) end
+ 
+ ---@param hacked integer
+-function Hyperspace.ProjectileFactory:SetHacked(hacked) end
++function _Hyperspace_ProjectileFactory:SetHacked(hacked) end
+ 
+ ---@class Hyperspace.ResourceControl
+ Hyperspace.ResourceControl = {}
+@@ -4868,41 +4804,41 @@
+ function Hyperspace.TopScore() end
+ 
+ ---@class Hyperspace.ScoreKeeper
+----@field currentScore Hyperspace.TopScore (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field currentScore Hyperspace.TopScore # (Read-only) Field is **read-only** but fields under this object may still be mutable.
+ Hyperspace.ScoreKeeper = {}
+ 
+ ---@class Hyperspace.SettingValues
+----@field fullscreen integer (Read-only)
+----@field currentFullscreen integer (Read-only)
+----@field lastFullscreen integer (Read-only)
+----@field sound integer (Read-only)
+----@field music integer (Read-only)
+----@field difficulty integer (Read-only)
+----@field commandConsole boolean (Read-only)
+----@field altPause boolean (Read-only)
+----@field touchAutoPause boolean (Read-only)
+----@field lowend boolean (Read-only)
+----@field fbError boolean (Read-only)
+----@field language String (Read-only)
+----@field languageSet boolean (Read-only)
+----@field screenResolution Hyperspace.Point (Read-only)
+----@field dialogKeys integer (Read-only)
+----@field logging boolean (Read-only)
+----@field bShowChangelog boolean (Read-only)
+----@field loadingSaveVersion integer (Read-only)
+----@field achPopups boolean (Read-only)
+----@field vsync boolean (Read-only)
+----@field frameLimit boolean (Read-only)
+----@field manualResolution boolean (Read-only)
+----@field manualWindowed boolean (Read-only)
+----@field manualStretched boolean (Read-only)
+----@field showPaths boolean (Read-only)
+----@field swapTextureType boolean (Read-only)
+----@field colorblind boolean (Read-only)
+----@field holdingModifier boolean (Read-only)
+----@field bDlcEnabled boolean (Read-only)
+----@field openedList integer (Read-only)
+----@field beamTutorial boolean (Read-only)
++---@field fullscreen integer # (Read-only)
++---@field currentFullscreen integer # (Read-only)
++---@field lastFullscreen integer # (Read-only)
++---@field sound integer # (Read-only)
++---@field music integer # (Read-only)
++---@field difficulty integer # (Read-only)
++---@field commandConsole boolean # (Read-only)
++---@field altPause boolean # (Read-only)
++---@field touchAutoPause boolean # (Read-only)
++---@field lowend boolean # (Read-only)
++---@field fbError boolean # (Read-only)
++---@field language String # (Read-only)
++---@field languageSet boolean # (Read-only)
++---@field screenResolution Hyperspace.Point # (Read-only)
++---@field dialogKeys integer # (Read-only)
++---@field logging boolean # (Read-only)
++---@field bShowChangelog boolean # (Read-only)
++---@field loadingSaveVersion integer # (Read-only)
++---@field achPopups boolean # (Read-only)
++---@field vsync boolean # (Read-only)
++---@field frameLimit boolean # (Read-only)
++---@field manualResolution boolean # (Read-only)
++---@field manualWindowed boolean # (Read-only)
++---@field manualStretched boolean # (Read-only)
++---@field showPaths boolean # (Read-only)
++---@field swapTextureType boolean # (Read-only)
++---@field colorblind boolean # (Read-only)
++---@field holdingModifier boolean # (Read-only)
++---@field bDlcEnabled boolean # (Read-only)
++---@field openedList integer # (Read-only)
++---@field beamTutorial boolean # (Read-only)
+ Hyperspace.SettingValues = {}
+ 
+ ---@class Hyperspace.Shields: Hyperspace.ShipSystem
+@@ -4928,7 +4864,7 @@
+ ---@field superShieldUp Hyperspace.AnimationTracker
+ ---@field superUpLoc Hyperspace.Point
+ ---@field bExcessChargeHack boolean
+-Hyperspace.Shields = {}
++local _Hyperspace_Shields = {}
+ 
+ ---@param roomId integer
+ ---@param shipId integer
+@@ -4938,22 +4874,22 @@
+ function Hyperspace.Shields(roomId, shipId, startingPower, shieldFile) end
+ 
+ ---@param pos Hyperspace.Point
+-function Hyperspace.Shields:AddSuperShield(pos) end
++function _Hyperspace_Shields:AddSuperShield(pos) end
+ 
+ ---@param x number
+ ---@param y number
+ ---@param damage Hyperspace.Damage
+ ---@param force boolean
+ ---@return Hyperspace.CollisionResponse
+-function Hyperspace.Shields:CollisionReal(x, y, damage, force) end
+-
+-function Hyperspace.Shields:InstantCharge() end
++function _Hyperspace_Shields:CollisionReal(x, y, damage, force) end
++
++function _Hyperspace_Shields:InstantCharge() end
+ 
+ ---@param ellipse Hyperspace.Ellipse
+-function Hyperspace.Shields:SetBaseEllipse(ellipse) end
++function _Hyperspace_Shields:SetBaseEllipse(ellipse) end
+ 
+ ---@param hackingLevel integer
+-function Hyperspace.Shields:SetHackingLevel(hackingLevel) end
++function _Hyperspace_Shields:SetHackingLevel(hackingLevel) end
+ 
+ ---@class Hyperspace.Shield
+ ---@field charger number
+@@ -4995,8 +4931,8 @@
+ ---@field bCloaked boolean
+ ---@field bExperiment boolean
+ ---@field bShowEngines boolean
+----@field lockdowns vector<Hyperspace.LockdownShard> (Read-only) **Read-only**<br>Does not give a pointer to the LockdownShard, so any changes to the LockdownShard will not be reflected. Use GetShards() instead.<br>WARNING: Shards should not be removed from this vector! This will result in a memory leak. If this is absolutely necessary, set the `.bDone` field to true instead.
+----@field extraEngineAnim vector<pair<Hyperspace.Animation, integer>> (Read-only)
++---@field lockdowns vector<Hyperspace.LockdownShard> # (Read-only) **Read-only**<br>Does not give a pointer to the LockdownShard, so any changes to the LockdownShard will not be reflected. Use GetShards() instead.<br>WARNING: Shards should not be removed from this vector! This will result in a memory leak. If this is absolutely necessary, set the `.bDone` field to true instead.
++---@field extraEngineAnim vector<pair<Hyperspace.Animation, integer>> # (Read-only)
+ Hyperspace.Ship = {}
+ 
+ ---@param room integer
+@@ -5079,7 +5015,7 @@
+ ---@field bNoExist boolean
+ ---@field iSelectedAch integer
+ ---@field bSelected boolean
+-Hyperspace.ShipButton = {}
++local _Hyperspace_ShipButton = {}
+ 
+ ---@param shipType integer
+ ---@param shipVariant integer
+@@ -5088,19 +5024,20 @@
+ 
+ ---@param x integer
+ ---@param y integer
+-function Hyperspace.ShipButton:MouseMove(x, y) end
++function _Hyperspace_ShipButton:MouseMove(x, y) end
+ 
+ ---@param imgName String
+ ---@param pos Hyperspace.Point
+-function Hyperspace.ShipButton:OnInit(imgName, pos) end
+-
+-function Hyperspace.ShipButton:OnRender() end
++function _Hyperspace_ShipButton:OnInit(imgName, pos) end
++
++function _Hyperspace_ShipButton:OnRender() end
+ 
+ ---@class Hyperspace.ShipGenerator
++local _Hyperspace_ShipGenerator = {}
++
++---@class Hyperspace.ShipGenerator.Factory
++---@overload fun(): Hyperspace.ShipGenerator
+ Hyperspace.ShipGenerator = {}
+-
+----@return Hyperspace.ShipGenerator
+-function Hyperspace.ShipGenerator() end
+ 
+ ---@param name String
+ ---@param sector integer
+@@ -5161,45 +5098,45 @@
+ function Hyperspace.Spreader_Fire() end
+ 
+ ---@class Hyperspace.ShipManager: Hyperspace.ShipObject
+----@field _targetable Hyperspace.Targetable (Read-only) **Read-only**
+----@field vSystemList vector<Hyperspace.ShipSystem> (Read-only) **Read-only**<br>Fields under this object may still be mutable (see their docs).<br>Holds a vector of ship systems that you can iterate over
+----@field oxygenSystem Hyperspace.OxygenSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field teleportSystem Hyperspace.TeleportSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field cloakSystem Hyperspace.CloakingSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field batterySystem Hyperspace.BatterySystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field mindSystem Hyperspace.MindSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field cloneSystem Hyperspace.CloneSystem (Read-only) **Note:** shares system with Medbay system and both cannot exist at the same time<br>Field is **read-only** but fields under this object may still be mutable.
+----@field hackingSystem Hyperspace.HackingSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field shieldSystem Hyperspace.Shields (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field weaponSystem Hyperspace.WeaponSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field droneSystem Hyperspace.DroneSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field engineSystem Hyperspace.EngineSystem (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field medbaySystem Hyperspace.MedbaySystem (Read-only) **Note:** shares system with Clonebay system and both cannot exist at the same time<br>Field is **read-only** but fields under this object may still be mutable.
+----@field artillerySystems vector<Hyperspace.ArtillerySystem> (Read-only) Vector of artillery systems on this ship, you will need to check for length<br>**Note:** Unlike Lua arrays, because this is a C vector internally it will start at index `0` not index `1` so `.artillerySystems[0]` is the first artillery system.<br>Field is **read-only** but fields under this object may still be mutable.
+----@field vCrewList vector<Hyperspace.CrewMember> (Read-only) Vector of crew members on this ship<br>**Note:** Vectors are 0 indexed unlike lua's normal arrays<br>Field is **read-only** but fields under this object may still be mutable.
++---@field _targetable Hyperspace.Targetable # (Read-only) **Read-only**
++---@field vSystemList vector<Hyperspace.ShipSystem> # (Read-only) **Read-only**<br>Fields under this object may still be mutable (see their docs).<br>Holds a vector of ship systems that you can iterate over
++---@field oxygenSystem Hyperspace.OxygenSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field teleportSystem Hyperspace.TeleportSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field cloakSystem Hyperspace.CloakingSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field batterySystem Hyperspace.BatterySystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field mindSystem Hyperspace.MindSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field cloneSystem Hyperspace.CloneSystem # (Read-only) **Note:** shares system with Medbay system and both cannot exist at the same time<br>Field is **read-only** but fields under this object may still be mutable.
++---@field hackingSystem Hyperspace.HackingSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field shieldSystem Hyperspace.Shields # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field weaponSystem Hyperspace.WeaponSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field droneSystem Hyperspace.DroneSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field engineSystem Hyperspace.EngineSystem # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field medbaySystem Hyperspace.MedbaySystem # (Read-only) **Note:** shares system with Clonebay system and both cannot exist at the same time<br>Field is **read-only** but fields under this object may still be mutable.
++---@field artillerySystems vector<Hyperspace.ArtillerySystem> # (Read-only) Vector of artillery systems on this ship, you will need to check for length<br>**Note:** Unlike Lua arrays, because this is a C vector internally it will start at index `0` not index `1` so `.artillerySystems[0]` is the first artillery system.<br>Field is **read-only** but fields under this object may still be mutable.
++---@field vCrewList vector<Hyperspace.CrewMember> # (Read-only) Vector of crew members on this ship<br>**Note:** Vectors are 0 indexed unlike lua's normal arrays<br>Field is **read-only** but fields under this object may still be mutable.
+ ---@field fireSpreader Hyperspace.Spreader_Fire
+----@field ship Hyperspace.Ship (Read-only) Field is **read-only** but fields under this object may still be mutable.
+----@field current_target Hyperspace.ShipManager (Read-only)
+----@field jump_timer pair<number, number> (Read-only) **read-only** (not sure if it's safe to make this editable)
++---@field ship Hyperspace.Ship # (Read-only) Field is **read-only** but fields under this object may still be mutable.
++---@field current_target Hyperspace.ShipManager # (Read-only)
++---@field jump_timer pair<number, number> # (Read-only) **read-only** (not sure if it's safe to make this editable)
+ ---@field fuel_count integer Unlike other resources, fuel is mutable and should be modified directly instead of with a modify method
+----@field bDestroyed boolean (Read-only) **Since 1.4.0**
+----@field iLastDamage integer (Read-only) **read-only** (not sure if it's safe to make this editable)
+----@field currentScrap integer (Read-only) **read-only** use the modify method if you really want to change this
+----@field bJumping boolean (Read-only) **read-only**
++---@field bDestroyed boolean # (Read-only) **Since 1.4.0**
++---@field iLastDamage integer # (Read-only) **read-only** (not sure if it's safe to make this editable)
++---@field currentScrap integer # (Read-only) **read-only** use the modify method if you really want to change this
++---@field bJumping boolean # (Read-only) **read-only**
+ ---@field bAutomated boolean **read-only**
+----@field shipLevel integer (Read-only) **read-only**
+----@field myBlueprint Hyperspace.ShipBlueprint (Read-only) **read-only**
+----@field lastEngineStatus boolean (Read-only) **read-only**
+----@field lastJumpReady boolean (Read-only) **read-only**
+----@field bContainsPlayerCrew boolean (Read-only) **read-only**
+----@field iIntruderCount integer (Read-only) **read-only**
+----@field crewCounts vector<vector<integer>> (Read-only) Note: Double vector, both indices start at 0<br>Field is **read-only** but fields under this object may still be mutable.
+----@field tempDroneCount integer (Read-only) **read-only**
+----@field tempMissileCount integer (Read-only) **read-only**
+----@field tempVision vector<boolean> (Read-only) **read-only**<br>Note: Vectors start at index 0, unlike normal arrays in Lua
++---@field shipLevel integer # (Read-only) **read-only**
++---@field myBlueprint Hyperspace.ShipBlueprint # (Read-only) **read-only**
++---@field lastEngineStatus boolean # (Read-only) **read-only**
++---@field lastJumpReady boolean # (Read-only) **read-only**
++---@field bContainsPlayerCrew boolean # (Read-only) **read-only**
++---@field iIntruderCount integer # (Read-only) **read-only**
++---@field crewCounts vector<vector<integer>> # (Read-only) Note: Double vector, both indices start at 0<br>Field is **read-only** but fields under this object may still be mutable.
++---@field tempDroneCount integer # (Read-only) **read-only**
++---@field tempMissileCount integer # (Read-only) **read-only**
++---@field tempVision vector<boolean> # (Read-only) **read-only**<br>Note: Vectors start at index 0, unlike normal arrays in Lua
+ ---@field bHighlightCrew boolean
+ ---@field spaceDrones vector<Hyperspace.SpaceDrone>
+----@field iCustomizeMode integer (Read-only) **read-only**<br>2 while in the hangar, 0 while in a run
++---@field iCustomizeMode integer # (Read-only) **read-only**<br>2 while in the hangar, 0 while in a run
+ ---@field bShowRoom boolean
+ ---@field superBarrage vector<Hyperspace.Projectile> Note: Vectors start at index 0, unlike normal arrays in Lua
+ ---@field bInvincible boolean
+@@ -5207,30 +5144,30 @@
+ ---@field failedDodgeCounter integer
+ ---@field enemyDamagedUncloaked boolean
+ ---@field damageCloaked integer
+----@field extend Hyperspace.ShipManager_Extend (Read-only) **Since 1.4.0**
++---@field extend Hyperspace.ShipManager_Extend # (Read-only) **Since 1.4.0**
++local _Hyperspace_ShipManager = {}
++
++---@class Hyperspace.ShipManager.Factory
++---@overload fun(shipId: integer): Hyperspace.ShipManager
+ Hyperspace.ShipManager = {
+     table = {},
+ }
+ 
+----@param shipId integer
+----@return Hyperspace.ShipManager
+-function Hyperspace.ShipManager(shipId) end
+-
+ --- Chooses a random room on the ship and returns the center point of that room
+ ---@return Hyperspace.Pointf
+-function Hyperspace.ShipManager:GetRandomRoomCenter() end
++function _Hyperspace_ShipManager:GetRandomRoomCenter() end
+ 
+ --- Gets the room center point of a specific room id.
+ ---@param roomId integer
+ ---@return Hyperspace.Pointf
+-function Hyperspace.ShipManager:GetRoomCenter(roomId) end
++function _Hyperspace_ShipManager:GetRoomCenter(roomId) end
+ 
+ --- First element of the pair is the maximum reactor power, the second element is the available reactor power.
+ ---@return pair<integer, integer>
+-function Hyperspace.ShipManager:GetAvailablePower() end
++function _Hyperspace_ShipManager:GetAvailablePower() end
+ 
+ ---@param systemId integer
+-function Hyperspace.ShipManager:RemoveSystem(systemId) end
++function _Hyperspace_ShipManager:RemoveSystem(systemId) end
+ 
+ ---@param bp Hyperspace.CrewBlueprint
+ ---@param slot integer
+@@ -5238,7 +5175,7 @@
+ ---@param roomId integer
+ ---@param intruder boolean
+ ---@return Hyperspace.CrewMember
+-function Hyperspace.ShipManager:AddCrewMemberFromBlueprint(bp, slot, init, roomId, intruder) end
++function _Hyperspace_ShipManager:AddCrewMemberFromBlueprint(bp, slot, init, roomId, intruder) end
+ 
+ ---@param name String
+ ---@param race String
+@@ -5247,270 +5184,270 @@
+ ---@param init boolean
+ ---@param male boolean
+ ---@return Hyperspace.CrewMember
+-function Hyperspace.ShipManager:AddCrewMemberFromString(name, race, intruder, roomId, init, male) end
++function _Hyperspace_ShipManager:AddCrewMemberFromString(name, race, intruder, roomId, init, male) end
+ 
+ ---@param bp Hyperspace.DroneBlueprint
+ ---@param slot integer
+ ---@return Hyperspace.Drone
+-function Hyperspace.ShipManager:AddDrone(bp, slot) end
++function _Hyperspace_ShipManager:AddDrone(bp, slot) end
+ 
+ ---@param blueprints vector<Hyperspace.CrewBlueprint>
+-function Hyperspace.ShipManager:AddInitialCrew(blueprints) end
++function _Hyperspace_ShipManager:AddInitialCrew(blueprints) end
+ 
+ ---@param systemId integer
+ ---@return integer
+-function Hyperspace.ShipManager:AddSystem(systemId) end
++function _Hyperspace_ShipManager:AddSystem(systemId) end
+ 
+ ---@param bp Hyperspace.WeaponBlueprint
+ ---@param slot integer
+ ---@return integer
+-function Hyperspace.ShipManager:AddWeapon(bp, slot) end
++function _Hyperspace_ShipManager:AddWeapon(bp, slot) end
+ 
+ ---@param systemId integer
+ ---@return boolean
+-function Hyperspace.ShipManager:CanFitSubsystem(systemId) end
++function _Hyperspace_ShipManager:CanFitSubsystem(systemId) end
+ 
+ ---@param systemId integer
+ ---@return boolean
+-function Hyperspace.ShipManager:CanFitSystem(systemId) end
++function _Hyperspace_ShipManager:CanFitSystem(systemId) end
+ 
+ ---@param systemId integer
+ ---@param amount integer
+ ---@return integer
+-function Hyperspace.ShipManager:CanUpgrade(systemId, amount) end
+-
+-function Hyperspace.ShipManager:ClearStatusAll() end
++function _Hyperspace_ShipManager:CanUpgrade(systemId, amount) end
++
++function _Hyperspace_ShipManager:ClearStatusAll() end
+ 
+ ---@param system integer
+-function Hyperspace.ShipManager:ClearStatusSystem(system) end
++function _Hyperspace_ShipManager:ClearStatusSystem(system) end
+ 
+ --- return count of crew on this ship, true for boarders false for regular crewmembers.
+ ---@param boarders boolean
+ ---@return integer
+-function Hyperspace.ShipManager:CountCrew(boarders) end
++function _Hyperspace_ShipManager:CountCrew(boarders) end
+ 
+ --- Counts crew in a room. shipId corresponds to which ship owns the crewmembers, 0 being the player and 1 being the enemy.
+ ---@param roomId integer
+ ---@param shipId integer
+ ---@return integer
+-function Hyperspace.ShipManager:CountCrewShipId(roomId, shipId) end
++function _Hyperspace_ShipManager:CountCrewShipId(roomId, shipId) end
+ 
+ ---@param bp Hyperspace.DroneBlueprint
+ ---@return Hyperspace.SpaceDrone
+-function Hyperspace.ShipManager:CreateSpaceDrone(bp) end
++function _Hyperspace_ShipManager:CreateSpaceDrone(bp) end
+ 
+ ---@param location Hyperspace.Pointf
+ ---@param dmg Hyperspace.Damage
+ ---@param forceHit boolean
+ ---@return boolean
+-function Hyperspace.ShipManager:DamageArea(location, dmg, forceHit) end
++function _Hyperspace_ShipManager:DamageArea(location, dmg, forceHit) end
+ 
+ ---@param location1 Hyperspace.Pointf
+ ---@param location2 Hyperspace.Pointf
+ ---@param dmg Hyperspace.Damage
+ ---@return boolean
+-function Hyperspace.ShipManager:DamageBeam(location1, location2, dmg) end
++function _Hyperspace_ShipManager:DamageBeam(location1, location2, dmg) end
+ 
+ --- It directly damages the hull? What's more to say, I think negative numbers heal the hull. Could be cool for some random lifesaving or lifetaking mechanics that run mid-battle instead of during an event. Imagine if you could dump all power into hull integrity or something and lose 10% power for the rest of the fight but gain 10% hull, could be fun!<br>`force` ignores whether or not the ship is jumping. If it is false and the ship is jumping, the damage will not be applied.
+ ---@param dmg integer
+ ---@param force boolean
+ ---@return integer
+-function Hyperspace.ShipManager:DamageHull(dmg, force) end
++function _Hyperspace_ShipManager:DamageHull(dmg, force) end
+ 
+ ---@param systemId integer
+ ---@param damage Hyperspace.Damage
+-function Hyperspace.ShipManager:DamageSystem(systemId, damage) end
++function _Hyperspace_ShipManager:DamageSystem(systemId, damage) end
+ 
+ --- `vision` is the sensor level.
+ ---@param vision integer
+ ---@return boolean
+-function Hyperspace.ShipManager:DoSensorsProvide(vision) end
++function _Hyperspace_ShipManager:DoSensorsProvide(vision) end
+ 
+ --- Do the doors work or not
+ ---@return boolean
+-function Hyperspace.ShipManager:DoorsFunction() end
++function _Hyperspace_ShipManager:DoorsFunction() end
+ 
+ ---@param bp Hyperspace.CrewBlueprint
+ ---@return Hyperspace.CrewMember
+-function Hyperspace.ShipManager:FindCrew(bp) end
++function _Hyperspace_ShipManager:FindCrew(bp) end
+ 
+ ---@param sys integer
+ ---@return boolean
+-function Hyperspace.ShipManager:ForceDecreaseSystemPower(sys) end
++function _Hyperspace_ShipManager:ForceDecreaseSystemPower(sys) end
+ 
+ ---@param slot integer
+ ---@param present boolean
+ ---@return Hyperspace.CrewMember
+-function Hyperspace.ShipManager:GetCrewmember(slot, present) end
+-
+----@return integer
+-function Hyperspace.ShipManager:GetDodgeFactor() end
++function _Hyperspace_ShipManager:GetCrewmember(slot, present) end
++
++---@return integer
++function _Hyperspace_ShipManager:GetDodgeFactor() end
+ 
+ --- Calculates whether a projectile should be dodged or not.<br>Note: 5 calls of this method that return false while the player has fully upgraded, fully powered engines will unlock the achievement 'Astronomically Low Odds'.
+ ---@return boolean
+-function Hyperspace.ShipManager:GetDodged() end
++function _Hyperspace_ShipManager:GetDodged() end
+ 
+ --- Returns the number of drone parts the ship has.
+ ---@return integer
+-function Hyperspace.ShipManager:GetDroneCount() end
++function _Hyperspace_ShipManager:GetDroneCount() end
+ 
+ --- Returns the list of Drones for this ship.
+ ---@return vector<Hyperspace.Drone>
+-function Hyperspace.ShipManager:GetDroneList() end
++function _Hyperspace_ShipManager:GetDroneList() end
+ 
+ ---@param roomId integer
+ ---@return integer
+-function Hyperspace.ShipManager:GetFireCount(roomId) end
+-
+----@return integer
+-function Hyperspace.ShipManager:GetMissileCount() end
+-
+----@return integer
+-function Hyperspace.ShipManager:GetOxygenPercentage() end
++function _Hyperspace_ShipManager:GetFireCount(roomId) end
++
++---@return integer
++function _Hyperspace_ShipManager:GetMissileCount() end
++
++---@return integer
++function _Hyperspace_ShipManager:GetOxygenPercentage() end
+ 
+ ---@param x integer
+ ---@param y integer
+ ---@param intruder boolean
+ ---@return Hyperspace.CrewMember
+-function Hyperspace.ShipManager:GetSelectedCrewPoint(x, y, intruder) end
++function _Hyperspace_ShipManager:GetSelectedCrewPoint(x, y, intruder) end
+ 
+ ---@return Hyperspace.ShieldPower
+-function Hyperspace.ShipManager:GetShieldPower() end
++function _Hyperspace_ShipManager:GetShieldPower() end
+ 
+ --- You can also just access the system directly with fields below if it's one of the vanilla systems like `oxygenSystem` `medbaySystem` etc... but custom systems like Temporal currently need to be accessed by id.
+ ---@param systemId integer
+ ---@return Hyperspace.ShipSystem
+-function Hyperspace.ShipManager:GetSystem(systemId) end
++function _Hyperspace_ShipManager:GetSystem(systemId) end
+ 
+ --- Returns the system in a specific room id. If there is no system in the room, returns 0.
+ ---@param roomId integer
+ ---@return Hyperspace.ShipSystem
+-function Hyperspace.ShipManager:GetSystemInRoom(roomId) end
++function _Hyperspace_ShipManager:GetSystemInRoom(roomId) end
+ 
+ --- How much power is assigned to this system
+ ---@param systemId integer
+ ---@return integer
+-function Hyperspace.ShipManager:GetSystemPower(systemId) end
++function _Hyperspace_ShipManager:GetSystemPower(systemId) end
+ 
+ --- What is the max power level of this system, functionally this is the same as the system's "level"
+ ---@param systemId integer
+ ---@return integer
+-function Hyperspace.ShipManager:GetSystemPowerMax(systemId) end
++function _Hyperspace_ShipManager:GetSystemPowerMax(systemId) end
+ 
+ --- Find what roomId a system is in, could be useful for AI targeting mechanics or some cheesy player weapon that can only attack one system or something.
+ ---@param sysId integer
+ ---@return integer
+-function Hyperspace.ShipManager:GetSystemRoom(sysId) end
++function _Hyperspace_ShipManager:GetSystemRoom(sysId) end
+ 
+ ---@param x integer
+ ---@param y integer
+ ---@return string
+-function Hyperspace.ShipManager:GetTooltip(x, y) end
++function _Hyperspace_ShipManager:GetTooltip(x, y) end
+ 
+ --- Return a vector of weapons on this ship.
+ ---@return vector<Hyperspace.ProjectileFactory>
+-function Hyperspace.ShipManager:GetWeaponList() end
++function _Hyperspace_ShipManager:GetWeaponList() end
+ 
+ --- Does the ship have a specific system, true/false
+ ---@param systemId integer
+ ---@return boolean
+-function Hyperspace.ShipManager:HasSystem(systemId) end
+-
+-function Hyperspace.ShipManager:InstantPowerShields() end
+-
+----@return boolean
+-function Hyperspace.ShipManager:IsCrewFull() end
+-
+----@return boolean
+-function Hyperspace.ShipManager:IsCrewOverFull() end
++function _Hyperspace_ShipManager:HasSystem(systemId) end
++
++function _Hyperspace_ShipManager:InstantPowerShields() end
++
++---@return boolean
++function _Hyperspace_ShipManager:IsCrewFull() end
++
++---@return boolean
++function _Hyperspace_ShipManager:IsCrewOverFull() end
+ 
+ --- Returns the "hacking level" of the system. 0 means there is no hacking drone on the system, 1 means there is a hacking drone attached but is not currently being hacked, 2 means there is a hacking drone and the system is being hacked.
+ ---@param systemId integer
+ ---@return integer
+-function Hyperspace.ShipManager:IsSystemHacked(systemId) end
++function _Hyperspace_ShipManager:IsSystemHacked(systemId) end
+ 
+ ---@param drones integer
+-function Hyperspace.ShipManager:ModifyDroneCount(drones) end
++function _Hyperspace_ShipManager:ModifyDroneCount(drones) end
+ 
+ ---@param missiles integer
+-function Hyperspace.ShipManager:ModifyMissileCount(missiles) end
++function _Hyperspace_ShipManager:ModifyMissileCount(missiles) end
+ 
+ --- `income` determines whether or not augments should be activated (e.g. Scrap Recovery Arm and Repair Arm).
+ ---@param scrap integer
+ ---@param income boolean
+-function Hyperspace.ShipManager:ModifyScrapCount(scrap, income) end
++function _Hyperspace_ShipManager:ModifyScrapCount(scrap, income) end
+ 
+ ---@param bp Hyperspace.ShipBlueprint
+ ---@param shipLevel integer
+ ---@return integer
+-function Hyperspace.ShipManager:OnInit(bp, shipLevel) end
++function _Hyperspace_ShipManager:OnInit(bp, shipLevel) end
+ 
+ --- I do not know if this is safe to call
+-function Hyperspace.ShipManager:PrepareSuperBarrage() end
++function _Hyperspace_ShipManager:PrepareSuperBarrage() end
+ 
+ --- I do not know if this is safe to call
+-function Hyperspace.ShipManager:PrepareSuperDrones() end
+-
+-function Hyperspace.ShipManager:ResetScrapLevel() end
++function _Hyperspace_ShipManager:PrepareSuperDrones() end
++
++function _Hyperspace_ShipManager:ResetScrapLevel() end
+ 
+ --- Same as hitting the button to return crew to their original positions.
+ ---@return boolean
+-function Hyperspace.ShipManager:RestoreCrewPositions() end
++function _Hyperspace_ShipManager:RestoreCrewPositions() end
+ 
+ --- Select random crew from the ship *for ~~execution~~ selection of your diabolical plans*.<br>Not sure why there is a seed option, not sure if you should give it a fixed number or call `Hyperspace.random32()` for a nice random number.
+ ---@param seed integer
+ ---@param racePref String
+ ---@return Hyperspace.CrewBlueprint
+-function Hyperspace.ShipManager:SelectRandomCrew(seed, racePref) end
++function _Hyperspace_ShipManager:SelectRandomCrew(seed, racePref) end
+ 
+ --- *Blow up the damn ship Jean-Luc!*
+-function Hyperspace.ShipManager:SetDestroyed() end
++function _Hyperspace_ShipManager:SetDestroyed() end
+ 
+ --- Sets a power loss level, like from an event except can be done at any time regardless of an event.
+ ---@param systemId integer
+ ---@param powerLoss integer
+-function Hyperspace.ShipManager:SetSystemPowerLoss(systemId, powerLoss) end
++function _Hyperspace_ShipManager:SetSystemPowerLoss(systemId, powerLoss) end
+ 
+ --- Yeah, it does *exactly what you think it does* [you monster](https://gfycat.com/complexcarefulant).
+ ---@param roomId integer
+-function Hyperspace.ShipManager:StartFire(roomId) end
++function _Hyperspace_ShipManager:StartFire(roomId) end
+ 
+ --- Returns whether the system has any power assigned to it.
+ ---@param systemId integer
+ ---@return boolean
+-function Hyperspace.ShipManager:SystemFunctions(systemId) end
++function _Hyperspace_ShipManager:SystemFunctions(systemId) end
+ 
+ --- Teleport crew & get back the list of CrewMembers.<br>I think there might be something more you need to do to give them a destination so they don't simply get teleport-ed to space, *unless you know... that was the intention*.
+ ---@param roomId integer
+ ---@param intruders boolean
+ ---@return vector<Hyperspace.CrewMember>
+-function Hyperspace.ShipManager:TeleportCrew(roomId, intruders) end
++function _Hyperspace_ShipManager:TeleportCrew(roomId, intruders) end
+ 
+ --- Remove an item by name (equivalent to removing via an event).<br>checkCargo indicates if items will be removed from cargo if not present in weapon/drone system.
+ ---@param name String
+ ---@param checkCargo? boolean = false
+-function Hyperspace.ShipManager:RemoveItem(name, checkCargo) end
++function _Hyperspace_ShipManager:RemoveItem(name, checkCargo) end
+ 
+ ---@param name String
+-function Hyperspace.ShipManager:RemoveItem(name) end
++function _Hyperspace_ShipManager:RemoveItem(name) end
+ 
+ ---@param unknown number
+ ---@param unknown1 number
+ ---@return Hyperspace.Fire
+-function Hyperspace.ShipManager:GetFireAtPoint(unknown, unknown1) end
++function _Hyperspace_ShipManager:GetFireAtPoint(unknown, unknown1) end
+ 
+ ---@param unknown Hyperspace.Point
+ ---@return Hyperspace.Fire
+-function Hyperspace.ShipManager:GetFireAtPoint(unknown) end
++function _Hyperspace_ShipManager:GetFireAtPoint(unknown) end
+ 
+ ---@param unknown Hyperspace.Pointf
+ ---@return Hyperspace.Fire
+-function Hyperspace.ShipManager:GetFireAtPoint(unknown) end
++function _Hyperspace_ShipManager:GetFireAtPoint(unknown) end
+ 
+ ---@param unknown integer
+ ---@param unknown1 integer
+ ---@return Hyperspace.Fire
+-function Hyperspace.ShipManager:GetFire(unknown, unknown1) end
++function _Hyperspace_ShipManager:GetFire(unknown, unknown1) end
+ 
+ ---@class Hyperspace.ShipRepairDrone: Hyperspace.CombatDrone
+ ---@field repairBeam CachedImage
+@@ -5532,18 +5469,18 @@
+ function Hyperspace.SoundControl:StopChannel(channel, fade) end
+ 
+ ---@class Hyperspace.SpaceManager
+----@field projectiles vector<Hyperspace.Projectile> (Read-only) **Read-only**
+----@field asteroidGenerator Hyperspace.AsteroidGenerator (Read-only)
+----@field drones vector<Hyperspace.SpaceDrone> (Read-only) **Read-only**
++---@field projectiles vector<Hyperspace.Projectile> # (Read-only) **Read-only**
++---@field asteroidGenerator Hyperspace.AsteroidGenerator # (Read-only)
++---@field drones vector<Hyperspace.SpaceDrone> # (Read-only) **Read-only**
+ ---@field currentBack Graphics.GL_Texture
+ ---@field currentPlanet Hyperspace.ImageDesc
+----@field sunLevel boolean (Read-only)
+----@field pulsarLevel boolean (Read-only)
+----@field bPDS boolean (Read-only)
++---@field sunLevel boolean # (Read-only)
++---@field pulsarLevel boolean # (Read-only)
++---@field bPDS boolean # (Read-only)
+ ---@field envTarget integer
+----@field bNebula boolean (Read-only)
+----@field bStorm boolean (Read-only)
+----@field gamePaused boolean (Read-only) **Read-only**<br>[`AsteroidGenerator`](#AsteroidGenerator) `.asteroidGenerator`<br>`.asteroidGenerator.bRunning` will indicate if the current space has an asteroid hazard, similar to the variables below<br>**Read-only**<br>`bool` `.sunLevel`<br>**Read-only**<br>`bool` `.pulsarLevel`<br>**Read-only**<br>`bool` `.bPDS`<br>**Read-only**<br>`int` `.envTarget`<br>Dictate the current target of the PDS (0: player, 1: enemy, 2: both)<br>`bool` `.bNebula`<br>**Read-only**<br>`bool` `.bStorm`<br>**Read-only**
++---@field bNebula boolean # (Read-only)
++---@field bStorm boolean # (Read-only)
++---@field gamePaused boolean # (Read-only) **Read-only**<br>[`AsteroidGenerator`](#AsteroidGenerator) `.asteroidGenerator`<br>`.asteroidGenerator.bRunning` will indicate if the current space has an asteroid hazard, similar to the variables below<br>**Read-only**<br>`bool` `.sunLevel`<br>**Read-only**<br>`bool` `.pulsarLevel`<br>**Read-only**<br>`bool` `.bPDS`<br>**Read-only**<br>`int` `.envTarget`<br>Dictate the current target of the PDS (0: player, 1: enemy, 2: both)<br>`bool` `.bNebula`<br>**Read-only**<br>`bool` `.bStorm`<br>**Read-only**
+ Hyperspace.SpaceManager = {}
+ 
+ ---@param weapon Hyperspace.WeaponBlueprint
+@@ -5635,7 +5572,7 @@
+ ---@field outline Graphics.GL_Primitive
+ ---@field mask Graphics.GL_Primitive
+ ---@field pattern Graphics.GL_Primitive
+-Hyperspace.WindowFrame = {}
++local _Hyperspace_WindowFrame = {}
+ 
+ ---@param _x integer
+ ---@param _y integer
+@@ -5646,18 +5583,18 @@
+ 
+ ---@param x integer
+ ---@param y integer
+-function Hyperspace.WindowFrame:Draw(x, y) end
++function _Hyperspace_WindowFrame:Draw(x, y) end
+ 
+ ---@param unk integer
+-function Hyperspace.WindowFrame:DrawMask(unk) end
++function _Hyperspace_WindowFrame:DrawMask(unk) end
+ 
+ ---@class Hyperspace.StarMap: Hyperspace.FocusWindow
+----@field locations vector<Hyperspace.Location> (Read-only) **Read-only**
++---@field locations vector<Hyperspace.Location> # (Read-only) **Read-only**
+ ---@field currentLoc Hyperspace.Location
+ ---@field potentialLoc Hyperspace.Location
+ ---@field hoverLoc Hyperspace.Location
+ ---@field dangerZone Hyperspace.Point
+----@field worldLevel integer (Read-only) **Read-only**
++---@field worldLevel integer # (Read-only) **Read-only**
+ ---@field bMapRevealed boolean
+ ---@field pursuitDelay integer
+ ---@field ship Graphics.GL_Primitive The map icon that rotates around the current location representing the player ship.
+@@ -5690,7 +5627,7 @@
+ ---@field drone_image_off CachedImage
+ ---@field drone_image_glow CachedImage
+ ---@field glowAnimation number
+-Hyperspace.SuperShieldDrone = {}
++local _Hyperspace_SuperShieldDrone = {}
+ 
+ ---@param iShipId integer
+ ---@param selfId integer
+@@ -5699,9 +5636,9 @@
+ function Hyperspace.SuperShieldDrone(iShipId, selfId, blueprint) end
+ 
+ ---@return number
+-function Hyperspace.SuperShieldDrone:GetWeaponCooldown() end
+-
+-function Hyperspace.SuperShieldDrone:OnLoop() end
++function _Hyperspace_SuperShieldDrone:GetWeaponCooldown() end
++
++function _Hyperspace_SuperShieldDrone:OnLoop() end
+ 
+ ---@class Hyperspace.TeleportSystem: Hyperspace.ShipSystem
+ ---@field chargeLevel number
+@@ -5738,14 +5675,14 @@
+ 
+ ---@class Hyperspace.TutorialManager
+ ---@field bRunning boolean
+----@field playerShip Hyperspace.ShipManager (Read-only) **read-only**
+----@field gui Hyperspace.CommandGui (Read-only) **read-only**
+----@field starMap Hyperspace.StarMap (Read-only) **Read-only**
+----@field combatControl Hyperspace.CombatControl (Read-only) **Read-only**
+----@field shipInfo Hyperspace.TabbedWindow (Read-only) **Read-only**
++---@field playerShip Hyperspace.ShipManager # (Read-only) **read-only**
++---@field gui Hyperspace.CommandGui # (Read-only) **read-only**
++---@field starMap Hyperspace.StarMap # (Read-only) **Read-only**
++---@field combatControl Hyperspace.CombatControl # (Read-only) **Read-only**
++---@field shipInfo Hyperspace.TabbedWindow # (Read-only) **Read-only**
+ ---@field bGamePaused boolean
+ ---@field bQuitTutorial boolean Setting this to true ends the tutorial.
+----@field tracker Hyperspace.AnimationTracker (Read-only) **Read-only**
++---@field tracker Hyperspace.AnimationTracker # (Read-only) **Read-only**
+ ---@field bAllowJumping boolean If true, plyer can open the star map.
+ ---@field bAllowUpgrades boolean If true, player can open Upgrades screen.
+ Hyperspace.TutorialManager = {}
+@@ -5777,11 +5714,11 @@
+ function Hyperspace.WeaponSystem:SetBonusPower(amount, permanentPower) end
+ 
+ ---@class Hyperspace.WorldManager
+----@field space Hyperspace.SpaceManager (Read-only) **Read-only**
+----@field currentDifficulty integer (Read-only) **Read-only**
+----@field starMap Hyperspace.StarMap (Read-only) **Read-only**
+----@field bStartedGame boolean (Read-only) **Read-only**
+----@field bLoadingGame boolean (Read-only) **Read-only**
++---@field space Hyperspace.SpaceManager # (Read-only) **Read-only**
++---@field currentDifficulty integer # (Read-only) **Read-only**
++---@field starMap Hyperspace.StarMap # (Read-only) **Read-only**
++---@field bStartedGame boolean # (Read-only) **Read-only**
++---@field bLoadingGame boolean # (Read-only) **Read-only**
+ ---@field playerCrewCount integer
+ ---@field killedCrew integer
+ ---@field playerHull integer
+@@ -5794,7 +5731,7 @@
+ function Hyperspace.WorldManager:ClearLocation() end
+ 
+ ---@class Hyperspace.CustomAchievementTracker
+----@field instance Hyperspace.CustomAchievementTracker (Read-only)
++---@field instance Hyperspace.CustomAchievementTracker # (Read-only)
+ Hyperspace.CustomAchievementTracker = {}
+ 
+ ---@param name String
+@@ -5812,27 +5749,27 @@
+ function Hyperspace.CustomAchievementTracker:SetAchievement(name, noPopup) end
+ 
+ ---@class Hyperspace.AugmentSuperShield
+----@field value integer (Read-only)
+----@field add integer (Read-only)
+----@field customRender boolean (Read-only)
+----@field present boolean (Read-only)
+----@field shieldTexture String (Read-only)
+----@field shieldColor Graphics.GL_Color (Read-only)
++---@field value integer # (Read-only)
++---@field add integer # (Read-only)
++---@field customRender boolean # (Read-only)
++---@field present boolean # (Read-only)
++---@field shieldTexture String # (Read-only)
++---@field shieldColor Graphics.GL_Color # (Read-only)
+ Hyperspace.AugmentSuperShield = {}
+ 
+ ---@class Hyperspace.AugmentCrystalShard
+----@field weapon String (Read-only)
+----@field chance number (Read-only)
+----@field stacking integer (Read-only)
++---@field weapon String # (Read-only)
++---@field chance number # (Read-only)
++---@field stacking integer # (Read-only)
+ Hyperspace.AugmentCrystalShard = {}
+ 
+ ---@class Hyperspace.AugmentFunction
+----@field value number (Read-only)
+----@field preferHigher boolean (Read-only)
+----@field useForReqs boolean (Read-only)
+----@field warning boolean (Read-only)
+----@field sys integer (Read-only)
+----@field modifyChoiceTextScrap boolean (Read-only)
++---@field value number # (Read-only)
++---@field preferHigher boolean # (Read-only)
++---@field useForReqs boolean # (Read-only)
++---@field warning boolean # (Read-only)
++---@field sys integer # (Read-only)
++---@field modifyChoiceTextScrap boolean # (Read-only)
+ Hyperspace.AugmentFunction = {}
+ 
+ ---@param iShipId integer
+@@ -5840,32 +5777,33 @@
+ function Hyperspace.AugmentFunction:Functional(iShipId) end
+ 
+ ---@class Hyperspace.AugmentDefinition
+----@field name String (Read-only)
+----@field functions unordered_multimap<String, Hyperspace.AugmentFunction> (Read-only)
+----@field superShield Hyperspace.AugmentSuperShield (Read-only)
+----@field crystalShard vector<Hyperspace.AugmentCrystalShard> (Read-only)
+----@field locked boolean (Read-only)
+----@field statBoosts vector<Hyperspace.StatBoostDefinition> (Read-only)
+----@field iconShipId integer (Read-only)
++---@field name String # (Read-only)
++---@field functions unordered_multimap<String, Hyperspace.AugmentFunction> # (Read-only)
++---@field superShield Hyperspace.AugmentSuperShield # (Read-only)
++---@field crystalShard vector<Hyperspace.AugmentCrystalShard> # (Read-only)
++---@field locked boolean # (Read-only)
++---@field statBoosts vector<Hyperspace.StatBoostDefinition> # (Read-only)
++---@field iconShipId integer # (Read-only)
+ Hyperspace.AugmentDefinition = {}
+ 
+ ---@class Hyperspace.CustomAugmentManager
++local _Hyperspace_CustomAugmentManager = {}
++
++---@class Hyperspace.CustomAugmentManager.Factory
++---@overload fun(): Hyperspace.CustomAugmentManager
+ Hyperspace.CustomAugmentManager = {}
+ 
+----@return Hyperspace.CustomAugmentManager
+-function Hyperspace.CustomAugmentManager() end
+-
+ ---@param name String
+ ---@return boolean
+-function Hyperspace.CustomAugmentManager:IsAugment(name) end
++function _Hyperspace_CustomAugmentManager:IsAugment(name) end
+ 
+ ---@param iShipId integer
+ ---@return unordered_map<String, integer>
+-function Hyperspace.CustomAugmentManager:GetShipAugments(iShipId) end
++function _Hyperspace_CustomAugmentManager:GetShipAugments(iShipId) end
+ 
+ ---@param name String
+ ---@return Hyperspace.AugmentDefinition
+-function Hyperspace.CustomAugmentManager:GetAugmentDefinition(name) end
++function _Hyperspace_CustomAugmentManager:GetAugmentDefinition(name) end
+ 
+ ---@return Hyperspace.CustomAugmentManager
+ function Hyperspace.CustomAugmentManager.GetInstance() end
+@@ -5960,6 +5898,11 @@
+ ---@field extraConditions vector<pair<Hyperspace.CrewExtraCondition, boolean>>
+ ---@field extraOrConditions vector<pair<Hyperspace.CrewExtraCondition, boolean>>
+ ---@field extraOrConditionsTooltip Hyperspace.TextString
++local _Hyperspace_ActivatedPowerRequirements = {}
++
++---@class Hyperspace.ActivatedPowerRequirements.Factory
++---@overload fun(): Hyperspace.ActivatedPowerRequirements
++---@overload fun(unknown: Hyperspace.ActivatedPowerRequirements.Type): Hyperspace.ActivatedPowerRequirements
+ Hyperspace.ActivatedPowerRequirements = {
+     Type_PLAYER = 0,
+     Type_ENEMY = 1,
+@@ -5967,17 +5910,10 @@
+     Type_UNKNOWN = 3,
+ }
+ 
+----@return Hyperspace.ActivatedPowerRequirements
+-function Hyperspace.ActivatedPowerRequirements() end
+-
+----@param unknown Hyperspace.ActivatedPowerRequirements.Type
+----@return Hyperspace.ActivatedPowerRequirements
+-function Hyperspace.ActivatedPowerRequirements(unknown) end
+-
+ ---@class Hyperspace.ActivatedPowerDefinition
+----@field name String (Read-only) **read-only**
+----@field activateGroupIndex uint (Read-only) **read-only**
+----@field replaceGroupIndex uint (Read-only) **read-only**
++---@field name String # (Read-only) **read-only**
++---@field activateGroupIndex uint # (Read-only) **read-only**
++---@field replaceGroupIndex uint # (Read-only) **read-only**
+ ---@field sortOrder integer
+ ---@field damage Hyperspace.Damage
+ ---@field cooldown number
+@@ -6024,24 +5960,25 @@
+ ---@field roomStatBoosts vector<Hyperspace.StatBoostDefinition>
+ ---@field event array<String, 2>
+ ---@field tempPower Hyperspace.TemporaryPowerDefinition
++local _Hyperspace_ActivatedPowerDefinition = {}
++
++---@class Hyperspace.ActivatedPowerDefinition.Factory
++---@overload fun(): Hyperspace.ActivatedPowerDefinition
+ Hyperspace.ActivatedPowerDefinition = {}
+ 
+----@return Hyperspace.ActivatedPowerDefinition
+-function Hyperspace.ActivatedPowerDefinition() end
+-
+-function Hyperspace.ActivatedPowerDefinition:AssignIndex() end
++function _Hyperspace_ActivatedPowerDefinition:AssignIndex() end
+ 
+ ---@param _name String
+-function Hyperspace.ActivatedPowerDefinition:AssignName(_name) end
++function _Hyperspace_ActivatedPowerDefinition:AssignName(_name) end
+ 
+ ---@param _name String
+-function Hyperspace.ActivatedPowerDefinition:AssignActivateGroup(_name) end
++function _Hyperspace_ActivatedPowerDefinition:AssignActivateGroup(_name) end
+ 
+ ---@param _name String
+-function Hyperspace.ActivatedPowerDefinition:AssignReplaceGroup(_name) end
++function _Hyperspace_ActivatedPowerDefinition:AssignReplaceGroup(_name) end
+ 
+ ---@param _name String
+-function Hyperspace.ActivatedPowerDefinition:AssignGroup(_name) end
++function _Hyperspace_ActivatedPowerDefinition:AssignGroup(_name) end
+ 
+ ---@param _name String
+ ---@return Hyperspace.ActivatedPowerDefinition
+@@ -6053,8 +5990,8 @@
+ function Hyperspace.ActivatedPowerDefinition.AddNamedDefinition(_name, copyDef) end
+ 
+ ---@class Hyperspace.PowerResourceDefinition
+----@field name String (Read-only) **read-only**
+----@field groupIndex uint (Read-only) **read-only**
++---@field name String # (Read-only) **read-only**
++---@field groupIndex uint # (Read-only) **read-only**
+ ---@field sortOrder integer
+ ---@field cooldown number
+ ---@field jumpCooldown integer
+@@ -6073,18 +6010,19 @@
+ ---@field showLinkedCharges boolean
+ ---@field cooldownColor Graphics.GL_Color
+ ---@field chargeReq Hyperspace.ActivatedPowerRequirements
++local _Hyperspace_PowerResourceDefinition = {}
++
++---@class Hyperspace.PowerResourceDefinition.Factory
++---@overload fun(): Hyperspace.PowerResourceDefinition
+ Hyperspace.PowerResourceDefinition = {}
+ 
+----@return Hyperspace.PowerResourceDefinition
+-function Hyperspace.PowerResourceDefinition() end
+-
+-function Hyperspace.PowerResourceDefinition:AssignIndex() end
++function _Hyperspace_PowerResourceDefinition:AssignIndex() end
+ 
+ ---@param _name String
+-function Hyperspace.PowerResourceDefinition:AssignName(_name) end
++function _Hyperspace_PowerResourceDefinition:AssignName(_name) end
+ 
+ ---@param _name String
+-function Hyperspace.PowerResourceDefinition:AssignGroup(_name) end
++function _Hyperspace_PowerResourceDefinition:AssignGroup(_name) end
+ 
+ ---@param _name String
+ ---@return Hyperspace.PowerResourceDefinition
+@@ -6182,51 +6120,52 @@
+ Hyperspace.CrewDefinition = {}
+ 
+ ---@class Hyperspace.TriggeredEventDefinition
+----@field name String (Read-only)
+----@field event String (Read-only)
+----@field defs vector<Hyperspace.TriggeredEventDefinition> (Read-only)
++---@field name String # (Read-only)
++---@field event String # (Read-only)
++---@field defs vector<Hyperspace.TriggeredEventDefinition> # (Read-only)
+ Hyperspace.TriggeredEventDefinition = {}
+ 
+ ---@class Hyperspace.CustomEvent
+ ---@field unlockShip String
+----@field triggeredEvents vector<uint> (Read-only) **read-only**
++---@field triggeredEvents vector<uint> # (Read-only) **read-only**
+ Hyperspace.CustomEvent = {}
+ 
+ ---@return Hyperspace.CustomEvent
+ function Hyperspace.CustomEvent() end
+ 
+ ---@class Hyperspace.CustomEventsParser
++local _Hyperspace_CustomEventsParser = {}
++
++---@class Hyperspace.CustomEventsParser.Factory
++---@overload fun(): Hyperspace.CustomEventsParser
+ Hyperspace.CustomEventsParser = {}
+-
+----@return Hyperspace.CustomEventsParser
+-function Hyperspace.CustomEventsParser() end
+ 
+ ---@param event String
+ ---@return Hyperspace.CustomEvent
+-function Hyperspace.CustomEventsParser:GetCustomEvent(event) end
++function _Hyperspace_CustomEventsParser:GetCustomEvent(event) end
+ 
+ ---@param loc Hyperspace.Location
+ ---@return Hyperspace.CustomEvent
+-function Hyperspace.CustomEventsParser:GetCustomEvent(loc) end
++function _Hyperspace_CustomEventsParser:GetCustomEvent(loc) end
+ 
+ ---@param world Hyperspace.WorldManager
+ ---@param eventList EventLoadList
+ ---@param seed integer
+ ---@param parentEvent? Hyperspace.CustomEvent = nullptr
+-function Hyperspace.CustomEventsParser:LoadEvent(world, eventList, seed, parentEvent) end
++function _Hyperspace_CustomEventsParser:LoadEvent(world, eventList, seed, parentEvent) end
+ 
+ ---@param world Hyperspace.WorldManager
+ ---@param eventName String
+ ---@param ignoreUnique boolean
+ ---@param seed integer
+ ---@param parentEvent? Hyperspace.CustomEvent = nullptr
+-function Hyperspace.CustomEventsParser:LoadEvent(world, eventName, ignoreUnique, seed, parentEvent) end
++function _Hyperspace_CustomEventsParser:LoadEvent(world, eventName, ignoreUnique, seed, parentEvent) end
+ 
+ ---@return Hyperspace.CustomEventsParser
+ function Hyperspace.CustomEventsParser.GetInstance() end
+ 
+ ---@class Hyperspace.CustomShipGenerator
+-Hyperspace.CustomShipGenerator = {}
++local _Hyperspace_CustomShipGenerator = {}
+ 
+ ---@return Hyperspace.CustomShipGenerator
+ function Hyperspace.CustomShipGenerator() end
+@@ -6235,10 +6174,10 @@
+ ---@param sector integer
+ ---@param event ShipEvent
+ ---@return Hyperspace.ShipManager
+-function Hyperspace.CustomShipGenerator:CreateShip(shipBlueprint, sector, event) end
++function _Hyperspace_CustomShipGenerator:CreateShip(shipBlueprint, sector, event) end
+ 
+ ---@class Hyperspace.ShipButtonDefinition
+----@field name String (Read-only)
++---@field name String # (Read-only)
+ Hyperspace.ShipButtonDefinition = {}
+ 
+ ---@class Hyperspace.RoomDefinition
+@@ -6287,7 +6226,7 @@
+ function Hyperspace.CustomShipDefinition() end
+ 
+ ---@class Hyperspace.ShipButtonList
+-Hyperspace.ShipButtonList = {}
++local _Hyperspace_ShipButtonList = {}
+ 
+ ---@param _page integer
+ ---@param _id integer
+@@ -6299,239 +6238,214 @@
+ 
+ ---@param variant integer
+ ---@return Hyperspace.ShipButton
+-function Hyperspace.ShipButtonList:GetButton(variant) end
+-
+----@return integer
+-function Hyperspace.ShipButtonList:GetPage() end
+-
+----@return integer
+-function Hyperspace.ShipButtonList:GetId() end
++function _Hyperspace_ShipButtonList:GetButton(variant) end
++
++---@return integer
++function _Hyperspace_ShipButtonList:GetPage() end
++
++---@return integer
++function _Hyperspace_ShipButtonList:GetId() end
+ 
+ --- equivalent of `:GetId() - 100`, all custom ship id are shifted by 100 to not overwrite vanilla ones
+ ---@return integer
+-function Hyperspace.ShipButtonList:GetIndex() end
++function _Hyperspace_ShipButtonList:GetIndex() end
+ 
+ ---@class Hyperspace.CustomShipSelect
+ ---@field customShipOrder vector<String> Each pages always contain 10 ship string, `empty` means that a ship button in the page is skipped
+ ---@field shipSelect Hyperspace.ShipSelect
++local _Hyperspace_CustomShipSelect = {}
++
++---@class Hyperspace.CustomShipSelect.Factory
++---@overload fun(): Hyperspace.CustomShipSelect
+ Hyperspace.CustomShipSelect = {}
+-
+----@return Hyperspace.CustomShipSelect
+-function Hyperspace.CustomShipSelect() end
+ 
+ ---@param shipId integer
+ ---@return string
+-function Hyperspace.CustomShipSelect:GetShipBlueprint(shipId) end
++function _Hyperspace_CustomShipSelect:GetShipBlueprint(shipId) end
+ 
+ ---@param variant integer
+ ---@return integer
+-function Hyperspace.CustomShipSelect:CountUnlockedShips(variant) end
+-
+----@return boolean
+-function Hyperspace.CustomShipSelect:IsOpen() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetCurrentPage() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetMaxPages() end
+-
+----@return boolean
+-function Hyperspace.CustomShipSelect:FirstPage() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetSelection() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetSelectedId() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetLastSelected() end
+-
+-function Hyperspace.CustomShipSelect:ClearSelection() end
++function _Hyperspace_CustomShipSelect:CountUnlockedShips(variant) end
++
++---@return boolean
++function _Hyperspace_CustomShipSelect:IsOpen() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetCurrentPage() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetMaxPages() end
++
++---@return boolean
++function _Hyperspace_CustomShipSelect:FirstPage() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetSelection() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetSelectedId() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetLastSelected() end
++
++function _Hyperspace_CustomShipSelect:ClearSelection() end
+ 
+ ---@param name String
+ ---@return integer
+-function Hyperspace.CustomShipSelect:GetShipButtonIdFromName(name) end
++function _Hyperspace_CustomShipSelect:GetShipButtonIdFromName(name) end
+ 
+ ---@param id integer
+ ---@return Hyperspace.ShipButtonList
+-function Hyperspace.CustomShipSelect:GetShipButtonListFromID(id) end
++function _Hyperspace_CustomShipSelect:GetShipButtonListFromID(id) end
+ 
+ ---@param name String
+ ---@return pair<integer, integer>
+-function Hyperspace.CustomShipSelect:GetShipIdAndVariantFromName(name) end
++function _Hyperspace_CustomShipSelect:GetShipIdAndVariantFromName(name) end
+ 
+ ---@param id integer
+ ---@return Hyperspace.ShipButtonDefinition
+-function Hyperspace.CustomShipSelect:GetOrderedShipButtonDefinition(id) end
++function _Hyperspace_CustomShipSelect:GetOrderedShipButtonDefinition(id) end
+ 
+ ---@param id integer
+ ---@return integer
+-function Hyperspace.CustomShipSelect:GetShipButtonOrderIndex(id) end
++function _Hyperspace_CustomShipSelect:GetShipButtonOrderIndex(id) end
+ 
+ ---@param id integer
+ ---@return Hyperspace.ShipButtonDefinition
+-function Hyperspace.CustomShipSelect:GetShipButtonDefinition(id) end
++function _Hyperspace_CustomShipSelect:GetShipButtonDefinition(id) end
+ 
+ ---@param name String
+ ---@return Hyperspace.CustomShipDefinition
+-function Hyperspace.CustomShipSelect:GetDefinition(name) end
++function _Hyperspace_CustomShipSelect:GetDefinition(name) end
+ 
+ ---@return Hyperspace.CustomShipDefinition
+-function Hyperspace.CustomShipSelect:GetDefaultDefinition() end
+-
+----@return integer
+-function Hyperspace.CustomShipSelect:GetRandomShipIndex() end
++function _Hyperspace_CustomShipSelect:GetDefaultDefinition() end
++
++---@return integer
++function _Hyperspace_CustomShipSelect:GetRandomShipIndex() end
+ 
+ ---@param type? integer = 0
+ ---@return integer
+-function Hyperspace.CustomShipSelect:ShipCount(type) end
++function _Hyperspace_CustomShipSelect:ShipCount(type) end
+ 
+ ---@return vector<Hyperspace.ShipButtonList>
+-function Hyperspace.CustomShipSelect:GetShipButtonLists() end
++function _Hyperspace_CustomShipSelect:GetShipButtonLists() end
+ 
+ ---@return Hyperspace.CustomShipSelect
+ function Hyperspace.CustomShipSelect.GetInstance() end
+ 
+ ---@class Hyperspace.ActivatedPowerResource
+----@field def Hyperspace.PowerResourceDefinition (Read-only) **read-only**
+----@field crew Hyperspace.CrewMember (Read-only) **read-only**
+----@field crew_ex Hyperspace.CrewMember_Extend (Read-only) **read-only**
++---@field def Hyperspace.PowerResourceDefinition # (Read-only) **read-only**
++---@field crew Hyperspace.CrewMember # (Read-only) **read-only**
++---@field crew_ex Hyperspace.CrewMember_Extend # (Read-only) **read-only**
+ ---@field enabled boolean
+ ---@field modifiedPowerCharges number
+ ---@field modifiedChargesPerJump number
+ ---@field powerCooldown pair<number, number>
+ ---@field powerCharges pair<integer, integer>
++local _Hyperspace_ActivatedPowerResource = {}
++
++---@class Hyperspace.ActivatedPowerResource.Factory
++---@overload fun(_def: Hyperspace.PowerResourceDefinition): Hyperspace.ActivatedPowerResource
++---@overload fun(_def: Hyperspace.PowerResourceDefinition, _crew: Hyperspace.CrewMember, _ex: Hyperspace.CrewMember_Extend): Hyperspace.ActivatedPowerResource
++---@overload fun(_def: Hyperspace.PowerResourceDefinition, _crew: Hyperspace.CrewMember): Hyperspace.ActivatedPowerResource
++---@overload fun(_def: Hyperspace.PowerResourceDefinition, _ex: Hyperspace.CrewMember_Extend): Hyperspace.ActivatedPowerResource
+ Hyperspace.ActivatedPowerResource = {}
+ 
+----@param _def Hyperspace.PowerResourceDefinition
+----@return Hyperspace.ActivatedPowerResource
+-function Hyperspace.ActivatedPowerResource(_def) end
+-
+----@param _def Hyperspace.PowerResourceDefinition
+----@param _crew Hyperspace.CrewMember
+----@param _ex Hyperspace.CrewMember_Extend
+----@return Hyperspace.ActivatedPowerResource
+-function Hyperspace.ActivatedPowerResource(_def, _crew, _ex) end
+-
+----@param _def Hyperspace.PowerResourceDefinition
+----@param _crew Hyperspace.CrewMember
+----@return Hyperspace.ActivatedPowerResource
+-function Hyperspace.ActivatedPowerResource(_def, _crew) end
+-
+----@param _def Hyperspace.PowerResourceDefinition
+----@param _ex Hyperspace.CrewMember_Extend
+----@return Hyperspace.ActivatedPowerResource
+-function Hyperspace.ActivatedPowerResource(_def, _ex) end
+-
+-function Hyperspace.ActivatedPowerResource:GetLinkedPowers() end
++function _Hyperspace_ActivatedPowerResource:GetLinkedPowers() end
+ 
+ ---@param req Hyperspace.ActivatedPowerRequirements
+ ---@return PowerReadyState
+-function Hyperspace.ActivatedPowerResource:PowerReq(req) end
+-
+-function Hyperspace.ActivatedPowerResource:OnUpdate() end
+-
+-function Hyperspace.ActivatedPowerResource:EnablePower() end
+-
+-function Hyperspace.ActivatedPowerResource:DisablePower() end
+-
+-function Hyperspace.ActivatedPowerResource:EnableInit() end
++function _Hyperspace_ActivatedPowerResource:PowerReq(req) end
++
++function _Hyperspace_ActivatedPowerResource:OnUpdate() end
++
++function _Hyperspace_ActivatedPowerResource:EnablePower() end
++
++function _Hyperspace_ActivatedPowerResource:DisablePower() end
++
++function _Hyperspace_ActivatedPowerResource:EnableInit() end
+ 
+ ---@param mode integer
+ ---@return integer
+-function Hyperspace.ActivatedPowerResource:GetCrewBoxResourceWidth(mode) end
++function _Hyperspace_ActivatedPowerResource:GetCrewBoxResourceWidth(mode) end
+ 
+ ---@class Hyperspace.ActivatedPower
+----@field def Hyperspace.ActivatedPowerDefinition (Read-only) **read-only**
+----@field crew Hyperspace.CrewMember (Read-only) **read-only**
+----@field crew_ex Hyperspace.CrewMember_Extend (Read-only) **read-only**
++---@field def Hyperspace.ActivatedPowerDefinition # (Read-only) **read-only**
++---@field crew Hyperspace.CrewMember # (Read-only) **read-only**
++---@field crew_ex Hyperspace.CrewMember_Extend # (Read-only) **read-only**
+ ---@field enabled boolean
+ ---@field modifiedPowerCharges number
+ ---@field modifiedChargesPerJump number
+ ---@field powerCooldown pair<number, number>
+ ---@field temporaryPowerDuration pair<number, number>
+ ---@field powerCharges pair<integer, integer>
+----@field powerResources vector<Hyperspace.ActivatedPowerResource> (Read-only)
++---@field powerResources vector<Hyperspace.ActivatedPowerResource> # (Read-only)
+ ---@field powerRoom integer
+ ---@field powerShip integer
+ ---@field powerActivated boolean
+ ---@field temporaryPowerActive boolean
+ ---@field powerDone boolean
+ ---@field temporaryPowerDone boolean
+----@field effectAnim Hyperspace.Animation (Read-only)
+----@field tempEffectAnim Hyperspace.Animation (Read-only)
+----@field effectFinishAnim Hyperspace.Animation (Read-only)
++---@field effectAnim Hyperspace.Animation # (Read-only)
++---@field tempEffectAnim Hyperspace.Animation # (Read-only)
++---@field effectFinishAnim Hyperspace.Animation # (Read-only)
+ ---@field extraAnims vector<Hyperspace.Animation>
+ ---@field tempEffectStrip Graphics.GL_Texture
+ ---@field effectPos Hyperspace.Pointf
+ ---@field effectWorldPos Hyperspace.Pointf
++local _Hyperspace_ActivatedPower = {}
++
++---@class Hyperspace.ActivatedPower.Factory
++---@overload fun(_def: Hyperspace.ActivatedPowerDefinition): Hyperspace.ActivatedPower
++---@overload fun(_def: Hyperspace.ActivatedPowerDefinition, _crew: Hyperspace.CrewMember, _ex: Hyperspace.CrewMember_Extend): Hyperspace.ActivatedPower
++---@overload fun(_def: Hyperspace.ActivatedPowerDefinition, _crew: Hyperspace.CrewMember): Hyperspace.ActivatedPower
++---@overload fun(_def: Hyperspace.ActivatedPowerDefinition, _ex: Hyperspace.CrewMember_Extend): Hyperspace.ActivatedPower
+ Hyperspace.ActivatedPower = {}
+-
+----@param _def Hyperspace.ActivatedPowerDefinition
+----@return Hyperspace.ActivatedPower
+-function Hyperspace.ActivatedPower(_def) end
+-
+----@param _def Hyperspace.ActivatedPowerDefinition
+----@param _crew Hyperspace.CrewMember
+----@param _ex Hyperspace.CrewMember_Extend
+----@return Hyperspace.ActivatedPower
+-function Hyperspace.ActivatedPower(_def, _crew, _ex) end
+-
+----@param _def Hyperspace.ActivatedPowerDefinition
+----@param _crew Hyperspace.CrewMember
+----@return Hyperspace.ActivatedPower
+-function Hyperspace.ActivatedPower(_def, _crew) end
+-
+----@param _def Hyperspace.ActivatedPowerDefinition
+----@param _ex Hyperspace.CrewMember_Extend
+----@return Hyperspace.ActivatedPower
+-function Hyperspace.ActivatedPower(_def, _ex) end
+ 
+ ---@param req Hyperspace.ActivatedPowerRequirements
+ ---@return PowerReadyState
+-function Hyperspace.ActivatedPower:PowerReq(req) end
++function _Hyperspace_ActivatedPower:PowerReq(req) end
+ 
+ ---@return PowerReadyState
+-function Hyperspace.ActivatedPower:PowerReady() end
++function _Hyperspace_ActivatedPower:PowerReady() end
+ 
+ ---@return Hyperspace.Damage
+-function Hyperspace.ActivatedPower:GetPowerDamage() end
+-
+-function Hyperspace.ActivatedPower:ActivateTemporaryPower() end
+-
+-function Hyperspace.ActivatedPower:TemporaryPowerFinished() end
+-
+-function Hyperspace.ActivatedPower:PrepareAnimation() end
+-
+-function Hyperspace.ActivatedPower:PrepareTemporaryAnimation() end
+-
+-function Hyperspace.ActivatedPower:PreparePower() end
+-
+-function Hyperspace.ActivatedPower:ActivatePower() end
++function _Hyperspace_ActivatedPower:GetPowerDamage() end
++
++function _Hyperspace_ActivatedPower:ActivateTemporaryPower() end
++
++function _Hyperspace_ActivatedPower:TemporaryPowerFinished() end
++
++function _Hyperspace_ActivatedPower:PrepareAnimation() end
++
++function _Hyperspace_ActivatedPower:PrepareTemporaryAnimation() end
++
++function _Hyperspace_ActivatedPower:PreparePower() end
++
++function _Hyperspace_ActivatedPower:ActivatePower() end
+ 
+ ---@param clearAnim boolean
+-function Hyperspace.ActivatedPower:CancelPower(clearAnim) end
+-
+-function Hyperspace.ActivatedPower:OnUpdate() end
++function _Hyperspace_ActivatedPower:CancelPower(clearAnim) end
++
++function _Hyperspace_ActivatedPower:OnUpdate() end
+ 
+ ---@param newDef Hyperspace.ActivatedPowerDefinition
+-function Hyperspace.ActivatedPower:ChangePowerDef(newDef) end
+-
+-function Hyperspace.ActivatedPower:EnablePower() end
+-
+-function Hyperspace.ActivatedPower:DisablePower() end
+-
+-function Hyperspace.ActivatedPower:EnableInit() end
++function _Hyperspace_ActivatedPower:ChangePowerDef(newDef) end
++
++function _Hyperspace_ActivatedPower:EnablePower() end
++
++function _Hyperspace_ActivatedPower:DisablePower() end
++
++function _Hyperspace_ActivatedPower:EnableInit() end
+ 
+ ---@param mode integer
+ ---@return integer
+-function Hyperspace.ActivatedPower:GetCrewBoxResourceWidth(mode) end
++function _Hyperspace_ActivatedPower:GetCrewBoxResourceWidth(mode) end
+ 
+ ---@class Hyperspace.CrewMember_Extend
+----@field orig Hyperspace.CrewMember (Read-only) **read-only**
+----@field selfId integer (Read-only) **read-only**
++---@field orig Hyperspace.CrewMember # (Read-only) **read-only**
++---@field selfId integer # (Read-only) **read-only**
+ ---@field canPhaseThroughDoors boolean
+ ---@field isHealing boolean
+ ---@field passiveHealTimer Hyperspace.TimerHelper
+@@ -6540,16 +6454,16 @@
+ ---@field lastShipId integer
+ ---@field exploded boolean
+ ---@field triggerExplosion boolean
+----@field crewPowers vector<Hyperspace.ActivatedPower> (Read-only) **read-only**
++---@field crewPowers vector<Hyperspace.ActivatedPower> # (Read-only) **read-only**
+ ---@field hasSpecialPower boolean
+----@field powerResources vector<Hyperspace.ActivatedPowerResource> (Read-only) **read-only**
+----@field powerResourceMap unordered_map<uint, Hyperspace.ActivatedPowerResource> (Read-only) **read-only**
++---@field powerResources vector<Hyperspace.ActivatedPowerResource> # (Read-only) **read-only**
++---@field powerResourceMap unordered_map<uint, Hyperspace.ActivatedPowerResource> # (Read-only) **read-only**
+ ---@field powerChange vector<Hyperspace.ActivatedPowerDefinition>
+ ---@field noSlot boolean
+ ---@field noClone boolean
+ ---@field transformRace String Can be set within a CalculateStat callback to transform a crew to a different race.
+ ---@field customTele Hyperspace.CustomTeleport
+-Hyperspace.CrewMember_Extend = {}
++local _Hyperspace_CrewMember_Extend = {}
+ 
+ ---@return Hyperspace.CrewMember_Extend
+ function Hyperspace.CrewMember_Extend() end
+@@ -6557,22 +6471,22 @@
+ ---@param shipId integer
+ ---@param roomId? integer = -1
+ ---@param slotId? integer = -1
+-function Hyperspace.CrewMember_Extend:InitiateTeleport(shipId, roomId, slotId) end
++function _Hyperspace_CrewMember_Extend:InitiateTeleport(shipId, roomId, slotId) end
+ 
+ ---@return Hyperspace.CrewDefinition
+-function Hyperspace.CrewMember_Extend:GetDefinition() end
++function _Hyperspace_CrewMember_Extend:GetDefinition() end
+ 
+ ---@param stat Hyperspace.CrewStat
+ ---@param def Hyperspace.CrewDefinition
+ ---@param boolValue? boolean = nullptr
+ ---@return number
+-function Hyperspace.CrewMember_Extend:CalculateStat(stat, def, boolValue) end
++function _Hyperspace_CrewMember_Extend:CalculateStat(stat, def, boolValue) end
+ 
+ --- Returns the current `float` and `bool` value for the given `CrewStat`.
+ ---@param stat Hyperspace.CrewStat
+ ---@param boolValue? boolean = nullptr
+ ---@return number
+-function Hyperspace.CrewMember_Extend:CalculateStat(stat, boolValue) end
++function _Hyperspace_CrewMember_Extend:CalculateStat(stat, boolValue) end
+ 
+ ---@class Hyperspace.CustomTeleport
+ ---@field teleporting boolean
+@@ -6582,7 +6496,7 @@
+ Hyperspace.CustomTeleport = {}
+ 
+ ---@class Hyperspace.Projectile_Extend
+----@field orig Hyperspace.Projectile (Read-only)
++---@field orig Hyperspace.Projectile # (Read-only)
+ ---@field name String
+ ---@field customDamage Hyperspace.CustomDamage
+ ---@field missedDrones vector<integer>
+@@ -6597,7 +6511,7 @@
+ Hyperspace.ShipSystem_Extend = {}
+ 
+ ---@class Hyperspace.SystemBox_Extend
+----@field orig Hyperspace.SystemBox (Read-only) **Read-only**<br>The SystemBox associated with this SystemBox_Extend.
++---@field orig Hyperspace.SystemBox # (Read-only) **Read-only**<br>The SystemBox associated with this SystemBox_Extend.
+ ---@field xOffset integer The offset from this SystemBox to the next in the UI.<br>THIS IS DEPRECIATED IN FAVOR OF `ShipSystem_Extend.xOffset`!
+ Hyperspace.SystemBox_Extend = {}
+ 
+@@ -6661,6 +6575,10 @@
+ ---@field maxStacks integer
+ ---@field statBoostDefs vector<Hyperspace.StatBoostDefinition>
+ ---@field savedStatBoostDefs unordered_map<String, Hyperspace.StatBoostDefinition>
++local _Hyperspace_StatBoostDefinition = {}
++
++---@class Hyperspace.StatBoostDefinition.Factory
++---@overload fun(): Hyperspace.StatBoostDefinition
+ Hyperspace.StatBoostDefinition = {
+     BoostType_MULT = 0,
+     BoostType_FLAT = 1,
+@@ -6699,51 +6617,45 @@
+     DroneTarget_ALL = 2,
+ }
+ 
+----@return Hyperspace.StatBoostDefinition
+-function Hyperspace.StatBoostDefinition() end
+-
+-function Hyperspace.StatBoostDefinition:GiveId() end
++function _Hyperspace_StatBoostDefinition:GiveId() end
+ 
+ ---@param ship Hyperspace.ShipManager
+ ---@param room integer
+ ---@return boolean
+-function Hyperspace.StatBoostDefinition:TestRoomStatBoostSystem(ship, room) end
++function _Hyperspace_StatBoostDefinition:TestRoomStatBoostSystem(ship, room) end
+ 
+ ---@param power Hyperspace.ActivatedPowerDefinition
+ ---@return boolean
+-function Hyperspace.StatBoostDefinition:IsTargetPower(power) end
++function _Hyperspace_StatBoostDefinition:IsTargetPower(power) end
+ 
+ ---@param power Hyperspace.PowerResourceDefinition
+ ---@return boolean
+-function Hyperspace.StatBoostDefinition:IsTargetPower(power) end
++function _Hyperspace_StatBoostDefinition:IsTargetPower(power) end
+ 
+ ---@class Hyperspace.StatBoost
++local _Hyperspace_StatBoost = {}
++
++---@class Hyperspace.StatBoost.Factory
++---@overload fun(definition: Hyperspace.StatBoostDefinition): Hyperspace.StatBoost
+ Hyperspace.StatBoost = {}
+ 
+----@param definition Hyperspace.StatBoostDefinition
+----@return Hyperspace.StatBoost
+-function Hyperspace.StatBoost(definition) end
+-
+----@param definition Hyperspace.StatBoostDefinition
+----@return Hyperspace.StatBoost
+-function Hyperspace.StatBoost(definition) end
+-
+ ---@class Hyperspace.StatBoostManager
++local _Hyperspace_StatBoostManager = {}
++
++---@class Hyperspace.StatBoostManager.Factory
++---@overload fun(): Hyperspace.StatBoostManager
+ Hyperspace.StatBoostManager = {}
+-
+----@return Hyperspace.StatBoostManager
+-function Hyperspace.StatBoostManager() end
+ 
+ ---@param unknown Hyperspace.StatBoost
+ ---@param unknown1 Hyperspace.CrewMember
+-function Hyperspace.StatBoostManager:CreateTimedAugmentBoost(unknown, unknown1) end
++function _Hyperspace_StatBoostManager:CreateTimedAugmentBoost(unknown, unknown1) end
+ 
+ --- Returns the main instance of `StatBoostManager`. Always use this to access any members and methods belonging to this class.
+ ---@return Hyperspace.StatBoostManager
+ function Hyperspace.StatBoostManager.GetInstance() end
+ 
+ ---@class Hyperspace.CustomShipUnlocks
+----@field instance Hyperspace.CustomShipUnlocks (Read-only)
++---@field instance Hyperspace.CustomShipUnlocks # (Read-only)
+ Hyperspace.CustomShipUnlocks = {}
+ 
+ ---@param shipBlueprint String
+@@ -6780,14 +6692,14 @@
+ ---@field rotation number
+ ---@field arrow_color Graphics.GL_Color
+ ---@field arrow2_color Graphics.GL_Color
+-Hyperspace.TutorialArrow = {}
++local _Hyperspace_TutorialArrow = {}
+ 
+ ---@param _position Hyperspace.Pointf
+ ---@param _rotation number
+ ---@return Hyperspace.TutorialArrow
+ function Hyperspace.TutorialArrow(_position, _rotation) end
+ 
+-function Hyperspace.TutorialArrow:OnRender() end
++function _Hyperspace_TutorialArrow:OnRender() end
+ 
+ ---@class Hyperspace.TemporalSystemParser
+ Hyperspace.TemporalSystemParser = {}
+@@ -6798,7 +6710,7 @@
+ function Hyperspace.TemporalSystemParser.GetDilationStrength(effectStrength) end
+ 
+ ---@class Hyperspace.CustomDamageDefinition
+----@field idx integer (Read-only) **read-only**
++---@field idx integer # (Read-only) **read-only**
+ ---@field accuracyMod integer
+ ---@field droneAccuracyMod integer
+ ---@field noSysDamage boolean
+@@ -6806,30 +6718,30 @@
+ ---@field ionBeamFix boolean
+ ---@field statBoostChance integer
+ ---@field roomStatBoostChance integer
+----@field statBoosts vector<Hyperspace.StatBoostDefinition> (Read-only) **read-only**
+----@field roomStatBoosts vector<Hyperspace.StatBoostDefinition> (Read-only) **read-only**
++---@field statBoosts vector<Hyperspace.StatBoostDefinition> # (Read-only) **read-only**
++---@field roomStatBoosts vector<Hyperspace.StatBoostDefinition> # (Read-only) **read-only**
+ ---@field erosionChance integer
+ ---@field erosionEffect ErosionEffect
+ ---@field crewSpawnChance integer
+----@field crewSpawns vector<CrewSpawn> (Read-only) **read-only**
+-Hyperspace.CustomDamageDefinition = {}
++---@field crewSpawns vector<CrewSpawn> # (Read-only) **read-only**
++local _Hyperspace_CustomDamageDefinition = {}
+ 
+ ---@return Hyperspace.CustomDamageDefinition
+ function Hyperspace.CustomDamageDefinition() end
+ 
+-function Hyperspace.CustomDamageDefinition:GiveId() end
++function _Hyperspace_CustomDamageDefinition:GiveId() end
+ 
+ ---@class Hyperspace.CustomDamage
+ ---@field def Hyperspace.CustomDamageDefinition
+----@field sourceShipId integer (Read-only)
++---@field sourceShipId integer # (Read-only)
+ ---@field accuracyMod integer
+ ---@field droneAccuracyMod integer
+-Hyperspace.CustomDamage = {}
++local _Hyperspace_CustomDamage = {}
+ 
+ ---@return Hyperspace.CustomDamage
+ function Hyperspace.CustomDamage() end
+ 
+-function Hyperspace.CustomDamage:Clear() end
++function _Hyperspace_CustomDamage:Clear() end
+ 
+ ---@class Hyperspace.CustomLockdownDefinition
+ ---@field duration number The amount of time that this lockdown will last, in seconds.
+@@ -6844,9 +6756,9 @@
+ 
+ ---@class Hyperspace.LockdownShard_Extend
+ ---@field health integer The current health of the shard. Is reduced by 1 for each hit from a crew member with base door damage. Only matters for door shards.
+----@field door Hyperspace.Door (Read-only) **Read-Only**<br>The door that this shard is locking down, if any. Nil if no associated door.
++---@field door Hyperspace.Door # (Read-only) **Read-Only**<br>The door that this shard is locking down, if any. Nil if no associated door.
+ ---@field color Graphics.GL_Color The color that this shard is tinted.
+----@field anim String (Read-only) **Read-Only**<br>The name of the animation for this shard. Used for restoring animations on save/load.
++---@field anim String # (Read-only) **Read-Only**<br>The name of the animation for this shard. Used for restoring animations on save/load.
+ ---@field canDilate boolean If this shard is affected by time dilation.
+ Hyperspace.LockdownShard_Extend = {}
+ 
+@@ -7250,17 +7162,12 @@
+ ---@field g number
+ ---@field b number
+ ---@field a number
++local _Graphics_GL_Color = {}
++
++---@class Graphics.GL_Color.Factory
++---@overload fun(rr: number, gg: number, bb: number, aa: number): Graphics.GL_Color
++---@overload fun(): Graphics.GL_Color
+ Graphics.GL_Color = {}
+-
+----@param rr number
+----@param gg number
+----@param bb number
+----@param aa number
+----@return Graphics.GL_Color
+-function Graphics.GL_Color(rr, gg, bb, aa) end
+-
+----@return Graphics.GL_Color
+-function Graphics.GL_Color() end
+ 
+ ---@param fH number
+ ---@param fS number
+@@ -7284,21 +7191,14 @@
+ function Graphics.GL_ColorTexVertex() end
+ 
+ ---@class Graphics.GL_Line
+----@field start Hyperspace.Pointf (Read-only)
+----@field c_end Hyperspace.Pointf (Read-only)
++---@field start Hyperspace.Pointf # (Read-only)
++---@field c_end Hyperspace.Pointf # (Read-only)
++local _Graphics_GL_Line = {}
++
++---@class Graphics.GL_Line.Factory
++---@overload fun(x1: number, y1: number, x2: number, y2: number): Graphics.GL_Line
++---@overload fun(_start: Hyperspace.Pointf, _end: Hyperspace.Pointf): Graphics.GL_Line
+ Graphics.GL_Line = {}
+-
+----@param x1 number
+----@param y1 number
+----@param x2 number
+----@param y2 number
+----@return Graphics.GL_Line
+-function Graphics.GL_Line(x1, y1, x2, y2) end
+-
+----@param _start Hyperspace.Pointf
+----@param _end Hyperspace.Pointf
+----@return Graphics.GL_Line
+-function Graphics.GL_Line(_start, _end) end
+ 
+ ---@class Graphics.GL_TexVertex
+ ---@field x number
+@@ -8353,4 +8253,4 @@
+     DRONES = 0,
+     CREW = 1,
+     ALL = 2,
+-}
+\ No newline at end of file
++}
+diff --git a/library/hs_aux.lua b/library/hs_aux.lua
+--- a/library/hs_aux.lua
++++ b/library/hs_aux.lua
+@@ -28,14 +28,14 @@
+ ---@return T
+ function Hyperspace.Get_Drone_Subclass(x) end
+ 
++---Ship ID to get the ship manager for. 0 is the player ship, 1 is the enemy ship.
++---@class Hyperspace.Ships
++---@overload fun(shipId: integer): Hyperspace.ShipManager
+ Hyperspace.ships = {
+     player = Hyperspace.Global.GetInstance():GetShipManager(0),
+     enemy = Hyperspace.Global.GetInstance():GetShipManager(1)
+ }
+ 
+----@param shipId integer Ship ID to get the ship manager for. 0 is the player ship, 1 is the enemy ship.
+----@return Hyperspace.ShipManager
+-function Hyperspace.ships(shipId) end
+ 
+ ---@class mods
+ ---@field [any] any
+@@ -84,4 +84,89 @@
+ 
+ -- bandaid for incorrect type expressions. HS should fix these in the future
+ 
+----@alias std_pair_int_int pair<integer, integer>
+\ No newline at end of file
++---@alias std_pair_int_int pair<integer, integer>
++
++---@class(local) Hyperspace.Path: userdata
++
++---@class(local) CachedImage: userdata
++
++---@class(local) CachedRect: userdata
++
++---@class(local) CrewTask: userdata
++
++---@class(local) CrewDrone: userdata
++
++---@class(local) BoarderDrone: userdata
++
++---@class(local) DamageMessage: userdata
++
++---@class(local) ParticleEmitter: userdata
++
++---@class(local) Graphics.freetype.font_data: userdata
++
++---@class(local) ShipStatus: userdata
++
++---@class(local) SystemControl: userdata
++
++---@class(local) DroneAI: userdata
++
++---@class(local) ExplosionDefinition: userdata
++
++---@class(local) SkillsDefinition: userdata
++
++---@class(local) RoomAnimDef: userdata
++
++---@class(local) ErosionEffect: userdata
++
++---@class(local) CrewSpawn: userdata
++
++---@class(local) EventLoadList: userdata
++
++---@alias(local) TouchAction 1|2|3|4
++---@alias(local) GL_StencilMode 0|1|2
++---@alias(local) PowerReadyState integer
++
++---@class(local) RandomAmount
++---@field min integer
++---@field max integer
++---@field chanceNone number
++
++---@class(local) ShipEvent
++---@field present boolean
++---@field name string
++---@field blueprint string
++---@field auto_blueprint string
++---@field blueprintList vector<string>
++---@field actualBlueprint Hyperspace.ShipBlueprint
++---@field hostile boolean
++---@field surrender string
++---@field escape string
++---@field destroyed string
++---@field deadCrew string
++---@field gotaway string
++---@field escapeTimer integer
++---@field surrenderThreshold RandomAmount
++---@field escapeThreshold RandomAmount
++---@field crewOverride vector<Hyperspace.CrewDesc>
++---@field weaponOverride vector<string>
++---@field weaponOverCount integer
++---@field droneOverride vector<string>
++---@field droneOverCount integer
++---@field shipSeed integer
++
++---@class(local) Hyperspace.Shields.ShieldAnimation
++---@field location Hyperspace.Pointf
++---@field current_size number
++---@field end_size number
++---@field current_thickness number
++---@field end_thickness number
++---@field length number
++---@field dx number
++---@field side integer
++---@field ownerId integer
++---@field damage integer
++
++---@class(local) Hyperspace.Ship.DoorState
++---@field state 0|1|2|3|4
++---@field hacked boolean
++---@field level integer
+diff --git a/library/rapidxml.lua b/library/rapidxml.lua
+--- a/library/rapidxml.lua
++++ b/library/rapidxml.lua
+@@ -2,22 +2,22 @@
+ --- Definitions of RapidXML module. Documentation is taken form rapidxml.hpp.
+ 
+ ---@class RapidXML
+----@field parse_no_data_nodes integer (Read-only)
+----@field parse_no_element_values integer (Read-only)
+----@field parse_no_string_terminators integer (Read-only)
+----@field parse_no_entity_translation integer (Read-only)
+----@field parse_no_utf8 integer (Read-only)
+----@field parse_declaration_node integer (Read-only)
+----@field parse_comment_nodes integer (Read-only)
+----@field parse_doctype_node integer (Read-only)
+----@field parse_pi_nodes integer (Read-only)
+----@field parse_validate_closing_tags integer (Read-only)
+----@field parse_trim_whitespace integer (Read-only)
+----@field parse_normalize_whitespace integer (Read-only)
+----@field parse_default integer (Read-only)
+----@field parse_non_destructive integer (Read-only)
+----@field parse_fastest integer (Read-only)
+----@field parse_full integer (Read-only)
++---@field parse_no_data_nodes integer # (Read-only)
++---@field parse_no_element_values integer # (Read-only)
++---@field parse_no_string_terminators integer # (Read-only)
++---@field parse_no_entity_translation integer # (Read-only)
++---@field parse_no_utf8 integer # (Read-only)
++---@field parse_declaration_node integer # (Read-only)
++---@field parse_comment_nodes integer # (Read-only)
++---@field parse_doctype_node integer # (Read-only)
++---@field parse_pi_nodes integer # (Read-only)
++---@field parse_validate_closing_tags integer # (Read-only)
++---@field parse_trim_whitespace integer # (Read-only)
++---@field parse_normalize_whitespace integer # (Read-only)
++---@field parse_default integer # (Read-only)
++---@field parse_non_destructive integer # (Read-only)
++---@field parse_fastest integer # (Read-only)
++---@field parse_full integer # (Read-only)
+ RapidXML = {
+     node_document = 0,
+     node_element = 1,
+@@ -51,7 +51,7 @@
+ --- <br><br>
+ --- This class derives from <code>std::exception</code> class.
+ ---@class RapidXML.parse_error
+-RapidXML.parse_error = {}
++local _RapidXML_parse_error = {}
+ 
+ --- Constructs parse error
+ ---@param what string
+@@ -61,12 +61,12 @@
+ 
+ --- Gets human readable description of error.
+ ---@return string -- Pointer to null terminated description of the error.
+-function RapidXML.parse_error:what() end
++function _RapidXML_parse_error:what() end
+ 
+ --- Base class for xml_node and xml_attribute implementing common functions:
+ --- name(), name_size(), value(), value_size() and parent().
+ ---@class RapidXML.xml_base
+-RapidXML.xml_base = {}
++local _RapidXML_xml_base = {}
+ 
+ --- Construct a base with empty name, value and parent
+ ---@return RapidXML.xml_base
+@@ -75,12 +75,12 @@
+ --- Gets size of node name, not including terminator character.
+ --- This function works correctly irrespective of whether name is or is not zero terminated.
+ ---@return uint -- Size of node name, in characters.
+-function RapidXML.xml_base:name_size() end
++function _RapidXML_xml_base:name_size() end
+ 
+ --- Gets size of node value, not including terminator character.
+ --- This function works correctly irrespective of whether value is or is not zero terminated.
+ ---@return uint -- Size of node value, in characters.
+-function RapidXML.xml_base:value_size() end
++function _RapidXML_xml_base:value_size() end
+ 
+ --- Gets name of the node.
+ --- Interpretation of name depends on type of node.
+@@ -88,7 +88,7 @@
+ --- <br><br>
+ --- Use name_size() function to determine length of the name.
+ ---@return string -- Name of node, or empty string if node has no name.
+-function RapidXML.xml_base:name() end
++function _RapidXML_xml_base:name() end
+ 
+ --- Sets name of node to a non zero-terminated string.
+ --- See \ref ownership_of_strings.
+@@ -103,12 +103,12 @@
+ --- Use name(const Ch *) function to have the length automatically calculated (string must be zero terminated).
+ ---@param name string Name of node to set. Does not have to be zero terminated.
+ ---@param size uint Size of name, in characters. This does not include zero terminator, if one is present.
+-function RapidXML.xml_base:name(name, size) end
++function _RapidXML_xml_base:name(name, size) end
+ 
+ --- Sets name of node to a zero-terminated string.
+ --- See also \ref ownership_of_strings and xml_node::name(const Ch *, std::size_t).
+ ---@param name string Name of node to set. Must be zero terminated.
+-function RapidXML.xml_base:name(name) end
++function _RapidXML_xml_base:name(name) end
+ 
+ --- Gets value of node.
+ --- Interpretation of value depends on type of node.
+@@ -116,7 +116,7 @@
+ --- <br><br>
+ --- Use value_size() function to determine length of the value.
+ ---@return string -- Value of node, or empty string if node has no value.
+-function RapidXML.xml_base:value() end
++function _RapidXML_xml_base:value() end
+ 
+ --- Sets value of node to a non zero-terminated string.
+ --- See \ref ownership_of_strings.
+@@ -134,16 +134,16 @@
+ --- If you want to manipulate data of elements using values, use parser flag rapidxml::parse_no_data_nodes to prevent creation of data nodes by the parser.
+ ---@param value string value of node to set. Does not have to be zero terminated.
+ ---@param size uint Size of value, in characters. This does not include zero terminator, if one is present.
+-function RapidXML.xml_base:value(value, size) end
++function _RapidXML_xml_base:value(value, size) end
+ 
+ --- Sets value of node to a zero-terminated string.
+ --- See also \ref ownership_of_strings and xml_node::value(const Ch *, std::size_t).
+ ---@param value string Vame of node to set. Must be zero terminated.
+-function RapidXML.xml_base:value(value) end
++function _RapidXML_xml_base:value(value) end
+ 
+ --- Gets node parent.
+ ---@return RapidXML.xml_node -- Pointer to parent node, or 0 if there is no parent.
+-function RapidXML.xml_base:parent() end
++function _RapidXML_xml_base:parent() end
+ 
+ --- Class representing a node of XML document.
+ --- Each node may have associated name and value strings, which are available through name() and value() functions.
+@@ -153,7 +153,7 @@
+ --- Note that after parse, both name and value of node, if any, will point interior of source text used for parsing.
+ --- Thus, this text must persist in the memory for the lifetime of node.
+ ---@class RapidXML.xml_node : RapidXML.xml_base
+-RapidXML.xml_node = {}
++local _RapidXML_xml_node = {}
+ 
+ --- Constructs an empty node with the specified type.
+ --- Consider using memory_pool of appropriate document to allocate nodes manually.
+@@ -163,14 +163,14 @@
+ 
+ --- Gets document of which node is a child.
+ ---@return RapidXML.xml_document -- Pointer to document that contains this node, or 0 if there is no parent document.
+-function RapidXML.xml_node:document() end
++function _RapidXML_xml_node:document() end
+ 
+ --- Gets first child node, optionally matching node name.
+ ---@param name? string = nil; Name of child to find, or 0 to return first child regardless of its name; this string doesn't have to be zero-terminated if name_size is non-zero
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_node -- Pointer to found child, or 0 if not found.
+-function RapidXML.xml_node:first_node(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:first_node(name, name_size, case_sensitive) end
+ 
+ --- Gets last child node, optionally matching node name.
+ --- Behaviour is undefined if node has no children.
+@@ -179,7 +179,7 @@
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_node -- Pointer to found child, or 0 if not found.
+-function RapidXML.xml_node:last_node(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:last_node(name, name_size, case_sensitive) end
+ 
+ --- Gets previous sibling node, optionally matching node name.
+ --- Behaviour is undefined if node has no parent.
+@@ -188,7 +188,7 @@
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_node -- Pointer to found sibling, or 0 if not found.
+-function RapidXML.xml_node:previous_sibling(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:previous_sibling(name, name_size, case_sensitive) end
+ 
+ --- Gets next sibling node, optionally matching node name.
+ --- Behaviour is undefined if node has no parent.
+@@ -197,100 +197,100 @@
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_node -- Pointer to found sibling, or 0 if not found.
+-function RapidXML.xml_node:next_sibling(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:next_sibling(name, name_size, case_sensitive) end
+ 
+ --- Gets first attribute of node, optionally matching attribute name.
+ ---@param name? string = nil; Name of attribute to find, or 0 to return first attribute regardless of its name; this string doesn't have to be zero-terminated if name_size is non-zero
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_attribute -- Pointer to found attribute, or 0 if not found.
+-function RapidXML.xml_node:first_attribute(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:first_attribute(name, name_size, case_sensitive) end
+ 
+ --- Gets last attribute of node, optionally matching attribute name.
+ ---@param name? string = nil; Name of attribute to find, or 0 to return last attribute regardless of its name; this string doesn't have to be zero-terminated if name_size is non-zero
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_attribute -- Pointer to found attribute, or 0 if not found.
+-function RapidXML.xml_node:last_attribute(name, name_size, case_sensitive) end
++function _RapidXML_xml_node:last_attribute(name, name_size, case_sensitive) end
+ 
+ -- Gets type of node.
+ ---@return RapidXML.node_type -- Type of node.
+-function RapidXML.xml_node:type() end
++function _RapidXML_xml_node:type() end
+ 
+ --- Sets type of node.
+ ---@param type RapidXML.node_type Type of node to set.
+-function RapidXML.xml_node:type(type) end
++function _RapidXML_xml_node:type(type) end
+ 
+ --- Prepends a new child node.
+ --- The prepended child becomes the first child, and all existing children are moved one position back.
+ ---@param child RapidXML.xml_node Node to prepend.
+-function RapidXML.xml_node:prepend_node(child) end
++function _RapidXML_xml_node:prepend_node(child) end
+ 
+ --- Appends a new child node.
+ --- The appended child becomes the last child.
+ ---@param child RapidXML.xml_node Node to append.
+-function RapidXML.xml_node:append_node(child) end
++function _RapidXML_xml_node:append_node(child) end
+ 
+ --- Inserts a new child node at specified place inside the node.
+ --- All children after and including the specified node are moved one position back.
+ ---@param where RapidXML.xml_node Place where to insert the child, or 0 to insert at the back.
+ ---@param child RapidXML.xml_node Node to insert.
+-function RapidXML.xml_node:insert_node(where, child) end
++function _RapidXML_xml_node:insert_node(where, child) end
+ 
+ --- Removes first child node.
+ --- If node has no children, behaviour is undefined.
+ --- Use first_node() to test if node has children.
+-function RapidXML.xml_node:remove_first_node() end
++function _RapidXML_xml_node:remove_first_node() end
+ 
+ --- Removes last child of the node.
+ --- If node has no children, behaviour is undefined.
+ --- Use first_node() to test if node has children.
+-function RapidXML.xml_node:remove_last_node() end
++function _RapidXML_xml_node:remove_last_node() end
+ 
+ --- Removes specified child from the node
+ ---@param where RapidXML.xml_node Pointer to child to be removed.
+-function RapidXML.xml_node:remove_node(where) end
++function _RapidXML_xml_node:remove_node(where) end
+ 
+ --- Removes all child nodes (but not attributes).
+-function RapidXML.xml_node:remove_all_nodes() end
++function _RapidXML_xml_node:remove_all_nodes() end
+ 
+ --- Prepends a new attribute to the node.
+ ---@param attribute RapidXML.xml_attribute Attribute to prepend.
+-function RapidXML.xml_node:prepend_attribute(attribute) end
++function _RapidXML_xml_node:prepend_attribute(attribute) end
+ 
+ --- Appends a new attribute to the node.
+ ---@param attribute RapidXML.xml_attribute Attribute to append.
+-function RapidXML.xml_node:append_attribute(attribute) end
++function _RapidXML_xml_node:append_attribute(attribute) end
+ 
+ --- Inserts a new attribute at specified place inside the node.
+ --- All attributes after and including the specified attribute are moved one position back.
+ ---@param where RapidXML.xml_attribute Place where to insert the attribute, or 0 to insert at the back.
+ ---@param attribute RapidXML.xml_attribute Attribute to insert.
+-function RapidXML.xml_node:insert_attribute(where, attribute) end
++function _RapidXML_xml_node:insert_attribute(where, attribute) end
+ 
+ --- Removes first attribute of the node.
+ --- If node has no attributes, behaviour is undefined.
+ --- Use first_attribute() to test if node has attributes.
+-function RapidXML.xml_node:remove_first_attribute() end
++function _RapidXML_xml_node:remove_first_attribute() end
+ 
+ --- Removes last attribute of the node.
+ --- If node has no attributes, behaviour is undefined.
+ --- Use first_attribute() to test if node has attributes.
+-function RapidXML.xml_node:remove_last_attribute() end
++function _RapidXML_xml_node:remove_last_attribute() end
+ 
+ --- Removes specified attribute from node.
+ ---@param where RapidXML.xml_attribute Pointer to attribute to be removed.
+-function RapidXML.xml_node:remove_attribute(where) end
++function _RapidXML_xml_node:remove_attribute(where) end
+ 
+ --- Removes all attributes of node.
+-function RapidXML.xml_node:remove_all_attributes() end
++function _RapidXML_xml_node:remove_all_attributes() end
+ 
+ --- Class representing attribute node of XML document.
+ --- Each attribute has name and value strings, which are available through name() and value() functions (inherited from xml_base).
+ --- Note that after parse, both name and value of attribute will point to interior of source text used for parsing.
+ --- Thus, this text must persist in memory for the lifetime of attribute.
+ ---@class RapidXML.xml_attribute : RapidXML.xml_base
+-RapidXML.xml_attribute = {}
++local _RapidXML_xml_attribute = {}
+ 
+ --- Constructs an empty attribute with the specified type.
+ --- Consider using memory_pool of appropriate xml_document if allocating attributes manually.
+@@ -299,21 +299,21 @@
+ 
+ --- Gets document of which attribute is a child.
+ ---@return RapidXML.xml_document -- Pointer to document that contains this attribute, or 0 if there is no parent document.
+-function RapidXML.xml_attribute:document() end
++function _RapidXML_xml_attribute:document() end
+ 
+ --- Gets previous attribute, optionally matching attribute name.
+ ---@param name? string = nil; Name of attribute to find, or 0 to return previous attribute regardless of its name; this string doesn't have to be zero-terminated if name_size is non-zero
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_attribute -- Pointer to found attribute, or 0 if not found.
+-function RapidXML.xml_attribute:previous_attribute(name, name_size, case_sensitive) end
++function _RapidXML_xml_attribute:previous_attribute(name, name_size, case_sensitive) end
+ 
+ --- Gets next attribute, optionally matching attribute name.
+ ---@param name? string = nil; Name of attribute to find, or 0 to return next attribute regardless of its name; this string doesn't have to be zero-terminated if name_size is non-zero
+ ---@param name_size? uint = 0; Size of name, in characters, or 0 to have size calculated automatically from string
+ ---@param case_sensitive? boolean = true; Should name comparison be case-sensitive; non case-sensitive comparison works properly only for ASCII characters
+ ---@return RapidXML.xml_attribute -- Pointer to found attribute, or 0 if not found.
+-function RapidXML.xml_attribute:next_attribute(name, name_size, case_sensitive) end
++function _RapidXML_xml_attribute:next_attribute(name, name_size, case_sensitive) end
+ 
+ ---@class RapidXML.__xml_document
+ RapidXML.__xml_document = {}
+@@ -325,22 +325,20 @@
+ --- which are inherited from memory_pool.
+ --- To access root node of the document, use the document itself, as if it was an xml_node.
+ ---@class RapidXML.xml_document : RapidXML.xml_node
++local _RapidXML_xml_document = {}
++
++--- Constructs empty XML document
++---@class RapidXML.xml_document.Factory
++---@overload fun(): RapidXML.xml_document
++---@overload fun(unknown: string): RapidXML.xml_document
+ RapidXML.xml_document = {}
+-
+---- Constructs empty XML document
+----@return RapidXML.xml_document
+-function RapidXML.xml_document() end
+-
+----@param unknown string
+----@return RapidXML.xml_document
+-function RapidXML.xml_document(unknown) end
+ 
+ --- Clears the document by deleting all nodes and clearing the memory pool.
+ --- All nodes owned by document pool are destroyed.
+-function RapidXML.xml_document:clear() end
++function _RapidXML_xml_document:clear() end
+ 
+ ---@param text string
+-function RapidXML.xml_document:parse_string(text) end
++function _RapidXML_xml_document:parse_string(text) end
+ 
+ ---@param fileName string
+-function RapidXML.xml_document:parse_file(fileName) end
+\ No newline at end of file
++function _RapidXML_xml_document:parse_file(fileName) end
+\ No newline at end of file

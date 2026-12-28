@@ -1,0 +1,579 @@
+diff --git a/library/Definitions.lua b/library/Definitions.lua
+--- a/library/Definitions.lua
++++ b/library/Definitions.lua
+@@ -1,6 +1,6 @@
+ ---@meta
+ 
+----@alias void_ptr void*
++---@class void_ptr
+ ---@alias System.Type unknown
+ ---@class REComponent
+ REComponent = {}
+@@ -10,13 +10,9 @@
+ REMethodDefinition = {}
+ 
+ ---@return RETypeDefinition return_type return type of method
+-function REMethodDefinition:get_return_type()
+-	return re_type
+-end
++function REMethodDefinition:get_return_type() end
+ ---@return void_ptr pointer Pointer to the actual function in memory.
+-function REMethodDefinition:get_function()
+-	return pointer
+-end
++function REMethodDefinition:get_function() end
+ 
+ ---@class RETypeDefinition
+ RETypeDefinition = {}
+@@ -35,41 +31,27 @@
+ ---Example: foo:get_method("Bar(System.Int32, System.Single)")
+ ---@param name string method name
+ ---@return REMethodDefinition
+-function RETypeDefinition:get_method(name)
+-	return method
+-end
++function RETypeDefinition:get_method(name) end
+ 
+ ---Returns a list of REMethodDefinition
+ ---Filters out methods that are potentially just stubs or null.
+ ---@return REMethodDefinition[]
+-function RETypeDefinition:get_methods()
+-	return methods
+-end
++function RETypeDefinition:get_methods() end
+ ---Returns an REField
+ ---@param name string field name
+ ---@return REField
+-function RETypeDefinition:get_field(name)
+-	return field
+-end
++function RETypeDefinition:get_field(name) end
+ ---returns list of REField
+ ---@return REField[]
+-function RETypeDefinition:get_fields()
+-	return fields
+-end
++function RETypeDefinition:get_fields() end
+ ---Returns the RETypeDefinition this type inherits from.
+ ---@return RETypeDefinition
+-function RETypeDefinition:get_parent_type()
+-	return re_type
+-end
++function RETypeDefinition:get_parent_type() end
+ ---Returns a System.Type. Useful for methods that require this. Equivalent to typeof in C#.
+-function RETypeDefinition:get_runtime_type()
+-	return re_type
+-end
++function RETypeDefinition:get_runtime_type() end
+ ---Returns the full size of the object. e.g. 0x14 for System.Int32.
+ ---@return integer
+-function RETypeDefinition:get_size()
+-	return size
+-end
++function RETypeDefinition:get_size() end
+ 
+ ---@class REManagedObject
+ REManagedObject = {}
+@@ -82,15 +64,11 @@
+ ---@param method_name string name of method
+ ---@param ... any function arguments
+ ---@return nil|any return_value dependent on the method's return type
+-function REManagedObject:call(method_name, ...)
+-	return value
+-end
++function REManagedObject:call(method_name, ...) end
+ ---desc
+ ---@param name string field name
+ ---@return unknown field return type is dependent on the field type
+-function REManagedObject:get_field(name)
+-	return field
+-end
++function REManagedObject:get_field(name) end
+ 
+ ---Set the value of the field specified
+ ---@param name string field name
+@@ -98,9 +76,7 @@
+ function REManagedObject:set_field(name, value) end
+ 
+ ---@return number address address of object
+-function REManagedObject:get_address()
+-	return address
+-end
++function REManagedObject:get_address() end
+ 
+ ---@class REComponent:REManagedObject
+ 
+@@ -108,17 +84,13 @@
+ sdk = {}
+ 
+ ---@return integer version the version of the type database. A good approximation of the version of the RE Engine the game is running on.
+-function sdk.get_tdb_version()
+-	return version
+-end
++function sdk.get_tdb_version() end
+ ---Returns game_namespace.name.
+ ---DMC5: name would get converted to app.name
+ ---RE3: name would get converted to offline.name
+ ---@param name string value to prefix
+ ---@return string namespace combined string
+-function sdk.game_namespace(name)
+-	return namespace
+-end
++function sdk.game_namespace(name) end
+ 
+ function sdk.get_thread_context()
+ 	return
+@@ -137,9 +109,7 @@
+ ---Returns an RETypeDefinition*.
+ ---@param name string
+ ---@return RETypeDefinition
+-function sdk.find_type_definition(name)
+-	return re_type
+-end
++function sdk.find_type_definition(name) end
+ ---Returns a System.Type.
+ ---Equivalent to calling sdk.find_type_definition(name):get_runtime_type().
+ ---Equivalent to typeof in C#.
+@@ -150,14 +120,10 @@
+ ---@param typename string
+ ---@param simplify boolean defaults to false. Set this to true if this function is returning nil.
+ ---@return REManagedObject
+-function sdk.create_instance(typename, simplify)
+-	return instance
+-end
++function sdk.create_instance(typename, simplify) end
+ 
+ ---Creates and returns a new System.String from str.
+-function sdk.create_managed_string(str)
+-	return sys_string
+-end
++function sdk.create_managed_string(str) end
+ 
+ --Creates and returns a new SystemArray of the given type, with length elements.
+ ---@param type System.Type|RETypeDefinition|string type can be any of the following:
+@@ -212,9 +178,7 @@
+ --data must in table format as an array of bytes.
+ ---@param data any
+ ---@return REManagedObject[] list
+-function sdk.deserialize(data)
+-	return list
+-end
++function sdk.deserialize(data) end
+ ---Calls a function belonging to a Native Object
+ ---
+ --Should only be used with native types, not REManagedObject (though, it can be if wanted).
+@@ -223,9 +187,7 @@
+ ---@param method_name string Full function prototype can be passed as method_name if there are multiple functions with the same name but different parameters.
+ ---@param ... any function arguments
+ ---@return unknown value dependent on what the method returns.
+-function sdk.call_native_func(object, type_definition, method_name, ...)
+-	return value
+-end
++function sdk.call_native_func(object, type_definition, method_name, ...) end
+ 
+ ---Calls a function belonging to a Managed Object
+ ---
+@@ -234,18 +196,14 @@
+ ---@param method_name string Full function prototype can be passed as method_name if there are multiple functions with the same name but different parameters.
+ ---@param ... any function arguments
+ ---@return unknown value dependent on what the method returns.
+-function sdk.call_object_func(managed_object, method_name, ...)
+-	return value
+-end
++function sdk.call_object_func(managed_object, method_name, ...) end
+ 
+ function sdk.get_native_field(object, type_definition, field_name) end
+ function sdk.set_native_field(object, type_definition, field_name, value) end
+ 
+ ---returns the current camera being used by the engine
+ ---@return REManagedObject camera camera object
+-function sdk.get_primary_camera()
+-	return camera
+-end
++function sdk.get_primary_camera() end
+ 
+ ---Creates a hook for method_definition, intercepting all incoming calls the game makes to it.
+ ---
+@@ -276,9 +234,7 @@
+ ---Use only if necessary. Does a bunch of checks and calls IsBadReadPtr a lot.
+ ---@param value REManagedObject
+ ---@return boolean is_managed_object
+-function sdk.is_managed_object(value)
+-	return is_managed_object
+-end
++function sdk.is_managed_object(value) end
+ 
+ ---Attempts to convert value to an REManagedObject*.
+ ---@param value REManagedObject|number|void_ptr --value can be any of the following types:
+@@ -286,23 +242,17 @@
+ -- - A lua number convertible to uintptr_t, representing the object's address
+ -- - A void*
+ ---@return REManagedObject|nil object A value that is not a valid REManagedObject* will return nil, equivalent to calling sdk.is_managed_object on it.
+-function sdk.to_managed_object(value)
+-	return object
+-end
++function sdk.to_managed_object(value) end
+ 
+ --Attempts to convert value to a double.
+ ---@param value void_ptr void*
+ ---@return number double
+-function sdk.to_double(value)
+-	return double
+-end
++function sdk.to_double(value) end
+ 
+ --Attempts to convert value to a float.
+ ---@param value void_ptr void*
+ ---@return number float
+-function sdk.to_float(value)
+-	return float
+-end
++function sdk.to_float(value) end
+ 
+ --Attempts to convert value to a float.
+ --If you need a smaller datatype, you can do:
+@@ -312,9 +262,7 @@
+ -- - (sdk.to_int64(value) & 0xFFFFFFFF) for an unsigned int (4 bytes)
+ ---@param value void_ptr void*
+ ---@return integer int
+-function sdk.to_int64(value)
+-	return int
+-end
++function sdk.to_int64(value) end
+ 
+ ---Attempts to convert value to a void*.
+ ---@param value REManagedObject|number|boolean|void_ptr value can be any of the following types:
+@@ -326,9 +274,7 @@
+ ---
+ ---Any other type will return nil.
+ ---@return void_ptr|nil pointer
+-function sdk.to_ptr(value)
+-	return pointer
+-end
++function sdk.to_ptr(value) end
+ 
+ ---Converts number to a void*.
+ function sdk.float_to_ptr(number) end
+diff --git a/library/ImGuiDefinitions.lua b/library/ImGuiDefinitions.lua
+--- a/library/ImGuiDefinitions.lua
++++ b/library/ImGuiDefinitions.lua
+@@ -63,9 +63,7 @@
+ ---@param label string
+ ---@param value boolean
+ ---@return boolean changed,boolean value
+-function imgui.checkbox(label, value)
+-	return changed, value
+-end
++function imgui.checkbox(label, value) end
+ 
+ ---@param label string
+ ---@param value number
+@@ -75,9 +73,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return number value new value
+-function imgui.drag_float(label, value, speed, min, max, display_format)
+-	return changed, value
+-end
++function imgui.drag_float(label, value, speed, min, max, display_format) end
+ ---@param label string
+ ---@param value Vector2f
+ ---@param speed number
+@@ -86,9 +82,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return Vector2f value new value
+-function imgui.drag_float2(label, value, speed, min, max, display_format)
+-	return changed, value
+-end
++function imgui.drag_float2(label, value, speed, min, max, display_format) end
+ ---@param label string
+ ---@param value Vector3f
+ ---@param speed number
+@@ -97,9 +91,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return Vector3f value new value
+-function imgui.drag_float3(label, value, speed, min, max, display_format)
+-	return changed, value
+-end
++function imgui.drag_float3(label, value, speed, min, max, display_format) end
+ ---@param label string
+ ---@param value Vector4f
+ ---@param speed number
+@@ -108,9 +100,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return Vector4f value new value
+-function imgui.drag_float4(label, value, speed, min, max, display_format)
+-	return changed, value
+-end
++function imgui.drag_float4(label, value, speed, min, max, display_format) end
+ 
+ ---@param label string
+ ---@param value integer
+@@ -120,9 +110,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return integer value new value
+-function imgui.drag_int(label, value, speed, min, max, display_format)
+-	return changed, value
+-end
++function imgui.drag_int(label, value, speed, min, max, display_format) end
+ 
+ ---@param label string
+ ---@param value number
+@@ -131,9 +119,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return number value new value
+-function imgui.slider_float(label, value, min, max, display_format)
+-	return changed, value
+-end
++function imgui.slider_float(label, value, min, max, display_format) end
+ 
+ ---@param label string
+ ---@param value integer
+@@ -142,9 +128,7 @@
+ ---@param display_format? string optional
+ ---@return boolean changed if value updated this frame
+ ---@return integer value new value
+-function imgui.slider_int(label, value, min, max, display_format)
+-	return changed, value
+-end
++function imgui.slider_int(label, value, min, max, display_format) end
+ 
+ ---comment
+ ---@param label string
+@@ -154,9 +138,7 @@
+ ---@return string value
+ ---@return integer selection_start
+ ---@return integer selection_end
+-function imgui.input_text(label, value, flags)
+-	return changed, value, selection_start, selection_end
+-end
++function imgui.input_text(label, value, flags) end
+ ---comment
+ ---@param label string
+ ---@param value string
+@@ -166,9 +148,7 @@
+ ---@return string value
+ ---@return integer selection_start
+ ---@return integer selection_end
+-function imgui.input_text_multiline(label, value, size, flags)
+-	return changed, value, selection_start, selection_end
+-end
++function imgui.input_text_multiline(label, value, size, flags) end
+ 
+ ---@generic T
+ ---Draws a combo box.
+@@ -177,81 +157,63 @@
+ ---@param values table<T, string> can be a table with any type of keys, as long as the values are strings.
+ ---@return boolean # true when selection changes
+ ---@return T value selection index within values (a table)
+-function imgui.combo(label, selection, values)
+-	return changed, value
+-end
++function imgui.combo(label, selection, values) end
+ 
+ ---@param label string
+ ---@param color integer integer color in the form **ABGR** which imgui and draw APIs expect.
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_picker(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_picker(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color integer integer color in the form **ARGB**.
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_picker_argb(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_picker_argb(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color Vector3f
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_picker3(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_picker3(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color Vector4f
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_picker4(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_picker4(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color integer integer color in the form **ABGR** which imgui and draw APIs expect.
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_edit(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_edit(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color integer integer color in the form **ARGB**.
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_edit_argb(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_edit_argb(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color Vector3f
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_edit3(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_edit3(label, color, flags) end
+ 
+ ---@param label string
+ ---@param color Vector4f
+ ---@param flags any ImGuiColorEditFlags
+ ---@return boolean changed
+ ---@return integer value
+-function imgui.color_edit4(label, color, flags)
+-	return changed, value
+-end
++function imgui.color_edit4(label, color, flags) end
+ 
+ function imgui.tree_node(label) end
+ 
+@@ -278,9 +240,7 @@
+ ---(an array of start, end pairs ending with 0).
+ ---Returns a handle for use with `imgui.push_font()`.
+ ---If `filepath` is nil, it will load the default font at the specified size.
+-function imgui.load_font(filepath, size, ranges)
+-	return handle
+-end
++function imgui.load_font(filepath, size, ranges) end
+ ---Sets the font to be used for the next set of ImGui widgets/draw commands until `imgui.pop_font` is called.
+ function imgui.push_font(font) end
+ 
+@@ -306,9 +266,7 @@
+ function imgui.get_id() end
+ 
+ ---@return Vector2f # Returns a `Vector2f` corresponding to the user's mouse position in window space.
+-function imgui.get_mouse()
+-	return position
+-end
++function imgui.get_mouse() end
+ 
+ ---TODO
+ 
+diff --git a/library/VectorDefinitions.lua b/library/VectorDefinitions.lua
+--- a/library/VectorDefinitions.lua
++++ b/library/VectorDefinitions.lua
+@@ -46,44 +46,32 @@
+ ---Returns the dot product between self and other.
+ ---@param other Vector2f
+ ---@return Vector2f product
+-function Vector2f:dot(other)
+-	return product
+-end
++function Vector2f:dot(other) end
+ 
+ ---Returns the dot product between self and other.
+ ---@param other Vector3f
+ ---@return Vector3f product
+-function Vector3f:dot(other)
+-	return product
+-end
++function Vector3f:dot(other) end
+ 
+ ---Returns the dot product between self and other.
+ ---@param other Vector4f
+ ---@return Vector4f product
+-function Vector4f:dot(other)
+-	return product
+-end
++function Vector4f:dot(other) end
+ 
+ ---Returns the cross product between self and other.
+ ---@param other Vector2f
+ ---@return Vector2f product
+-function Vector2f:cross(other)
+-	return product
+-end
++function Vector2f:cross(other) end
+ 
+ ---Returns the cross product between self and other.
+ ---@param other Vector3f
+ ---@return Vector3f product
+-function Vector3f:cross(other)
+-	return product
+-end
++function Vector3f:cross(other) end
+ 
+ ---Returns the cross product between self and other.
+ ---@param other Vector4f
+ ---@return Vector4f product
+-function Vector4f:cross(other)
+-	return product
+-end
++function Vector4f:cross(other) end
+ ---returns the length of self
+ function Vector2f:length() end
+ ---returns the length of self
+@@ -95,9 +83,7 @@
+ function Vector2f:normalize() end
+ ---Returns the normalization of self.
+ ---@return Vector2f
+-function Vector2f:normalized()
+-	return normalized
+-end
++function Vector2f:normalized() end
+ ---Returns the reflection of self over normal.
+ ---@param normal Vector2f
+ ---@return Vector2f
+@@ -131,9 +117,7 @@
+ function Vector3f:normalize() end
+ ---Returns the normalization of self.
+ ---@return Vector3f
+-function Vector3f:normalized()
+-	return normalized
+-end
++function Vector3f:normalized() end
+ ---Returns the reflection of self over normal.
+ ---@param normal Vector3f
+ ---@return Vector3f
+@@ -168,9 +152,7 @@
+ function Vector4f:normalize() end
+ ---Returns the normalization of self.
+ ---@return Vector4f
+-function Vector4f:normalized()
+-	return normalized
+-end
++function Vector4f:normalized() end
+ ---Returns the reflection of self over normal.
+ ---@param normal Vector4f
+ ---@return Vector4f
+diff --git a/library/re_Definitions.lua b/library/re_Definitions.lua
+--- a/library/re_Definitions.lua
++++ b/library/re_Definitions.lua
+@@ -1,5 +1,6 @@
+ ---@meta
+ ---@class re
++re = {}
+ 
+ ---Creates a MessageBox with text. Note that this will pause game execution until the user presses OK.
+ function re.msg(text) end

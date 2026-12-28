@@ -1,0 +1,21 @@
+diff --git a/library/database.lua b/library/database.lua
+--- a/library/database.lua
++++ b/library/database.lua
+@@ -180,7 +180,7 @@
+ 	db:exec(sql,showrow,'test_udata')
+ ]]
+ ---@param sql string
+----@param fun? fun(data: any, cols: integer, values: table<SQLiteValue>, names: table<string>)
++---@param fun? fun(data: any, cols: integer, values: SQLiteValue[], names: string[])
+ ---@param data? any
+ ---@return SQLiteStatusCode
+ function SQLiteDatabase:exec(sql, fun, data) end
+@@ -208,7 +208,7 @@
+ 	db:execute(sql,showrow,'test_udata')
+ ]]
+ ---@param sql string
+----@param fun? fun(data: any, cols: integer, values: table<SQLiteValue>, names: table<string>)
++---@param fun? fun(data: any, cols: integer, values: SQLiteValue[], names: string[])
+ ---@param data? any
+ ---@return SQLiteStatusCode
+ function SQLiteDatabase:execute(sql, fun, data) end

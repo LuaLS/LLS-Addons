@@ -1,0 +1,106 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,44 +1,43 @@
+ {
+-    "name": "Picotron",
+-    "settings": {
+-        "Lua.runtime.version": "Lua 5.4",
+-        "Lua.workspace.checkThirdParty": false,
+-        "Lua.diagnostics.disable": [
+-            "lowercase-global",
+-            "undefined-doc-name",
+-            "err-esc"
+-        ],
+-        "Lua.runtime.nonstandardSymbol": [
+-            "!=",
+-            "+=",
+-            "-=",
+-            "*=",
+-            "/=",
+-            "%=",
+-            "^=",
+-            "|=",
+-            "&=",
+-            "<<=",
+-            ">>="
+-        ],
+-        "Lua.runtime.builtin": {
+-            "basic": "disable",
+-            "bit": "disable",
+-            "bit32": "disable",
+-            "builtin": "disable",
+-            "coroutine": "disable",
+-            "debug": "disable",
+-            "ffi": "disable",
+-            "io": "disable",
+-            "jit": "disable",
+-            "math": "disable",
+-            "os": "disable",
+-            "package": "disable",
+-            "string": "disable",
+-            "table": "disable",
+-            "table.clear": "disable",
+-            "table.new": "disable",
+-            "utf8": "disable"
+-        }
++  "name": "Picotron",
++  "settings": {
++    "Lua.runtime.version": "Lua 5.4",
++    "Lua.diagnostics.disable": [
++      "lowercase-global",
++      "cats-undefined-name",
++      "err-esc"
++    ],
++    "Lua.runtime.nonstandardSymbol": [
++      "!=",
++      "+=",
++      "-=",
++      "*=",
++      "/=",
++      "%=",
++      "^=",
++      "|=",
++      "&=",
++      "<<=",
++      ">>="
++    ],
++    "Lua.runtime.builtin": {
++      "basic": "disable",
++      "bit": "disable",
++      "bit32": "disable",
++      "builtin": "disable",
++      "coroutine": "disable",
++      "debug": "disable",
++      "ffi": "disable",
++      "io": "disable",
++      "jit": "disable",
++      "math": "disable",
++      "os": "disable",
++      "package": "disable",
++      "string": "disable",
++      "table": "disable",
++      "table.clear": "disable",
++      "table.new": "disable",
++      "utf8": "disable"
+     }
+-}
+\ No newline at end of file
++  }
++}
+diff --git a/library/picotron.lua b/library/picotron.lua
+--- a/library/picotron.lua
++++ b/library/picotron.lua
+@@ -21,10 +21,10 @@
+ _ENV = {}
+ 
+ ---@class metadata
+-metadata = {}
++_ENV.metadata = {}
+ 
+ ---@class delta
+-delta = {}
++_ENV.delta = {}
+ 
+ --------------------------------------------------------------------------------
+ -- OS library functions

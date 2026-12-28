@@ -1,0 +1,40 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -2,7 +2,6 @@
+   "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+   "name": "moonloader",
+   "settings": {
+-    "Lua.workspace.checkThirdParty": false,
+     "Lua.runtime.version": "LuaJIT",
+     "Lua.semantic.enable": false,
+     "Lua.diagnostics.disable": [
+@@ -17,13 +16,9 @@
+       "libstd/?/init.lua",
+       "?.lua"
+     ],
+-    "Lua.workspace.ignoreDir": ["luajit/", "luarocks/"],
+-    "[lua]": {
+-      "files.encoding": "windows1251",
+-      "files.autoGuessEncoding": true,
+-      "editor.tabSize": 4,
+-      "editor.formatOnSave": true,
+-      "editor.defaultFormatter": "JohnnyMorganz.stylua"
+-    }
++    "Lua.workspace.ignoreDir": [
++      "luajit/",
++      "luarocks/"
++    ]
+   }
+ }
+diff --git a/library/mimgui.lua b/library/mimgui.lua
+--- a/library/mimgui.lua
++++ b/library/mimgui.lua
+@@ -1,6 +1,7 @@
+ ---@meta
+ ---@name Defenitions for the mimgui library (moonloader)
+ local imgui = {}
++imgui.new = {}
+ 
+ ---@class ImGuiTexture
+ ---@class ImDrawList

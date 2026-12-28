@@ -1,0 +1,11 @@
+diff --git a/library/node.lua b/library/node.lua
+--- a/library/node.lua
++++ b/library/node.lua
+@@ -1,4 +1,7 @@
+ ---@meta
++
++---@alias (local) DirectionSpecifier 'TLT'|'TRT'|'LTL'|'RTT'
++---@alias (local) DirectionSpecifierId 0|1|2|3
+ 
+ node = {}
+ 

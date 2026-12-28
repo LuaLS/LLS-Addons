@@ -1,0 +1,16 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,4 +1,11 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-  "words": ["luatexbase"]
++  "words": [
++    "luatexbase"
++  ],
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/tex-luatex/library"
++    ]
++  }
+ }

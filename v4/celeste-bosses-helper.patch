@@ -1,0 +1,319 @@
+diff --git a/library/helper_functions_meta.lua b/library/helper_functions_meta.lua
+--- a/library/helper_functions_meta.lua
++++ b/library/helper_functions_meta.lua
+@@ -5,13 +5,13 @@
+ ---@class HelperFunctions
+ helpers = {}
+ 
+----@module "Monocle"
++---@type Lua.Module<'Monocle'>
+ local _monocle
+ 
+----@module "Celeste"
++---@type Lua.Module<'Celeste'>
+ local _celeste
+ 
+----@module "Microsoft.XNA.Framework.Vector2"
++---@type Lua.Module<'Microsoft.XNA.Framework.Vector2'>
+ local _vector2
+ 
+ helpers.monocle = _monocle
+diff --git a/library/modules/celeste/_celeste.lua b/library/modules/celeste/_celeste.lua
+--- a/library/modules/celeste/_celeste.lua
++++ b/library/modules/celeste/_celeste.lua
+@@ -5,7 +5,7 @@
+ ---@class Celeste
+ local celeste = {}
+ 
+----@module "Celeste.Mod"
++---@type Lua.Module<'Celeste.Mod'>
+ celeste.Mod = {}
+ 
+ --#region Actor
+@@ -24,7 +24,7 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.Audio"
++---@type Lua.Module<'Celeste.Audio'>
+ celeste.Audio = {}
+ 
+ --#region AudioState
+@@ -53,10 +53,10 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.BadelineDummy"
++---@type Lua.Module<'Celeste.BadelineDummy'>
+ celeste.BadelineDummy = {}
+ 
+----@module "Celeste.BadelineOldsite"
++---@type Lua.Module<'Celeste.BadelineOldsite'>
+ celeste.BadelineOldsite = {}
+ 
+ ---@class BloomRenderer : Object
+@@ -85,10 +85,10 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.CollisionData"
++---@type Lua.Module<'Celeste.CollisionData'>
+ celeste.CollisionData = {}
+ 
+----@module "Celeste.CutsceneEntity"
++---@type Lua.Module<'Celeste.CutsceneEntity'>
+ celeste.CutsceneEntity = {}
+ 
+ --#region DashCollision
+@@ -117,7 +117,7 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.Dialog"
++---@type Lua.Module<'Celeste.Dialog'>
+ celeste.Dialog = {}
+ 
+ --#region DisplacementRenderer
+@@ -202,7 +202,7 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.Input"
++---@type Lua.Module<'Celeste.Input'>
+ celeste.Input = {}
+ 
+ --#region Key
+@@ -338,10 +338,10 @@
+ ---@field OnDashCollide DashCollision
+ local _platform = {}
+ 
+----@module "Celeste.Player"
++---@type Lua.Module<'Celeste.Player'>
+ celeste.Player = {}
+ 
+----@module "Celeste.PlayerInventory"
++---@type Lua.Module<'Celeste.PlayerInventory'>
+ celeste.PlayerInventory = {}
+ 
+ --#region Postcard
+@@ -363,7 +363,7 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.Session"
++---@type Lua.Module<'Celeste.Session'>
+ celeste.Session = {}
+ 
+ --#region SFX
+@@ -423,4 +423,4 @@
+ 
+ --#endregion
+ 
+-return celeste
+\ No newline at end of file
++return celeste
+diff --git a/library/modules/celeste/mod/_mod.lua b/library/modules/celeste/mod/_mod.lua
+--- a/library/modules/celeste/mod/_mod.lua
++++ b/library/modules/celeste/mod/_mod.lua
+@@ -48,10 +48,10 @@
+ 
+ --#endregion
+ 
+----@module "Celeste.Mod.BossesHelper"
++---@type Lua.Module<'Celeste.Mod.BossesHelper'>
+ mod.BossesHelper = {}
+ 
+----@module "Celeste.Mod.LuaCutscenes"
++---@type Lua.Module<'Celeste.Mod.LuaCutscenes'>
+ mod.LuaCutscenes = {}
+ 
+-return mod
+\ No newline at end of file
++return mod
+diff --git a/library/modules/celeste/mod/bossesHelper/_bossesHelper.lua b/library/modules/celeste/mod/bossesHelper/_bossesHelper.lua
+--- a/library/modules/celeste/mod/bossesHelper/_bossesHelper.lua
++++ b/library/modules/celeste/mod/bossesHelper/_bossesHelper.lua
+@@ -7,10 +7,10 @@
+ 
+ --#region BossesHelperModule
+ 
+----@module "Celeste.Mod.BossesHelper.BossesHelperModule"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.BossesHelperModule'>
+ bossesHelper.BossesHelperModule = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code'>
+ bossesHelper.Code = {}
+ 
+-return bossesHelper
+\ No newline at end of file
++return bossesHelper
+diff --git a/library/modules/celeste/mod/bossesHelper/code/_code.lua b/library/modules/celeste/mod/bossesHelper/code/_code.lua
+--- a/library/modules/celeste/mod/bossesHelper/code/_code.lua
++++ b/library/modules/celeste/mod/bossesHelper/code/_code.lua
+@@ -3,13 +3,13 @@
+ ---@class Celeste.Mod.BossesHelper.Code
+ local code = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Components"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Components'>
+ code.Components = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Entities"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Entities'>
+ code.Entities = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers'>
+ code.Helpers = {}
+ 
+ return code
+diff --git a/library/modules/celeste/mod/bossesHelper/code/helpers/_helpers.lua b/library/modules/celeste/mod/bossesHelper/code/helpers/_helpers.lua
+--- a/library/modules/celeste/mod/bossesHelper/code/helpers/_helpers.lua
++++ b/library/modules/celeste/mod/bossesHelper/code/helpers/_helpers.lua
+@@ -5,10 +5,10 @@
+ ---@class Celeste.Mod.BossesHelper.Code.Helpers
+ local helpers = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers.BossesHelperUtils"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers.BossesHelperUtils'>
+ helpers.BossesHelperUtils = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers.Lua"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers.Lua'>
+ helpers.Lua = {}
+ 
+-return helpers
+\ No newline at end of file
++return helpers
+diff --git a/library/modules/celeste/mod/bossesHelper/code/helpers/lua/_lua.lua b/library/modules/celeste/mod/bossesHelper/code/helpers/lua/_lua.lua
+--- a/library/modules/celeste/mod/bossesHelper/code/helpers/lua/_lua.lua
++++ b/library/modules/celeste/mod/bossesHelper/code/helpers/lua/_lua.lua
+@@ -5,13 +5,13 @@
+ ---@class Celeste.Mod.BossesHelper.Code.Helpers.Lua
+ local lua = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaMethodWrappers"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaMethodWrappers'>
+ lua.LuaMethodWrappers = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaDelegates"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaDelegates'>
+ lua.LuaDelegates = {}
+ 
+----@module "Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaBossHelper"
++---@type Lua.Module<'Celeste.Mod.BossesHelper.Code.Helpers.Lua.LuaBossHelper'>
+ lua.LuaBossHelper = {}
+ 
+ --#region LuaException
+diff --git a/library/modules/celeste/mod/bossesHelper/code/helpers/lua/luaMethodWrappers.lua b/library/modules/celeste/mod/bossesHelper/code/helpers/lua/luaMethodWrappers.lua
+--- a/library/modules/celeste/mod/bossesHelper/code/helpers/lua/luaMethodWrappers.lua
++++ b/library/modules/celeste/mod/bossesHelper/code/helpers/lua/luaMethodWrappers.lua
+@@ -187,7 +187,7 @@
+ ---@param func function
+ ---@param returnType Type The return type of the Func.
+ ---@param ... Type The types of the parameters.
+----@return Func # The generic Action delegate
++---@return Func<any> # The generic Action delegate
+ function LuaMethodWrappers.GetFunc(func, returnType, ...) end
+ 
+ --#endregion
+@@ -214,4 +214,4 @@
+ 
+ --#endregion
+ 
+-return LuaMethodWrappers
+\ No newline at end of file
++return LuaMethodWrappers
+diff --git a/library/modules/microsoft.xna.framework/_microsoft.xna.framework.lua b/library/modules/microsoft.xna.framework/_microsoft.xna.framework.lua
+--- a/library/modules/microsoft.xna.framework/_microsoft.xna.framework.lua
++++ b/library/modules/microsoft.xna.framework/_microsoft.xna.framework.lua
+@@ -14,7 +14,7 @@
+ ---@field Y int
+ local rectangle = {}
+ 
+----@module "Microsoft.XNA.Framework.Vector2"
++---@type Lua.Module<'Microsoft.XNA.Framework.Vector2'>
+ framework.Vector2 = {}
+ 
+-return framework
+\ No newline at end of file
++return framework
+diff --git a/library/modules/monocle/_monocle.lua b/library/modules/monocle/_monocle.lua
+--- a/library/modules/monocle/_monocle.lua
++++ b/library/modules/monocle/_monocle.lua
+@@ -3,7 +3,7 @@
+ ---@class Monocle
+ local monocle = {}
+ 
+----@module "Monocle.Calc"
++---@type Lua.Module<'Monocle.Calc'>
+ monocle.Calc = {}
+ 
+ ---@class Camera : Object
+@@ -49,7 +49,7 @@
+ 
+ --#endregion
+ 
+----@module "Monocle.Ease"
++---@type Lua.Module<'Monocle.Ease'>
+ monocle.Ease = {}
+ 
+ ---@class c__Engine
+@@ -57,7 +57,7 @@
+ ---@field DeltaTime float
+ monocle.Engine = {}
+ 
+----@module "Monocle.Entity"
++---@type Lua.Module<'Monocle.Entity'>
+ monocle.Entity = {}
+ 
+ --#region Hitbox
+@@ -106,7 +106,7 @@
+ ---@field Locked boolean
+ local stateMachine = {}
+ 
+----@module "Monocle.Tween"
++---@type Lua.Module<'Monocle.Tween'>
+ monocle.Tween = {}
+ 
+ --#region VirtualButton
+@@ -119,4 +119,4 @@
+ 
+ --#endregion
+ 
+-return monocle
+\ No newline at end of file
++return monocle
+diff --git a/library/modules/system/_system.lua b/library/modules/system/_system.lua
+--- a/library/modules/system/_system.lua
++++ b/library/modules/system/_system.lua
+@@ -11,10 +11,10 @@
+ 
+ ---@class Interface : Object
+ 
+----@module "System.Exception"
++---@type Lua.Module<'System.Exception'>
+ system.Exception = {}
+ 
+----@module "System.Reflection"
++---@type Lua.Module<'System.Reflection'>
+ system.Reflection = {}
+ 
+ ---@class Action : Delegate
+@@ -35,7 +35,7 @@
+ 
+ ---@param type Type
+ ---@param length integer
+----@return Array
++---@return Array<any>
+ function system.Array.CreateInstance(type, length) end
+ 
+ ---@class Array<T> : Object, { [integer]: T|nil }
+@@ -191,4 +191,4 @@
+ 
+ --#endregion
+ 
+-return system
+\ No newline at end of file
++return system

@@ -1,0 +1,876 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,30 +1,25 @@
+ {
+-    "name": "SMBX2 LunaLua",
+-    "files": [
+-        "luna.lua",
+-        "lunadll.lua",
+-        "lunaworld.lua",
+-        "lunaoverworld.lua"
+-    ],
+-    "settings": {
+-        "Lua.runtime.special": {
+-            "API.load": "require",
+-            "loadSharedAPI": "require",
+-            "loadAPI": "require"
+-        },
+-        "Lua.runtime.version": "LuaJIT",
+-        "Lua.runtime.builtin": {
+-            "ffi": "disable",
+-            "os.remove": "disable",
+-            "os.execute": "disable",
+-            "os.getenv": "disable",
+-            "os.rename": "disable",
+-            "os.setlocale": "disable",
+-            "os.tmpname": "disable",
+-            "debug.sethook": "disable",
+-            "debug.gethook": "disable",
+-            "setfenv": "disable",
+-            "newproxy": "disable"
+-        }
++  "name": "SMBX2 LunaLua",
++  "files": [
++    "luna.lua",
++    "lunadll.lua",
++    "lunaworld.lua",
++    "lunaoverworld.lua"
++  ],
++  "settings": {
++    "Lua.runtime.version": "LuaJIT",
++    "Lua.runtime.builtin": {
++      "ffi": "disable",
++      "os.remove": "disable",
++      "os.execute": "disable",
++      "os.getenv": "disable",
++      "os.rename": "disable",
++      "os.setlocale": "disable",
++      "os.tmpname": "disable",
++      "debug.sethook": "disable",
++      "debug.gethook": "disable",
++      "setfenv": "disable",
++      "newproxy": "disable"
+     }
+-}
+\ No newline at end of file
++  }
++}
+diff --git a/library/__internal/Classes/API.lua b/library/__internal/Classes/API.lua
+--- a/library/__internal/Classes/API.lua
++++ b/library/__internal/Classes/API.lua
+@@ -16,9 +16,10 @@
+ function API.isLoadingShared() end
+ 
+ ---Loads the library packagename.lua and shares it with lunadll.lua and lunaworld.lua unless `loadShared` is `false`. **Do load it outside every other function! (Recommended at the top of your scriptfile).**
+----@param packageName string
++---@generic T: Lua.ModName
++---@param packageName T
+ ---@param loadShared boolean?
+----@return table api
++---@return Lua.Module<T> api
+ ---@return boolean newLoaded `false` if the library is already loaded
+ ---@deprecated Use "require" for SMBX2 Beta 4 or later
+ function API.load(packageName, loadShared) end
+diff --git a/library/__internal/Classes/Background.lua b/library/__internal/Classes/Background.lua
+--- a/library/__internal/Classes/Background.lua
++++ b/library/__internal/Classes/Background.lua
+@@ -1,5 +1,12 @@
+ ---@meta _
+ 
++---@class BackgroundManager
++---@overload fun(fillColor: Color, ...: BackgroundLayer): Background
++---@overload fun(bounds: Bounds, fillColor: Color, ...: BackgroundLayer): Background
++---@overload fun(bounds: Bounds, ...: BackgroundLayer): Background
++---@overload fun(section: number, fillColor: Color, ...: BackgroundLayer): Background
++---@overload fun(section: number, bounds: Bounds, fillColor: Color, ...: BackgroundLayer): Background
++---@overload fun(section: number, bounds: Bounds, extraLayer: BackgroundLayer, fillColor: Color, ...: BackgroundLayer): Background
+ Background = {}
+ 
+ ---@enum ParalaxAlign
+@@ -82,43 +89,6 @@
+ ---@return Background background
+ function Background.Background(section, bounds, extraLayer, fillColor, ...) end
+ 
+----@param fillColor Color
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(fillColor, ...) end
+-
+----@param bounds Bounds
+----@param fillColor Color
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(bounds, fillColor, ...) end
+-
+----@param bounds Bounds
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(bounds, ...) end
+-
+----@param section number
+----@param fillColor Color
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(section, fillColor, ...) end
+-
+----@param section number
+----@param bounds Bounds
+----@param fillColor Color
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(section, bounds, fillColor, ...) end
+-
+----@param section number
+----@param bounds Bounds
+----@param extraLayer BackgroundLayer
+----@param fillColor Color
+----@param ...BackgroundLayer
+----@return Background background
+-function Background(section, bounds, extraLayer, fillColor, ...) end
+-
+ ---@class Bounds
+ --- @field left number
+ --- @field right number
+diff --git a/library/__internal/Classes/Checkpoint.lua b/library/__internal/Classes/Checkpoint.lua
+--- a/library/__internal/Classes/Checkpoint.lua
++++ b/library/__internal/Classes/Checkpoint.lua
+@@ -2,12 +2,15 @@
+ 
+ ---Checkpoints are temporary mid-level save points that allow players to restart from them when they die. By default, they last until the level is completed, or the game is shut down.
+ ---@class CheckpointManager
++--- Gets the checkpoint with the specified checkpoint ID.
++--- * id - The checkpoint ID.
++--- * checkpoint - The checkpoint with the specified ID, or nil if none exists.
++--- Creates a new checkpoint object in the current level.
++--- * args - A table containing the arguments for the checkpoint.
++--- * newCheckpoint - The newly created checkpoint object.
++---@overload fun(id: number): Checkpoint
++---@overload fun(args: Checkpoint.Args): Checkpoint
+ Checkpoint = {}
+-
+---- Gets the checkpoint with the specified checkpoint ID.
+---- @param id number The checkpoint ID.
+---- @return Checkpoint checkpoint The checkpoint with the specified ID, or nil if none exists.
+-function Checkpoint(id) end
+ 
+ ---@class Checkpoint.Args
+ --- @field x number The X coordinate to spawn the player at when respawning from this checkpoint.
+@@ -16,11 +19,6 @@
+ --- @field actions fun(checkpointObject: Checkpoint, playerObject: any) A function that is run when the player spawns from this checkpoint. It is run once for each player.
+ --- @field sound number|string A sound effect to play when the player collects this checkpoint. Can be either a sound ID or a file path.
+ --- @field powerup number A powerup value to boost the player up to when this checkpoint is collected.
+-
+---- Creates a new checkpoint object in the current level.
+---- @param args Checkpoint.Args A table containing the arguments for the checkpoint.
+---- @return Checkpoint newCheckpoint The newly created checkpoint object.
+-function Checkpoint(args) end
+ 
+ --- Gets the currently active checkpoint.
+ --- @return Checkpoint activeCheckpoint The currently active checkpoint, or nil if there is none.
+diff --git a/library/__internal/Classes/Colliders.lua b/library/__internal/Classes/Colliders.lua
+--- a/library/__internal/Classes/Colliders.lua
++++ b/library/__internal/Classes/Colliders.lua
+@@ -188,9 +188,7 @@
+ --- @return boolean isSwiping Whether the player has performed a Yoshi tongue attack and hit the object.
+ function Colliders.tongue(player, object) end
+ 
+----@generic TFirst : CollisionObject
+----@generic TSecond : CollisionObject
+----@alias CollisionFilter fun(firstObject: TFirst, secondObject: TSecond): boolean
++---@alias CollisionFilter<TFirst: CollisionObject, TSecond: CollisionObject> fun(firstObject: TFirst, secondObject: TSecond): boolean
+ 
+ ---@param blockIds integer|integer[]
+ ---@param object CollisionObject
+diff --git a/library/__internal/Classes/Darkness.lua b/library/__internal/Classes/Darkness.lua
+--- a/library/__internal/Classes/Darkness.lua
++++ b/library/__internal/Classes/Darkness.lua
+@@ -117,7 +117,7 @@
+ DarknessFieldInstance.uniforms = {}
+ 
+ ---@type number
+-DarknessFieldInstance.priorityType = Darkness.priority.DEFAULT
++DarknessFieldInstance.priorityType = nil
+ 
+ ---@type rectangle
+ DarknessFieldInstance.bounds = nil
+diff --git a/library/__internal/Classes/Data.lua b/library/__internal/Classes/Data.lua
+--- a/library/__internal/Classes/Data.lua
++++ b/library/__internal/Classes/Data.lua
+@@ -2,6 +2,15 @@
+ ---@diagnostic disable: deprecated
+ 
+ ---@deprecated Use `GameData` or `SaveData` instead.
++---## Usage
++---```lua
++---local myLevelData = Data(Data.DATA_LEVEL, "myData")
++---```
++---@class DataManager
++---@overload fun(dataType: DataType, key: string): Data
++---@overload fun(dataType: DataType, key: string, useSaveSlot: boolean): Data
++---@overload fun(dataType: DataType, key: string, sectionName: string): Data
++---@overload fun(dataType: DataType, key: string, sectionName: string, useSaveSlot: boolean): Data
+ Data = {}
+ 
+ ---Data location: This data will be saved in the level custom folder and can be only accessed by the current level.
+@@ -12,41 +21,9 @@
+ Data.DATA_GLOBAL = 2
+ 
+ ---@alias DataType
+---- | `Data.DATA_LEVEL`
+---- | `Data.DATA_WORLD`
+---- | `Data.DATA_GLOBAL`
+-
+----## Usage
+----```lua
+----local myLevelData = Data(Data.DATA_LEVEL, "myData")
+----```
+----@param dataType DataType
+----@param key string
+----@return Data
+----@deprecated Use `GameData` or `SaveData` instead.
+-function Data(dataType, key) end
+-
+----@param dataType DataType
+----@param key string
+----@param useSaveSlot boolean
+----@return Data
+----@deprecated Use `GameData` or `SaveData` instead.
+-function Data(dataType, key, useSaveSlot) end
+-
+----@param dataType DataType
+----@param key string
+----@param sectionName string
+----@return Data
+----@deprecated Use `GameData` or `SaveData` instead.
+-function Data(dataType, key, sectionName) end
+-
+----@param dataType DataType
+----@param key string
+----@param sectionName string
+----@param useSaveSlot boolean
+----@return Data
+----@deprecated Use `GameData` or `SaveData` instead.
+-function Data(dataType, key, sectionName, useSaveSlot) end
++---| 0 # Data.DATA_LEVEL
++---| 1 # Data.DATA_WORLD
++---| 2 # Data.DATA_GLOBAL
+ 
+ ---@class Data : LuaHelperClass
+ local Data = {}
+diff --git a/library/__internal/Classes/Effect.lua b/library/__internal/Classes/Effect.lua
+--- a/library/__internal/Classes/Effect.lua
++++ b/library/__internal/Classes/Effect.lua
+@@ -2,6 +2,10 @@
+ 
+ ---Effects are visual effects that happen when NPCs die, blocks break, and various other actions are performed.
+ ---Currently, effects are split into two systems: The SMBX 1.3 system, used for effect IDs 1-161, and the SMBX2 effects system, used for effect IDs 162 onwards.
++---Constructor that initializes an animation/effect with an index.
++--- * idx - Index of the animation/effect.
++---@class EffectManager
++---@overload fun(idx: number): Animation
+ Effect = {}
+ Animation = Effect
+ 
+@@ -48,16 +52,6 @@
+ ---@param drawOnlyMask boolean? If true, makes the effect silhouette render (only 1.3 effects).
+ ---@return Animation|EffectSpawner effect
+ function Effect.spawn(id, target, variant, npcID, drawOnlyMask) end
+-
+----Constructor that initializes an animation/effect with an index.
+----@param idx number Index of the animation/effect.
+----@return Animation
+-function Effect(idx) end
+-
+----Constructor that initializes an animation/effect with an index.
+----@param idx number Index of the animation/effect.
+----@return Animation
+-function Animation(idx) end
+ 
+ ---@class Effect
+ --- @field id number The Effect's ID.
+diff --git a/library/__internal/Classes/EventManager.lua b/library/__internal/Classes/EventManager.lua
+--- a/library/__internal/Classes/EventManager.lua
++++ b/library/__internal/Classes/EventManager.lua
+@@ -18,7 +18,7 @@
+ 
+ EventManager = {}
+ 
+----@type _G[]
++---@type Lua.Global[]
+ EventManager.userListeners = {}
+ 
+ ---@type table<boolean, table<string, APIListener[]>>
+@@ -60,7 +60,7 @@
+ ---@param handler fun()
+ function EventManager.registerClassicEventHandler(handler) end
+ 
+----@param listenerObject _G
++---@param listenerObject Lua.Global
+ function EventManager.addUserListener(listenerObject) end
+ 
+ function EventManager.doQueue() end
+diff --git a/library/__internal/Classes/Graphics.lua b/library/__internal/Classes/Graphics.lua
+--- a/library/__internal/Classes/Graphics.lua
++++ b/library/__internal/Classes/Graphics.lua
+@@ -300,8 +300,8 @@
+ ---@return number height
+ function Graphics.getMainFramebufferSize() end
+ 
+----@class Bits32 : ffi.cdata*
+---- @field __data ffi.cdata*
++---@class Bits32 : cdata
++--- @field __data cdata
+ --- @field __maxidx number
+ --- @field __resImgRef LuaImageResource
+ 
+diff --git a/library/__internal/Classes/Layer.lua b/library/__internal/Classes/Layer.lua
+--- a/library/__internal/Classes/Layer.lua
++++ b/library/__internal/Classes/Layer.lua
+@@ -11,6 +11,11 @@
+ ---    local defaultLayer = Layer.get("Default")
+ ---end
+ ---```
++--- Constructs a Layer object from its index in the global layer table.
++--- * index - The index of the layer in the global layer table.
++--- * layer - The Layer object at the specified index.
++---@class LayerManager
++---@overload fun(index: number): Layer
+ Layer = {}
+ 
+ --- Returns all existing layers.
+@@ -34,11 +39,6 @@
+ --- Checks if any layer's movement has been paused.
+ ---@return boolean isPaused True if any layer's movement is paused, false otherwise.
+ function Layer.isPaused() end
+-
+---- Constructs a Layer object from its index in the global layer table.
+----@param index number The index of the layer in the global layer table.
+----@return Layer layer The Layer object at the specified index.
+-function Layer(index) end
+ 
+ --- The Layer class in SMBX for manipulating layer properties.
+ ---@class Layer : LuaHelperClass
+diff --git a/library/__internal/Classes/Musicbox.lua b/library/__internal/Classes/Musicbox.lua
+--- a/library/__internal/Classes/Musicbox.lua
++++ b/library/__internal/Classes/Musicbox.lua
+@@ -12,7 +12,7 @@
+ function Musicbox.get() end
+ 
+ --- Returns a table of all musicbox items of the matching IDs.
+---- @param ids number|table<number> The ID or IDs to match.
++--- @param ids number|number[] The ID or IDs to match.
+ --- @return Musicbox[] musicBoxes A table of musicbox items matching the IDs.
+ function Musicbox.get(ids) end
+ 
+diff --git a/library/__internal/Classes/NPCConfig.lua b/library/__internal/Classes/NPCConfig.lua
+--- a/library/__internal/Classes/NPCConfig.lua
++++ b/library/__internal/Classes/NPCConfig.lua
+@@ -4907,5 +4907,5 @@
+ function NPCConfig:setDefaultProperty(propertyName, defaultValue) end
+ 
+ ---@param propertyName string
+----@param propertyType type
++---@param propertyType Lua.Type
+ function NPCConfig:registerProperty(propertyName, propertyType) end
+diff --git a/library/__internal/Classes/Section.lua b/library/__internal/Classes/Section.lua
+--- a/library/__internal/Classes/Section.lua
++++ b/library/__internal/Classes/Section.lua
+@@ -1,6 +1,11 @@
+ ---@meta _
+ 
+ ---Sections are arbitrary subdivisions within the level's scene space coordinate system. They can be configured in the editor through the Section Settings window, and manipulated in code through this class.
++--- Constructor for a Section object, using a 0-based index.
++--- * index - The index of the section (0-based).
++--- * section - The section at the given index.
++---@class SectionManager
++---@overload fun(index: number): Section
+ Section = {}
+ 
+ --- Returns the number of sections (21).
+@@ -58,11 +63,6 @@
+ ---@param ... unknown
+ ---@return ...
+ function Section.makeDefaultSettings(...) end
+-
+---- Constructor for a Section object, using a 0-based index.
+---- @param index number The index of the section (0-based).
+---- @return Section section The section at the given index.
+-function Section(index) end
+ 
+ ---@class Section
+ --- Validates that the section object exists. (Read-only)
+diff --git a/library/__internal/Classes/Shader.lua b/library/__internal/Classes/Shader.lua
+--- a/library/__internal/Classes/Shader.lua
++++ b/library/__internal/Classes/Shader.lua
+@@ -3,11 +3,9 @@
+ ---Shaders are visual effects handled by the user's graphics card that can be used in Graphics.glDraw, as well as rendering calls that use Graphics.glDraw under the hood.
+ ---Lunalua uses vertex and fragment shaders that are written in GLSL. First the vertex shader (if defined) runs for each vertex of the drawn polygon, then the fragment shader runs for each pixel within the area defied by the polygon. At the top of each file, #version 120 must be specified.
+ ---@class ShaderManager
++---Creates a new Shader-Object. This Shader-Object is not valid until `Shader:compileFromSource` or `Shader:compileFromFile` is called.
++---@overload fun(): Shader
+ Shader = {}
+-
+----Creates a new Shader-Object. This Shader-Object is not valid until `Shader:compileFromSource` or `Shader:compileFromFile` is called.
+----@return Shader
+-function Shader() end
+ 
+ ---Compiles a new shader given the respective vertex and fragment shader source files. `nil` can be supplied to either argument to ignore that type of shader code.
+ ---@param vertexShaderFilename string?
+diff --git a/library/__internal/Classes/Sprite.lua b/library/__internal/Classes/Sprite.lua
+--- a/library/__internal/Classes/Sprite.lua
++++ b/library/__internal/Classes/Sprite.lua
+@@ -3,6 +3,9 @@
+ -- This file needs a lot of work.
+ 
+ ---The Sprite class is designed for more in-depth drawing functions, without the use of Graphics.glDraw. It is used to create objects that can be moved, rotated, animated, stretched, and applied to an object hierarchy using Transforms.
++---Creates a new Sprite object. The supplied arguments will determine the shape of the object.
++---@class SpriteManager
++---@overload fun(args: table): Sprite
+ Sprite = {}
+ 
+ ---@enum Sprite.ScaleType
+@@ -70,11 +73,6 @@
+ ---@param args table
+ ---@return Sprite sprite
+ function Sprite.circle(args) end
+-
+----Creates a new Sprite object. The supplied arguments will determine the shape of the object.
+----@param args table
+----@return Sprite sprite
+-function Sprite(args) end
+ 
+ ---@class Sprite : Transformable
+ --- @field x number The local x coordinate of the Sprite.
+diff --git a/library/__internal/Classes/Tile.lua b/library/__internal/Classes/Tile.lua
+--- a/library/__internal/Classes/Tile.lua
++++ b/library/__internal/Classes/Tile.lua
+@@ -11,7 +11,7 @@
+ function Tile.get() end
+ 
+ --- Returns a table of all tile items with matching IDs.
+----@param ids number|table<number> The ID or table of IDs to filter tiles.
++---@param ids number|number[] The ID or table of IDs to filter tiles.
+ ---@return Tile[] tiles A table containing tiles with the specified IDs.
+ function Tile.get(ids) end
+ 
+diff --git a/library/__internal/Classes/Transform.lua b/library/__internal/Classes/Transform.lua
+--- a/library/__internal/Classes/Transform.lua
++++ b/library/__internal/Classes/Transform.lua
+@@ -8,14 +8,12 @@
+ ---t:rotate(5)
+ ---```
+ ---@class TransformManager
++--- Creates a new 2D or 3D transform object, automatically creating the one that matches the provided arguments.
++--- * position - The position of the transform.
++--- * rotation - The rotation of the transform.
++--- * scale - The scale of the transform.
++---@overload fun(position: Vector2|Vector3, rotation: number|Quaternion, scale: Vector2|Vector3): Transform|Transform3D
+ Transform = {}
+-
+---- Creates a new 2D or 3D transform object, automatically creating the one that matches the provided arguments.
+---- @param position Vector2|Vector3 The position of the transform.
+---- @param rotation number|Quaternion The rotation of the transform.
+---- @param scale Vector2|Vector3 The scale of the transform.
+---- @return Transform|Transform3D transform The created transform object.
+-function Transform(position, rotation, scale) end
+ 
+ --- Creates a new 2D or 3D transform object, automatically creating the one that matches the provided arguments.
+ --- @param position Vector2|Vector3 The position of the transform.
+diff --git a/library/__internal/Classes/Vector.lua b/library/__internal/Classes/Vector.lua
+--- a/library/__internal/Classes/Vector.lua
++++ b/library/__internal/Classes/Vector.lua
+@@ -2,6 +2,24 @@
+ 
+ ---Global namespace used for creating and managing different types of vector and matrix objects, as well as quaternions, which are used in various mathematical operations, particularly in graphics and physics simulations.
+ ---@class VectorManager
++--- Creates a new Vector2 object.
++--- * x - The x component of the vector.
++--- * y - The y component of the vector.
++--- * vector2 - The new vector object.
++--- Creates a new Vector3 object.
++--- * x - The x component of the vector.
++--- * y - The y component of the vector.
++--- * z - The z component of the vector.
++--- * vector3 - The new vector object.
++--- Creates a new Vector4 object.
++--- * x - The x component of the vector.
++--- * y - The y component of the vector.
++--- * z - The z component of the vector.
++--- * w - The w component of the vector.
++--- * vector4 - The new vector object.
++---@overload fun(x: number, y: number): Vector2
++---@overload fun(x: number, y: number, z: number): Vector3
++---@overload fun(x: number, y: number, z: number, w: number): Vector4
+ vector = {}
+ 
+ --- `vector(0,0)` | An empty 2D vector.
+@@ -103,25 +121,12 @@
+ --- `vector.quat(0,0,0)` | The identity quaternion corresponding to no rotation.
+ ---@type Quaternion
+ vector.quatid = nil
+-
+---- Creates a new Vector2 object.
+----@param x number The x component of the vector.
+----@param y number The y component of the vector.
+----@return Vector2 vector2 The new vector object.
+-function vector(x, y) end
+ 
+ --- Creates a new Vector2 object.
+ ---@param x number The x component of the vector.
+ ---@param y number The y component of the vector.
+ ---@return Vector2 vector2 The new vector object.
+ function vector.v2(x, y) end
+-
+---- Creates a new Vector3 object.
+----@param x number The x component of the vector.
+----@param y number The y component of the vector.
+----@param z number The z component of the vector.
+----@return Vector3 vector3 The new vector object.
+-function vector(x, y, z) end
+ 
+ --- Creates a new Vector3 object.
+ ---@param x number The x component of the vector.
+@@ -129,14 +134,6 @@
+ ---@param z number The z component of the vector.
+ ---@return Vector3 vector3 The new vector object.
+ function vector.v3(x, y, z) end
+-
+---- Creates a new Vector4 object.
+----@param x number The x component of the vector.
+----@param y number The y component of the vector.
+----@param z number The z component of the vector.
+----@param w number The w component of the vector.
+----@return Vector4 vector4 The new vector object.
+-function vector(x, y, z, w) end
+ 
+ --- Creates a new Vector4 object.
+ ---@param x number The x component of the vector.
+diff --git a/library/__internal/Classes/require_utils.lua b/library/__internal/Classes/require_utils.lua
+--- a/library/__internal/Classes/require_utils.lua
++++ b/library/__internal/Classes/require_utils.lua
+@@ -2,11 +2,11 @@
+ 
+ require_utils = {}
+ 
+----@param context _G
++---@param context Lua.Global
+ ---@param extraFields table?
+ function require_utils.makeEnvironment(context, extraFields) end
+ 
+----@param context _G
++---@param context Lua.Global
+ ---@param extraFields table?
+ function require_utils.makeGlobalContext(context, extraFields) end
+ 
+@@ -17,10 +17,10 @@
+ ---@param assignRequire boolean?
+ ---@param loadCallback boolean?
+ ---@param fallbackRequire (fun(modname: string): unknown)?
+----@param environmentCallback fun(name: string, environment: _G)?
++---@param environmentCallback fun(name: string, environment: Lua.Global)?
+ ---@param debugstats fun(str: string)?
+ ---@param returnpath boolean?
+----@return (fun(modname: string): unknown), packagelib
++---@return (fun(modname: string): unknown), Lua.PackageLib
+ function require_utils.makeRequire(
+ 	path,
+ 	globalTable,
+diff --git a/library/__internal/Classes/table.lua b/library/__internal/Classes/table.lua
+--- a/library/__internal/Classes/table.lua
++++ b/library/__internal/Classes/table.lua
+@@ -27,13 +27,13 @@
+ ---Searches for an object in an ordered table and returns a list of indices at which the value was found.
+ ---@param t table The table to search.
+ ---@param value any The value to search for.
+----@return table<number> indices A list of indices at which the value was found.
++---@return number[] indices A list of indices at which the value was found.
+ function table.ifindall(t, value) end
+ 
+ ---Searches for an object in any table and returns a list of indices at which the value was found.
+ ---@param t table The table to search.
+ ---@param value any The value to search for.
+----@return table<number> indices A list of indices at which the value was found.
++---@return number[] indices A list of indices at which the value was found.
+ function table.findall(t, value) end
+ 
+ ---Searches for an object in an ordered table and returns true if it was found.
+diff --git a/library/__internal/DeprecatedGlobals.lua b/library/__internal/DeprecatedGlobals.lua
+--- a/library/__internal/DeprecatedGlobals.lua
++++ b/library/__internal/DeprecatedGlobals.lua
+@@ -252,15 +252,17 @@
+ function spawnEffect(effectID, x, y, animationFrame) end
+ 
+ ---Loads the library packagename.lua. **Do load it outside every other function! (Recommended at the top of your scriptfile).**
+----@param packageName string
+----@return table api
++---@generic T: Lua.ModName
++---@param packageName T
++---@return Lua.Module<T> api
+ ---@return boolean newLoaded `false` if the library is already loaded
+ ---@deprecated Use "require" for SMBX2 Beta 4 or later
+ function loadAPI(packageName) end
+ 
+ ---Loads the library packagename.lua and shares it with lunadll.lua and lunaworld.lua. **Do load it outside every other function! (Recommended at the top of your scriptfile).**
+----@param packageName string
+----@return table api
++---@generic T: Lua.ModName
++---@param packageName T
++---@return Lua.Module<T> api
+ ---@return boolean newLoaded `false` if the library is already loaded
+ ---@deprecated Use "require" for SMBX2 Beta 4 or later
+ function loadSharedAPI(packageName) end
+diff --git a/library/__internal/Enums/CharacterType.lua b/library/__internal/Enums/CharacterType.lua
+--- a/library/__internal/Enums/CharacterType.lua
++++ b/library/__internal/Enums/CharacterType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Constants for the character names.
+----@alias CharacterType
++---@alias CharacterType 1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16
+ --- | `CHARACTER_MARIO` # Mario.
+ --- | `CHARACTER_LUIGI` # Luigi.
+ --- | `CHARACTER_PEACH` # Peach.
+diff --git a/library/__internal/Enums/DirectionType.lua b/library/__internal/Enums/DirectionType.lua
+--- a/library/__internal/Enums/DirectionType.lua
++++ b/library/__internal/Enums/DirectionType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Direction constants describe the facing or movement direction of an entity such as a player or NPC.
+----@alias DirectionType
++---@alias DirectionType -1|0|1
+ --- | `DIR_LEFT` # Left direction.
+ --- | `DIR_RANDOM` # Random direction for NPCs.
+ --- | `DIR_RIGHT` # Right direction.
+diff --git a/library/__internal/Enums/EnemyHarmType.lua b/library/__internal/Enums/EnemyHarmType.lua
+--- a/library/__internal/Enums/EnemyHarmType.lua
++++ b/library/__internal/Enums/EnemyHarmType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Constants for enemy harm types.
+----@alias EnemyHarmType
++---@alias EnemyHarmType 1|2|3|4|5|6|7|8|9|10
+ --- | `HARM_TYPE_JUMP` # Damaging an NPC by jumping on it.
+ --- | `HARM_TYPE_FROMBELOW` # Damaging an NPC by bumping a block the NPC is standing on.
+ --- | `HARM_TYPE_NPC` # Damaging an NPC by various means, such as when crushed, exploded, harmed by a thrown NPC or slid into. Slight misnomer.
+@@ -15,7 +15,7 @@
+ --- | `HARM_TYPE_SWORD` # Damaging an NPC via one of Link's attack methods.
+ 
+ ---Extended harm types may be passed to `NPC:harm()` as a method of harming an NPC. They are not used in other contexts.
+----@alias ExtendedEnemyHarmType
++---@alias ExtendedEnemyHarmType -1|-2|-3
+ --- | EnemyHarmType
+ --- | `HARM_TYPE_EXT_FIRE` # Damaging an NPC with player-thrown fire balls.
+ --- | `HARM_TYPE_EXT_ICE` # Damaging an NPC with player-thrown ice balls.
+diff --git a/library/__internal/Enums/ForcedState.lua b/library/__internal/Enums/ForcedState.lua
+--- a/library/__internal/Enums/ForcedState.lua
++++ b/library/__internal/Enums/ForcedState.lua
+@@ -1,7 +1,8 @@
+ ---@meta _
+ 
+ ---Constants for player.forcedState values. Note that some may be unsafe to set. Also, there are no states for powering down from 3 hearts with any other powerup.
+----@alias PlayerForcedState
++---@alias PlayerForcedState 0|1|2|3|4|5|6|7|8|9|10|11|12|41|227|228
++--- | 300|499|500|600
+ --- | `FORCEDSTATE_NONE` # No forced state.
+ --- | `FORCEDSTATE_POWERUP_BIG` # Powering up to big state.
+ --- | `FORCEDSTATE_POWERDOWN_SMALL` # Powering down to small state.
+@@ -24,7 +25,7 @@
+ --- | `FORCEDSTATE_BOSSBASS` # Tanooki statue transformation poof.
+ 
+ ---Constants for npc.forcedState values. Note that some may be unsafe to set.
+----@alias NPCForcedState
++---@alias NPCForcedState 0|1|2|3|4|5|6|8|208
+ --- | `NPCFORCEDSTATE_NONE` # No forced state.
+ --- | `NPCFORCEDSTATE_BLOCK_RISE` # Coming out of a block upwards.
+ --- | `NPCFORCEDSTATE_DROPPED_ITEM` # Dropping from a player's reserve itembox.
+diff --git a/library/__internal/Enums/KeyCode.lua b/library/__internal/Enums/KeyCode.lua
+--- a/library/__internal/Enums/KeyCode.lua
++++ b/library/__internal/Enums/KeyCode.lua
+@@ -1,6 +1,6 @@
+ ---@meta _
+ 
+----@alias KeyCode
++---@alias KeyCode 0|1|2|3|4|5|6|7|8|9
+ --- | `KEY_UP` # Up d-pad input.
+ --- | `KEY_DOWN` # Down d-pad input.
+ --- | `KEY_LEFT` # Left d-pad input.
+diff --git a/library/__internal/Enums/LevelVictoryType.lua b/library/__internal/Enums/LevelVictoryType.lua
+--- a/library/__internal/Enums/LevelVictoryType.lua
++++ b/library/__internal/Enums/LevelVictoryType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---The level end state constants relate to level end animation, and are the values used by `Level.winState(endState)`.
+----@alias LevelEndState
++---@alias LevelEndState 1|2|3|4|5|6|7|8|9|10
+ --- | `LEVEL_END_STATE_ROULETTE` # SMB3 Card Roulette.
+ --- | `LEVEL_END_STATE_SMB3ORB` # SMB3 ?-Orb.
+ --- | `LEVEL_END_STATE_KEYHOLE` # SMW Keyhole Exit.
+@@ -16,7 +16,7 @@
+ ---The level win type constants relate to the victory flags on the overworld (i.e. unlocking paths) and determine which type of
+ ---victory has occured in a level. This value does not necessarily match the end state.
+ ---This is the value passed to the onExitLevel event, and also a value that you can pass to Level.exit(winType)
+----@alias LevelWinType
++---@alias LevelWinType 0|1|2|3|4|5|6|7|8|9|10|11
+ --- | `LEVEL_WIN_TYPE_NONE` # Didn't win.
+ --- | `LEVEL_WIN_TYPE_ROULETTE` # SMB3 Card Roulette.
+ --- | `LEVEL_WIN_TYPE_SMB3ORB` # SMB3 ?-Orb (currently called "boss defeat" in editor)
+diff --git a/library/__internal/Enums/MemoryFieldType.lua b/library/__internal/Enums/MemoryFieldType.lua
+--- a/library/__internal/Enums/MemoryFieldType.lua
++++ b/library/__internal/Enums/MemoryFieldType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---The memory field type constants describe the type of value passed to or returned by a memory access call. Since these calls directly call upon memory at a certain offset, the type is important in determining how the bytes should be interpreted, and how many bytes should be read.
+----@alias MemoryFieldType
++---@alias MemoryFieldType 1|2|3|4|5|6|7
+ --- | `FIELD_BYTE` # 1 byte integer field.
+ --- | `FIELD_WORD` # 2 byte integer field.
+ --- | `FIELD_DWORD` # 4 byte integer field.
+diff --git a/library/__internal/Enums/MountType.lua b/library/__internal/Enums/MountType.lua
+--- a/library/__internal/Enums/MountType.lua
++++ b/library/__internal/Enums/MountType.lua
+@@ -1,20 +1,20 @@
+ ---@meta _
+ 
+ ---Constants for mounts and mount types.
+----@alias MountType
++---@alias MountType 0|1|2|3
+ --- | `MOUNT_NONE` # No mount.
+ --- | `MOUNT_BOOT` # Any boot.
+ --- | `MOUNT_CLOWNCAR` # Clown car.
+ --- | `MOUNT_YOSHI` # Any Yoshi.
+ 
+ ---Values for the player.mountColor field while in a boot.
+----@alias BootColor
++---@alias BootColor 1|2|3
+ --- | `BOOTCOLOR_GREEN` # Kuribo's (regular) Shoe.
+ --- | `BOOTCOLOR_RED` # Podoboo's (lavaproof) Shoe.
+ --- | `BOOTCOLOR_BLUE` # Lakitu's (flying) Shoe.
+ 
+ ---Values for the player.mountColor field while riding Yoshi.
+----@alias YoshiColor
++---@alias YoshiColor 1|2|3|4|5|6|7|8
+ --- | `YOSHICOLOR_GREEN` # Green (regular) Yoshi.
+ --- | `YOSHICOLOR_BLUE` # Blue (flying) Yoshi.
+ --- | `YOSHICOLOR_YELLOW` # Yellow (stomping) Yoshi.
+diff --git a/library/__internal/Enums/PlayerKeyStateType.lua b/library/__internal/Enums/PlayerKeyStateType.lua
+--- a/library/__internal/Enums/PlayerKeyStateType.lua
++++ b/library/__internal/Enums/PlayerKeyStateType.lua
+@@ -3,7 +3,7 @@
+ ---Constants for the state of player input. Values are set up as a 4-way boolean, causing press/hold events to evaluate to true,
+ ---and release/up events to evaluate to false.
+ ---These checks can be used on all player keys inputs: up, down, left, right, jump, altJump, run, altRun, pause, dropItem
+----@alias PlayerKeyState
++---@alias PlayerKeyState 1|true|nil|false
+ --- | `KEYS_PRESSED` # The frame the key is pressed.
+ --- | `KEYS_DOWN` # Every frame the key is held.
+ --- | `KEYS_UNPRESSED` # The frame the key is released.
+diff --git a/library/__internal/Enums/PowerupType.lua b/library/__internal/Enums/PowerupType.lua
+--- a/library/__internal/Enums/PowerupType.lua
++++ b/library/__internal/Enums/PowerupType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Constants for the player powerups.
+----@alias PowerupType
++---@alias PowerupType 1|2|3|4|5|6|7
+ --- | `PLAYER_SMALL` # No powerup/small (Tier 1).
+ --- | `PLAYER_BIG` # Mushroom powerup/big (Tier 2).
+ --- | `PLAYER_FIREFLOWER` # Fire Flower powerup (Tier 3).
+diff --git a/library/__internal/Enums/RenderType.lua b/library/__internal/Enums/RenderType.lua
+--- a/library/__internal/Enums/RenderType.lua
++++ b/library/__internal/Enums/RenderType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Used by the `Graphics.draw` function to specify whether text or an image is being drawn.
+----@alias RenderType
++---@alias RenderType 1|0
+ --- | `RTYPE_TEXT` # Text is being drawn, unlocking the text and fontType named args.
+ --- | `RTYPE_IMAGE` # An Image is being drawn, unlocking the image, sourceX, sourceY, sourceWidth, sourceHeight and opacity named args.
+ 
+diff --git a/library/__internal/Enums/SMBXVersion.lua b/library/__internal/Enums/SMBXVersion.lua
+--- a/library/__internal/Enums/SMBXVersion.lua
++++ b/library/__internal/Enums/SMBXVersion.lua
+@@ -1,6 +1,7 @@
+ ---@meta _
+ 
+----@alias SMBXVersion
++---@alias SMBXVersion 35184377266944|35184377266688|35184377266434|35184377266433|35184377266432|35184377266176|35184376218625|35184376218624|35184376218369|35184376218368|35184376218113|35184376218112|35184376217601|35184376217600|35184375300097|35184375300096
++--- | 35184375234560|35184375169024|35184374120448|35184373071872
+ --- | `VER_BETA5_PATCH_3` # SMBX2b5p3
+ --- | `VER_BETA5_PATCH_2` # SMBX2b5p2
+ --- | `VER_BETA5_PATCH_1_2` # SMBX2b5p1.2
+diff --git a/library/__internal/Enums/ScoreType.lua b/library/__internal/Enums/ScoreType.lua
+--- a/library/__internal/Enums/ScoreType.lua
++++ b/library/__internal/Enums/ScoreType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---These constants represent the values of the score effect used by `Misc.givePoints()`.
+----@alias ScoreType
++---@alias ScoreType 0|1|2|3|4|5|6|7|8|9|10|11|12|13
+ --- | `SCORE_0` # 0 points.
+ --- | `SCORE_10` # 10 points.
+ --- | `SCORE_100` # 100 points.
+diff --git a/library/__internal/Enums/ScreenEffect.lua b/library/__internal/Enums/ScreenEffect.lua
+--- a/library/__internal/Enums/ScreenEffect.lua
++++ b/library/__internal/Enums/ScreenEffect.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Used to describe section screen effects.
+----@alias ScreenEffect
++---@alias ScreenEffect 0|1|2|3|4|5|6|7|8|9|10
+ --- | `SEFFECT_NONE`
+ --- | `SEFFECT_WAVY`
+ --- | `SEFFECT_LAVA`
+diff --git a/library/__internal/Enums/VirtualKeyCode.lua b/library/__internal/Enums/VirtualKeyCode.lua
+--- a/library/__internal/Enums/VirtualKeyCode.lua
++++ b/library/__internal/Enums/VirtualKeyCode.lua
+@@ -1,6 +1,15 @@
+ ---@meta _
+ 
+----@alias VirtualKeyCode
++---@alias VirtualKeyCode 1|2|3|4|5|6|8|9|12|13|16|17|18|19|20|21
++--- | 23|24|25|27|28|29|30|31|32|33|34|35|36|37|38|39
++--- | 40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55
++--- | 56|57|65|66|67|68|69|70|71|72|73|74|75|76|77|78
++--- | 79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|95
++--- | 96|97|98|99|100|101|102|103|104|105|106|107|108|109|110|111
++--- | 112|113|114|115|116|117|118|119|120|121|122|123|124|125|126|127
++--- | 128|129|130|131|132|133|134|135|144|145|160|161|162|163|164|165
++--- | 166|167|168|169|170|171|172|173|174|175|176|177|178|179|180|181
++--- | 182|183|146|147|148|149|150
+ --- | `VK_LBUTTON` # Left mouse button
+ --- | `VK_RBUTTON` # Right mouse button
+ --- | `VK_CANCEL` # Control-break processing
+diff --git a/library/__internal/Enums/WeatherEffect.lua b/library/__internal/Enums/WeatherEffect.lua
+--- a/library/__internal/Enums/WeatherEffect.lua
++++ b/library/__internal/Enums/WeatherEffect.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Used to describe section weather effects.
+----@alias WeatherEffect
++---@alias WeatherEffect 0|1|2|3|4|5|6
+ --- | `WEATHER_NONE`
+ --- | `WEATHER_RAIN`
+ --- | `WEATHER_SNOW`
+diff --git a/library/__internal/Enums/WorldHudStateType.lua b/library/__internal/Enums/WorldHudStateType.lua
+--- a/library/__internal/Enums/WorldHudStateType.lua
++++ b/library/__internal/Enums/WorldHudStateType.lua
+@@ -1,7 +1,7 @@
+ ---@meta _
+ 
+ ---Constants for the world map hud state.
+----@alias WorldHudState
++---@alias WorldHudState 0|1|2
+ --- | `WHUD_ALL` # All HUD elements are visible.
+ --- | `WHUD_ONLY_OVERLAY` # Only the HUD overlay is visible, with text and icons hidden.
+ --- | `WHUD_NONE` # All HUD elements are hidden.

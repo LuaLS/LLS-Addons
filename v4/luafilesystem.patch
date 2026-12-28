@@ -1,0 +1,23 @@
+diff --git a/library/lfs.lua b/library/lfs.lua
+--- a/library/lfs.lua
++++ b/library/lfs.lua
+@@ -74,8 +74,8 @@
+ Locks a file or a part of it. This function works on open files; the file handle should be specified as the first argument. The string mode could be either r (for a read/shared lock) or w (for a write/exclusive lock). The optional arguments start and length can be used to specify a starting point and its length; both should be numbers.
+ Returns true if the operation was successful; in case of error, it returns nil plus an error string.
+ ]]
+----@param filehandle file*
+----@param mode openmode
++---@param filehandle Lua.File
++---@param mode Lua.OpenMode
+ ---@param start? integer
+ ---@param length? integer
+ ---@return boolean, string
+@@ -136,7 +136,7 @@
+ Unlocks a file or a part of it. This function works on open files; the file handle should be specified as the first argument. The optional arguments start and length can be used to specify a starting point and its length; both should be numbers.
+ Returns true if the operation was successful; in case of error, it returns nil plus an error string.
+ ]]
+----@param filehandle file*
++---@param filehandle Lua.File
+ ---@param start? integer
+ ---@param length? integer
+ ---@return boolean, string

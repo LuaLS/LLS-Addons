@@ -1,0 +1,22 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,6 +1,14 @@
+ {
+-    "name"    : "Ravenscript IDEA with RavenM",
+-    "words"   : ["RavenM"],
+-    "files"   : ["."],
+-    "settings"  : {}
++  "name": "Ravenscript IDEA with RavenM",
++  "words": [
++    "RavenM"
++  ],
++  "files": [
++    "."
++  ],
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/RavenscriptIDEA/library"
++    ]
++  }
+ }

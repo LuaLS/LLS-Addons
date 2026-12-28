@@ -1,0 +1,35 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,13 +1,18 @@
+ {
+-	"$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-	"name": "LÖVE Nuklear",
+-	"words": [
+-		"require%s*'nuklear'",
+-		"require%s*\"nuklear\"",
+-		"require%s*%(%s*'nuklear'%s*%)",
+-		"require%s*%(%s*\"nuklear\"%s*%)"
+-	],
+-	"files": [
+-		"nuklear.dll$"
+-	]
+-}
+\ No newline at end of file
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "name": "LÖVE Nuklear",
++  "words": [
++    "require%s*'nuklear'",
++    "require%s*\"nuklear\"",
++    "require%s*%(%s*'nuklear'%s*%)",
++    "require%s*%(%s*\"nuklear\"%s*%)"
++  ],
++  "files": [
++    "nuklear.dll$"
++  ],
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/love2d/library"
++    ]
++  }
++}

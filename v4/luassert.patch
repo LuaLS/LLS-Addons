@@ -1,0 +1,41 @@
+diff --git a/library/luassert/mock.lua b/library/luassert/mock.lua
+--- a/library/luassert/mock.lua
++++ b/library/luassert/mock.lua
+@@ -4,16 +4,8 @@
+ 
+ ---A mock wraps an entire table's functions in spies or mocks
+ ---@class luassert.mock : luassert.spy.factory
++---@overload fun<T>(object: T, doStubs?: boolean, func?: function, self?: table, key?: string): luassert.mockeds
+ local mock = {}
+----@generic T
+----Create a new mock from a table, wrapping all of it's functions in spies or mocks.
+----@param object T The table to wrap
+----@param doStubs? boolean If the table should be wrapped with stubs instead of spies
+----@param func? function Callback function used for stubs
+----@param self? table Table to replace with a spy
+----@param key? string The key of the method to replace in `self`
+----@return luassert.mockeds
+-function mock(object, doStubs, func, self, key) end
+ 
+ ---@generic T
+ ---Create a new mock from a table, wrapping all of it's functions in spies or mocks.
+diff --git a/library/luassert/stub.lua b/library/luassert/stub.lua
+--- a/library/luassert/stub.lua
++++ b/library/luassert/stub.lua
+@@ -2,15 +2,8 @@
+ 
+ ---Function similarly to spies, except that stubs do not call the function that they replace.
+ ---@class luassert.stub
++---@overload fun(object: table, key: string, ...: any): luassert.spy, any
+ local stub = {}
+-
+----Creates a new stub that replaces a method in a table in place.
+----@param object table The object that the method is in
+----@param key string The key of the method in the `object` to replace
+----@param ... any A function that operates on the remaining passed in values and returns more values or just values to return
+----@return luassert.spy stub A stub object that can be used to perform assertions
+----@return any ... Values returned by a passed in function or just the values passed in
+-function stub(object, key, ...) end
+ 
+ ---Creates a new stub that replaces a method in a table in place.
+ ---@param object table The object that the method is in

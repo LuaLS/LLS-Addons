@@ -1,0 +1,21 @@
+diff --git a/library/lpp-vita.lua b/library/lpp-vita.lua
+--- a/library/lpp-vita.lua
++++ b/library/lpp-vita.lua
+@@ -563,7 +563,7 @@
+ ---```lua
+ ---x, y, z = Controls.readGyro()
+ ---```
+----@return integer X, Y and Z value of gyroscope state.
++---@return integer x, integer y, integer z # X, Y and Z value of gyroscope state.
+ function Controls.readGyro() end
+ 
+ ---Read accelerometer state.
+@@ -571,7 +571,7 @@
+ ---```lua
+ ---x, y, z = Controls.readAccel()
+ ---```
+----@return integer X, Y and Z value of accelerometer state.
++---@return integer x, integer y, integer z # X, Y and Z value of accelerometer state.
+ function Controls.readAccel() end
+ 
+ ---Module that handles SQLite databases management.

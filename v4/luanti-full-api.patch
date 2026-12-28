@@ -1,0 +1,207 @@
+diff --git a/library/classes/ObjectRef/Entity.lua b/library/classes/ObjectRef/Entity.lua
+--- a/library/classes/ObjectRef/Entity.lua
++++ b/library/classes/ObjectRef/Entity.lua
+@@ -22,7 +22,7 @@
+ 
+ --- Remove & readd your objects to force a certain rotation.
+ --- Does not reset rotation incurred through `automatic_rotate`.
+---- @param rot Position (radians). X is pitch (elevation), Y is yaw (heading) and Z is roll (bank).
++--- @param rot Position # (radians). X is pitch (elevation), Y is yaw (heading) and Z is roll (bank).
+ function Entity:set_rotation(rot) end
+ 
+ --- Returns the rotation, a vector (radians).
+diff --git a/library/classes/VoxelManip.lua b/library/classes/VoxelManip.lua
+--- a/library/classes/VoxelManip.lua
++++ b/library/classes/VoxelManip.lua
+@@ -64,7 +64,7 @@
+ ---     * `light = day + (night * 16)`
+ ---     * If the param `buffer` is present, this table will be used to store the
+ ---       result instead.
+---- @param buffer number[]? [optional]
++--- @param buffer number[]? # [optional]
+ --- @return number[]
+ function VoxelManip:get_light_data(buffer) end
+ --- Sets the `param1` (light) contents of each node in the `VoxelManip`.
+@@ -76,7 +76,7 @@
+ ---       `255`.
+ ---     * If the param `buffer` is present, this table will be used to store the
+ ---       result instead.
+---- @param buffer number[]? [optional]
++--- @param buffer number[]? # [optional]
+ --- @return number[]
+ function VoxelManip:get_param2_data(buffer) end
+ --- Sets the `param2` contents of each node in the `VoxelManip`.
+diff --git a/library/core_namespace.lua b/library/core_namespace.lua
+--- a/library/core_namespace.lua
++++ b/library/core_namespace.lua
+@@ -240,7 +240,7 @@
+ ---
+ --- @param groups                table   Damage groups of the object
+ --- @param tool_capabilities     table   Tool capabilities table of the item
+---- @param time_from_last_punch? number  [Optional] time in seconds since last punch action
++--- @param time_from_last_punch? number # [Optional] time in seconds since last punch action
+ --- @return {hp: number, wear: number}
+ function minetest.get_hit_params(groups, tool_capabilities , time_from_last_punch) end
+ 
+@@ -319,7 +319,7 @@
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4460-L4462)
+ ---
+ --- @overload fun(text:string)
+---- @param level? LogLevel  # [Optional] is one of `"none"`, `"error"`, `"warning"`, `"action"`, `"info"`, or `"verbose"`.  Default is `"none"`.
++--- @param level? LogLevel  # # [Optional] is one of `"none"`, `"error"`, `"warning"`, `"action"`, `"info"`, or `"verbose"`.  Default is `"none"`.
+ --- @param text   string
+ function minetest.log(level, text) end
+ 
+@@ -726,7 +726,7 @@
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4717-L4719)
+ --- @param callback fun(itemstack, player, old_craft_grid, craft_inv)
+-function minetest.register_craft_predict() end
++function minetest.register_craft_predict(callback) end
+ --- * Determines how much of a stack may be taken, put or moved to a
+ ---   player inventory.
+ --- * `player` (type `ObjectRef`) is the player who modified the inventory
+@@ -741,14 +741,14 @@
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4720-L4731)
+ --- @param callback fun(player, action, inventory, inventory_info)
+-function minetest.register_allow_player_inventory_action() end
++function minetest.register_allow_player_inventory_action(callback) end
+ --- * Called after a take, put or move event from/to/in a player inventory
+ --- * Function arguments: see `minetest.register_allow_player_inventory_action`
+ --- * Does not accept or handle any return value.
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4732-L4735)
+ --- @param callback fun(player, action, inventory, inventory_info)
+-function minetest.register_on_player_inventory_action() end
++function minetest.register_on_player_inventory_action(callback) end
+ --- * Called by `builtin` and mods when a player violates protection at a
+ ---   position (eg, digs a node or punches a protected entity).
+ --- * The registered functions can be called using
+@@ -759,40 +759,40 @@
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4736-L4743)
+ --- @param callback fun(pos, name)
+-function minetest.register_on_protection_violation() end
++function minetest.register_on_protection_violation(callback) end
+ --- * Called when an item is eaten, by `minetest.item_eat`
+ --- * Return `itemstack` to cancel the default item eat response (i.e.: hp increase).
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4744-L4746)
+ --- @param callback fun(hp_change, replace_with_item, itemstack, user, pointed_thing)
+-function minetest.register_on_item_eat() end
++function minetest.register_on_item_eat(callback) end
+ --- * Called when `granter` grants the priv `priv` to `name`.
+ --- * Note that the callback will be called twice if it's done by a player,
+ ---   once with granter being the player name, and again with granter being nil.
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4747-L4750)
+ --- @param callback fun(name, granter, priv)
+-function minetest.register_on_priv_grant() end
++function minetest.register_on_priv_grant(callback) end
+ --- * Called when `revoker` revokes the priv `priv` from `name`.
+ --- * Note that the callback will be called twice if it's done by a player,
+ ---   once with revoker being the player name, and again with revoker being nil.
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4751-L4754)
+ --- @param callback fun(name, revoker, priv)
+-function minetest.register_on_priv_revoke() end
++function minetest.register_on_priv_revoke(callback) end
+ --- * Called when `name` user connects with `ip`.
+ --- * Return `true` to by pass the player limit
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4755-L4757)
+ --- @param callback fun(name, ip)
+-function minetest.register_can_bypass_userlimit() end
++function minetest.register_can_bypass_userlimit(callback) end
+ --- * Called when an incoming mod channel message is received
+ --- * You should have joined some channels to receive events.
+ --- * If message comes from a server mod, `sender` field is an empty string.
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L4758-L4761)
+ --- @param callback fun(channel_name, sender, message)
+-function minetest.register_on_modchannel_message() end
++function minetest.register_on_modchannel_message(callback) end
+ 
+ -- Setting-related:
+ --- @type Settings
+@@ -1109,7 +1109,7 @@
+ --- @param pos1       Position     min positions of the area to search.
+ --- @param pos2       Position     max positions of the area to search.
+ --- @param node_names table|string e.g. `{"ignore", "group:tree"}` or `"default:dirt"`
+---- @param grouped    boolean?     [optional] If true the return value is a table indexed by node name which contains lists of positions. (default: `false`).
++--- @param grouped    boolean? # [optional] If true the return value is a table indexed by node name which contains lists of positions. (default: `false`).
+ ---
+ --- @return (table<string,Position[]>|Position[]), (nil|table<string,number>)
+ function minetest.find_nodes_in_area(pos1, pos2, node_names, grouped) end
+@@ -1753,7 +1753,7 @@
+ --- @param itemstack     ItemStack
+ --- @param placer        Player|ObjectRef|nil
+ --- @param pointed_thing pointed_thing
+---- @param param2        number
++--- @param param2?        number
+ --- @return ItemStack, vector|nil
+ function minetest.item_place(itemstack, placer, pointed_thing, param2) end
+ --- * Drop the item
+@@ -1761,10 +1761,17 @@
+ ---
+ --- [View in lua_api.txt](https://github.com/minetest/minetest/blob/5.4.1/doc/lua_api.txt#L5376-L5378)
+ --- @param itemstack ItemStack|ItemStackString
+---- @param dropper   Player|ObjectRef
++--- @param dropper   Player|ObjectRef|nil
+ --- @param pos       Position
+ --- @return ItemStack
+ function minetest.item_drop(itemstack, dropper, pos) end
++--- @param itemstack ItemStack
++--- @param picker Player|ObjectRef|nil
++--- @param pointed_thing? pointed_thing
++--- @param time_from_last_punch? number
++--- @param ... any
++--- @return ItemStack?
++function minetest.item_pickup(itemstack, picker, pointed_thing, time_from_last_punch, ...) end
+ --- * Returns `function(itemstack, user, pointed_thing)` as a
+ ---   function wrapper for `minetest.do_item_eat`.
+ --- * `replace_with_item` is the itemstring which is added to the inventory.
+diff --git a/library/definitions/DetachedInventoryCallbacksDef.lua b/library/definitions/DetachedInventoryCallbacksDef.lua
+--- a/library/definitions/DetachedInventoryCallbacksDef.lua
++++ b/library/definitions/DetachedInventoryCallbacksDef.lua
+@@ -19,7 +19,7 @@
+ 
+ 	--- Called after the actual action has happened, according to what was allowed (see `allow_move()`).
+ 	--- No return value.
+-	--- @type nil|fun(inv:InvRef, from_list:string, from_index:number, to_list:string, to_index:number, count:number, player:Player):void
++	--- @type nil|fun(inv:InvRef, from_list:string, from_index:number, to_list:string, to_index:number, count:number, player:Player): nil
+ 	on_move = nil,
+ 	--- Called after the actual action has happened, according to what was allowed (see `allow_put()`).
+ 	--- No return value.
+diff --git a/library/definitions/NodeDefinition.lua b/library/definitions/NodeDefinition.lua
+--- a/library/definitions/NodeDefinition.lua
++++ b/library/definitions/NodeDefinition.lua
+@@ -619,23 +619,23 @@
+ 	--- Called after the actual action has happened, according to what was
+ 	--- allowed.
+ 	--- No return value.
+-	--- @type (fun(pos:Position, from_list:string, from_index:number, to_list:string, to_index:number, count:number, player:Player): void)?
++	--- @type (fun(pos:Position, from_list:string, from_index:number, to_list:string, to_index:number, count:number, player:Player): nil)?
+ 	on_metadata_inventory_move    = nil,
+ 	--- Called after the actual action has happened, according to what was
+ 	--- allowed.
+ 	--- No return value.
+-	--- @type (fun(pos:Position, listname:string, index:number, stack:ItemStack, player:Player): void)?
++	--- @type (fun(pos:Position, listname:string, index:number, stack:ItemStack, player:Player): nil)?
+ 	on_metadata_inventory_put     = nil,
+ 	--- Called after the actual action has happened, according to what was
+ 	--- allowed.
+ 	--- No return value.
+-	--- @type (fun(pos:Position, listname:string, index:number, stack:ItemStack, player:Player): void)?
++	--- @type (fun(pos:Position, listname:string, index:number, stack:ItemStack, player:Player): nil)?
+ 	on_metadata_inventory_take    = nil,
+ 
+ 	--- intensity: 1.0 = mid range of regular TNT.
+ 	--- If defined, called when an explosion touches the node, instead of
+ 	--- removing the node.
+-	--- @type (fun(pos:Position, intensity:number): void)?
++	--- @type (fun(pos:Position, intensity:number): nil)?
+ 	on_blast                      = nil,
+ 
+ 	--- stores which mod actually registered a node

@@ -1,0 +1,440 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,15 +1,15 @@
+ {
+-	"$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-	"name": "Penlight",
+-	"words": [
+-		"require%s*%(%s*(['\"])pl%1%s*%)",
+-		"require%s*(['\"])pl%1",
+-		"require%s*%(%s*(['\"])pl%.%w+%1%s*%)",
+-		"require%s*(['\"])pl%.%w+%1"
+-	],
+-	"settings": {
+-		"Lua.workspace.library": [
+-			"${3rd}/lfs/library"
+-		]
+-	}
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "name": "Penlight",
++  "words": [
++    "require%s*%(%s*(['\"])pl%1%s*%)",
++    "require%s*(['\"])pl%1",
++    "require%s*%(%s*(['\"])pl%.%w+%1%s*%)",
++    "require%s*(['\"])pl%.%w+%1"
++  ],
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/luafilesystem/library"
++    ]
++  }
+ }
+diff --git a/library/pl/Date.lua b/library/pl/Date.lua
+--- a/library/pl/Date.lua
++++ b/library/pl/Date.lua
+@@ -16,13 +16,13 @@
+ --- [`pl.utils`](https://lunarmodules.github.io/Penlight/libraries/pl.utils.html#)
+ ---@class pl.Date : pl.Class
+ ---@operator sub(pl.Date): pl.Date.Interval
+----@overload fun(t?: number|pl.Date|osdate, is_utc?: boolean): pl.Date
++---@overload fun(t?: number|pl.Date|Lua.OsDate, is_utc?: boolean): pl.Date
+ ---@overload fun(year: integer, month: integer, day: integer, hour?: integer, min?: integer, sec?: integer): pl.Date
+-local Date = class()
++local Date = {}
+ 
+ ---Date constructor.
+ ---@param self pl.Date
+----@param t? number|pl.Date|osdate -- this can be either
++---@param t? number|pl.Date|Lua.OsDate -- this can be either
+ ---
+ --- * `nil` or empty - use current date and time
+ --- * `number` - seconds since epoch (as returned by os.time). Resulting time is UTC
+@@ -170,7 +170,7 @@
+ 
+ ---add to a date object.
+ ---@param self pl.Date
+----@param t osdate -- a table containing one of the following keys and a value: one of `year`, `month`, `day`, `hour`, `min`, `sec`
++---@param t Lua.OsDate -- a table containing one of the following keys and a value: one of `year`, `month`, `day`, `hour`, `min`, `sec`
+ ---@return pl.Date self -- this date
+ function Date:add(t) end
+ 
+@@ -216,14 +216,14 @@
+ 
+ ---add a date and an interval.
+ ---@param self pl.Date
+----@param other pl.Date.Interval|osdate -- either a `pl.Date.Interval` object or a table such as passed to `Date:add`
++---@param other pl.Date.Interval|Lua.OsDate -- either a `pl.Date.Interval` object or a table such as passed to `Date:add`
+ ---@return pl.Date
+ ---@nodiscard
+ function Date:__add(other) end
+ 
+ ---@class pl.Date.Interval : pl.Class
+ ---@overload fun(t: integer): pl.Date.Interval
+-local DateInterval = class()
++local DateInterval = {}
+ 
+ ---Date.Interval constructor
+ ---@param self pl.Date.Interval
+@@ -240,7 +240,7 @@
+ 
+ ---@class pl.Date.Format : pl.Class
+ ---@overload fun(fmt: string): pl.Date.Format
+-local DateFormat = class()
++local DateFormat = {}
+ 
+ ---Date.Format constructor
+ ---@param self pl.Date.Format
+diff --git a/library/pl/List.lua b/library/pl/List.lua
+--- a/library/pl/List.lua
++++ b/library/pl/List.lua
+@@ -28,7 +28,7 @@
+ ---@field [integer] any
+ ---@operator concat(pl.List): pl.List
+ ---@overload fun(t?: any[]|pl.List): pl.List
+-local List = class()
++local List = {}
+ 
+ ---Create a new list. Can optionally pass a table; passing another instance of
+ ---`List` will cause a copy to be created; this will return a plain table with
+@@ -385,7 +385,7 @@
+ 
+ ---Create an iterator over a sequence. This captures the Python concept of
+ ---'sequence'. For tables, iterates over all values with integer indices.
+----@param seq pl.Sequence|string|table|file*|(fun(): any) -- a sequence; a string (over characters), a table, a file object (over lines) or an iterator function
++---@param seq pl.Sequence|string|table|Lua.File|(fun(): any) -- a sequence; a string (over characters), a table, a file object (over lines) or an iterator function
+ ---@return fun(): any
+ ---@nodiscard
+ ---
+diff --git a/library/pl/Map.lua b/library/pl/Map.lua
+--- a/library/pl/Map.lua
++++ b/library/pl/Map.lua
+@@ -20,7 +20,7 @@
+ --- [`pl.pretty`](https://lunarmodules.github.io/Penlight/libraries/pl.pretty.html#)
+ ---@class pl.Map : pl.Class
+ ---@overload fun(t?: pl.Map|pl.Set): pl.Map
+-local Map = class()
++local Map = {}
+ 
+ ---list of keys.
+ ---@param self pl.Map
+diff --git a/library/pl/MultiMap.lua b/library/pl/MultiMap.lua
+--- a/library/pl/MultiMap.lua
++++ b/library/pl/MultiMap.lua
+@@ -15,7 +15,7 @@
+ ---@class pl.MultiMap : pl.Map
+ ---@field [any] any[]
+ ---@overload fun(t?: pl.MultiMap): pl.MultiMap
+-local MultiMap = class()
++local MultiMap = {}
+ 
+ ---update a MultiMap using a table.
+ ---@param self pl.MultiMap
+diff --git a/library/pl/OrderedMap.lua b/library/pl/OrderedMap.lua
+--- a/library/pl/OrderedMap.lua
++++ b/library/pl/OrderedMap.lua
+@@ -16,7 +16,7 @@
+ --- [`pl.Map`](https://lunarmodules.github.io/Penlight/classes/pl.Map.html#)
+ ---@class pl.OrderedMap : pl.Map
+ ---@overload fun(t?: {[any]: any}|{[any]: any}[]|pl.OrderedMap): pl.OrderedMap
+-local OrderedMap = class()
++local OrderedMap = {}
+ 
+ ---construct an `OrderedMap`. Will throw an error if the argument is bad.
+ ---@param self pl.OrderedMap
+diff --git a/library/pl/Set.lua b/library/pl/Set.lua
+--- a/library/pl/Set.lua
++++ b/library/pl/Set.lua
+@@ -35,7 +35,7 @@
+ --- ([`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html#) if `__tostring` is used)
+ ---@class pl.Set.Class : pl.Map
+ ---@overload fun(t?: any[]|pl.List|pl.Set|pl.Map): pl.Set
+-local Set = class()
++local Set = {}
+ 
+ ---@class pl.Set
+ ---@operator add(any): pl.Set
+diff --git a/library/pl/array2d.lua b/library/pl/array2d.lua
+--- a/library/pl/array2d.lua
++++ b/library/pl/array2d.lua
+@@ -256,7 +256,7 @@
+ 
+ ---write a 2D array to a file.
+ ---@param t any[][] 2D array
+----@param f? file* -- a file object (default `stdout`)
++---@param f? Lua.File -- a file object (default `stdout`)
+ ---@param fmt string -- a format string (default is just to use tostring)
+ ---@param i1? integer|string -- start row or spreadsheet range passed to parse_range (default 1)
+ ---@param j1? integer -- start col (default 1)
+diff --git a/library/pl/compat.lua b/library/pl/compat.lua
+--- a/library/pl/compat.lua
++++ b/library/pl/compat.lua
+@@ -19,7 +19,7 @@
+ 	jit = (tostring(assert):match("builtin") ~= nil),
+ 
+ 	---boolean flag this is LuaJIT with 5.2 compatibility compiled in.
+-	jit52 = not loadstring("local goto = 1"),
++	jit52 = not load("local goto = 1"),
+ 
+ 	---the directory separator character for the current platform.
+ 	dir_separator = _G.package.config:sub(1, 1),
+diff --git a/library/pl/config.lua b/library/pl/config.lua
+--- a/library/pl/config.lua
++++ b/library/pl/config.lua
+@@ -56,7 +56,7 @@
+ ---@field keysep string? -- separator between key and value pairs (default '=')
+ 
+ ---read a configuration file into a table
+----@param file string|file* -- either a file-like object or a string, which must be a filename
++---@param file string|Lua.File -- either a file-like object or a string, which must be a filename
+ ---@param cnfg? pl.ConfigReadConfig -- see `ConfigReadConfig` type for more info (optional)
+ ---@return table? -- a table containing items, or `nil`
+ ---@return string? -- error 'not a file-like object' or 'file is nil'
+diff --git a/library/pl/data.lua b/library/pl/data.lua
+--- a/library/pl/data.lua
++++ b/library/pl/data.lua
+@@ -58,12 +58,12 @@
+ function prototype_Data:column_names() end
+ 
+ ---write out a row (method).
+----@param f file* -- file-like object
++---@param f Lua.File -- file-like object
+ ---@param row any[]
+ function prototype_Data:write_row(f, row) end
+ 
+ ---write data out to file (method).
+----@param f file* -- file-like object
++---@param f Lua.File -- file-like object
+ function prototype_Data:write(f) end
+ 
+ ---@class pl.Data.ReadConfig
+@@ -76,7 +76,7 @@
+ ---@field thousands_dot integer -- thousands separator in Excel CSV is '.'
+ ---@field csv boolean -- fields may be double-quoted and contain commas; Also, empty fields are considered to be equivalent to zero.
+ 
+----@param file string|file* -- a filename or a file-like object
++---@param file string|Lua.File -- a filename or a file-like object
+ ---@param cnfg pl.Data.ReadConfig -- parsing options. See `DataReadConfig` type for more info
+ ---@return pl.Data? -- data object, or `nil`
+ ---@return string? -- error message. May be a file error, 'not a file-like object' or a conversion error
+@@ -86,7 +86,7 @@
+ ---write 2D data to a file. Does not assume that the data has actually been
+ ---generated with `data.new` or `data.read`.
+ ---@param d any[][] -- 2D array
+----@param file string|file* -- filename or file-like object
++---@param file string|Lua.File -- filename or file-like object
+ ---@param fieldnames? string[] -- list of fields (optional)
+ ---@param delim? string -- delimiter (default '\t')
+ ---@return true|nil
+@@ -131,8 +131,8 @@
+ 
+ ---Filter input using a query.
+ ---@param Q string -- a query string
+----@param infile? string|file* -- filename or file-like object (default stdin)
+----@param outfile? string|file* -- filename or file-like object (default stdout)
++---@param infile? string|Lua.File -- filename or file-like object (default stdin)
++---@param outfile? string|Lua.File -- filename or file-like object (default stdout)
+ ---@param dont_fail boolean -- true if you want to return an error, not just fail
+ function data.filter(Q, infile, outfile, dont_fail) end
+ 
+diff --git a/library/pl/input.lua b/library/pl/input.lua
+--- a/library/pl/input.lua
++++ b/library/pl/input.lua
+@@ -38,19 +38,19 @@
+ ---is a string, then the getter will return the string and thereafter return
+ ---nil. If not specified then the source is assumed to be stdin.
+ ---@generic T: string
+----@param f string|file* -- string or a file-like object (i.e. has a read() method which returns the next line)
++---@param f string|Lua.File -- string or a file-like object (i.e. has a read() method which returns the next line)
+ ---@return fun(): T -- a getter function
+ ---@nodiscard
+ function input.create_getter(f) end
+ 
+ ---generate a sequence of numbers from a source.
+----@param f string|file* -- a source
++---@param f string|Lua.File -- a source
+ ---@return fun(): number -- an iterator
+ ---@nodiscard
+ function input.numbers(f) end
+ 
+ ---generate a sequence of words from a source.
+----@param f string|file* -- a source
++---@param f string|Lua.File -- a source
+ ---@return fun(): string -- an iterator
+ ---@nodiscard
+ function input.words(f) end
+@@ -63,7 +63,7 @@
+ ---convert a field to a number.
+ ---@param ids integer[]|integer -- a list of field indices, or a maximum field index
+ ---@param delim? string -- delimiter to parse fields (default space)
+----@param f? string|file* -- a source (default stdin)
++---@param f? string|Lua.File -- a source (default stdin)
+ ---@param opts? pl.InputFieldsOptions -- an option table, (default `{no_fail=true, no_convert=false}`)
+ ---@return fun(): ...: string -- an iterator with the field values
+ ---@nodiscard
+diff --git a/library/pl/lapp.lua b/library/pl/lapp.lua
+--- a/library/pl/lapp.lua
++++ b/library/pl/lapp.lua
+@@ -45,8 +45,8 @@
+ ---open a file. This will quit on error, and keep a list of file objects for
+ ---later cleanup.
+ ---@param file string -- filename
+----@param opt? openmode -- same as second parameter of io.open
+----@return file*
++---@param opt? Lua.OpenMode -- same as second parameter of io.open
++---@return Lua.File
+ ---@nodiscard
+ function lapp.open(file, opt) end
+ 
+diff --git a/library/pl/lexer.lua b/library/pl/lexer.lua
+--- a/library/pl/lexer.lua
++++ b/library/pl/lexer.lua
+@@ -33,7 +33,7 @@
+ ---@alias pl.LexerOptions {[string]: any}
+ 
+ ---create a plain token iterator from a string or file-like object.
+----@param s string|file* -- a string or a file-like object with :read() method returning lines.
++---@param s string|Lua.File -- a string or a file-like object with :read() method returning lines.
+ ---@param matches? {[1]: string, [2]: fun(token: string, options: {[string]: any}, bounds: { [1]: integer, [2]: integer })}[] -- an optional match table - array of token descriptions. A token is described by a `{pattern, action}` pair, where pattern should match token body and action is a function called when a token of described type is found.
+ ---@param filter? pl.LexerFilter -- a table of token types to exclude, by default `{ space = true }`
+ ---@param options? {[string]: any} -- a table of options; by default, `{ number = true, string = true }` which means convert numbers and strip string quotes.
+diff --git a/library/pl/path.lua b/library/pl/path.lua
+--- a/library/pl/path.lua
++++ b/library/pl/path.lua
+@@ -19,13 +19,16 @@
+ ---@class pl.path
+ local path = {
+ 	---are we running Windows?
+-	is_windows = nil --[[@as boolean]],
++	---@type boolean
++    is_windows = ...,
+ 
+ 	---path separator for this platform.
+-	sep = nil --[[@as string]],
++	---@type string
++    sep = ...,
+ 
+ 	---separator for PATH for this platform
+-	dirsep = nil --[[@as string]],
++	---@type string
++    dirsep = ...,
+ }
+ 
+ path.dir = lfs.dir
+diff --git a/library/pl/seq.lua b/library/pl/seq.lua
+--- a/library/pl/seq.lua
++++ b/library/pl/seq.lua
+@@ -205,7 +205,7 @@
+ ---`pl.tablex.count_map` is more general.
+ ---@generic T
+ ---@param iter T[]|fun(): T|pl.Sequence -- a sequence
+----@return pl.Map<T, integer> -- a map-like table
++---@return pl.Map & table<T, integer> -- a map-like table
+ ---@nodiscard
+ function seq.count_map(iter) end
+ 
+@@ -352,9 +352,9 @@
+ ---@nodiscard
+ function seq.enum(iter) end
+ 
+----@alias pl.ObjectWithMethodAndTwoArguments<S, A1, A2> { [S]: fun(self: pl.ObjectWithMethodAndTwoArguments<S, A1, A2, any>, arg1: A1, arg2: A2, ...: any): (...: any) }
+----@alias pl.ObjectWithMethodAndOneArgument<S, A> { [S]: fun(self: pl.ObjectWithMethodAndOneArgument<S, A, any>, arg1: A): (...: any) }
+----@alias pl.ObjectWithMethodAndNoArguments<S> { [S]: fun(self: pl.ObjectWithMethodAndNoArguments<S, any>): (...: any) }
++---@alias pl.ObjectWithMethodAndTwoArguments<S, A1, A2> { [S]: fun(self: pl.ObjectWithMethodAndTwoArguments<S, A1, A2>, arg1: A1, arg2: A2, ...: any): (...: any) }
++---@alias pl.ObjectWithMethodAndOneArgument<S, A> { [S]: fun(self: pl.ObjectWithMethodAndOneArgument<S, A>, arg1: A): (...: any) }
++---@alias pl.ObjectWithMethodAndNoArguments<S> { [S]: fun(self: pl.ObjectWithMethodAndNoArguments<S>): (...: any) }
+ 
+ ---map using a named method over a sequence.
+ ---@generic S, A1, A2
+@@ -505,7 +505,7 @@
+ ---`pl.tablex.count_map` is more general.
+ ---@generic T
+ ---@param self pl.Sequence -- a sequence
+----@return pl.Map<T, integer> -- a map-like table
++---@return pl.Map & table<T, integer> -- a map-like table
+ ---@nodiscard
+ function Sequence:count_map() end
+ 
+diff --git a/library/pl/sip.lua b/library/pl/sip.lua
+--- a/library/pl/sip.lua
++++ b/library/pl/sip.lua
+@@ -65,7 +65,7 @@
+ 
+ ---given a pattern and a file object, return an iterator over the results
+ ---@param spec string -- a SIP pattern
+----@param f file* -- a file-like object
++---@param f Lua.File -- a file-like object
+ ---@return fun(): (...: string)
+ ---@nodiscard
+ function sip.fields(spec, f) end
+@@ -76,7 +76,7 @@
+ function sip.pattern(spec, fun) end
+ 
+ ---enter a loop which applies all registered matches to the input file.
+----@param f file* -- a file-like object
++---@param f Lua.File -- a file-like object
+ ---@param matches ({[1]: string, [2]: fun(...: string)}|{[1]: string, [2]: fun(matches: {[string]: string })})[] -- optional list of `{spec, fun}` pairs.
+ function sip.read(f, matches) end
+ 
+diff --git a/library/pl/tablex.lua b/library/pl/tablex.lua
+--- a/library/pl/tablex.lua
++++ b/library/pl/tablex.lua
+@@ -100,7 +100,7 @@
+ ---values become keys, and the associated values are all true.
+ ---@generic T
+ ---@param t T[] -- a list-like table
+----@return pl.Set<T> -- a set (a map-like table)
++---@return pl.Set & table<T, boolean> -- a set (a map-like table)
+ ---@nodiscard
+ function tablex.makeset(t) end
+ 
+@@ -410,7 +410,7 @@
+ ---```
+ function tablex.imap(fun, t, ...) end
+ 
+----@alias pl.ObjectWithMethod<S, A..., R> { [S]: fun(self: pl.ObjectWithMethod<S, A..., R>, ...: A...): R }
++---@alias pl.ObjectWithMethod<S, A, R> { [S]: fun(self: pl.ObjectWithMethod<S, A, R>, ...: A): R }
+ 
+ ---apply a named method to values from a table.
+ ---@param name string -- the method name
+diff --git a/library/pl/text.lua b/library/pl/text.lua
+--- a/library/pl/text.lua
++++ b/library/pl/text.lua
+@@ -18,6 +18,6 @@
+ --- [`pl.utils`](https://lunarmodules.github.io/Penlight/libraries/pl.utils.html#)
+ ---@deprecated -- use pl.stringx
+ ---@class pl.text: pl.stringx
+-local text = require("pl.stringx")
++local text = {}
+ 
+ return text
+diff --git a/library/pl/utils.lua b/library/pl/utils.lua
+--- a/library/pl/utils.lua
++++ b/library/pl/utils.lua
+@@ -43,7 +43,7 @@
+ function utils.printf(fmt, ...) end
+ 
+ ---write an arbitrary number of arguments to a file using a format.
+----@param f file* -- File handle to write to.
++---@param f Lua.File -- File handle to write to.
+ ---@param fmt string -- The format (see [`string.format`](https://www.lua.org/manual/5.1/manual.html#pdf-string.format))
+ ---@param ... any -- Extra arguments for format
+ function utils.fprintf(f, fmt, ...) end
+@@ -73,7 +73,7 @@
+ ---is the object of the specified type? If the type is a string, then use type,
+ ---otherwise compare with metatable
+ ---@param obj any -- An object to check
+----@param tp string|type|table -- String or metatable of what type it should be
++---@param tp string|Lua.Type|table -- String or metatable of what type it should be
+ ---@return boolean
+ ---@nodiscard
+ ---
+@@ -181,7 +181,7 @@
+ ---assert that the given argument is in fact of the correct type.
+ ---@param n integer -- argument index
+ ---@param val any -- the value
+----@param tp type -- the type
++---@param tp Lua.Type -- the type
+ ---@param verify? fun(val: any): boolean -- an optional verification function
+ ---@param msg? string -- an optional custom message
+ ---@param lev? integer -- optional stack position for trace (default `2`)

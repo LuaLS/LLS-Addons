@@ -1,0 +1,26 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -1,9 +1,14 @@
+ {
+-    "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+-    "words": [
+-        "require%s*%(%s*(['\"])HC%1%s*%)",
+-        "require%s*(['\"])HC%1",
+-        "require%s*%(%s*%[(=*)%[HC%]%1%]%s*%)",
+-        "require%s*%[(=*)%[HC%]%1%]"
++  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
++  "words": [
++    "require%s*%(%s*(['\"])HC%1%s*%)",
++    "require%s*(['\"])HC%1",
++    "require%s*%(%s*%[(=*)%[HC%]%1%]%s*%)",
++    "require%s*%[(=*)%[HC%]%1%]"
++  ],
++  "settings": {
++    "Lua.workspace.library": [
++      "${addons}/love2d/library"
+     ]
+-}
+\ No newline at end of file
++  }
++}
