@@ -519,18 +519,68 @@
     "source": "https://github.com/serg3295/nodeMCU-emmylua",
     "revision": "232b42845e2f7a32ef8837417b409f5db666ecdf",
     "dependencies": [],
-    "files": 47,
+    "files": 55,
     "before": "d507c5a6c10c3661c258a13e451afac42dff33a88e9012c91f2d02266c92bb55",
-    "after": "dcbf85ebef29466c1fa7191723d5edb33c0de7f28c386d787c1f738f05a86236",
+    "after": "7fcecfde99eb8efccbdca6693edfdf6646f198ee351f2dcd0df8c16f6070cf9b",
     "changes": [
+      {
+        "file": "library/bh1750.lua",
+        "before": null,
+        "after": "0c4b3456c42d3ded33959b8e4f874d766aaae3f609f3a5cae23ba2438673bf9a"
+      },
+      {
+        "file": "library/ds18b20.lua",
+        "before": null,
+        "after": "fe3af221e519c5229a7e1a745197dd27df8570a74e34d1385be967a2d81b7278"
+      },
+      {
+        "file": "library/ds3231.lua",
+        "before": null,
+        "after": "2e01ae84301493b81d1f6ee015372bd63f16010bf5d21348a046e09718bf34c4"
+      },
+      {
+        "file": "library/hdc1000.lua",
+        "before": null,
+        "after": "320fb0f9cd7def3736bc98f858238bd73c8d7d8c1f8ed506e937d274eb7fe418"
+      },
       {
         "file": "library/httpd.lua",
         "before": "2efa7e75013f59ff1e07d77563764c61bc25ae758453dfb2e1365a3c87e5de8e",
         "after": "eb8346a3ec1bbf66be4720559f7fa594e256b2b8bb8c2a368f9e8cc338cb0ffa"
+      },
+      {
+        "file": "library/imap.lua",
+        "before": null,
+        "after": "0569296b87207e8ebeb79628f3f876ba9db3b217116495ecc3435223058884a7"
+      },
+      {
+        "file": "library/lm92.lua",
+        "before": null,
+        "after": "265e592ea315ced76de5bb9d01f9b99e239e8758ca1923efebee440188ec7a8e"
+      },
+      {
+        "file": "library/mcp23008.lua",
+        "before": null,
+        "after": "2055915a0f18e209aa627d2d9727907a661a1685ecbd108a9553ae9fe5151dec"
+      },
+      {
+        "file": "library/u8g2.lua",
+        "before": "144a76b06b7e82fa2f4266c11d32cf948f1cd16e24dcdd2789b1037c0c068a8f",
+        "after": "8b6f67cd9f070c7a33027ca8978e18c0285098e4558ed27fe2793c419e63296f"
+      },
+      {
+        "file": "library/ucg.lua",
+        "before": "38705ad7c890fc08cbe8d52823a31d96c924a6ed2b78f63c2b0a9252994261b1",
+        "after": "be96289c5592d6a086b72410c5b31ddefcb87871a0a61e9e8734fb23022cee0f"
+      },
+      {
+        "file": "library/yeelink.lua",
+        "before": null,
+        "after": "a22e28fd919a596119ce8cfa228e2d3d8f88b9bbde584112b68caed0aaa10cfe"
       }
     ],
     "patch": "nodemcu-esp32.patch",
-    "sha256": "bd6697e4c828177418f475f9fe731cb87b550a6addb625eea41564fe2307f21f"
+    "sha256": "045c91c01c056ba0fdb82392fc0ef086e84c42059270b5e8b4d97401fd5ed64e"
   },
   {
     "number": 16,
@@ -538,18 +588,148 @@
     "source": "https://github.com/serg3295/nodeMCU-emmylua",
     "revision": "950d0656ab5e509713764db9538c0c4f6ca4c59b",
     "dependencies": [],
-    "files": 92,
+    "files": 95,
     "before": "dce387d12753044b46b334fe8249afa1704751734a1ff2a9182414d595431e1a",
-    "after": "e2ec63029328e1d4532b7688fd463bf105f9b87977a2f9d4753b0335b2314b43",
+    "after": "be16ba6fb6bcf929b3c72ca03bb694c36005c2120c6543033846f320a0756fac",
     "changes": [
+      {
+        "file": "library/ads1115.lua",
+        "before": "92fa1d9d4fbc01a418a22aa4f3f189ccaf50ecfb8e72c8cddd261b256786b1fe",
+        "after": "b2a01bda90519440d3ce5fe996dca3ffebb5fcabbd9bea02eb093b8d290d700a"
+      },
+      {
+        "file": "library/bh1750.lua",
+        "before": "6b0bc15fbb4f40d79e027caeac660283ee7b9add5f01f7bcd4fdb40186ea2e68",
+        "after": "66f9e8c94252e6cb0a9cee6fb83afd8fbbfb5a38fdcecb4cd37ec92d1455c28d"
+      },
+      {
+        "file": "library/bme280.lua",
+        "before": "4aca4d4c9ac52a3dbef53c831f9e7fd74404963f5154f283dff4dfcc57f6eae0",
+        "after": "5dd55d042e5f3c3932c1497699c7abd3aafae0f0ed9f544af86ff8a4291bb8b5"
+      },
+      {
+        "file": "library/bme280_c_module.lua",
+        "before": "5dca7ddde2fd35a0053e37a1cc2a262af61914faa0dcd9710eaf48c2bee50c44",
+        "after": "3dc00a91b769727dc1b678980b9b75357cb903e14afd9d13de7c1ab9fc5331a6"
+      },
+      {
+        "file": "library/cohelper.lua",
+        "before": "65158a4c4b6018fa7479c6f49a4ca927b824145428df727c7a577bf0daaf5cad",
+        "after": "a8cada76455ada3cbc2d0ea3bc03946cecc6fce6f41c8595451aaa95d4af2476"
+      },
+      {
+        "file": "library/ds18b20.lua",
+        "before": "2556d5364435077ed863482fcbdf58af8c1c4fe298dcdad1d7deba9aea04b198",
+        "after": "b72c5e0adb65a85caaf9fe04df08a606adcecbd1e1b186afbece9e715fddb690"
+      },
+      {
+        "file": "library/ds3231.lua",
+        "before": "af79c92be2b3480fd5f3c5bd10e913ed437dee2729ca299b6fa1a824fd14df4d",
+        "after": "ed23db68b5a09b80f16030bd08467a8acae4be1afaf57bee0fdf129e88ba6323"
+      },
+      {
+        "file": "library/fifo.lua",
+        "before": "8cc731722c7810a41f5027887b72518d0df803e592d691cfe3efa257cd59b841",
+        "after": "0e7e0c9ada886fcebb928bdf9325bf3b9a4e2cd34748bfe1549274b9c2ec8188"
+      },
+      {
+        "file": "library/file_lfs.lua",
+        "before": "d1e3ba4a3726ba29f8ce9e2c1bf2fedaf1eabf11dcae2bdb5d1dcb8d84fc35e5",
+        "after": "3549c3bbf2091b8f8994b0a13c88ca2b86ef4d7971be659aee3e69340e33dabe"
+      },
+      {
+        "file": "library/ftpserver.lua",
+        "before": "17517b404a26a96564626454993e29faa299b9a5bcc5b73562b9183bf2b7f30e",
+        "after": "f8ef6ca5df5d143dbe3b4bf80e3aeeff34d9ec8c3cfcf1859221f380c7a5f837"
+      },
+      {
+        "file": "library/gossip.lua",
+        "before": "3f501e26f5f0032537783c5ae3a88b96e502062698ba270b95617835727d9ee0",
+        "after": "862d5ce25d903e82606cecd231563fc7e0d4c2a0c92921f50990575ba8524d2d"
+      },
+      {
+        "file": "library/hdc1000.lua",
+        "before": "7ad83cdf9a8defb9e60799ffbb60bec0e625511b0cd212d8b88fc7b0e50e5db1",
+        "after": "14dd2b6bdb31fcfe31bfac878080d3a5444cb2bf0ec686b7866df95e56820e58"
+      },
+      {
+        "file": "library/httpserver.lua",
+        "before": "35f769a6250f9db0e774a125a676cd8bab0eff08fdb6f8d6478213e005d51524",
+        "after": "bd19c97d094614fee094201887909cc3f55975c912e47744d497826910c4e8b5"
+      },
+      {
+        "file": "library/imap.lua",
+        "before": "c47562ad718baee372387b15e768960021921ceb69f3ad85a383211afaf428fe",
+        "after": "4a8764ec7b359c8589a2e806c402618a8f1a1703573be8aff84255725bc4d448"
+      },
+      {
+        "file": "library/lc-gpio4bit.lua",
+        "before": null,
+        "after": "63a897fda11659009d4874a4efaabdff6da7af51f92f0411283a5e6c99682744"
+      },
+      {
+        "file": "library/lc-gpio8bit.lua",
+        "before": null,
+        "after": "b0441ea7d60da2a879673820c76e4377d3e8976e79792f97bdff2d1e256ca67e"
+      },
+      {
+        "file": "library/lc-i2c4bit.lua",
+        "before": null,
+        "after": "d4efc3f8ae0f639af69e32544500cd0cddde405170e297b9c75ee2f242e114f1"
+      },
+      {
+        "file": "library/liquidcrystal.lua",
+        "before": "39005808c2130ffd44e050bd0f001bea4c904126cd046a09b26e30d9821417a9",
+        "after": "5edaa521ae010e8f8c1255a3b12ca9e877a450f10bfab572380c1b61a9cc0f22"
+      },
+      {
+        "file": "library/lm92.lua",
+        "before": "0329b46ac52026d58c099a040b8ab0e1451ff227ed2ecf0d162272e11f9a3162",
+        "after": "ff757bc2bcf1b89d0e25bd3a511bc361c9ee85f0c3e5ecb8658cec7b288be221"
+      },
+      {
+        "file": "library/mcp23008.lua",
+        "before": "ad5bb7e5c6eb5ff256eb14de25a0b88b928a400c027d10659af6bb0fe9df63fb",
+        "after": "ae6e255b4767dd8eaa9e4dec1af57417faebbe23ae222223b148853b4be587f5"
+      },
+      {
+        "file": "library/mcp23017.lua",
+        "before": "d439f98dae7c2bf59b8725380a92df970e027f048f69b3f8d06fe6bf381a0b52",
+        "after": "94267d98cf0584a9457f5d168b31488d7bf4b61aa34b05027f493558016ae12a"
+      },
+      {
+        "file": "library/node.lua",
+        "before": "2d69f729ec043555e6766663241c4ab6a50b500ed2dcbff13ad12562ac469b7c",
+        "after": "b9c22044ce43e0fafd66ae3024c47b2e84f92a90403dbfdcf2c6b823f5cc47f0"
+      },
+      {
+        "file": "library/telnet.lua",
+        "before": "6bace0ccd2ad4473ab2b2ec207981c5c595377fd2a21986d6507715a5395ae7a",
+        "after": "e704ad85d82eaecef562e33ee0e94027f6742eff9de7db789c654baebba0e233"
+      },
+      {
+        "file": "library/u8g2.lua",
+        "before": "7035316a1f24434757faf9aa8d7d8779ee8c23216fd17ddb8fa4df9dacf7629a",
+        "after": "57b31347878ca108b96902166bec3570fe3535eed73040f3490d8d59e1cc6c48"
+      },
+      {
+        "file": "library/ucg.lua",
+        "before": "28008e3726c3760a9cfb836d14825315df82c0de2bc6d19d25df1a9d09eca5a1",
+        "after": "26a704d55cafd93d524970a7ee87ce56f62e637371463a416fc164b27fa3d4bb"
+      },
       {
         "file": "library/ws2812_effects.lua",
         "before": "10b9731234d3aaf08f8893d64e70504e3ae1c9b0fef4f2befd001a34ecbb375f",
         "after": "5bf128d9b7d99e982570fea61eec92b4cc1a1905a81a509734e9cb452af15615"
+      },
+      {
+        "file": "library/yeelink.lua",
+        "before": "b2a759de1e782d740fd7048919951e8e5bdb91d591eb7f0cf0b0b8d280bd11bc",
+        "after": "23addf338e9d93df09c7d90de98c9ac0d71d998842abc07e6b6dfad1e7749176"
       }
     ],
     "patch": "nodemcu-esp8266.patch",
-    "sha256": "3e908794cc14d1e8133191583b6c6ac5676413cd316fd3fb508eb315c922bd7c"
+    "sha256": "410c1d0cac5a9a01ec2941736f0fa8071cbd5e4b7b99d4231f5ce1a32ccd188d"
   },
   {
     "number": 17,
@@ -681,7 +861,7 @@
     ],
     "files": 39,
     "before": "5d8571786c7e392e384c809dea52368a13e159d235f872a617557a0a11431dcd",
-    "after": "8e462aa22e7f18663f6141e98069942b0b00a0b57f81e3141048ec2a99b59122",
+    "after": "e06ff673a1ca8bcd51e236b3afdcb15979102d2b9c21fdace3d54dbcf74f365c",
     "changes": [
       {
         "file": "config.json",
@@ -691,37 +871,42 @@
       {
         "file": "library/pl/Date.lua",
         "before": "1eb6fd3e628f81451fd743986512ea9a6ab1b1bdc5a44c0bcada13152bc3ff3f",
-        "after": "eed904e97fa90636690c30fbeeebb4d1f294a769334c450c5348e5f2be1a342f"
+        "after": "61fd9b95bdad42f59b6d906bc82a8e494516027c0f6195238ac8375f67e37d7f"
       },
       {
         "file": "library/pl/List.lua",
         "before": "5d9e21f936a9e43a639c5ed3a0029766621d8b2b9bd505428ab3a12b0de8aa4b",
-        "after": "a23e4c614f11d97ae81452a282bffedf5f880ae8536f92a18e4afec9e73bd583"
+        "after": "cd09f00db6598e1ba1d79fac504470f4a6e055838d47e6df22c99ca6c7eb6dc7"
       },
       {
         "file": "library/pl/Map.lua",
         "before": "f691298c0fbc1af1294c95d069fa5c859c23137db56023ae52117e40f9015d36",
-        "after": "a3a41e3b93fb1bb79930c80c786dd12bc506c53efacc6dd4bc490c08426b5f79"
+        "after": "74f99a305b4350c836222410fbb3bbd8a60cd39b07f98eef407fa8854fcd851a"
       },
       {
         "file": "library/pl/MultiMap.lua",
         "before": "49507860403e292f10b56eb864932e3e474d6d21184cc137327b5f0335ec253c",
-        "after": "1574436534d06959801de1cd395907205b43ff409bad093b43ea6ea0571b5ec4"
+        "after": "f49b75cb0e43216e0b5651c0334816a82811d65529a4a9546f39a068d7a2de4e"
       },
       {
         "file": "library/pl/OrderedMap.lua",
         "before": "e66db17ad02c45ad9f10933a40242325b46888daa2771c5422712bc095a358ba",
-        "after": "36583b9b8e80f38c007485a6ef347196916ab025b6d4c18585b53472ffc99bce"
+        "after": "12b19a3dbc6b4f228109cf12cd61e1caef2357262cfdf73f6d189c029627b845"
       },
       {
         "file": "library/pl/Set.lua",
         "before": "174256b7fa125fda8eb9337daf2e9708e8ceddf0902ab01b36ccc2defaa37cbf",
-        "after": "fc5a5aa61c7290c6b1ecb05bcdbcb0659467781c768325b7d95b1989e26846d3"
+        "after": "38d63003349e5ca60b16c30a98a51d5e01e5dd9a9f0d0c91fd6dda278162dc4e"
       },
       {
         "file": "library/pl/array2d.lua",
         "before": "f34ca4897c274d3a732a49775315cea6f5733706ef20e5ac0ba142180ad8f8ad",
         "after": "9047fb6589e2333400ae98dee8398bccd8c1cb94fd9be089553a939a50f3ab4b"
+      },
+      {
+        "file": "library/pl/class.lua",
+        "before": "a5e6548fa4e29f30a0d8966cb63133fc007cdef1f78687eaa4b167c8a48f2917",
+        "after": "ccf037f9172fa01384c681fe79147b67eeffb1f0a618a1b92b19196e4e5013e0"
       },
       {
         "file": "library/pl/compat.lua",
@@ -737,6 +922,21 @@
         "file": "library/pl/data.lua",
         "before": "9f110255407fcd5e9f29bd72ac72d513568e6d21b37e5c6c2fb5bdbd8cc66389",
         "after": "4792191120812808ae54edd9a0da6be8073b69b4c781e169b7885882bc1b8e94"
+      },
+      {
+        "file": "library/pl/dir.lua",
+        "before": "d357395de957b2a5ddf23c67f0e4aec8a07a654d32e20fc0058173ce7971e0c9",
+        "after": "16fa57bd0bf83a150968170808c42047119e7d40779358420ab35d2e292d2158"
+      },
+      {
+        "file": "library/pl/import_into.lua",
+        "before": "2abc166d5c23f78d23a93820de1422e9b4b0cd7e845dd86c06287ac626c047b7",
+        "after": "b50f98b6cd55d61acc67ec7972415654e76e629f6f959010c928ddf47b8c189e"
+      },
+      {
+        "file": "library/pl/init.lua",
+        "before": "f6b24d9bb9a9a89afad7a1e5465550e700b3e283c89d07a81d4cf23c112a77be",
+        "after": "b2b2a1ae33c933ca42b38f7c10392034061928948795d5da8e1f70f4cfb249ef"
       },
       {
         "file": "library/pl/input.lua",
@@ -769,9 +969,14 @@
         "after": "1a6302e48e231bdb6645ba4c2a94b617cf895386946f0dcca3b89e4b18597375"
       },
       {
+        "file": "library/pl/stringx.lua",
+        "before": "f3b44f8896d76722f853295b53ecaaa2d8e0a658a8bc5249db4f8f4f383a6108",
+        "after": "af75d3c70f8fc028d1012d0043bfa21bc6953916d514df3f79ce182b663bf7f5"
+      },
+      {
         "file": "library/pl/tablex.lua",
         "before": "263b54e65ce1b8d28d869821491cd8004e50d2f1f6fb4e9b596a76cb5595d88b",
-        "after": "3ab9e546688e1869732bc5febdd886945cf73fe2e7603d0af6991025be393012"
+        "after": "128546daa70226992540ae4504cca32517810a97c2774b1d00cd443cfaa88a13"
       },
       {
         "file": "library/pl/text.lua",
@@ -785,7 +990,7 @@
       }
     ],
     "patch": "penlight.patch",
-    "sha256": "0824f7891d3c493562bd25df252beb28f5fe137a95cd00af76b9a56215352e48"
+    "sha256": "9697873f7fe5b68117e004cae8976e764b2311d76f384fefaad42bc1c54dc99e"
   },
   {
     "number": 25,
@@ -891,16 +1096,31 @@
     "dependencies": [],
     "files": 10,
     "before": "c8532c0dc2d50aa5d7e146c204e2fafb415967cc8b1d19914542253d979bc2d5",
-    "after": "26aa78bdcdd46a7140f332b240d96a07ae7caf947ee654f509f5861b544d816b",
+    "after": "b46a64892d1f5d948b6f538a4949115701bb8c47b76c5e4230dfe7884d7700a6",
     "changes": [
       {
         "file": "library/logging.lua",
         "before": "4ef7739254964c514161ca8a2309a6cca466b13f2bf4be0f0fd5def3137f6cb7",
-        "after": "e5b6d5a951513971f89fea2f6a2d31b9a73bcb1d3633248c2b3bc5ee583e09e8"
+        "after": "59b6ffa320b747275869e0dbe7f9e256158708c4a19323d914c07531adea9dd4"
+      },
+      {
+        "file": "library/logging/email.lua",
+        "before": "1cf307cf2d0d13ea57de1ec7839e79be4c83b0d156fc24ee02c73b34420fbc5c",
+        "after": "8faf77c62c5523035c19daa80e4f292674b9163d0ec1c31661aca7c608349963"
+      },
+      {
+        "file": "library/logging/file.lua",
+        "before": "ad32bdbfce30bbc0946cec3efa7b4e83049b539a91937b31d5c8845cb33308d2",
+        "after": "036563a4ad188414047d1b6d9f9ac45cc4a24eeac39a0c7b6528cc616bdf8db0"
+      },
+      {
+        "file": "library/logging/nginx.lua",
+        "before": "1dba7343726edb026061b32e842abc4e4403cf6cdbd750287ff5b0a090549cb0",
+        "after": "bf0e3569cc5c1b5104a04931a9262f3aa07bad649aba6df0e55a16b22ed505cb"
       }
     ],
     "patch": "lualogging.patch",
-    "sha256": "ee346d61011ddda6b60c9e45c001b3674b952bf9fba10224c458daeaa55a784e"
+    "sha256": "0d4d0514db736dace91bf8594b09603c776379857dc8bd62d4f0ebf629377f46"
   },
   {
     "number": 31,
@@ -960,7 +1180,7 @@
     ],
     "files": 22,
     "before": "f977e3ae33c044c654eff113f35d491c3a79556b351b0bf6f99ddeecafd2fdc5",
-    "after": "d4a4cc0c5c4d9c7deeab604e8bfb397355600ad7b20ef3bf69c73e75fb491b9d",
+    "after": "77ca3b5a4f806958d092630e2f5240b88c7a1441b00a0db34a938c78f0df47cb",
     "changes": [
       {
         "file": "config.json",
@@ -978,13 +1198,18 @@
         "after": "0ba1e1c181d2292096822c31f5e0554136f42f811b3d9ebbe28b92131227bc2a"
       },
       {
+        "file": "library/table.lua",
+        "before": "06d4f350983b65a96f123adb47b673c189806b6b847e04a149745fdc8850ddca",
+        "after": "c288af2a00c33cb8c027a57419f4c8d9d7ccb77f5a8b34d7ce97c61fa9fa801b"
+      },
+      {
         "file": "library/utilities.lua",
         "before": "6a9baa0b208cebb462b60610a5e4e53d1945c72621d91467fc0bd3e54e160651",
         "after": "3f88802ea1122ae1ec22c7b1dd3d4f49ee2604149a2f2d1b59f4c7fcc7f8b004"
       }
     ],
     "patch": "tex-lualibs.patch",
-    "sha256": "cff9dd097b3cb0fa26cf5b8dd6c5f6bf0af71a9ffe43c8ce55c0cec5ea0b81ff"
+    "sha256": "83fa0e791dae3e04ef43f1d1589b407e973862bc17d30303336e3455e53179c3"
   },
   {
     "number": 34,
@@ -1013,7 +1238,7 @@
     "dependencies": [],
     "files": 271,
     "before": "32780e7ef7ca4c557880dd21a767c4ebfd192d3e63a7d90d7d14c24e4865d3ec",
-    "after": "235066e6189b1ec6bc944efdc02166dbf9f8643ec33e5f0b63fcf630ff4c9ea7",
+    "after": "0a4ace4856bfa3da2a9e4253fe0bf26ce519db25d37b625e072d2b91985e08b1",
     "changes": [
       {
         "file": "config.json",
@@ -1026,9 +1251,24 @@
         "after": "a4cb0e8882b4da31f79888cf140d8759c845ef17a036c8a7ca5c24d2b61eb35b"
       },
       {
+        "file": "library/bit.lua",
+        "before": "32e1c5f4f6654c49b368261638b34966e420718a3e0ce5b0e4a280356872fb9e",
+        "after": "e1d8e05d8dfb045361722f42137656cb000df82d33e837406a4810ec5c74b6ab"
+      },
+      {
         "file": "library/controlpanel.lua",
         "before": "69a506ef7f275981575e7b4622a77c50f5db7056f108ae2588daa0a6a2228677",
         "after": "274182e39bacadeab694658ff2dfd40ae4c3cc02344de20f6de5e8dc80e3ea2c"
+      },
+      {
+        "file": "library/coroutine.lua",
+        "before": "16e747a3024fbb8673dd607baebaf7a029b4655fac6ab68256f3b2143ca3ba51",
+        "after": "c8ca79fb217ec2ed37b88b66a9fe852db764c506a5712a811cf86202574e0c4b"
+      },
+      {
+        "file": "library/debug.lua",
+        "before": "b9a10608a92a5dd363d0cd7feffc1107851286439cb9383bf7be61527eef0684",
+        "after": "35d89a857d1fcdadd30c636d8dfa95d29117de9cc6804d706bb0b3ca6ba55e5d"
       },
       {
         "file": "library/file.lua",
@@ -1043,12 +1283,27 @@
       {
         "file": "library/global.lua",
         "before": "c89b3f9d80d5106ae428dcc26bd07b285982cbccbe107d89ffee8e77d4af6e54",
-        "after": "b8a2cb139a75a3134079a9449a645192c557f2cbd0d5ebf20a073f27143a5c3b"
+        "after": "ed2db88f2889f9c9d4d18085cf954091c8f36a1809d1db3dbeec54b87f176184"
       },
       {
         "file": "library/jit.lua",
         "before": "3c6e81c060debb62b985111a3e96449cf1043b36fe5eaa7933f1f3f3c1822e14",
-        "after": "8b01194c7af4144f57cb62a3a038eb40735bcd7e5fbe18edc4781f273254b3de"
+        "after": "90cf06079abc0130f2c106b94dd6db5e9d1f4256db000120784d20cc66d97f97"
+      },
+      {
+        "file": "library/math.lua",
+        "before": "198e7129e6d4a712a53f15c6bcd568da9ce114698aa080f0723a8ffb8f7e8c60",
+        "after": "58fcc2625dc4b3e616cc42b5e90a451080fd06e568f937d273ee0fca4aa85c6b"
+      },
+      {
+        "file": "library/os.lua",
+        "before": "81547e34f0d2bb8da1ecebbb152ab20ec7070858d7dfb4cd84a255b3172b5858",
+        "after": "b91f78df7ea532c4469070e5e35c8f18cba7f5da247219bc80b6d13a8a0ec2ff"
+      },
+      {
+        "file": "library/package.lua",
+        "before": "05da85333b4a70295f4cef3ebde9f157a072132c6c72a153d2a0c29a394bde3f",
+        "after": "98c878acd89f80c388f32fc0dc297ea60475882fae22890aed6f4c42a23001f8"
       },
       {
         "file": "library/player.lua",
@@ -1066,9 +1321,24 @@
         "after": "4e945cd6bea2db79331b6986025e06a458b4a2705f371fc267aa4279b001d3bb"
       },
       {
+        "file": "library/string.lua",
+        "before": "bc9b22961d6246ca857835e67f988c377bc59d0481eca1b030c76ae31eafc656",
+        "after": "4e3415ddde4397ee883cc715ca7259aeb0c243195e06601115a8e90e1e4b46b9"
+      },
+      {
         "file": "library/structures.lua",
         "before": "0d6319297804c27b90bc0a7208dbd460af6f7253081b084fc5757c16d16e1257",
         "after": "61e6472c970e8da782aaa4ed952319ec9e4b3f09c20088bc6f5a8d129d3d92d3"
+      },
+      {
+        "file": "library/table.lua",
+        "before": "eb9698018538e0483a927734f157d6f4839aa1a4fa5b6a2537e7b46e54adb0d3",
+        "after": "041d3a280ed97f063096ad8483b0969a7c5ffb3696657f5700546a916644faf8"
+      },
+      {
+        "file": "library/utf8.lua",
+        "before": "ea4932b45e240619bc6acb26add0d39d8914f0ee5a35a57f4514d96087f02f34",
+        "after": "5c4db8773ac9b3cf2a61bb3e4eae6017b33da5013a608773336f80f23d990d68"
       },
       {
         "file": "library/util.lua",
@@ -1077,7 +1347,7 @@
       }
     ],
     "patch": "garrysmod.patch",
-    "sha256": "f71dfe74ccb847dfcf8fcf2de2e2867db237f9340fc788877b45e9c82238dd90"
+    "sha256": "2944f12c34c3df32f6176204a501116d21fb921c7e42b8a32237ce6d194565e8"
   },
   {
     "number": 36,
@@ -1296,18 +1566,28 @@
     "source": "https://github.com/tf-framework/fivem-lls-addon",
     "revision": "c93a8d64d0b541feda6b09b86961a7d62db2ee6d",
     "dependencies": [],
-    "files": 56,
+    "files": 57,
     "before": "524ddd3aad14377cd114b0c286b2b6509a0f950702d2436adb9fc0976850f5fa",
-    "after": "c3bc76489af8aa5ba9c9284a54d7f61018743868dd9a9ab46c98a6bc42d85d00",
+    "after": "bdaff13c856c90713e3f410fc453fefcb5d58c91efc4a6272a855a075ef7c2b5",
     "changes": [
+      {
+        "file": "config.json",
+        "before": "10e2d5a7d0dc1178675f215a7b76e9c3b72fa4c705c9ea37408086d6ab0363f8",
+        "after": "f92909242049b38494f868f86a3bed94419ec11461bdab14910fe4eb41f16e36"
+      },
       {
         "file": "library/cfx-runtime/luaglm.lua",
         "before": "83e1f9e7da348e9d6f55a9bf31417b1d20e89a8a18571045d07e268b188ec7e9",
         "after": "087850b172aa6b3f18ed4875a6f92327fc465da1a5375fad0a8c8b0060bb9170"
+      },
+      {
+        "file": "library/cfx-runtime/manifest.lua",
+        "before": null,
+        "after": "5a9e99dfb6b4da396a8eeff6d3ac48bde8c0cae3697bacceb5e6f664133e40a5"
       }
     ],
     "patch": "fivem.patch",
-    "sha256": "a01c7d63ca00c472b6cfd1d2881e9d95251b5d70c38aebc08164ce5f497e6281"
+    "sha256": "86d70370bf5044e3dd4cbf3f3b23aff62c16b3c29dd20cfd9e0b4936c4c52c4c"
   },
   {
     "number": 45,
@@ -1425,12 +1705,12 @@
     "dependencies": [],
     "files": 55,
     "before": "226b59a469718d6e33178072015bd3a6b90d1f04d0f792ff28914be1102e7cf7",
-    "after": "8bff56fd2bf0ef2bbd57f4dd63eb51eb872f4d7d806dcd34731566d3cb2d10fa",
+    "after": "f46c63cc0e98a3f51f1f62b6b623b835db6f8f9a2c2482a6d2f65e426bf4f9a3",
     "changes": [
       {
         "file": "library/Color.lua",
         "before": "51e1af3bb82a69eec72dd6b19de60b5a784e6499a52e47977542f3e16880efc3",
-        "after": "04082508643069e2708b7cc3c86dfc0578848be49b012d6c3344d88bcc520ebc"
+        "after": "2e140db4781e9c85a3c645264441496f4a296e1eada7fdbc64225c4be7138724"
       },
       {
         "file": "library/Misc/States.lua",
@@ -1461,10 +1741,25 @@
         "file": "library/_JSON.lua",
         "before": "b785c77b69d0690c37c6633490101ce4413bba24ad3da99a364186ecaed08284",
         "after": "e9bb1c3ddddca6768278d6dc9984562da21d36400f18a41a12e3c14b1a64d0fc"
+      },
+      {
+        "file": "library/packages/OS_Time.lua",
+        "before": "b7c17f6b589ea50537864e9ec85cf57c81790d49abefbf5652615f670a886d9b",
+        "after": "1f6e263f7daa6da04b3a774c81454ab4835943b1bca0c35c42b730f6d5ab452c"
+      },
+      {
+        "file": "library/packages/basic.lua",
+        "before": "b0b0a4a8f05ab74249d5be6e19d19b0370d48de011aaf1ee33587a4688b39536",
+        "after": "843e47d84328b7a6080325b566e463016e09ed192f4a2a7c7815050f52aab501"
+      },
+      {
+        "file": "library/packages/string.lua",
+        "before": "ca35a671d3871799ccf49e9ec6fde18d0929b232306a5e0bf2181825b9c0de13",
+        "after": "8e3a951ec5069e9e572062d6ce25e5967de3086959efc22afbf25f0849043264"
       }
     ],
     "patch": "TTSLua.patch",
-    "sha256": "0fb4c4a981863a801b330f7c7d517c97eaa932546c63a689f7477f4a01f74b50"
+    "sha256": "3c3543d8b16d7b4d4e8e1d1eca664b5ca94c76681355cb3a2678098363c83160"
   },
   {
     "number": 53,
@@ -1603,12 +1898,47 @@
     "dependencies": [],
     "files": 78,
     "before": "9d637d389fcb620ef925b7ba18905a2a25503df11c40befe783474778c2213bb",
-    "after": "7856ce3fe5545f798a0428eee696dfba4a8837091e51c5ae33cc2f3ebbe3a41e",
+    "after": "f77361dee1aaa28afd9b8221ae7b485ed8a0f3ef683ba464842e9c5056627770",
     "changes": [
       {
         "file": "library/hooks/hooks.lua",
         "before": "edc60b5a87d780f46e939b1ec0e3e37a8eee91e4ce2db36256aa101169a88bac",
         "after": "c6e22213e3c5241a5e0664323c3ef3eb2f98c549583b30e95b1c5784c468b28b"
+      },
+      {
+        "file": "library/libraries/builtins.lua",
+        "before": "02072107336cc69bfebcecade8fee1918ac0a38c65de8a8523aeae879d0c9693",
+        "after": "b1609a395f2d5887a197f2189f0d17b8327ee1deb169800ed5ecb4b0a0250668"
+      },
+      {
+        "file": "library/libraries/coroutine.lua",
+        "before": "aa5879efcde3b8614128d2bf9d82b76730bee658f1d8b9957938ca5ea97f7038",
+        "after": "32f5b226bd9092ac40fe65faae7c69459cc9fd625a78d28be968411fdd72e830"
+      },
+      {
+        "file": "library/libraries/debug.lua",
+        "before": "d62ec05b5fdc0495fc65f9f715ae5c1bf26339f2e5e4af1fb61bac4b218360e3",
+        "after": "922a9731681c0aee87df78bdeb833bde4ab9f27549ca06fef63029271121296c"
+      },
+      {
+        "file": "library/libraries/math.lua",
+        "before": "949d6a3391717e025319f4740f44b140d81f4f62076eb06850d3165bfb6e5ad7",
+        "after": "75951545b7550573b180191338b97dffbe3ecfcc60b88fa6f2ba4807341e5f9a"
+      },
+      {
+        "file": "library/libraries/os.lua",
+        "before": "4b79cdcf9b699f02751892c5f4bc9797b8309d02c4bed5b1047117ffac1266dc",
+        "after": "f125699d2012ad2da33ca60df24bc313eb6b7e5c3efc02410c6c7312d9eaa5a2"
+      },
+      {
+        "file": "library/libraries/string.lua",
+        "before": "7cfa40c72da82ad1526a07598f2e1c447623aa01dcd71b91322d691e969783ed",
+        "after": "bfd1bf2ae35f22d331311bb8d52aa7271b155ec956512a4775bcfd9a581a070c"
+      },
+      {
+        "file": "library/libraries/table.lua",
+        "before": "03e63f16e6d66faeea22fc2325bd71202e1e546f24ee64c851349c92525c3348",
+        "after": "00fe03784454faf7f293822a9de27d71da59bb5ec401c14577ccd233e20b5879"
       },
       {
         "file": "library/types/Entity.lua",
@@ -1617,7 +1947,7 @@
       }
     ],
     "patch": "starfallex.patch",
-    "sha256": "04951b006da6e9b83d968b3bf9df415201614cf7be9ee5b5ef2c2b00b71066fd"
+    "sha256": "8ad1bdc7e111ee1a6f419c720703802ef40c6f67bb571a1d3155ec048c3f7b14"
   },
   {
     "number": 59,
@@ -2482,7 +2812,7 @@
     "dependencies": [],
     "files": 15,
     "before": "a543bc0dedea4dd9db9ea5c6190cefee9715088fd0d80facc1d370ef60da9cfa",
-    "after": "eb0e0aaafc0eafd2af2dfc77d50e6018b59acd7d272a2e83066cca61ecc8739d",
+    "after": "9a384e913e874ccde8e11600d4937db8dd45c4db4f99ef68ffd31315c1c695ac",
     "changes": [
       {
         "file": "config.json",
@@ -2490,13 +2820,33 @@
         "after": "4fac416a00e5c1a30a52b548033131119cf8f3266e0d54e1cbfddffa5d46198d"
       },
       {
+        "file": "library/graphics.lua",
+        "before": "1ce99c69386a17409d073f63d61a5e6f1084f98b470bab34b31cc03696817cf7",
+        "after": "3974a263ebf32369cc1d82553aa1d494e12a596d9a962f3f9abac7ea98636123"
+      },
+      {
+        "file": "library/math.lua",
+        "before": "76ed9bdb46f90db35d19e34ecd9cda9f6f5919eaa6be2d476422f06b29f632cf",
+        "after": "53adaef9031176a083fdc4d07b339c989a3c7b3151c35b25ec9d5a88a6c049f4"
+      },
+      {
+        "file": "library/metatable.lua",
+        "before": "eb92177ff3e48068ac313975d08d8f1e5111f097f9a6f2ff14cb18b9ab5aecab",
+        "after": "c8bd78f1b68e964d3111024c4b761a364f8fac7ac10be9cc8845c1b4933b4710"
+      },
+      {
+        "file": "library/system.lua",
+        "before": "c4226cce46d42023c719c1422e3b71023fc3d2a76ce6797a015313453bb22a36",
+        "after": "6cd8a2cbaf251d062cb75c34a11e57d85faed25ecdd5c30158a6600be5c735b7"
+      },
+      {
         "file": "library/table.lua",
         "before": "0bd9c19d808c8d478c90df4e2fc279c7db5d89517d6468de27ea8013fe02cca9",
-        "after": "499880012def50f686593e23034da2b38bdd6c614a215a5a91c5662b33707510"
+        "after": "f62fdf132e8c0bb25f7b45cabca7954f6dd8eea439e992242dc0c5fbfc6bc0a3"
       }
     ],
     "patch": "pico8.patch",
-    "sha256": "56903e6c0d8c6840620f58db6729d4738030ae977393b45eba5650da93e54d1c"
+    "sha256": "bd2882792f43bf807630b06ee52bbc99513e25a957ea2fab3ce82e95dfe0af08"
   },
   {
     "number": 69,
@@ -2506,7 +2856,7 @@
     "dependencies": [],
     "files": 16,
     "before": "770672ed1db48bec6c5ac635219bd8dcef94b739f4855c9d7a9525ad859d9b2c",
-    "after": "226c1b8dc845a706649e370c407ff3a13b525eb184ad172b55b29dd3e6876569",
+    "after": "2cab2639f5be121313b9fdfd3888c5ab7069c3a22853cf6d7672d5e671db0c6c",
     "changes": [
       {
         "file": "config.json",
@@ -2514,13 +2864,38 @@
         "after": "789b3aa17f87506b8cdff2a1f5928df460252018fca48e7f407c3e42d868bf93"
       },
       {
+        "file": "library/graphics.lua",
+        "before": "9d4a2084cced50d58520936b2fc566ac9b873475cc6ba22c9c20510407ffe172",
+        "after": "0ec75850a8957dbd4d9577a80349dbfd2ee4703084dfb70565777587a4c400a7"
+      },
+      {
+        "file": "library/math.lua",
+        "before": "95632b2b82f32391b58c5a9a68f66f4ad5094763f0ad02fad9c0629357b6ece2",
+        "after": "6ee1cd4c33557cc908e9d021a629d21c1ebe29ba78da00d47f213210ee1d3d3f"
+      },
+      {
+        "file": "library/metatable.lua",
+        "before": "eb92177ff3e48068ac313975d08d8f1e5111f097f9a6f2ff14cb18b9ab5aecab",
+        "after": "c8bd78f1b68e964d3111024c4b761a364f8fac7ac10be9cc8845c1b4933b4710"
+      },
+      {
         "file": "library/picotron.lua",
         "before": "cd09e15c9329859094a5243efeca4779f6a7031a46c28c94694964f6b39393d9",
         "after": "a29ce634347ef31df3dfaa856692789a8de389dbbc7a85845f43826b1e41bfa7"
+      },
+      {
+        "file": "library/system.lua",
+        "before": "25cfaa27b00dc2468a4fdb0fb16c00e92600792bce007127241f85206c3f0f5f",
+        "after": "392ba4e01671cd601e3a4d89f943419d6f6880bbfa132be38e79e8d26cf60bf0"
+      },
+      {
+        "file": "library/table.lua",
+        "before": "744d501fdc117e5918672198ad04c725cba3cddac4ee42c137d0f7043a9e3494",
+        "after": "154b95d1319af676d569d56f87f3c6a26f5d1e5f3376502f00e3b2f829c2058f"
       }
     ],
     "patch": "picotron.patch",
-    "sha256": "31269c57a266858fff42b7f2fd1e77c1d957c1ded7f1922e5955dc276eedc230"
+    "sha256": "fd3cf5cbf70b824f9f79b1d0731f17b03356bc4f2b0aa602fbda92154fef7efb"
   },
   {
     "number": 70,

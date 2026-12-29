@@ -1,3 +1,140 @@
+diff --git a/library/bh1750.lua b/library/bh1750.lua
+new file mode 100644
+--- /dev/null
++++ b/library/bh1750.lua
+@@ -0,0 +1,15 @@
++---@meta bh1750
++
++---@class bh1750
++bh1750 = {}
++
++---@param sda integer
++---@param scl integer
++function bh1750.init(sda, scl) end
++
++function bh1750.read() end
++
++---@return number?
++function bh1750.getlux() end
++
++return bh1750
+diff --git a/library/ds18b20.lua b/library/ds18b20.lua
+new file mode 100644
+--- /dev/null
++++ b/library/ds18b20.lua
+@@ -0,0 +1,18 @@
++---@meta ds18b20
++
++---@class ds18b20
++---@field pin integer
++---@field sens? { addr: string, parasite: integer, status: integer }[]
++---@field temp table<string, string>
++local ds18b20 = {}
++
++---@param callback? fun(values:table<string,string>)
++---@param pin? integer
++function ds18b20:readTemp(callback, pin) end
++
++function ds18b20:conversion() end
++
++---@return 0?
++function ds18b20:readout() end
++
++return ds18b20
+diff --git a/library/ds3231.lua b/library/ds3231.lua
+new file mode 100644
+--- /dev/null
++++ b/library/ds3231.lua
+@@ -0,0 +1,59 @@
++---@meta ds3231
++
++---@class ds3231
++---@field EVERYSECOND integer
++---@field EVERYMINUTE integer
++---@field SECOND integer
++---@field MINUTE integer
++---@field HOUR integer
++---@field DAY integer
++---@field DATE integer
++---@field DISABLE integer
++ds3231 = {}
++
++---@param sda integer
++---@param scl integer
++function ds3231.init(sda, scl) end
++
++---@return integer second
++---@return integer minute
++---@return integer hour
++---@return integer day
++---@return integer date
++---@return integer month
++---@return integer year
++function ds3231.getTime() end
++
++---@param second integer
++---@param minute integer
++---@param hour integer
++---@param day integer
++---@param date integer
++---@param month integer
++---@param year integer
++---@param disableOscillator? integer
++function ds3231.setTime(second, minute, hour, day, date, month, year, disableOscillator) end
++
++---@param alarmId integer
++---@param alarmType integer
++---@param second integer
++---@param minute integer
++---@param hour integer
++---@param date integer
++function ds3231.setAlarm(alarmId, alarmType, second, minute, hour, date) end
++
++function ds3231.reloadAlarms() end
++
++---@param alarmId integer
++function ds3231.enableAlarm(alarmId) end
++
++---@param alarmId integer
++function ds3231.disableAlarm(alarmId) end
++
++---@return integer control
++---@return integer status
++function ds3231.getBytes() end
++
++function ds3231.resetStopFlag() end
++
++return ds3231
+diff --git a/library/hdc1000.lua b/library/hdc1000.lua
+new file mode 100644
+--- /dev/null
++++ b/library/hdc1000.lua
+@@ -0,0 +1,25 @@
++---@meta HDC1000
++
++---@class HDC1000
++HDC1000 = {}
++
++---@param sda integer
++---@param scl integer
++---@param drdyn integer|false
++function HDC1000.init(sda, scl, drdyn) end
++
++---@param address? integer
++---@param resolution? integer
++---@param heater? integer
++function HDC1000.config(address, resolution, heater) end
++
++---@return number
++function HDC1000.getTemp() end
++
++---@return number
++function HDC1000.getHumi() end
++
++---@return boolean
++function HDC1000.batteryDead() end
++
++return HDC1000
 diff --git a/library/httpd.lua b/library/httpd.lua
 --- a/library/httpd.lua
 +++ b/library/httpd.lua
@@ -7,3 +144,522 @@ diff --git a/library/httpd.lua b/library/httpd.lua
  --=== httpd ===
  
  ---@class httpd
+diff --git a/library/imap.lua b/library/imap.lua
+new file mode 100644
+--- /dev/null
++++ b/library/imap.lua
+@@ -0,0 +1,43 @@
++---@meta imap
++
++---@class imap
++imap = {}
++
++---@return boolean
++function imap.response_processed() end
++
++---@param username string
++---@param password string
++---@param tag any
++---@param debug? boolean
++function imap.config(username, password, tag, debug) end
++
++---@param socket any
++function imap.login(socket) end
++
++---@return string|integer
++function imap.get_most_recent_num() end
++
++---@param socket any
++---@param mailbox string
++function imap.examine(socket, mailbox) end
++
++---@return string
++function imap.get_header() end
++
++---@param socket any
++---@param msg_number string|integer
++---@param field string
++function imap.fetch_header(socket, msg_number, field) end
++
++---@return string
++function imap.get_body() end
++
++---@param socket any
++---@param msg_number string|integer
++function imap.fetch_body_plain_text(socket, msg_number) end
++
++---@param socket any
++function imap.logout(socket) end
++
++return true
+diff --git a/library/lm92.lua b/library/lm92.lua
+new file mode 100644
+--- /dev/null
++++ b/library/lm92.lua
+@@ -0,0 +1,42 @@
++---@meta lm92
++
++---@class lm92
++lm92 = {}
++
++---@param sda integer
++---@param scl integer
++---@param address integer
++function lm92.init(sda, scl, address) end
++
++---@return number
++function lm92.getTemperature() end
++
++function lm92.shutdown() end
++
++function lm92.wakeup() end
++
++---@param temperature number
++function lm92.setThyst(temperature) end
++
++---@param temperature number
++function lm92.setTcrit(temperature) end
++
++---@param temperature number
++function lm92.setTlow(temperature) end
++
++---@param temperature number
++function lm92.setThigh(temperature) end
++
++---@return number
++function lm92.getThyst() end
++
++---@return number
++function lm92.getTcrit() end
++
++---@return number
++function lm92.getTlow() end
++
++---@return number
++function lm92.getThigh() end
++
++return lm92
+diff --git a/library/mcp23008.lua b/library/mcp23008.lua
+new file mode 100644
+--- /dev/null
++++ b/library/mcp23008.lua
+@@ -0,0 +1,36 @@
++---@meta mcp23008
++
++---@class mcp23008
++---@field INPUT integer
++---@field OUTPUT integer
++---@field HIGH integer
++---@field LOW integer
++---@field ENABLE integer
++---@field DISABLE integer
++mcp23008 = {}
++
++---@param address integer
++---@param pinSDA integer
++---@param pinSCL integer
++---@param speed integer
++function mcp23008.begin(address, pinSDA, pinSCL, speed) end
++
++---@param dataByte integer
++function mcp23008.writeGPIO(dataByte) end
++
++---@param dataByte integer
++function mcp23008.writeIODIR(dataByte) end
++
++---@param dataByte integer
++function mcp23008.writeGPPU(dataByte) end
++
++---@return integer
++function mcp23008.readGPIO() end
++
++---@return integer
++function mcp23008.readIODIR() end
++
++---@return integer
++function mcp23008.readGPPU() end
++
++return mcp23008
+diff --git a/library/u8g2.lua b/library/u8g2.lua
+--- a/library/u8g2.lua
++++ b/library/u8g2.lua
+@@ -1,133 +1,152 @@
+ ---@meta
+ 
+ --=== u8g2 ===
++
++---Initialize a display via I²C.
++---@param id integer @i2c interface id, see i2c module
++---@param address integer @I²C slave address of display (unshifted)
++---@param cb_fn? fun(rle_line: string?) @Run-length encoded line or nil at the start of a frame.
++---@overload fun(cb_fn: fun(rle_line: string?)): u8g2DispObj
++---@return u8g2DispObj @u8g2 display object
++---@nodiscard
++local function newI2C(id, address, cb_fn) end
++
++---Initialize a display via Hardware SPI.
++---@param bus busmaster @SPI bus returned by spi.master
++---@param cs integer @GPIO pin for CS
++---@param dc integer @GPIO pin for DC
++---@param res? integer @(optional) GPIO pin for RES, none if omitted
++---@param cb_fn? fun(rle_line: string?) @Run-length encoded line or nil at the start of a frame.
++---@overload fun(cb_fn: fun(rle_line: string?)): u8g2DispObj
++---@return u8g2DispObj @u8g2 display object
++---@nodiscard
++local function newSPI(bus, cs, dc, res, cb_fn) end
+ 
+ ---@class u8g2
+ ---I²C Display Drivers
+----@field ld7032_i2c_60x32 function
+----@field sh1106_i2c_128x64_vcomh0 function
+----@field sh1106_i2c_128x64_noname function
+----@field sh1107_i2c_64x128 function
+----@field sh1107_i2c_128x128 function
+----@field sh1107_i2c_seeed_96x96 function
+----@field sh1108_i2c_160x160 function
+----@field sh1122_i2c_256x64 function
+----@field ssd0323_i2c_os128064 function
+----@field ssd1305_i2c_128x32_noname function
+----@field ssd1306_i2c_64x48_er function
+----@field ssd1306_i2c_96x16_er function
+----@field ssd1306_i2c_128x32_univision function
+----@field ssd1306_i2c_128x64_alt0 function
+----@field ssd1306_i2c_128x64_noname function
+----@field ssd1306_i2c_128x64_vcomh0 function
+----@field ssd1309_i2c_128x64_noname0 function
+----@field ssd1309_i2c_128x64_noname2 function
+----@field ssd1318_i2c_128x96 function
+----@field ssd1318_i2c_128x96_xcp function
+----@field ssd1325_i2c_nhd_128x64 function
+----@field ssd1326_i2c_er_256x32 function
+----@field ssd1327_i2c_ea_w128128 function
+----@field ssd1327_i2c_midas_128x128 function
+----@field ssd1327_i2c_seeed_96x96 function
+----@field st7567_i2c_64x32 function
+----@field st7588_i2c_jlx12864 function
+----@field st75256_i2c_jlx256128 function
+----@field st75256_i2c_jlx256160 function
+----@field st75256_i2c_jlx240160 function
+----@field st75256_i2c_jlx25664 function
+----@field st75256_i2c_jlx172104 function
+----@field uc1601_i2c_128x32 function
+----@field uc1604_i2c_jlx19264 function
+----@field uc1608_i2c_240x128 function
+----@field uc1608_i2c_erc24064 function
+----@field uc1610_i2c_ea_dogxl160 function
+----@field uc1611_i2c_ea_dogm240 function
+----@field uc1611_i2c_ea_dogxl240 function
+----@field uc1611_i2c_ew50850 function
++---@field ld7032_i2c_60x32 $newI2C
++---@field sh1106_i2c_128x64_vcomh0 $newI2C
++---@field sh1106_i2c_128x64_noname $newI2C
++---@field sh1107_i2c_64x128 $newI2C
++---@field sh1107_i2c_128x128 $newI2C
++---@field sh1107_i2c_seeed_96x96 $newI2C
++---@field sh1108_i2c_160x160 $newI2C
++---@field ssd0323_i2c_os128064 $newI2C
++---@field ssd1305_i2c_128x32_noname $newI2C
++---@field ssd1306_i2c_64x48_er $newI2C
++---@field ssd1306_i2c_96x16_er $newI2C
++---@field ssd1306_i2c_128x32_univision $newI2C
++---@field ssd1306_i2c_128x64_alt0 $newI2C
++---@field ssd1306_i2c_128x64_noname $newI2C
++---@field ssd1306_i2c_128x64_vcomh0 $newI2C
++---@field ssd1309_i2c_128x64_noname0 $newI2C
++---@field ssd1309_i2c_128x64_noname2 $newI2C
++---@field ssd1318_i2c_128x96 $newI2C
++---@field ssd1318_i2c_128x96_xcp $newI2C
++---@field ssd1325_i2c_nhd_128x64 $newI2C
++---@field ssd1326_i2c_er_256x32 $newI2C
++---@field ssd1327_i2c_ea_w128128 $newI2C
++---@field ssd1327_i2c_midas_128x128 $newI2C
++---@field ssd1327_i2c_seeed_96x96 $newI2C
++---@field st7567_i2c_64x32 $newI2C
++---@field st7588_i2c_jlx12864 $newI2C
++---@field st75256_i2c_jlx256128 $newI2C
++---@field st75256_i2c_jlx256160 $newI2C
++---@field st75256_i2c_jlx240160 $newI2C
++---@field st75256_i2c_jlx25664 $newI2C
++---@field st75256_i2c_jlx172104 $newI2C
++---@field uc1601_i2c_128x32 $newI2C
++---@field uc1604_i2c_jlx19264 $newI2C
++---@field uc1608_i2c_240x128 $newI2C
++---@field uc1608_i2c_erc24064 $newI2C
++---@field uc1610_i2c_ea_dogxl160 $newI2C
++---@field uc1611_i2c_ea_dogm240 $newI2C
++---@field uc1611_i2c_ea_dogxl240 $newI2C
++---@field uc1611_i2c_ew50850 $newI2C
+ ---SPI Display Drivers
+----@field hx1230_96x68 function
+----@field il3820_v2_296x128 function
+----@field ist3020_erc19264 function
+----@field lc7981_160x80 function
+----@field lc7981_160x160 function
+----@field lc7981_240x64 function
+----@field lc7981_240x128 function
+----@field ld7032_60x32 function
+----@field ls013b7dh03_128x128 function
+----@field max7219_32x8 function
+----@field nt7534_tg12864r function
+----@field pcd8544_84x48 function
+----@field pcf8812_96x65 function
+----@field sed1520_122x32 function
+----@field sh1107_64x128 function
+----@field sh1106_128x64_noname function
+----@field sh1106_128x64_vcomh0 function
+----@field sh1107_128x128 function
+----@field sh1108_160x160 function
+----@field sh1107_seeed_96x96 function
+----@field sh1122_256x64 function
+----@field ssd0323_os128064 function
+----@field ssd1305_128x32_noname function
+----@field ssd1306_64x48_er function
+----@field ssd1306_96x16_er function
+----@field ssd1306_128x32_univision function
+----@field ssd1306_128x64_alt0 function
+----@field ssd1306_128x64_noname function
+----@field ssd1306_128x64_vcomh0 function
+----@field ssd1309_128x64_noname0 function
+----@field ssd1309_128x64_noname2 function
+----@field ssd1318_128x96 function
+----@field ssd1318_128x96_xcp function
+----@field ssd1322_nhd_128x64 function
+----@field ssd1322_nhd_256x64 function
+----@field ssd1325_nhd_128x64 function
+----@field ssd1326_er_256x32 function
+----@field ssd1327_ea_w128128 function
+----@field ssd1327_midas_128x128 function
+----@field ssd1327_seeed_96x96 function
+----@field ssd1329_128x96_noname function
+----@field ssd1606_172x72 function
+----@field ssd1607_200x200 function
+----@field ssd1607_gd_200x200 function
+----@field ssd1607_ws_200x200 function
+----@field st7565_64128n function
+----@field st7565_ea_dogm132 function
+----@field st7565_ea_dogm128 function
+----@field st7565_erc12864 function
+----@field st7565_erc12864_alt function
+----@field st7565_lm6059 function
+----@field st7565_nhd_c12832 function
+----@field st7565_nhd_c12864 function
+----@field st7565_zolen_128x64 function
+----@field st7567_enh_dg128064i function
+----@field st7567_64x32 function
+----@field st7567_jlx12864 function
+----@field st7567_pi_132x64 function
+----@field st7586s_erc240160 function
+----@field st7586s_s028hn118a function
+----@field st7588_jlx12864 function
+----@field st7920_s_192x32 function
+----@field st7920_s_128x64 function
+----@field st75256_jlx25664 function
+----@field st75256_jlx172104 function
+----@field st75256_jlx240160 function
+----@field st75256_jlx256128 function
+----@field st75256_jlx256160 function
+----@field t6963_128x64 function
+----@field t6963_160x80 function
+----@field t6963_240x64 function
+----@field t6963_240x128 function
+----@field t6963_256x64 function
+----@field uc1601_128x32 function
+----@field uc1604_jlx19264 function
+----@field uc1608_240x128 function
+----@field uc1608_erc24064 function
+----@field uc1610_ea_dogxl160 function
+----@field uc1611_ea_dogm240 function
+----@field uc1611_ea_dogxl240 function
+----@field uc1611_ew50850 function
+----@field uc1701_ea_dogs102 function
+----@field uc1701_mini12864 function
++---@field hx1230_96x68 $newSPI
++---@field il3820_v2_296x128 $newSPI
++---@field ist3020_erc19264 $newSPI
++---@field lc7981_160x80 $newSPI
++---@field lc7981_160x160 $newSPI
++---@field lc7981_240x64 $newSPI
++---@field lc7981_240x128 $newSPI
++---@field ld7032_60x32 $newSPI
++---@field ls013b7dh03_128x128 $newSPI
++---@field max7219_32x8 $newSPI
++---@field nt7534_tg12864r $newSPI
++---@field pcd8544_84x48 $newSPI
++---@field pcf8812_96x65 $newSPI
++---@field sed1520_122x32 $newSPI
++---@field sh1107_64x128 $newSPI
++---@field sh1106_128x64_noname $newSPI
++---@field sh1106_128x64_vcomh0 $newSPI
++---@field sh1107_128x128 $newSPI
++---@field sh1108_160x160 $newSPI
++---@field sh1107_seeed_96x96 $newSPI
++---@field sh1122_256x64 $newSPI
++---@field ssd0323_os128064 $newSPI
++---@field ssd1305_128x32_noname $newSPI
++---@field ssd1306_64x48_er $newSPI
++---@field ssd1306_96x16_er $newSPI
++---@field ssd1306_128x32_univision $newSPI
++---@field ssd1306_128x64_alt0 $newSPI
++---@field ssd1306_128x64_noname $newSPI
++---@field ssd1306_128x64_vcomh0 $newSPI
++---@field ssd1309_128x64_noname0 $newSPI
++---@field ssd1309_128x64_noname2 $newSPI
++---@field ssd1318_128x96 $newSPI
++---@field ssd1318_128x96_xcp $newSPI
++---@field ssd1322_nhd_128x64 $newSPI
++---@field ssd1322_nhd_256x64 $newSPI
++---@field ssd1325_nhd_128x64 $newSPI
++---@field ssd1326_er_256x32 $newSPI
++---@field ssd1327_ea_w128128 $newSPI
++---@field ssd1327_midas_128x128 $newSPI
++---@field ssd1327_seeed_96x96 $newSPI
++---@field ssd1329_128x96_noname $newSPI
++---@field ssd1606_172x72 $newSPI
++---@field ssd1607_200x200 $newSPI
++---@field ssd1607_gd_200x200 $newSPI
++---@field ssd1607_ws_200x200 $newSPI
++---@field st7565_64128n $newSPI
++---@field st7565_ea_dogm132 $newSPI
++---@field st7565_ea_dogm128 $newSPI
++---@field st7565_erc12864 $newSPI
++---@field st7565_erc12864_alt $newSPI
++---@field st7565_lm6059 $newSPI
++---@field st7565_nhd_c12832 $newSPI
++---@field st7565_nhd_c12864 $newSPI
++---@field st7565_zolen_128x64 $newSPI
++---@field st7567_enh_dg128064i $newSPI
++---@field st7567_64x32 $newSPI
++---@field st7567_jlx12864 $newSPI
++---@field st7567_pi_132x64 $newSPI
++---@field st7586s_erc240160 $newSPI
++---@field st7586s_s028hn118a $newSPI
++---@field st7588_jlx12864 $newSPI
++---@field st7920_s_192x32 $newSPI
++---@field st7920_s_128x64 $newSPI
++---@field st75256_jlx25664 $newSPI
++---@field st75256_jlx172104 $newSPI
++---@field st75256_jlx240160 $newSPI
++---@field st75256_jlx256128 $newSPI
++---@field st75256_jlx256160 $newSPI
++---@field t6963_128x64 $newSPI
++---@field t6963_160x80 $newSPI
++---@field t6963_240x64 $newSPI
++---@field t6963_240x128 $newSPI
++---@field t6963_256x64 $newSPI
++---@field uc1601_128x32 $newSPI
++---@field uc1604_jlx19264 $newSPI
++---@field uc1608_240x128 $newSPI
++---@field uc1608_erc24064 $newSPI
++---@field uc1610_ea_dogxl160 $newSPI
++---@field uc1611_ea_dogm240 $newSPI
++---@field uc1611_ea_dogxl240 $newSPI
++---@field uc1611_ew50850 $newSPI
++---@field uc1701_ea_dogs102 $newSPI
++---@field uc1701_mini12864 $newSPI
+ ---fonts
+ ---@field font_6x10_tf userdata
+ ---@field font_unifont_t_symbols userdata
+@@ -147,24 +166,6 @@
+ ---@class u8g2DispObj
+ local u8g2DispObj = {}
+ 
+----Initialize a display via I²C.
+----@param id integer @i2c interface id, see i2c module
+----@param address integer @I²C slave address of display (unshifted)
+----@param cb_fn? function @optional callback function, see Framebuffer callback
+----@return u8g2DispObj @u8g2 display object
+----@nodiscard
+-function u8g2.u8g2DisplayTypeI2C(id, address, cb_fn) end
+-
+----Initialize a display via Hardware SPI.
+----@param bus integer @SPI master bus
+----@param cs integer @GPIO pin for CS
+----@param dc integer @GPIO pin for DC
+----@param res? integer @(optional) GPIO pin for RES, none if omitted
+----@param cb_fn? function @"(optional) callback function, `function(rle_line?)`.  \n **rle_line** is a string containing a run-length encoded framebuffer line, or `nil` to indicate start of frame."
+----@return u8g2DispObj @u8g2 display object
+----@nodiscard
+-function u8g2.u8g2DisplayTypeSPI(bus, cs, dc, res, cb_fn) end
+-
+ ---Clears all pixel in the memory frame buffer.
+ function u8g2DispObj:clearBuffer() end
+ 
+diff --git a/library/ucg.lua b/library/ucg.lua
+--- a/library/ucg.lua
++++ b/library/ucg.lua
+@@ -2,17 +2,26 @@
+ 
+ --=== ucg ===
+ 
++---Initialize a display via Hardware SPI.
++---@param bus busmaster @SPI bus returned by spi.master
++---@param cs integer @GPIO pin for /CS
++---@param dc integer @GPIO pin for DC
++---@param res? integer @(optional) GPIO pin for /RES, none if omitted
++---@return ucgDispObj @ucg display object
++---@nodiscard
++local function newSPI(bus, cs, dc, res) end
++
+ ---@class ucg
+----@field hx8352c_18x240x400_hw_spi function
+----@field ili9163_18x128x128_hw_spi function
+----@field ili9341_18x240x320_hw_spi function
+----@field ili9486_18x320x480_hw_spi function
+----@field pcf8833_16x132x132_hw_spi function
+----@field seps225_16x128x128_uvis_hw_spi function
+----@field ssd1351_18x128x128_hw_spi function
+----@field ssd1351_18x128x128_ft_hw_spi function
+----@field ssd1331_18x96x64_uvis_hw_spi function
+----@field st7735_18x128x160_hw_spi function
++---@field hx8352c_18x240x400_hw_spi $newSPI
++---@field ili9163_18x128x128_hw_spi $newSPI
++---@field ili9341_18x240x320_hw_spi $newSPI
++---@field ili9486_18x320x480_hw_spi $newSPI
++---@field pcf8833_16x132x132_hw_spi $newSPI
++---@field seps225_16x128x128_univision_hw_spi $newSPI
++---@field ssd1351_18x128x128_ilsoft_hw_spi $newSPI
++---@field ssd1351_18x128x128_ft_hw_spi $newSPI
++---@field ssd1331_18x96x64_univision_hw_spi $newSPI
++---@field st7735_18x128x160_hw_spi $newSPI
+ ---fonts
+ ---@field font_7x13B_tr number
+ ---@field font_helvB08_hr number
+@@ -35,15 +44,6 @@
+ ---@class ucgDispObj
+ local ucgDispObj = {}
+ 
+----Initialize a display via Hardware SPI.
+----@param bus integer @SPI master bus
+----@param cs integer @GPIO pin for /CS
+----@param dc integer @GPIO pin for DC
+----@param res? integer @(optional) GPIO pin for /RES, none if omitted
+----@return ucgDispObj @ucg display object
+----@nodiscard
+-function ucg.ucgDisplayType(bus, cs, dc, res) end
+-
+ ---Send init code to the display, setup internal data structures\
+ ---and define the text output mode.
+ ---@param fontmode integer|`ucg.FONT_MODE_TRANSPARENT`|`ucg.FONT_MODE_SOLID` @font mode
+diff --git a/library/yeelink.lua b/library/yeelink.lua
+new file mode 100644
+--- /dev/null
++++ b/library/yeelink.lua
+@@ -0,0 +1,18 @@
++---@meta yeelink_lib
++
++---@class yeelink_lib
++yeelink_lib = {}
++
++---@param device string|number
++---@param sensor string|number
++---@param apikey string
++---@return string|false
++function yeelink_lib.init(device, sensor, apikey) end
++
++---@return string?
++function yeelink_lib.getDNS() end
++
++---@param datapoint any
++function yeelink_lib.update(datapoint) end
++
++return yeelink_lib

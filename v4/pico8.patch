@@ -90,17 +90,266 @@ diff --git a/config.json b/config.json
 \ No newline at end of file
 +  }
 +}
+diff --git a/library/graphics.lua b/library/graphics.lua
+--- a/library/graphics.lua
++++ b/library/graphics.lua
+@@ -76,18 +76,11 @@
+ ---Print a string STR and optionally set the draw colour to COL.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#PRINT)
+----@param str any
+----@param col number?
+----@return number
+-function print(str, col) end
+-
+----Print a string STR and optionally set the draw colour to COL.
+----
+----[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#PRINT)
+----@param str any
+----@param x number
+----@param y number
+----@param col number?
++---@overload fun((readonly) str: any, col?: number): number
++---@param (readonly) str any
++---@param x number
++---@param y number
++---@param col? number
+ ---@return number
+ function print(str, x, y, col) end
+ 
+diff --git a/library/math.lua b/library/math.lua
+--- a/library/math.lua
++++ b/library/math.lua
+@@ -82,10 +82,11 @@
+ ---@return number
+ function sgn(x) end
+ 
+----returns a random number n, 0 <= n < x.
++---Returns a random array element or a random number from 0 up to, but excluding, x.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RND)
+----@param x number
++---@overload fun<T>((readonly) x: T[]): T?
++---@param x? number
+ ---@return number
+ function rnd(x) end
+ 
+diff --git a/library/metatable.lua b/library/metatable.lua
+--- a/library/metatable.lua
++++ b/library/metatable.lua
+@@ -4,39 +4,51 @@
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#SETMETATABLE)
+ ---@param tbl table
+----@param m table
++---@param m table|nil
+ function setmetatable(tbl, m) end
+ 
+ ---return the current metatable for table t, or nil if none is set
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#GETMETATABLE)
+----@param tbl table
++---@param (readonly) tbl table
++---@return table?
++---@nodiscard
+ function getmetatable(tbl) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWSET)
+----@param tbl any
+----@param key any
+----@param value any
+-function rawset(tbl, key, value) end
++---@generic T: table, K, V
++---@param table T
++---@param (readonly) index K
++---@param (readonly) value V
++---@writes table: { [K]: V }
++function rawset(table, index, value) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWGET)
+----@param tbl any
+----@param key any
+----@return any
+-function rawget(tbl, key) end
++---@generic T: table, K
++---@param (readonly) table T
++---@param (readonly) index K
++---@reads table[index]
++---@return Lua.RawMember<T, K>
++---@nodiscard
++function rawget(table, index) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWRAWEQUAL)
+----@param tbl1 table
+----@param tbl2 table
+-function rawequal(tbl1, tbl2) end
++---@param (readonly) v1 any
++---@param (readonly) v2 any
++---@return boolean
++---@nodiscard
++function rawequal(v1, v2) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWLEN)
++---@param (readonly) tbl table|string
++---@return integer
++---@nodiscard
+ function rawlen(tbl) end
+diff --git a/library/system.lua b/library/system.lua
+--- a/library/system.lua
++++ b/library/system.lua
+@@ -52,8 +52,9 @@
+ ---POKE(ADDR, 42) -- THE MEMORY ADDRESS IS OK, FOR SURE!
+ ---```
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#ASSERT)
+----@param condition any
+----@param message any?
++---@param (readonly) condition any
++---@param (readonly) message? any
++---@narrow condition
+ function assert(condition, message) end
+ 
+ ---Reboot the machine Useful for starting a new project
 diff --git a/library/table.lua b/library/table.lua
 --- a/library/table.lua
 +++ b/library/table.lua
-@@ -64,8 +64,8 @@
+@@ -5,46 +5,54 @@
+ ---If index is given then the element is inserted at that position
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#ADD)
+----@param tbl table
+----@param val any
+----@param index number?
++---@generic T
++---@param tbl any[]
++---@param (readonly) val T
++---@param index? number
++---@return T
++---@writes tbl[]: T
+ function add(tbl, val, index) end
+ 
+ ---Delete the first instance of value VAL in table TBL. The remaining entries are shifted left one index to avoid holes.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#DEL)
+----@param tbl table
+----@param val any
+----@return any
++---@generic T
++---@param (mutable) tbl T[]
++---@param (readonly) val any
++---@return T? # The deleted item, if found.
+ function del(tbl, val) end
+ 
+ ---Remove the item from table TBL at index I When I is not given, the last element of the table is removed and returned.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#DELI)
+----@param tbl table
+----@param index number?
+----@return any
++---@generic T
++---@param (mutable) tbl T[]
++---@param index? number
++---@return T? # The deleted item, if found.
+ function deli(tbl, index) end
+ 
+ ---Returns the length of table t (same as #TBL) When VAL is given, returns the number of instances of VAL in that table.
+ ---
+ --- [View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#LEN)
+----@param tbl table
+----@param val any?
++---@param (readonly) tbl table
++---@param (readonly) val? any
+ ---@return number
+ function count(tbl, val) end
+ 
+ ---Used in FOR loops to iterate over all items in a table (that have a 1-based integer index), in the order they were added.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#ALL)
+----@param tbl table
++---@generic T
++---@param (readonly) tbl T[]
++---@return fun(): T?
+ function all(tbl) end
+ 
+ ---For each item in table TBL, call function FUNC with the item as a single parameter.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#FOREACH)
+----@param tbl table
+----@param func function
++---@generic T
++---@param (readonly) tbl T[]
++---@param func fun(item: T)
+ function foreach(tbl, func) end
+ 
+ ---Used in FOR loops to iterate over table TBL, providing both the key and value for each item.
+@@ -52,28 +60,40 @@
+ ---Unlike ALL(), PAIRS() iterates over every item regardless of indexing scheme. Order is not guaranteed.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#PAIRS)
+----@param tbl table
+-function pairs(tbl) end
++---@generic T: table
++---@param (readonly) t T
++---@return fun<K, V>((readonly) table: table<K, V>, (readonly) index?: K): (K, V - nil)
++---@return T
++---@return nil
++function pairs(t) end
+ 
+ ---Returns an iterator of index-value pairs for all elements in a table, for use with for...in.
+ ---
+ ---[View Online](https://pico-8.fandom.com/wiki/IPairs)
+----@param tbl table
+-function ipairs(tbl) end
++---@generic T: table, V
++---@param (readonly) t T
++---@return fun<V>((readonly) table: V[], i?: integer): (integer, V - nil)
++---@return T
++---@return integer i
++function ipairs(t) end
+ 
  ---A stateless iterator of key-value pairs for all elements in a table.
- ---@param tbl table the table
- ---@param key any? the current key
+----@param tbl table the table
+----@param key any? the current key
 ----@return key any
 ----@return value any
-+---@return any key
-+---@return any value
- function next(tbl, key) end
+-function next(tbl, key) end
++---@generic K, V
++---@param (readonly) table table<K, V>
++---@param (readonly) index? K
++---@return ...([K, V - nil] | [nil])
++---@nodiscard
++function next(table, index) end
  
  ---Selects from the given parameters.
+ ---
+ ---[View Online](https://pico-8.fandom.com/wiki/Select)
+----@param index number|string Index to return parameters from, or '#' to return number of parameters
+----@param ... any parameters
+----@return ... any
++---@generic I: integer, ...T
++---@overload fun(index: "#", (readonly) ...): integer
++---@param index I
++---@param (readonly) ...T any
++---@return ...Lua.Select<I, T>
++---@nodiscard
+ function select(index, ...) end
+ 
+ ---Creates a table from the given parameters.
+@@ -82,6 +102,8 @@
+ function pack(...) end
+ 
+ ---Returns the elements from the given table.
+----@param tbl table
+----@return ... any
++---@generic T: any[]
++---@param (readonly) tbl T
++---@return ...Lua.Unpack<T, 1, nil>
++---@nodiscard
+ function unpack(tbl) end

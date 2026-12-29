@@ -1,7 +1,22 @@
 diff --git a/library/logging.lua b/library/logging.lua
 --- a/library/logging.lua
 +++ b/library/logging.lua
-@@ -253,7 +253,7 @@
+@@ -196,6 +196,14 @@
+ ---INFO there!
+ ---```
+ ---@class logging
++---@field console logging.console
++---@field email logging.email
++---@field file logging.file
++---@field nginx logging.nginx
++---@field rolling_file logging.rolling_file
++---@field rsyslog logging.rsyslog
++---@field socket logging.socket
++---@field sql logging.sql
+ ---The *DEBUG* level designates fine-grained informational events that are most
+ ---useful to debug an application.
+ ---@field DEBUG logging.loglevel
+@@ -253,7 +261,7 @@
  ---```
  function logging.buildLogPatterns(logPatterns, default) end
  
@@ -10,3 +25,56 @@ diff --git a/library/logging.lua b/library/logging.lua
  ---@field secf number -- the number of seconds below 1
  
  ---Compatible with standard Lua `os.date()` function, but supports second
+diff --git a/library/logging/email.lua b/library/logging/email.lua
+--- a/library/logging/email.lua
++++ b/library/logging/email.lua
+@@ -49,7 +49,7 @@
+ ```
+ ]]
+ ---@class logging.email
+----@overload fun(options: logging.email.options): logging.email
++---@overload fun(options: logging.email.options): logging.logger
+ local email = {}
+ 
+ ---@class logging.email.options.headers
+@@ -97,7 +97,7 @@
+ ---@field logLevel? logging.loglevel
+ 
+ ---@param options logging.email.options
+----@return logging.email
++---@return logging.logger
+ function email.new(options) end
+ 
+ return email
+diff --git a/library/logging/file.lua b/library/logging/file.lua
+--- a/library/logging/file.lua
++++ b/library/logging/file.lua
+@@ -40,7 +40,7 @@
+ ```
+ ]]
+ ---@class logging.file
+----@overload fun(options: logging.file.options): logging.file
++---@overload fun(options: logging.file.options): logging.logger
+ local file = {}
+ 
+ ---@class logging.file.options
+@@ -78,7 +78,7 @@
+ ---@field logLevel? logging.loglevel
+ 
+ ---@param options logging.file.options
+----@return logging.file
++---@return logging.logger
+ function file.new(options) end
+ 
+ return file
+diff --git a/library/logging/nginx.lua b/library/logging/nginx.lua
+--- a/library/logging/nginx.lua
++++ b/library/logging/nginx.lua
+@@ -27,6 +27,7 @@
+ logger:error("error!")
+ ```
+ ]]
++---@class logging.nginx
+ ---@overload fun(options?: table): logging.logger
+ local nginx = {}
+ 

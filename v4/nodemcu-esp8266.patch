@@ -1,3 +1,1405 @@
+diff --git a/library/ads1115.lua b/library/ads1115.lua
+--- a/library/ads1115.lua
++++ b/library/ads1115.lua
+@@ -71,9 +71,9 @@
+ ---issued conversion, e.g. in continuous mode or with\
+ ---conversion ready interrupt.
+ ---@return number volt @voltage in mV
+----@return number volt_dec @voltage decimal in uV
+----@return number adc @raw adc register value
+----@return number|nil sign @sign of the result
++---@return integer? volt_dec @voltage decimal in uV
++---@return integer adc @raw adc register value
++---@return integer? sign @sign of the result
+ ---@nodiscard
+ function ads1x15Obj:read() end
+ 
+@@ -111,12 +111,12 @@
+ ---@param MODE number @Device operating mode
+ ---|`ads1115.SINGLE_SHOT` #single-shot mode
+ ---|`ads1115.CONTINUOUS` #continuous mode
+----@param CONVERSION_RDY? number|`ads1115.CONV_RDY_1`|`ads1115.CONV_RDY_2`|`ads1115.CONV_RDY_4` @(optional) Number of conversions after conversion ready asserts
+----@param COMPARATOR? number|`ads1115.COMP_1CONV`|`ads1115.COMP_2CONV`|`ads1115.COMP_4CONV` @(optional) Number of conversions after comparator asserts
+----@param THRESHOLD_LOW? number @(optional)
++---@overload fun(self: ads1x15Obj, GAIN: number, SAMPLES: number, CHANNEL: number, MODE: number, CONVERSION_RDY?: number|`ads1115.CONV_RDY_1`|`ads1115.CONV_RDY_2`|`ads1115.CONV_RDY_4`)
++---@param COMPARATOR number|`ads1115.COMP_1CONV`|`ads1115.COMP_2CONV`|`ads1115.COMP_4CONV` @Number of conversions after comparator asserts
++---@param THRESHOLD_LOW number @Lower threshold in mV.
+ --- - **0** - **+ GAIN_MAX** in mV for single-ended inputs
+ --- - **- GAIN_MAX** - **+ GAIN_MAX** in mV for differential inputs
+----@param THRESHOLD_HI? number @(optional)
++---@param THRESHOLD_HI number @Upper threshold in mV.
+ --- - **0** - **+ GAIN_MAX** in mV for single-ended inputs
+ --- - **- GAIN_MAX** - **+ GAIN_MAX** in mV for differential inputs
+ ---@param COMP_MODE? number @(optional) Comparator mode
+@@ -128,7 +128,6 @@
+ 	SAMPLES,
+ 	CHANNEL,
+ 	MODE,
+-	CONVERSION_RDY,
+ 	COMPARATOR,
+ 	THRESHOLD_LOW,
+ 	THRESHOLD_HI,
+@@ -138,6 +137,8 @@
+ 
+ ---Starts the ADC reading for single-shot mode and after the conversion is done it will invoke\
+ ---an optional callback function in which the ADC conversion result can be obtained.
+----@param callback fun(volt:number, volt_dec:number, adc:number, sign:number) @function which will be invoked after the adc conversion is done
++---@param callback? fun(volt:number, volt_dec:integer?, adc:integer, sign:integer?) @function which will be invoked after the adc conversion is done
+ ---@return nil
+ function ads1x15Obj:startread(callback) end
++
++return ads1115
+diff --git a/library/bh1750.lua b/library/bh1750.lua
+--- a/library/bh1750.lua
++++ b/library/bh1750.lua
+@@ -13,11 +13,12 @@
+ function bh1750.init(sda, scl) end
+ 
+ ---Reads lux value from the sensor.
+----@return number Lux @value.
+ function bh1750.read() end
+ 
+ ---Function used to return last read\
+ ---lux value.
+----@return number @Last known lux value.
++---@return number? @Last known lux value, if read.
+ ---@nodiscard
+ function bh1750.getlux() end
++
++return bh1750
+diff --git a/library/bme280.lua b/library/bme280.lua
+--- a/library/bme280.lua
++++ b/library/bme280.lua
+@@ -2,10 +2,12 @@
+ 
+ --=== bme280 ===
+ 
+----@class bme280
+-bme280 = {}
++---@class(local) bme280Module
++local bme280 = {}
+ 
+ ---@class bme280Obj
++---@field id integer
++---@field addr integer
+ local bme280Obj = {}
+ 
+ ---Creates bme280sensor object and initializes the module. Initialization is mandatory before reading values.\
+@@ -18,8 +20,8 @@
+ ---@param power_mode? number @(optional) Controls the sensor mode of the device. Default sensor more is normal.
+ ---@param inactive_duration? number @(optional) Controls inactive duration in normal mode. Default inactive duration is 20ms.
+ ---@param IIR_filter? number @(optional) Controls the time constant of the IIR filter. Default filter coefficient is 16.
+----@param cold_start? number @(optional) If **0** then the BME280 chip is not initialised.
+----@return bme280Obj @BME280 Sensor Object (`nil` if initialization has failed)
++---@param full_init? boolean @Initialise the BME280 chip.
++---@return bme280Obj? @BME280 Sensor Object (`nil` if initialization has failed)
+ ---@nodiscard
+ function bme280.setup(
+ 	id,
+@@ -30,7 +32,7 @@
+ 	power_mode,
+ 	inactive_duration,
+ 	IIR_filter,
+-	cold_start
++	full_init
+ )
+ end
+ 
+@@ -43,9 +45,8 @@
+ ---@param power_mode? number @(optional) Controls the sensor mode of the device. Default sensor more is normal.
+ ---@param inactive_duration? number @(optional) Controls inactive duration in normal mode. Default inactive duration is 20ms.
+ ---@param IIR_filter? number @(optional) Controls the time constant of the IIR filter. Default filter coefficient is 16.
+----@param cold_start? number @(optional) If **0** then the BME280 chip is not initialised.
+----@return bme280Obj @BME280 Sensor Object (`nil` if initialization has failed)
+----@nodiscard
++---@param full_init? boolean @Initialise the BME280 chip.
++---@return bme280Obj? @BME280 Sensor Object (`nil` if initialization has failed)
+ function bme280Obj:setup(
+ 	id,
+ 	address,
+@@ -55,7 +56,7 @@
+ 	power_mode,
+ 	inactive_duration,
+ 	IIR_filter,
+-	cold_start
++	full_init
+ )
+ end
+ 
+@@ -65,14 +66,14 @@
+ ---@param QNH number @current sea level pressure
+ ---@return number altitude @in meters of measurement point
+ ---@nodiscard
+-function bme280Obj:altitude(P, QNH) end
++function bme280Obj.altitude(P, QNH) end
+ 
+ ---For given temperature and relative humidity returns the dew point in celsius.
+ ---@param H number @relative humidity in percent (100 means 100%)
+ ---@param T number @temperate in celsius
+ ---@return number dewpoint @dew point in celsisus
+ ---@nodiscard
+-function bme280Obj:dewpoint(H, T) end
++function bme280Obj.dewpoint(H, T) end
+ 
+ ---For given altitude converts the air pressure to sea level\
+ ---air pressure (QNH).
+@@ -80,26 +81,28 @@
+ ---@param altitude number @in meters of measurement point
+ ---@return number P @sea level pressure
+ ---@nodiscard
+-function bme280Obj:qfe2qnh(P, altitude) end
++function bme280Obj.qfe2qnh(P, altitude) end
+ 
+ ---Reads the sensor and returns the temperature, the air pressure,\
+ ---the air relative humidity and see level pressure when `altitude` is specified.
+ ---@param altitude? number @"(optional) altitude in meters of measurement point.  \n If provided also the air pressure converted to sea level air pressure is returned."
+----@return number T @temperature in celsius
+----@return number P @air pressure in hectopascals
+----@return number H @relative humidity in percent
+----@return number QNH @"(optional) QNH air pressure in hectopascals  \n (when `altitude` is specified)"
++---@return number? T @temperature in celsius
++---@return number? P @air pressure in hectopascals
++---@return number? H @relative humidity in percent
++---@return number? QNH @"(optional) QNH air pressure in hectopascals  \n (when `altitude` is specified)"
+ --- Returns `nil` if the readout is not successful.
+ ---@nodiscard
+ function bme280Obj:read(altitude) end
+ 
+ ---Starts readout (turns the sensor into forced mode). After the readout the sensor turns to sleep mode.\
+ ---Callback function is called with readout results.
+----@param callback? function @(optional) if provided it will be invoked after given delay. Callback parameters are:
++---@param callback fun(t: number?, p: number?, h: number?, qnh: number?) @Called after the delay.
+ --- - T - temperature in celsius (number)
+ --- - P - air pressure in hectopascals (number)
+ --- - H - relative humidity in percent (number)
+----@param delay? number @"(optional) sets sensor to forced mode and calls the callback (if provided)  \n after given number of milliseconds. For **0** the default delay is set to 113ms."
+----@param altitude number @in meters of measurement point (QNH is returned when specified)
++---@param delay? number @"(optional) sets sensor to forced mode and calls the callback  \n after given number of milliseconds. For **0** the default delay is set to 113ms."
++---@param altitude? number @in meters of measurement point (QNH is returned when specified)
+ ---@return nil
+ function bme280Obj:startreadout(callback, delay, altitude) end
++
++return bme280
+diff --git a/library/bme280_c_module.lua b/library/bme280_c_module.lua
+--- a/library/bme280_c_module.lua
++++ b/library/bme280_c_module.lua
+@@ -1,4 +1,7 @@
+ ---@meta
++
++---@class bme280
++bme280 = {}
+ 
+ --=== bme280_c_module ===
+ 
+diff --git a/library/cohelper.lua b/library/cohelper.lua
+--- a/library/cohelper.lua
++++ b/library/cohelper.lua
+@@ -3,10 +3,13 @@
+ --=== cohelper ===
+ 
+ ---@class cohelper
+-cohelper = {}
++local cohelper = {}
+ 
+ ---Execute a function which is wrapped by a coroutine handler.
+----@param func function @Lua function to be executed as a coroutine.
+----@param params any @"list of 0 or more parameters used to initialise func.  \n the number and types must be matched to the funct declaration"
+----@return any @Return result of first yield.
+-function cohelper.exec(func, params) end
++---@param func fun(yield: fun(count?: integer): integer, ...: any): ...any @Lua function to be executed as a coroutine.
++---@param ... any @"list of 0 or more parameters used to initialise func.  \n the number and types must be matched to the funct declaration"
++---@return boolean success
++---@return ... any
++function cohelper.exec(func, ...) end
++
++return cohelper
+diff --git a/library/ds18b20.lua b/library/ds18b20.lua
+--- a/library/ds18b20.lua
++++ b/library/ds18b20.lua
+@@ -3,11 +3,11 @@
+ --=== ds18b20 ===
+ 
+ ---@class ds18b20
+----@field K string @Kelvin
+----@field C string @Celsius
+----@field F string @Fahrenheit
+----@field sens table @A table with sensors present on the bus. It includes its address (8 bytes) and information whether the sensor is parasite-powered (9-th byte, 0 or 1).
+----@field temp table @A table with readout values (also passed as a parameter to callback function). It is addressed by sensor addresses.
++---@field K 'K' @Kelvin
++---@field C 'C' @Celsius
++---@field F 'F' @Fahrenheit
++---@field sens string[] @A table with sensors present on the bus. It includes its address (8 bytes) and information whether the sensor is parasite-powered (9-th byte, 0 or 1).
++---@field temp table<string, number> @A table with readout values (also passed as a parameter to callback function). It is addressed by sensor addresses.
+ ds18b20 = {}
+ 
+ ---Enables debug output of the module.
+@@ -16,10 +16,12 @@
+ 
+ ---Scans the bus for DS18B20 sensors (optional), starts a readout (conversion) for all sensors and calls a callback function\
+ ---when all temperatures are available.
+----@param callback function @"that receives all results when all conversions finish. The callback function has one parameter -  \n an array addressed by sensor addresses and a value of the temperature (string for integer version)."
+----@param pin integer @pin of the one-wire bus. If nil, GPIO0 (3) is used.
+----@param unit string @"unit can be Celsius ("C" or `ds18b20.C`), Kelvin ("K" or `ds18b20.K`) or Fahrenheit ("F" or `ds18b20.F`).  \n If not specified (`nil`) latest used unit is used."
+----@param force_search number @"if not `nil` a bus search for devices is performed before readout. If `nil` the existing list of sensors  \n in memory is used. If the bus has not been searched yet the search performed as well."
+----@param save_search number @"if not `nil` found sensors are saved to the file `ds18b20_save.lc`. When `read_temp` is called, list of sensors  \n in memory is empty and file `ds18b20_save.lc` is present then sensor addresses are loaded from file - useful when running from  \n batteries & deepsleep - immediate readout is performed (no bus scan)."
++---@param callback? fun(values: table<string, number>) @"that receives all results when all conversions finish. The callback function has one parameter -  \n an array addressed by sensor addresses and a value of the temperature (string for integer version)."
++---@param pin? integer @pin of the one-wire bus. If nil, GPIO0 (3) is used.
++---@param unit? string @"unit can be Celsius ("C" or `ds18b20.C`), Kelvin ("K" or `ds18b20.K`) or Fahrenheit ("F" or `ds18b20.F`).  \n If not specified (`nil`) latest used unit is used."
++---@param force_search? boolean|number @"if truthy a bus search for devices is performed before readout. If `nil` the existing list of sensors  \n in memory is used. If the bus has not been searched yet the search performed as well."
++---@param save_search? boolean|number @"if truthy found sensors are saved to the file `ds18b20_save.lc`. When `read_temp` is called, list of sensors  \n in memory is empty and file `ds18b20_save.lc` is present then sensor addresses are loaded from file - useful when running from  \n batteries & deepsleep - immediate readout is performed (no bus scan)."
+ ---@return nil
+ function ds18b20:read_temp(callback, pin, unit, force_search, save_search) end
++
++return ds18b20
+diff --git a/library/ds3231.lua b/library/ds3231.lua
+--- a/library/ds3231.lua
++++ b/library/ds3231.lua
+@@ -10,6 +10,7 @@
+ ---@field HOUR integer
+ ---@field DAY integer
+ ---@field DATE integer
++---@field DISABLE integer
+ ds3231 = {}
+ 
+ ---Sets the current date and time.
+@@ -78,3 +79,5 @@
+ 
+ ---@return nil
+ function ds3231.resetStopFlag() end
++
++return ds3231
+diff --git a/library/fifo.lua b/library/fifo.lua
+--- a/library/fifo.lua
++++ b/library/fifo.lua
+@@ -3,7 +3,7 @@
+ --=== fifo ===
+ 
+ ---@class FIFO
+-FIFO = {}
++local FIFO = {}
+ 
+ ---@class fifo
+ local fifo = {}
+@@ -17,7 +17,7 @@
+ ---Fetch an element from the fifo and pass it to the function `k`, together with a boolean\
+ ---indicating whether this is the last element in the fifo. If the fifo is empty,\
+ ---`k` will not be called and the fifo will enter "immediate dequeue" mode.
+----@param k function
++---@param k fun(value: any, last: boolean): any, boolean?
+ ---@return boolean @`true` if the queue contained at least one non-phantom entry, `false` otherwise.
+ function fifo:dequeue(k) end
+ 
+@@ -26,5 +26,7 @@
+ ---element of the fifo (usually, but not necessarily, `a`) to `k`, as if\
+ ---`fifo:dequeue(k)` had been called, and exit "immediate dequeue" mode.
+ ---@param a any
+----@param k any
++---@param k? fun(value: any, last: boolean): any, boolean?
+ function fifo:queue(a, k) end
++
++return FIFO
+diff --git a/library/file_lfs.lua b/library/file_lfs.lua
+--- a/library/file_lfs.lua
++++ b/library/file_lfs.lua
+@@ -3,7 +3,7 @@
+ --=== file_lfs ===
+ 
+ ---@class file_lfs : file
+-file_lfs = {}
++local file_lfs = {}
+ 
+ ---@class lfsFileObj
+ local lfsFileObj = {}
+@@ -11,7 +11,7 @@
+ ---Lists all files in the file system. It works almost in the same way as `file.list()`
+ ---@param pattern? string @(optional) only files matching the Lua pattern will be returned
+ ---@param SPIFFS_only? any @"(optional) if not `nil` LFS files won't be included in the result  \n (LFS files are returned only if the parameter is `nil`)"
+----@return table @a Lua table which contains all {file name: file size} pairs, if no pattern given.
++---@return table<string, integer> @a Lua table which contains all {file name: file size} pairs, if no pattern given.
+ ---If a pattern is given, only those file names matching the pattern (interpreted as\
+ ---a traditional [Lua pattern](https://www.lua.org/pil/20.2.html), not, say, a UNIX shell glob) will be included in the resulting\
+ ---table. `file.list` will throw any errors encountered during pattern matching.
+@@ -42,7 +42,7 @@
+ 
+ --- Read content from the open file. It has the same parameters and returns values as\
+ ---`file.read()` / `file.obj:read()`
+----@param n_or_char? integer @(optional)
++---@param n_or_char? integer|string @(optional)
+ ---  - if nothing passed in, then read up to `FILE_READ_CHUNK` bytes or the entire file (whichever is smaller).
+ ---  - if passed a number `n`, then read up to `n` bytes or the entire file (whichever is smaller).
+ ---  - if passed a string containing the single character `char`, then read until `char` appears next\
+@@ -53,7 +53,7 @@
+ 
+ --- Read content from the open file. It has the same parameters and returns values as\
+ ---`file.read()` / `file.obj:read()`
+----@param n_or_char? integer @(optional)
++---@param n_or_char? integer|string @(optional)
+ ---  - if nothing passed in, then read up to `FILE_READ_CHUNK` bytes or the entire file (whichever is smaller).
+ ---  - if passed a number `n`, then read up to `n` bytes or the entire file (whichever is smaller).
+ ---  - if passed a string containing the single character `char`, then read until `char` appears next\
+@@ -65,14 +65,14 @@
+ --- Read the next line from the open file. Lines are defined as zero or more bytes ending with a EOL ('\n') byte.\
+ ---If the next line is longer than 1024, this function only returns the first 1024 bytes.\
+ --- It has the same parameters and return values as `file.readline()` / `file.obj:readline()`
+----@return string @File content in string, line by line, including EOL('\n'). Return `nil` when EOF.
++---@return string? @File content in string, line by line, including EOL('\n'). Return `nil` when EOF.
+ ---@nodiscard
+ function file_lfs.readline() end
+ 
+ --- Read the next line from the open file. Lines are defined as zero or more bytes ending with a EOL ('\n') byte.\
+ ---If the next line is longer than 1024, this function only returns the first 1024 bytes.\
+ --- It has the same parameters and return values as `file.readline()` / `file.obj:readline()`
+----@return string @File content in string, line by line, including EOL('\n'). Return `nil` when EOF.
++---@return string? @File content in string, line by line, including EOL('\n'). Return `nil` when EOF.
+ ---@nodiscard
+ function lfsFileObj:readline() end
+ 
+@@ -102,7 +102,7 @@
+ 
+ ---Get attribtues of a file or directory in a table.
+ ---@param filename string @file name
+----@return { size:number, name:string, time:table, is_dir:boolean, is_rdonly:boolean, is_hidden:boolean, is_sys:boolean, is_arch:boolean, is_LFS:boolean } @table containing file attributes. Elements of the table are:
++---@return { size:number, name:string, time:table, is_dir:boolean, is_rdonly:boolean, is_hidden:boolean, is_sys:boolean, is_arch:boolean, is_LFS?:boolean }? @table containing file attributes. Elements of the table are:
+ --- - **size** file size in bytes
+ --- - **name** file name
+ --- - **time** table with time stamp information. Default is\
+@@ -117,3 +117,7 @@
+ ---in the `file.stat()` result table - **the only difference to `file.stat()`**
+ ---@nodiscard
+ function file_lfs.stat(filename) end
++
++function lfsFileObj:close() end
++
++return file_lfs
+diff --git a/library/ftpserver.lua b/library/ftpserver.lua
+--- a/library/ftpserver.lua
++++ b/library/ftpserver.lua
+@@ -2,8 +2,14 @@
+ 
+ --=== ftpserver ===
+ 
++---Available globally only while the server is running.
++---@type FTP?
++FTP = nil
++
+ ---@class FTP
+-FTP = {}
++---@field server? server
++---@field client table
++local FTP = {}
+ 
+ ---Create the FTP server on the standard ports 20 and 21.\
+ ---The global variable FTP is set to the server object.
+@@ -16,8 +22,8 @@
+ ---Wrapper to `createServer()` which also connects to the WiFi channel.
+ ---@param user string @Username for access to the server
+ ---@param pass string @Password for access to the server
+----@param ssid string @SSID for WiFi service
+----@param wifipwd string @password for WiFi service
++---@param ssid? string @SSID for WiFi service
++---@param wifipwd? string @password for WiFi service
+ ---@param dbgFlag? boolean @optional flag. If set `true` then internal debug output is printed
+ ---@return nil
+ function FTP:open(user, pass, ssid, wifipwd, dbgFlag) end
+@@ -26,3 +32,5 @@
+ ---and return all resources to Lua.
+ ---@return nil
+ function FTP:close() end
++
++return FTP
+diff --git a/library/gossip.lua b/library/gossip.lua
+--- a/library/gossip.lua
++++ b/library/gossip.lua
+@@ -3,14 +3,18 @@
+ --=== gossip ===
+ 
+ ---@class gossip
+-gossip = {}
++---@field started boolean
++---@field config GossipCfg
++---@field networkState table
++---@field updateCallback? fun(data: table)
++local gossip = {}
+ 
+ ---@class GossipCfg
+----@field seedList table
+----@field roundInterval integer
+----@field comPort integer
+----@field debug boolean
+----@field debugOutput function
++---@field seedList? string[]
++---@field roundInterval? integer
++---@field comPort? integer
++---@field debug? boolean
++---@field debugOutput? fun(message: string)
+ 
+ ---Sets the configuration for gossip.
+ ---@param config GossipCfg @table. The available options are:
+@@ -32,16 +36,6 @@
+ ---to `true` and initiates the revision.
+ function gossip.start() end
+ 
+----If declared, this function will get called every time\
+----there is a SYN with new data.
+----```lua
+----gossip.callbackFunction = function(data)
+----  processData(data)
+----end
+----gossip.callbackFunction = nil -- stop the callback
+----```
+-function gossip.callbackFunction() end
+-
+ ---Send a SYN request outside of the normal gossip round.\
+ ---The IP is optional and if none given, it will pick a random node.
+ ---@param data any|nil @"By calling `pushGossip(nil)` you effectively remove  \n the **data** table  from the node's network state and notify other nodes of this."
+@@ -51,6 +45,7 @@
+ ---The only scenario when rev should be set manually is when a new node is added to\
+ ---the network and has the same IP. Having a smaller revision than the previous node\
+ ---with the same IP would make gossip think the data it received is old, thus ignoring it.
++---@param number integer
+ function gossip.setRevFileValue(number) end
+ 
+ ---The network state can be directly accessed as a Lua table:\
+@@ -58,3 +53,5 @@
+ ---@return string @JSON formatted string regarding the network state.
+ ---@nodiscard
+ function gossip.getNetworkState() end
++
++return gossip
+diff --git a/library/hdc1000.lua b/library/hdc1000.lua
+--- a/library/hdc1000.lua
++++ b/library/hdc1000.lua
+@@ -1,4 +1,4 @@
+----@meta
++---@meta HDC1000
+ 
+ --=== hdc1000 ===
+ 
+@@ -6,14 +6,14 @@
+ HDC1000 = {}
+ 
+ ---Function to setup the HDC1000 sensor.
+----@param drdyn number @DRDYn pin number.
++---@param drdyn integer|false @DRDYn pin number.
+ ---@return nil
+ function HDC1000.setup(drdyn) end
+ 
+ ---Function to configure various options of HDC1000 sensor.
+----@param address number @I²C sensor address. Default value is 0x40.
+----@param resolution number @Temperature and humidity sensor resolution.
+----@param heater number @Heater setting. 0x20 to enable and 0x00 to disable.
++---@param address? number @I²C sensor address. Default value is 0x40.
++---@param resolution? number @Temperature and humidity sensor resolution.
++---@param heater? number @Heater setting. 0x20 to enable and 0x00 to disable.
+ ---@return nil
+ function HDC1000.config(address, resolution, heater) end
+ 
+@@ -31,3 +31,5 @@
+ ---is bellow or above 2.8V.
+ ---@return boolean @"`true` if battery voltage is bellow 2.8V,  \n `false` otherwise."
+ function HDC1000.batteryDead() end
++
++return HDC1000
+diff --git a/library/httpserver.lua b/library/httpserver.lua
+--- a/library/httpserver.lua
++++ b/library/httpserver.lua
+@@ -2,12 +2,35 @@
+ 
+ --=== httpserver ===
+ 
++---@class(local) httpserver.Request
++---@field conn socket
++---@field method string
++---@field url string
++---@field onheader? fun(self: httpserver.Request, name: string, value: string)
++---@field ondata? fun(self: httpserver.Request, chunk?: string)
++
++---@class(local) httpserver.Response
++local response = {}
++
++---@param name string
++---@param value string
++function response:send_header(name, value) end
++
++---@param data? string
++---@param status? integer
++function response:send(data, status) end
++
++---@param data? string
++---@param status? integer
++function response:finish(data, status) end
++
+ ---@class httpserver
+-httpserver = {}
++local httpserver = {}
+ 
+ ---Function to start HTTP server.
+ ---@param port integer @Port number for HTTP server. Most HTTP servers listen at port 80.
+----@param handler fun(req:any, res:any) @"callback function for when HTTP request was made.  \n Callback function handler(req, res) has 2 arguments: `req` (request) and `res` (response)."
+----@return any @net.server sub module.
+----@nodiscard
++---@param handler fun(req: httpserver.Request, res: httpserver.Response) @"callback function for when HTTP request was made.  \n Callback function handler(req, res) has 2 arguments: `req` (request) and `res` (response)."
++---@return server @net.server sub module.
+ function httpserver.createServer(port, handler) end
++
++return httpserver
+diff --git a/library/imap.lua b/library/imap.lua
+--- a/library/imap.lua
++++ b/library/imap.lua
+@@ -24,7 +24,7 @@
+ 
+ ---Function to check the most recent email number.\
+ ---Should only be called after examine function.
+----@return number @The most recent email number.
++---@return string|integer @The most recent email number.
+ ---@nodiscard
+ function imap.get_most_recent_num() end
+ 
+@@ -41,19 +41,19 @@
+ 
+ ---Fetches an e-mails header field e.g. SUBJECT, FROM, DATE.
+ ---@param socket any @IMAP TCP socket object created using `net.createConnection`
+----@param msg_number number @The email number to read e.g. 1 will read fetch the latest/newest email
++---@param msg_number string|integer @The email number to read e.g. 1 will read fetch the latest/newest email
+ ---@param field string @A header field such as SUBJECT, FROM, or DATE
+ ---@return nil
+ function imap.fetch_header(socket, msg_number, field) end
+ 
+ ---Function to get the last email read's body.
+----@return any @The last email read's body.
++---@return string @The last email read's body.
+ ---@nodiscard
+ function imap.get_body() end
+ 
+ ---Sends the IMAP command to fetch a plain text version of the email's body.
+ ---@param socket any @IMAP TCP socket object created using `net.createConnection`
+----@param msg_number number @The email number to obtain e.g. **1** will obtain the latest email.
++---@param msg_number string|integer @The email number to obtain e.g. **1** will obtain the latest email.
+ ---@return nil
+ function imap.fetch_body_plain_text(socket, msg_number) end
+ 
+@@ -61,3 +61,5 @@
+ ---@param socket any @"IMAP TCP socket object created  \n using `net.createConnection`"
+ ---@return nil
+ function imap.logout(socket) end
++
++return true
+diff --git a/library/lc-gpio4bit.lua b/library/lc-gpio4bit.lua
+new file mode 100644
+--- /dev/null
++++ b/library/lc-gpio4bit.lua
+@@ -0,0 +1,32 @@
++---@meta
++
++---@class gpio4bitCfg
++---@field rs? integer
++---@field rw? integer
++---@field en? integer
++---@field backlight? integer
++---@field d4? integer
++---@field d5? integer
++---@field d6? integer
++---@field d7? integer
++
++---Loading GPIO 4 bit backend module returns initialization closure.\
++---It configures GPIO 4 bit backend and returns backend object.
++---@param tbl gpio4bitCfg @>
++--- - **rs**: GPIO pin connected to RS pin. Defaults to 0
++--- - **rw**: GPIO pin connected to RW pin. If set to `nil` then busy returns false,\
++---position returns 0 and read returns nil. Note that\
++---RW pin must be pulled to the ground if not connected to GPIO
++--- - **en**: GPIO pin connected to EN pin. Defaults to 1
++--- - **backlight**: GPIO pin controlling backlight. It is assumed, that high level\
++---turns backlight on, low level turns backlight off. If set to `nil`\
++---then backlight function will not be available
++--- - **d4**: GPIO pin connected to D4 pin. Defaults to 2
++--- - **d5**: GPIO pin connected to D5 pin. Defaults to 3
++--- - **d6**: GPIO pin connected to D6 pin. Defaults to 4
++--- - **d7**: GPIO pin connected to D7 pin. Defaults to 5
++---@return backend_obj @backend object
++---@nodiscard
++local function create(tbl) end
++
++return create
+diff --git a/library/lc-gpio8bit.lua b/library/lc-gpio8bit.lua
+new file mode 100644
+--- /dev/null
++++ b/library/lc-gpio8bit.lua
+@@ -0,0 +1,40 @@
++---@meta
++
++---@class gpio8bitCfg
++---@field rs? integer
++---@field rw? integer
++---@field en? integer
++---@field backlight? integer
++---@field d0? integer
++---@field d1? integer
++---@field d2? integer
++---@field d3? integer
++---@field d4? integer
++---@field d5? integer
++---@field d6? integer
++---@field d7? integer
++
++---Loading GPIO 8 bit backend module returns initialization closure.\
++---It configures GPIO 8 bit backend and returns backend object.
++---@param tbl gpio8bitCfg @>
++--- - **rs**: GPIO pin connected to RS pin. Defaults to 0
++--- - **rw**: GPIO pin connected to RW pin. If set to `nil` then busy returns false,\
++---position returns 0 and read returns nil.\
++---Note that RW pin must be pulled to the ground if not connected to GPIO
++--- - **en**: GPIO pin connected to EN pin. Defaults to 1
++--- - **backlight**: GPIO pin controlling backlight. It is assumed,\
++---that high level turns backlight on, low level turns backlight off.\
++---If set to `nil` then backlight function will not be available
++--- - **d0**: GPIO pin connected to D0 pin. Defaults to 2
++--- - **d1**: GPIO pin connected to D1 pin. Defaults to 3
++--- - **d2**: GPIO pin connected to D2 pin. Defaults to 4
++--- - **d3**: GPIO pin connected to D3 pin. Defaults to 5
++--- - **d4**: GPIO pin connected to D4 pin. Defaults to 6
++--- - **d5**: GPIO pin connected to D5 pin. Defaults to 7
++--- - **d6**: GPIO pin connected to D6 pin. Defaults to 8
++--- - **d7**: GPIO pin connected to D7 pin. Defaults to 9
++---@return backend_obj @backend object
++---@nodiscard
++local function create(tbl) end
++
++return create
+diff --git a/library/lc-i2c4bit.lua b/library/lc-i2c4bit.lua
+new file mode 100644
+--- /dev/null
++++ b/library/lc-i2c4bit.lua
+@@ -0,0 +1,40 @@
++---@meta
++
++---@class i2c4bitCfg
++---@field sda? integer
++---@field scl? integer
++---@field id? integer
++---@field address? integer
++---@field speed? integer
++---@field rs? integer
++---@field rw? integer
++---@field en? integer
++---@field backlight? integer
++---@field d4? integer
++---@field d5? integer
++---@field d6? integer
++---@field d7? integer
++
++---Loading I²C backend module returns initialization closure.\
++---It configures I²C backend and returns backend object.
++---@param tbl i2c4bitCfg @In most cases only **sda** and **scl** parameters are required
++--- - **sda**: I²C data pin. If set to `nil`,\
++---I²C bus initialization step via `i2c.setup` will be skipped
++--- - **scl**: I²C clock pin. If set to `nil`,\
++---I²C bus initialization step via `i2c.setup` will be skipped
++--- - **id**: I²C bus ID. Defaults to 0
++--- - **address**: chip I²C address. Defaults to 0x27 (default PCF8574 address)
++--- - **speed**: I²C speed. Defaults to i2c.SLOW
++--- - **rs**: bit position assigned to RS pin in I²C word. Defaults to 0
++--- - **rw**: bit position assigned to RW pin in I²C word. Defaults to 1
++--- - **en**: bit position assigned to EN pin in I²C word. Defaults to 2
++--- - **backlight**: bit position assigned to backlight pin in I²C word. Defaults to 3
++--- - **d4**: bit position assigned to D4 pin in I²C word. Defaults to 4
++--- - **d5**: bit position assigned to D5 pin in I²C word. Defaults to 5
++--- - **d6**: bit position assigned to D6 pin in I²C word. Defaults to 6
++--- - **d7**: bit position assigned to D7 pin in I²C word. Defaults to 7
++---@return backend_obj @backend object
++---@nodiscard
++local function create(tbl) end
++
++return create
+diff --git a/library/liquidcrystal.lua b/library/liquidcrystal.lua
+--- a/library/liquidcrystal.lua
++++ b/library/liquidcrystal.lua
+@@ -6,119 +6,21 @@
+ local lc = {}
+ 
+ ---@class backend_obj
+-
+----@class i2c4bitCfg
+----@field sda integer
+----@field scl integer
+----@field busid integer
+----@field busad integer
+----@field speed integer
+----@field rs integer
+----@field rw integer
+----@field en integer
+----@field bl integer
+----@field d4 integer
+----@field d5 integer
+----@field d6 integer
+----@field d7 integer
+-
+----Loading I²C backend module returns initialization closure.\
+----It configures I²C backend and returns backend object.
+----@param tbl i2c4bitCfg @In most cases only **sda** and **scl** parameters are required
+---- - **sda**: I²C data pin. If set to `nil`,\
+----I²C bus initialization step via `i2c.setup` will be skipped
+---- - **scl**: I²C clock pin. If set to `nil`,\
+----I²C bus initialization step via `i2c.setup` will be skipped
+---- - **busid**: I²C bus ID. Defaults to 0
+---- - **busad**: chip I²C address. Defaults to 0x27 (default PCF8574 address)
+---- - **speed**: I²C speed. Defaults to i2c.SLOW
+---- - **rs**: bit position assigned to RS pin in I²C word. Defaults to 0
+---- - **rw**: bit position assigned to RW pin in I²C word. Defaults to 1
+---- - **en**: bit position assigned to EN pin in I²C word. Defaults to 2
+---- - **bl**: bit position assigned to backlight pin in I²C word. Defaults to 3
+---- - **d4**: bit position assigned to D4 pin in I²C word. Defaults to 4
+---- - **d5**: bit position assigned to D5 pin in I²C word. Defaults to 5
+---- - **d6**: bit position assigned to D6 pin in I²C word. Defaults to 6
+---- - **d7**: bit position assigned to D7 pin in I²C word. Defaults to 7
+----@return backend_obj @backend object
+----@nodiscard
+-function i2c4bit_meta(tbl) end
+-
+----@class gpio4bitCfg
+----@field rs integer
+----@field rw integer
+----@field en integer
+----@field bl integer
+----@field d4 integer
+----@field d5 integer
+----@field d6 integer
+----@field d7 integer
+-
+----Loading GPIO 4 bit backend module returns initialization closure.\
+----It configures GPIO 4 bit backend and returns backend object.
+----@param tbl gpio4bitCfg @>
+---- - **rs**: GPIO pin connected to RS pin. Defaults to 0
+---- - **rw**: GPIO pin connected to RW pin. If set to `nil` then busy,\
+----position and readChar functions will not be available. Note that\
+----RW pin must be pulled to the ground if not connected to GPIO
+---- - **en**: GPIO pin connected to EN pin. Defaults to 1
+---- - **bl**: GPIO pin controlling backlight. It is assumed, that high level\
+----turns backlight on, low level turns backlight off. If set to `nil`\
+----then backlight function will not be available
+---- - **d4**: GPIO pin connected to D4 pin. Defaults to 2
+---- - **d5**: GPIO pin connected to D5 pin. Defaults to 3
+---- - **d6**: GPIO pin connected to D6 pin. Defaults to 4
+---- - **d7**: GPIO pin connected to D7 pin. Defaults to 5
+----@return backend_obj @backend object
+----@nodiscard
+-function gpio4bit_meta(tbl) end
+-
+----@class gpio8bitCfg
+----@field rs integer
+----@field rw integer
+----@field he integer
+----@field en integer
+----@field bl integer
+----@field d0 integer
+----@field d1 integer
+----@field d2 integer
+----@field d3 integer
+----@field d4 integer
+----@field d5 integer
+----@field d6 integer
+----@field d7 integer
+-
+----Loading GPIO 8 bit backend module returns initialization closure.\
+----It configures GPIO 8 bit backend and returns backend object.
+----@param tbl gpio8bitCfg @>
+---- - **rs**: GPIO pin connected to RS pin. Defaults to 0
+---- - **rw**: GPIO pin connected to RW pin. If set to `nil` then busy,\
+----position and readChar functions will not be available.\
+----Note that RW pin must be pulled to the ground if not connected to GPIO
+---- - **en**: GPIO pin connected to EN pin. Defaults to 1
+---- - **bl**: GPIO pin controlling backlight. It is assumed,\
+----that high level turns backlight on, low level turns backlight off.\
+----If set to `nil` then backlight function will not be available
+---- - **d0**: GPIO pin connected to D0 pin. Defaults to 2
+---- - **d1**: GPIO pin connected to D1 pin. Defaults to 3
+---- - **d2**: GPIO pin connected to D2 pin. Defaults to 4
+---- - **d3**: GPIO pin connected to D3 pin. Defaults to 5
+---- - **d4**: GPIO pin connected to D4 pin. Defaults to 6
+---- - **d5**: GPIO pin connected to D5 pin. Defaults to 7
+---- - **d6**: GPIO pin connected to D6 pin. Defaults to 8
+---- - **d7**: GPIO pin connected to D7 pin. Defaults to 9
+----@return backend_obj @backend object
+----@nodiscard
+-function gpio8bit_meta(tbl) end
++---@field command fun(self: backend_obj, command: integer): integer
++---@field busy fun(self: backend_obj): boolean
++---@field position fun(self: backend_obj): integer
++---@field write fun(self: backend_obj, value: integer): integer
++---@field read fun(self: backend_obj): integer?
++---@field backlight fun(self: backend_obj, on: boolean): boolean
+ 
+ ---Loading Liquidcrystal module returns initialization closure. It requires backend object and returns LCD object.
+ ---@param backend backend_obj @backend object
+----@param onelinemode boolean @`true` to use one line mode, `false` to use two line mode
+----@param eightdotsmode boolean @`true` to use 5x8 dot font, `false` to use 5x10 dot font
+----@param column_width number @"number of characters in column. Used for offset calculations in function cursorMove. If set to `nil`,  \n functionality of cursorMove will be limited. For most displays column width is 20 characters."
++---@param onelinemode? boolean @`true` to use one line mode, `false` to use two line mode
++---@param eightdotsmode? boolean @`true` to use 5x8 dot font, `false` to use 5x10 dot font
++---@param column_width? number @"number of characters in column. Used for offset calculations in function cursorMove. If set to `nil`,  \n functionality of cursorMove will be limited. For most displays column width is 20 characters."
+ ---@return lc LCD_obj @screen object
+ ---@nodiscard
+-function lc_meta(backend, onelinemode, eightdotsmode, column_width) end
++local function create(backend, onelinemode, eightdotsmode, column_width) end
+ 
+ ---Autoscroll text when printing. When turned off, cursor\
+ ---moves and text stays still, when turned on, vice versa.
+@@ -153,7 +55,7 @@
+ ---Move cursor to position. If **row** not specified,\
+ ---move cursor to address **col**.
+ ---@param col integer @"new cursor position column.  \n If row not specified, new cursor position address"
+----@param row integer @new cursor position row or `nil`
++---@param row? integer @new cursor position row or `nil`
+ ---@return any @sent data
+ function lc:cursorMove(col, row) end
+ 
+@@ -169,7 +71,7 @@
+ ---Define new custom char. Up to 8 custom characters with indexes 0 to 7\
+ ---may be defined in eight dot mode.
+ ---@param index number @custom char index in range from 0 to 7
+----@param bytes number @"array of 8 bytes in eight bit mode or 11 bytes in ten bit mode  \n (eleventh line is a cursor line that can also be used) that defines new char bitmap  \n line by line"
++---@param bytes integer[] @"array of 8 bytes in eight bit mode or 11 bytes in ten bit mode  \n (eleventh line is a cursor line that can also be used) that defines new char bitmap  \n line by line"
+ ---@return nil
+ function lc:customChar(index, bytes) end
+ 
+@@ -197,14 +99,14 @@
+ ---Return current character numerical representation. When\
+ ---using GPIO backend without **rw** argument specification\
+ ---function does nothing.
+----@return number @numerical representation of the current character
++---@return number? @numerical representation of the current character
+ ---@nodiscard
+ function lc:read() end
+ 
+ ---Return custom char byte array. When using GPIO backend\
+ --- without **rw** argument specification function returns zeros.
+ ---@param index integer custom char index in range from 0 to 7
+----@return table @table of size 8 in eight dot mode or 11 in ten dot mode.
++---@return integer[] @table of size 8 in eight dot mode or 11 in ten dot mode.
+ ---Each 8 bit number represents a character dot line
+ ---@nodiscard
+ function lc:readCustom(index) end
+@@ -222,6 +124,8 @@
+ function lc:scrollRight() end
+ 
+ ---Print text. vararg - strings or char codes.
+----@param ... string
++---@param ... string|number
+ ---@return nil
+ function lc:write(...) end
++
++return create
+diff --git a/library/lm92.lua b/library/lm92.lua
+--- a/library/lm92.lua
++++ b/library/lm92.lua
+@@ -61,3 +61,5 @@
+ ---@return number @High Window Temperature in degree Celsius.
+ ---@nodiscard
+ function lm92.getThigh() end
++
++return lm92
+diff --git a/library/mcp23008.lua b/library/mcp23008.lua
+--- a/library/mcp23008.lua
++++ b/library/mcp23008.lua
+@@ -3,6 +3,12 @@
+ --=== mcp23008 ===
+ 
+ ---@class mcp23008
++---@field INPUT integer
++---@field OUTPUT integer
++---@field HIGH integer
++---@field LOW integer
++---@field ENABLE integer
++---@field DISABLE integer
+ mcp23008 = {}
+ 
+ ---Sets the MCP23008 device address's last three bits.
+@@ -42,3 +48,5 @@
+ ---@return number @The GPPU byte i.e. state of all internal pull-up resistors
+ ---@nodiscard
+ function mcp23008.readGPPU() end
++
++return mcp23008
+diff --git a/library/mcp23017.lua b/library/mcp23017.lua
+--- a/library/mcp23017.lua
++++ b/library/mcp23017.lua
+@@ -9,33 +9,35 @@
+ ---@field GPB boolean
+ ---@field HIGH boolean
+ ---@field LOW boolean
++---@field address integer
++---@field i2cId integer
+ local mcp17 = {}
+ 
+ ---Configures the address of the module and tests the connection to the i2c bus.
+----@param address number @address for MCP23017, default: 0x20 (should be between 0x20 and 0x27)
++---@param address number @address for MCP23017, (should be between 0x20 and 0x27)
+ ---@param i2c_id number @id for the i2c bus connection (remember to call i2c.setup before)
+ ---@return mcp17 @"instance for mcp23017. `error` if MCP23017 address is out of range or device  \n MCP23017 on address not found."
+ ---@nodiscard
+-function mcp23017(address, i2c_id) end
++local function mcp23017(address, i2c_id) end
+ 
+ ---Set the mode of a single channel. This can be OUTPUT or INPUT.
+----@param register number @the side of channels (GPA or GPB)
+----@param pin number @the number to be set for the channel (0-15)
+----@param mode number @"the mode for the channel.  \n This can be mcp23017.INPUT or mcp23017.OUTPUT"
+----@return boolean @`true`, in case of error `nil`.
++---@param register boolean @the side of channels (GPA or GPB)
++---@param pin integer @the number to be set for the channel (0-7)
++---@param mode boolean @"the mode for the channel.  \n This can be mcp23017.INPUT or mcp23017.OUTPUT"
++---@return true
+ function mcp17:setMode(register, pin, mode) end
+ 
+ ---Set the state of a single channel. This can be HIGH or LOW.
+----@param register number @the side of channels (GPA or GPB)
+----@param pin number @the number to be set for the channel (0-15)
+----@param state number @"the state for the channel.  \n This can be mcp23017.HIGH or mcp23017.LOW"
+----@return boolean @`true`, in case of error `nil`.
++---@param register boolean @the side of channels (GPA or GPB)
++---@param pin integer @the number to be set for the channel (0-7)
++---@param state boolean @"the state for the channel.  \n This can be mcp23017.HIGH or mcp23017.LOW"
++---@return true
+ function mcp17:setPin(register, pin, state) end
+ 
+ ---Set the state of a single channel. This can be HIGH or LOW.
+----@param register number @the side of channels (GPA or GPB)
+----@param pin number @the number to be set for the channel (0-15)
+----@return boolean @`true` for HIGH, `false` for LOW, in case of error `nil`.
++---@param register boolean @the side of channels (GPA or GPB)
++---@param pin integer @the number to be set for the channel (0-7)
++---@return boolean @`true` for HIGH, `false` for LOW.
+ ---@nodiscard
+ function mcp17:getPinState(register, pin) end
+ 
+@@ -44,22 +46,24 @@
+ function mcp17:reset() end
+ 
+ ---Enable or disable the internal pullup resistors.
+----@param register number @the side of channels (GPA or GPB)
++---@param register boolean @the side of channels (GPA or GPB)
+ ---@param byte number @byte to set the pullup resistors
+ function mcp17:setInternalPullUp(register, byte) end
+ 
+ ---Setup the mode of the channels with a whole byte.
+----@param register number @the side of channels (GPA or GPB)
++---@param register boolean @the side of channels (GPA or GPB)
+ ---@param byte number @byte to set the mode for all channels for this register
+ function mcp17:writeIODIR(register, byte) end
+ 
+ ---Setup the output state of the channels with a whole byte.
+----@param register number @the side of channels (GPA or GPB)
++---@param register boolean @the side of channels (GPA or GPB)
+ ---@param byte number @byte to set the state for all channels for this register
+ function mcp17:writeGPIO(register, byte) end
+ 
+ ---Read the input states of the channels with a whole byte.
+----@param register number @the side of channels (GPA or GPB)
++---@param register boolean @the side of channels (GPA or GPB)
+ ---@return number @byte with states
+ ---@nodiscard
+ function mcp17:readGPIO(register) end
++
++return mcp23017
+diff --git a/library/node.lua b/library/node.lua
+--- a/library/node.lua
++++ b/library/node.lua
+@@ -18,6 +18,8 @@
+ ---@field get function|nil
+ ---@field list table|nil
+ ---@field reload unknown
++---@field ftpserver? fun(): FTP
++---@field telnet? fun(): telnet
+ ---@field [string] function|nil
+ node.LFS = {}
+ 
+diff --git a/library/telnet.lua b/library/telnet.lua
+--- a/library/telnet.lua
++++ b/library/telnet.lua
+@@ -3,15 +3,18 @@
+ --=== telnet ===
+ 
+ ---@class telnet
+-telnet = {}
++---@field svr? server
++local telnet = {}
+ 
+ ---Open a telnet server based on the provided parameters.
+----@param ssid string
+----@param pwd string
+----@param port integer|`2323`
++---@param ssid? string
++---@param pwd? string
++---@param port? integer @Defaults to 23.
+ ---@return nil
+ function telnet:open(ssid, pwd, port) end
+ 
+ ---Close a telnet server and release all resources.
+ ---@return nil
+ function telnet:close() end
++
++return telnet
+diff --git a/library/u8g2.lua b/library/u8g2.lua
+--- a/library/u8g2.lua
++++ b/library/u8g2.lua
+@@ -1,133 +1,153 @@
+ ---@meta
+ 
+ --=== u8g2 ===
++
++---Initialize a display via I²C.
++---@param id integer @i2c interface id, see i2c module
++---@param address integer @I²C slave address of display (unshifted)
++---@param cb_fn? fun(rle_line: string?) @Run-length encoded line or nil at the start of a frame.
++---@overload fun(cb_fn: fun(rle_line: string?)): u8g2DispObj
++---@return u8g2DispObj @u8g2 display object
++---@nodiscard
++local function newI2C(id, address, cb_fn) end
++
++---Initialize a display via Hardware SPI.
++---@param bus integer @SPI master bus
++---@param cs integer @GPIO pin for CS
++---@param dc integer @GPIO pin for DC
++---@param res? integer @(optional) GPIO pin for RES, none if omitted
++---@param cb_fn? fun(rle_line: string?) @Run-length encoded line or nil at the start of a frame.
++---@overload fun(cb_fn: fun(rle_line: string?)): u8g2DispObj
++---@return u8g2DispObj @u8g2 display object
++---@nodiscard
++local function newSPI(bus, cs, dc, res, cb_fn) end
+ 
+ ---@class u8g2
+ ---I²C Display Drivers
+----@field ld7032_i2c_60x32 function
+----@field sh1106_i2c_128x64_vcomh0 function
+----@field sh1106_i2c_128x64_noname function
+----@field sh1107_i2c_64x128 function
+----@field sh1107_i2c_128x128 function
+----@field sh1107_i2c_seeed_96x96 function
+----@field sh1108_i2c_160x160 function
+----@field sh1122_i2c_256x64 function
+----@field ssd0323_i2c_os128064 function
+----@field ssd1305_i2c_128x32_noname function
+----@field ssd1306_i2c_64x48_er function
+----@field ssd1306_i2c_96x16_er function
+----@field ssd1306_i2c_128x32_univision function
+----@field ssd1306_i2c_128x64_alt0 function
+----@field ssd1306_i2c_128x64_noname function
+----@field ssd1306_i2c_128x64_vcomh0 function
+----@field ssd1309_i2c_128x64_noname0 function
+----@field ssd1309_i2c_128x64_noname2 function
+----@field ssd1318_i2c_128x96 function
+----@field ssd1318_i2c_128x96_xcp function
+----@field ssd1325_i2c_nhd_128x64 function
+----@field ssd1326_i2c_er_256x32 function
+----@field ssd1327_i2c_ea_w128128 function
+----@field ssd1327_i2c_midas_128x128 function
+----@field ssd1327_i2c_seeed_96x96 function
+----@field st7567_i2c_64x32 function
+----@field st7588_i2c_jlx12864 function
+----@field st75256_i2c_jlx256128 function
+----@field st75256_i2c_jlx256160 function
+----@field st75256_i2c_jlx240160 function
+----@field st75256_i2c_jlx25664 function
+----@field st75256_i2c_jlx172104 function
+----@field uc1601_i2c_128x32 function
+----@field uc1604_i2c_jlx19264 function
+----@field uc1608_i2c_240x128 function
+----@field uc1608_i2c_erc24064 function
+----@field uc1610_i2c_ea_dogxl160 function
+----@field uc1611_i2c_ea_dogm240 function
+----@field uc1611_i2c_ea_dogxl240 function
+----@field uc1611_i2c_ew50850 function
++---@field ld7032_i2c_60x32 $newI2C
++---@field sh1106_i2c_128x64_vcomh0 $newI2C
++---@field sh1106_i2c_128x64_noname $newI2C
++---@field sh1107_i2c_64x128 $newI2C
++---@field sh1107_i2c_128x128 $newI2C
++---@field sh1107_i2c_seeed_96x96 $newI2C
++---@field sh1108_i2c_160x160 $newI2C
++---@field sh1122_i2c_256x64 $newI2C
++---@field ssd0323_i2c_os128064 $newI2C
++---@field ssd1305_i2c_128x32_noname $newI2C
++---@field ssd1306_i2c_64x48_er $newI2C
++---@field ssd1306_i2c_96x16_er $newI2C
++---@field ssd1306_i2c_128x32_univision $newI2C
++---@field ssd1306_i2c_128x64_alt0 $newI2C
++---@field ssd1306_i2c_128x64_noname $newI2C
++---@field ssd1306_i2c_128x64_vcomh0 $newI2C
++---@field ssd1309_i2c_128x64_noname0 $newI2C
++---@field ssd1309_i2c_128x64_noname2 $newI2C
++---@field ssd1318_i2c_128x96 $newI2C
++---@field ssd1318_i2c_128x96_xcp $newI2C
++---@field ssd1325_i2c_nhd_128x64 $newI2C
++---@field ssd1326_i2c_er_256x32 $newI2C
++---@field ssd1327_i2c_ea_w128128 $newI2C
++---@field ssd1327_i2c_midas_128x128 $newI2C
++---@field ssd1327_i2c_seeed_96x96 $newI2C
++---@field st7567_i2c_64x32 $newI2C
++---@field st7588_i2c_jlx12864 $newI2C
++---@field st75256_i2c_jlx256128 $newI2C
++---@field st75256_i2c_jlx256160 $newI2C
++---@field st75256_i2c_jlx240160 $newI2C
++---@field st75256_i2c_jlx25664 $newI2C
++---@field st75256_i2c_jlx172104 $newI2C
++---@field uc1601_i2c_128x32 $newI2C
++---@field uc1604_i2c_jlx19264 $newI2C
++---@field uc1608_i2c_240x128 $newI2C
++---@field uc1608_i2c_erc24064 $newI2C
++---@field uc1610_i2c_ea_dogxl160 $newI2C
++---@field uc1611_i2c_ea_dogm240 $newI2C
++---@field uc1611_i2c_ea_dogxl240 $newI2C
++---@field uc1611_i2c_ew50850 $newI2C
+ ---SPI Display Drivers
+----@field hx1230_96x68 function
+----@field il3820_v2_296x128 function
+----@field ist3020_erc19264 function
+----@field lc7981_160x80 function
+----@field lc7981_160x160 function
+----@field lc7981_240x64 function
+----@field lc7981_240x128 function
+----@field ld7032_60x32 function
+----@field ls013b7dh03_128x128 function
+----@field max7219_32x8 function
+----@field nt7534_tg12864r function
+----@field pcd8544_84x48 function
+----@field pcf8812_96x65 function
+----@field sed1520_122x32 function
+----@field sh1107_64x128 function
+----@field sh1106_128x64_noname function
+----@field sh1106_128x64_vcomh0 function
+----@field sh1107_128x128 function
+----@field sh1108_160x160 function
+----@field sh1107_seeed_96x96 function
+----@field sh1122_256x64 function
+----@field ssd0323_os128064 function
+----@field ssd1305_128x32_noname function
+----@field ssd1306_64x48_er function
+----@field ssd1306_96x16_er function
+----@field ssd1306_128x32_univision function
+----@field ssd1306_128x64_alt0 function
+----@field ssd1306_128x64_noname function
+----@field ssd1306_128x64_vcomh0 function
+----@field ssd1309_128x64_noname0 function
+----@field ssd1309_128x64_noname2 function
+----@field ssd1318_128x96 function
+----@field ssd1318_128x96_xcp function
+----@field ssd1322_nhd_128x64 function
+----@field ssd1322_nhd_256x64 function
+----@field ssd1325_nhd_128x64 function
+----@field ssd1326_er_256x32 function
+----@field ssd1327_ea_w128128 function
+----@field ssd1327_midas_128x128 function
+----@field ssd1327_seeed_96x96 function
+----@field ssd1329_128x96_noname function
+----@field ssd1606_172x72 function
+----@field ssd1607_200x200 function
+----@field ssd1607_gd_200x200 function
+----@field ssd1607_ws_200x200 function
+----@field st7565_64128n function
+----@field st7565_ea_dogm132 function
+----@field st7565_ea_dogm128 function
+----@field st7565_erc12864 function
+----@field st7565_erc12864_alt function
+----@field st7565_lm6059 function
+----@field st7565_nhd_c12832 function
+----@field st7565_nhd_c12864 function
+----@field st7565_zolen_128x64 function
+----@field st7567_enh_dg128064i function
+----@field st7567_64x32 function
+----@field st7567_jlx12864 function
+----@field st7567_pi_132x64 function
+----@field st7586s_erc240160 function
+----@field st7586s_s028hn118a function
+----@field st7588_jlx12864 function
+----@field st7920_s_192x32 function
+----@field st7920_s_128x64 function
+----@field st75256_jlx25664 function
+----@field st75256_jlx172104 function
+----@field st75256_jlx240160 function
+----@field st75256_jlx256128 function
+----@field st75256_jlx256160 function
+----@field t6963_128x64 function
+----@field t6963_160x80 function
+----@field t6963_240x64 function
+----@field t6963_240x128 function
+----@field t6963_256x64 function
+----@field uc1601_128x32 function
+----@field uc1604_jlx19264 function
+----@field uc1608_240x128 function
+----@field uc1608_erc24064 function
+----@field uc1610_ea_dogxl160 function
+----@field uc1611_ea_dogm240 function
+----@field uc1611_ea_dogxl240 function
+----@field uc1611_ew50850 function
+----@field uc1701_ea_dogs102 function
+----@field uc1701_mini12864 function
++---@field hx1230_96x68 $newSPI
++---@field il3820_v2_296x128 $newSPI
++---@field ist3020_erc19264 $newSPI
++---@field lc7981_160x80 $newSPI
++---@field lc7981_160x160 $newSPI
++---@field lc7981_240x64 $newSPI
++---@field lc7981_240x128 $newSPI
++---@field ld7032_60x32 $newSPI
++---@field ls013b7dh03_128x128 $newSPI
++---@field max7219_32x8 $newSPI
++---@field nt7534_tg12864r $newSPI
++---@field pcd8544_84x48 $newSPI
++---@field pcf8812_96x65 $newSPI
++---@field sed1520_122x32 $newSPI
++---@field sh1107_64x128 $newSPI
++---@field sh1106_128x64_noname $newSPI
++---@field sh1106_128x64_vcomh0 $newSPI
++---@field sh1107_128x128 $newSPI
++---@field sh1108_160x160 $newSPI
++---@field sh1107_seeed_96x96 $newSPI
++---@field sh1122_256x64 $newSPI
++---@field ssd0323_os128064 $newSPI
++---@field ssd1305_128x32_noname $newSPI
++---@field ssd1306_64x48_er $newSPI
++---@field ssd1306_96x16_er $newSPI
++---@field ssd1306_128x32_univision $newSPI
++---@field ssd1306_128x64_alt0 $newSPI
++---@field ssd1306_128x64_noname $newSPI
++---@field ssd1306_128x64_vcomh0 $newSPI
++---@field ssd1309_128x64_noname0 $newSPI
++---@field ssd1309_128x64_noname2 $newSPI
++---@field ssd1318_128x96 $newSPI
++---@field ssd1318_128x96_xcp $newSPI
++---@field ssd1322_nhd_128x64 $newSPI
++---@field ssd1322_nhd_256x64 $newSPI
++---@field ssd1325_nhd_128x64 $newSPI
++---@field ssd1326_er_256x32 $newSPI
++---@field ssd1327_ea_w128128 $newSPI
++---@field ssd1327_midas_128x128 $newSPI
++---@field ssd1327_seeed_96x96 $newSPI
++---@field ssd1329_128x96_noname $newSPI
++---@field ssd1606_172x72 $newSPI
++---@field ssd1607_200x200 $newSPI
++---@field ssd1607_gd_200x200 $newSPI
++---@field ssd1607_ws_200x200 $newSPI
++---@field st7565_64128n $newSPI
++---@field st7565_ea_dogm132 $newSPI
++---@field st7565_ea_dogm128 $newSPI
++---@field st7565_erc12864 $newSPI
++---@field st7565_erc12864_alt $newSPI
++---@field st7565_lm6059 $newSPI
++---@field st7565_nhd_c12832 $newSPI
++---@field st7565_nhd_c12864 $newSPI
++---@field st7565_zolen_128x64 $newSPI
++---@field st7567_enh_dg128064i $newSPI
++---@field st7567_64x32 $newSPI
++---@field st7567_jlx12864 $newSPI
++---@field st7567_pi_132x64 $newSPI
++---@field st7586s_erc240160 $newSPI
++---@field st7586s_s028hn118a $newSPI
++---@field st7588_jlx12864 $newSPI
++---@field st7920_s_192x32 $newSPI
++---@field st7920_s_128x64 $newSPI
++---@field st75256_jlx25664 $newSPI
++---@field st75256_jlx172104 $newSPI
++---@field st75256_jlx240160 $newSPI
++---@field st75256_jlx256128 $newSPI
++---@field st75256_jlx256160 $newSPI
++---@field t6963_128x64 $newSPI
++---@field t6963_160x80 $newSPI
++---@field t6963_240x64 $newSPI
++---@field t6963_240x128 $newSPI
++---@field t6963_256x64 $newSPI
++---@field uc1601_128x32 $newSPI
++---@field uc1604_jlx19264 $newSPI
++---@field uc1608_240x128 $newSPI
++---@field uc1608_erc24064 $newSPI
++---@field uc1610_ea_dogxl160 $newSPI
++---@field uc1611_ea_dogm240 $newSPI
++---@field uc1611_ea_dogxl240 $newSPI
++---@field uc1611_ew50850 $newSPI
++---@field uc1701_ea_dogs102 $newSPI
++---@field uc1701_mini12864 $newSPI
+ ---fonts
+ ---@field font_6x10_tf number
+ ---@field font_unifont_t_symbols number
+@@ -147,24 +167,6 @@
+ ---@class u8g2DispObj
+ local u8g2DispObj = {}
+ 
+----Initialize a display via I²C.
+----@param id integer @i2c interface id, see i2c module
+----@param address integer @I²C slave address of display (unshifted)
+----@param cb_fn? function @optional callback function, see Framebuffer callback
+----@return u8g2DispObj @u8g2 display object
+----@nodiscard
+-function u8g2.u8g2DisplayTypeI2C(id, address, cb_fn) end
+-
+----Initialize a display via Hardware SPI.
+----@param bus integer @SPI master bus
+----@param cs integer @GPIO pin for CS
+----@param dc integer @GPIO pin for DC
+----@param res? integer @(optional) GPIO pin for RES, none if omitted
+----@param cb_fn? function @"optional callback function, `function(rle_line?)`.  \n **rle_line** is a string containing a run-length encoded framebuffer line, or `nil` to indicate start of frame."
+----@return u8g2DispObj @u8g2 display object
+----@nodiscard
+-function u8g2.u8g2DisplayTypeSPI(bus, cs, dc, res, cb_fn) end
+-
+ ---Clears all pixel in the memory frame buffer.
+ function u8g2DispObj:clearBuffer() end
+ 
+diff --git a/library/ucg.lua b/library/ucg.lua
+--- a/library/ucg.lua
++++ b/library/ucg.lua
+@@ -2,17 +2,26 @@
+ 
+ --=== ucg ===
+ 
++---Initialize a display via Hardware SPI.
++---@param bus integer @SPI master bus
++---@param cs integer @GPIO pin for /CS
++---@param dc integer @GPIO pin for DC
++---@param res? integer @(optional) GPIO pin for /RES, none if omitted
++---@return ucgDispObj @ucg display object
++---@nodiscard
++local function newSPI(bus, cs, dc, res) end
++
+ ---@class ucg
+----@field hx8352c_18x240x400_hw_spi function
+----@field ili9163_18x128x128_hw_spi function
+----@field ili9341_18x240x320_hw_spi function
+----@field ili9486_18x320x480_hw_spi function
+----@field pcf8833_16x132x132_hw_spi function
+----@field seps225_16x128x128_uvis_hw_spi function
+----@field ssd1351_18x128x128_hw_spi function
+----@field ssd1351_18x128x128_ft_hw_spi function
+----@field ssd1331_18x96x64_uvis_hw_spi function
+----@field st7735_18x128x160_hw_spi function
++---@field hx8352c_18x240x400_hw_spi $newSPI
++---@field ili9163_18x128x128_hw_spi $newSPI
++---@field ili9341_18x240x320_hw_spi $newSPI
++---@field ili9486_18x320x480_hw_spi $newSPI
++---@field pcf8833_16x132x132_hw_spi $newSPI
++---@field seps225_16x128x128_uvis_hw_spi $newSPI
++---@field ssd1351_18x128x128_hw_spi $newSPI
++---@field ssd1351_18x128x128_ft_hw_spi $newSPI
++---@field ssd1331_18x96x64_uvis_hw_spi $newSPI
++---@field st7735_18x128x160_hw_spi $newSPI
+ ---fonts
+ ---@field font_7x13B_tr number
+ ---@field font_helvB08_hr number
+@@ -35,15 +44,6 @@
+ ---@class ucgDispObj
+ local ucgDispObj = {}
+ 
+----Initialize a display via Hardware SPI.
+----@param bus integer @SPI master bus
+----@param cs integer @GPIO pin for /CS
+----@param dc integer @GPIO pin for DC
+----@param res? integer @(optional) GPIO pin for /RES, none if omitted
+----@return ucgDispObj @ucg display object
+----@nodiscard
+-function ucg.ucgDisplayType(bus, cs, dc, res) end
+-
+ ---Send init code to the display, setup internal data structures\
+ ---and define the text output mode.
+ ---@param fontmode integer|`ucg.FONT_MODE_TRANSPARENT`|`ucg.FONT_MODE_SOLID` @font mode
 diff --git a/library/ws2812_effects.lua b/library/ws2812_effects.lua
 --- a/library/ws2812_effects.lua
 +++ b/library/ws2812_effects.lua
@@ -42,3 +1444,41 @@ diff --git a/library/ws2812_effects.lua b/library/ws2812_effects.lua
  
  ---Set the active effect mode.
  ---@param mode effect_mode @is the effect mode as a string
+diff --git a/library/yeelink.lua b/library/yeelink.lua
+--- a/library/yeelink.lua
++++ b/library/yeelink.lua
+@@ -1,24 +1,26 @@
+----@meta
++---@meta yeelink_lib
+ 
+ --=== yeelink ===
+ 
+ ---@class yeelink
+-yeelink = {}
++yeelink_lib = {}
+ 
+ ---Initializes Yeelink client.
+----@param device number
+----@param sensor number
++---@param device string|number
++---@param sensor string|number
+ ---@param apikey string
+----@return string|boolean @IP address of api.yeelink.net, if not obtained then `false`
+-function yeelink.init(device, sensor, apikey) end
++---@return string|false @IP address of api.yeelink.net, if not obtained then `false`
++function yeelink_lib.init(device, sensor, apikey) end
+ 
+ ---Function to check DNS resolution of\
+ ---api.yeelink.net status.
+ ---@return string|nil @"IP address of api.yeelink.net  \n or `nil` when name resolution failed."
+ ---@nodiscard
+-function yeelink.getDNS() end
++function yeelink_lib.getDNS() end
+ 
+ ---Send data to Yeelink Sever.
+ ---@param datapoint any @Data to send to Yeelink API
+ ---@return nil
+-function yeelink.update(datapoint) end
++function yeelink_lib.update(datapoint) end
++
++return yeelink_lib

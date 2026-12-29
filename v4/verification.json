@@ -403,12 +403,12 @@
     {
       "number": 15,
       "name": "nodemcu-esp32",
-      "luaFiles": 47,
-      "bytes": 214158,
+      "luaFiles": 55,
+      "bytes": 219524,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 8.4,
+      "luaHeapAfterDiagnosticsMiB": 8.79,
       "api": [
         {
           "key": "adc.setwidth",
@@ -424,17 +424,49 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "d8c16f3a6f350ee757492339190bbb03334ef573",
+      "firmwareSource": "https://github.com/nodemcu/nodemcu-firmware/tree/69cdca306002c1ea413badf08c22c07bb534bd35",
+      "requireModules": [
+        "bh1750",
+        "ds18b20",
+        "ds3231",
+        "HDC1000",
+        "imap",
+        "lm92",
+        "mcp23008",
+        "yeelink_lib"
+      ],
+      "unmatchedPluginModules": [
+        "bme280",
+        "cohelper",
+        "fifo",
+        "ftpserver",
+        "gossip",
+        "httpserver",
+        "liquidcrystal",
+        "lc-i2c4bit",
+        "lc-gpio4bit",
+        "lc-gpio8bit",
+        "mcp23017",
+        "telnet"
+      ],
+      "displayConstructors": {
+        "u8g2I2C": 39,
+        "u8g2SPI": 83,
+        "ucgSPI": 10,
+        "spiBus": "busmaster"
+      }
     },
     {
       "number": 16,
       "name": "nodemcu-esp8266",
-      "luaFiles": 92,
-      "bytes": 303946,
+      "luaFiles": 95,
+      "bytes": 305937,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 10.72,
+      "luaHeapAfterDiagnosticsMiB": 10.82,
       "api": [
         {
           "key": "adc.force_init_mode",
@@ -450,7 +482,43 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "d8c16f3a6f350ee757492339190bbb03334ef573",
+      "firmwareSource": "https://github.com/nodemcu/nodemcu-firmware/tree/c8faff28e7e1676c7d14ece13e2cbb293860337e",
+      "requireModules": [
+        "bh1750",
+        "bme280",
+        "cohelper",
+        "ds18b20",
+        "ds3231",
+        "fifo",
+        "ftpserver",
+        "gossip",
+        "HDC1000",
+        "httpserver",
+        "imap",
+        "liquidcrystal",
+        "lc-i2c4bit",
+        "lc-gpio4bit",
+        "lc-gpio8bit",
+        "lm92",
+        "mcp23008",
+        "mcp23017",
+        "telnet",
+        "yeelink_lib",
+        "file_lfs",
+        "ads1115"
+      ],
+      "optionalLFSLoaders": [
+        "ftpserver",
+        "telnet"
+      ],
+      "displayConstructors": {
+        "u8g2I2C": 40,
+        "u8g2SPI": 83,
+        "ucgSPI": 10,
+        "spiBus": "integer"
+      }
     },
     {
       "number": 17,
@@ -638,11 +706,11 @@
       "number": 24,
       "name": "penlight",
       "luaFiles": 39,
-      "bytes": 227053,
+      "bytes": 236296,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 9.43,
+      "luaHeapAfterDiagnosticsMiB": 9.56,
       "api": [
         {
           "key": "api.script_name",
@@ -658,7 +726,105 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "2d645f11a7474e6a4ad5c5cd61da138fc6f9258b",
+      "runtimeSource": "https://github.com/lunarmodules/Penlight/tree/edd8e20557d220dcd6b6fe18d2529150a010073b",
+      "globalModules": 36,
+      "importInto": [
+        "new environment",
+        "existing table",
+        "shadow table"
+      ],
+      "listConstructors": [
+        "empty",
+        "array",
+        "copy",
+        "new"
+      ],
+      "classConstructors": [
+        "Map",
+        "MultiMap",
+        "OrderedMap",
+        "Set",
+        "Date",
+        "Date.Interval",
+        "Date.Format"
+      ],
+      "bulkArrays": {
+        "functions": [
+          "tablex.insertvalues",
+          "tablex.icopy",
+          "tablex.move",
+          "tablex.set"
+        ],
+        "runtimeSource": "https://github.com/lunarmodules/Penlight/tree/edd8e20557d220dcd6b6fe18d2529150a010073b",
+        "emptySourcePreservesTarget": [
+          "tablex.insertvalues",
+          "tablex.move"
+        ]
+      },
+      "arrayOperations": [
+        "tablex.new",
+        "tablex.range",
+        "tablex.sub",
+        "tablex.clear",
+        "tablex.removevalues",
+        "List.range",
+        "List.slice",
+        "List.chop",
+        "List.clear"
+      ],
+      "genericLists": {
+        "default": "any",
+        "invalidWrites": 10,
+        "tablexMethods": 46,
+        "tablexSignatures": 66,
+        "tablexDefinitions": 66
+      },
+      "genericMaps": {
+        "default": "any, any",
+        "successiveCopies": 2,
+        "invalidCallsAndWrites": 10,
+        "checkedMethods": [
+          "get",
+          "getvalues",
+          "keys",
+          "values",
+          "items",
+          "iter",
+          "set",
+          "setdefault",
+          "update",
+          "len"
+        ]
+      },
+      "genericCollections": {
+        "types": [
+          "MultiMap",
+          "OrderedMap",
+          "Set"
+        ],
+        "invalidCallsAndWrites": 25,
+        "relatedFunctions": [
+          "List.partition",
+          "tablex.makeset"
+        ],
+        "runtimeExecuted": false,
+        "updateInputs": [
+          "MultiMap",
+          "OrderedMap"
+        ],
+        "nestedConstructors": [
+          "OrderedMap",
+          "MultiMap"
+        ],
+        "setInputs": [
+          "integer[]",
+          "(string | nil)[]",
+          "{ id: integer }[]",
+          "empty local table"
+        ]
+      }
     },
     {
       "number": 25,
@@ -801,11 +967,11 @@
       "number": 30,
       "name": "lualogging",
       "luaFiles": 10,
-      "bytes": 42274,
+      "bytes": 42562,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 5.4,
+      "luaHeapAfterDiagnosticsMiB": 5.43,
       "api": [
         {
           "key": "api.new",
@@ -817,10 +983,27 @@
           "locations": [
             [
               "lualogging/library/logging.lua",
-              230
+              238
             ]
           ]
         }
+      ],
+      "server": "4f5c493e38ace39942e480fdb0649f39baa89aca",
+      "runtimeSource": "https://github.com/lunarmodules/lualogging/tree/828c906a97ef6157bbd377ef97e8a5b52bbe63a1",
+      "appenders": [
+        "console",
+        "email",
+        "file",
+        "nginx",
+        "rolling_file",
+        "rsyslog",
+        "socket",
+        "sql"
+      ],
+      "constructors": [
+        "module",
+        "module.new",
+        "logging.<appender>"
       ]
     },
     {
@@ -879,11 +1062,11 @@
       "number": 33,
       "name": "tex-lualibs",
       "luaFiles": 22,
-      "bytes": 287118,
+      "bytes": 287543,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 12.38,
+      "luaHeapAfterDiagnosticsMiB": 12.55,
       "api": [
         {
           "key": "boolean.tonumber",
@@ -899,7 +1082,19 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "5aa55644cfaa97384d09a96150af15c3f7bd35aa",
+      "bulkArrays": {
+        "functions": [
+          "table.append",
+          "table.prepend"
+        ],
+        "runtimeSource": "https://github.com/latex3/lualibs/tree/a86c5cdf063692ff7d31da439bddd88c1a3ec0c9",
+        "emptySourcePreservesTarget": [
+          "table.append",
+          "table.prepend"
+        ]
+      }
     },
     {
       "number": 34,
@@ -938,11 +1133,11 @@
       "number": 35,
       "name": "garrysmod",
       "luaFiles": 271,
-      "bytes": 3641330,
+      "bytes": 3574958,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 33.04,
+      "luaHeapAfterDiagnosticsMiB": 32.68,
       "api": [
         {
           "key": "achievements.BalloonPopped",
@@ -969,6 +1164,27 @@
           2
         ],
         "diagnostics": []
+      },
+      "server": "5aa55644cfaa97384d09a96150af15c3f7bd35aa",
+      "tableInsert": [
+        "append",
+        "position"
+      ],
+      "stdlib": {
+        "paths": 139,
+        "previouslyMissingSignatures": 25,
+        "signatures": 139,
+        "hover": 139,
+        "definition": 139
+      },
+      "bulkArrays": {
+        "functions": [
+          "table.Add"
+        ],
+        "runtimeSource": "https://github.com/Facepunch/garrysmod/tree/48bccb31365af42b231b329ad0a53e94a6846790",
+        "emptySourcePreservesTarget": [
+          "table.Add"
+        ]
       }
     },
     {
@@ -1182,12 +1398,12 @@
     {
       "number": 44,
       "name": "fivem",
-      "luaFiles": 56,
-      "bytes": 2357390,
+      "luaFiles": 57,
+      "bytes": 2358441,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 36.9,
+      "luaHeapAfterDiagnosticsMiB": 36.95,
       "api": [
         {
           "key": "Citizen.CreateThread",
@@ -1203,6 +1419,17 @@
             ]
           ]
         }
+      ],
+      "server": "48fd618c6e4636fe86e59e4ebb80e2aa68596494",
+      "optionalChainMode": "falsy",
+      "unpackFields": [
+        "Citizen.CreateThread",
+        "Citizen.CreateThreadNow"
+      ],
+      "manifestEnvironment": "FiveM.ManifestEnv",
+      "manifestFiles": [
+        "fxmanifest.lua",
+        "__resource.lua"
       ]
     },
     {
@@ -1399,11 +1626,11 @@
       "number": 52,
       "name": "TTSLua",
       "luaFiles": 55,
-      "bytes": 406500,
+      "bytes": 407332,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 9.13,
+      "luaHeapAfterDiagnosticsMiB": 9.29,
       "api": [
         {
           "key": "Backgrounds.getBackground",
@@ -1419,7 +1646,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "985364a9b897d18be66b17a95663884fd4b1d00d",
+      "stdlib": {
+        "paths": 38,
+        "previouslyMissingSignatures": 1,
+        "signatures": 38,
+        "hover": 38,
+        "definition": 38
+      }
     },
     {
       "number": 53,
@@ -1563,11 +1798,11 @@
       "number": 58,
       "name": "starfallex",
       "luaFiles": 78,
-      "bytes": 908666,
+      "bytes": 905268,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 14.51,
+      "luaHeapAfterDiagnosticsMiB": 14.61,
       "api": [
         {
           "key": "bass.loadFile",
@@ -1583,7 +1818,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "985364a9b897d18be66b17a95663884fd4b1d00d",
+      "stdlib": {
+        "paths": 93,
+        "previouslyMissingSignatures": 0,
+        "signatures": 93,
+        "hover": 93,
+        "definition": 93
+      }
     },
     {
       "number": 59,
@@ -1847,11 +2090,11 @@
       "number": 68,
       "name": "pico8",
       "luaFiles": 15,
-      "bytes": 31733,
+      "bytes": 32702,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 5.26,
+      "luaHeapAfterDiagnosticsMiB": 5.32,
       "api": [
         {
           "key": "sfx",
@@ -1867,17 +2110,37 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "cdd5a79122dbf46ddbe5221ba485b10a13b5a03d",
+      "stdlib": {
+        "paths": 15,
+        "previouslyMissingSignatures": 0,
+        "signatures": 15,
+        "hover": 15,
+        "definition": 15
+      },
+      "arrays": {
+        "functions": [
+          "add",
+          "all",
+          "foreach",
+          "del",
+          "deli",
+          "count",
+          "rnd"
+        ],
+        "invalidCalls": 2
+      }
     },
     {
       "number": 69,
       "name": "picotron",
       "luaFiles": 16,
-      "bytes": 63820,
+      "bytes": 63954,
       "syntaxErrors": 0,
       "projectDiagnostics": 0,
       "stdlibDiagnostics": 0,
-      "luaHeapAfterDiagnosticsMiB": 5.7,
+      "luaHeapAfterDiagnosticsMiB": 5.74,
       "api": [
         {
           "key": "sfx",
@@ -1893,7 +2156,27 @@
             ]
           ]
         }
-      ]
+      ],
+      "server": "cdd5a79122dbf46ddbe5221ba485b10a13b5a03d",
+      "stdlib": {
+        "paths": 10,
+        "previouslyMissingSignatures": 0,
+        "signatures": 10,
+        "hover": 10,
+        "definition": 10
+      },
+      "arrays": {
+        "functions": [
+          "add",
+          "all",
+          "foreach",
+          "del",
+          "deli",
+          "count",
+          "rnd"
+        ],
+        "invalidCalls": 2
+      }
     },
     {
       "number": 70,
@@ -2683,7 +2966,7 @@
     }
   ],
   "apiCount": 103,
-  "luaFiles": 6839,
-  "configChanges": 27,
-  "luaChanges": 377
+  "luaFiles": 6851,
+  "configChanges": 28,
+  "luaChanges": 451
 }

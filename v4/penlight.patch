@@ -33,12 +33,15 @@ diff --git a/config.json b/config.json
 diff --git a/library/pl/Date.lua b/library/pl/Date.lua
 --- a/library/pl/Date.lua
 +++ b/library/pl/Date.lua
-@@ -16,13 +16,13 @@
+@@ -14,17 +14,18 @@
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#)
+ --- [`pl.stringx`](https://lunarmodules.github.io/Penlight/libraries/pl.stringx.html#)
  --- [`pl.utils`](https://lunarmodules.github.io/Penlight/libraries/pl.utils.html#)
- ---@class pl.Date : pl.Class
+----@class pl.Date : pl.Class
++---@class pl.Date : pl.Class<pl.Date>, pl.Instance
  ---@operator sub(pl.Date): pl.Date.Interval
 ----@overload fun(t?: number|pl.Date|osdate, is_utc?: boolean): pl.Date
-+---@overload fun(t?: number|pl.Date|Lua.OsDate, is_utc?: boolean): pl.Date
++---@overload fun(t?: 'utc'|number|pl.Date|Lua.OsDate, is_utc?: boolean): pl.Date
  ---@overload fun(year: integer, month: integer, day: integer, hour?: integer, min?: integer, sec?: integer): pl.Date
 -local Date = class()
 +local Date = {}
@@ -46,11 +49,14 @@ diff --git a/library/pl/Date.lua b/library/pl/Date.lua
  ---Date constructor.
  ---@param self pl.Date
 ----@param t? number|pl.Date|osdate -- this can be either
-+---@param t? number|pl.Date|Lua.OsDate -- this can be either
++---@param t? 'utc'|number|pl.Date|Lua.OsDate -- this can be either
  ---
  --- * `nil` or empty - use current date and time
++--- * `"utc"` - use current UTC date and time
  --- * `number` - seconds since epoch (as returned by os.time). Resulting time is UTC
-@@ -170,7 +170,7 @@
+ --- * `Date` - make a copy of this date
+ --- * `table` - table containing year, month, etc as for os.time. You may leave out year, month or day, in which case current values will be used.
+@@ -170,7 +171,7 @@
  
  ---add to a date object.
  ---@param self pl.Date
@@ -59,7 +65,7 @@ diff --git a/library/pl/Date.lua b/library/pl/Date.lua
  ---@return pl.Date self -- this date
  function Date:add(t) end
  
-@@ -216,14 +216,14 @@
+@@ -216,14 +217,14 @@
  
  ---add a date and an interval.
  ---@param self pl.Date
@@ -69,91 +75,1208 @@ diff --git a/library/pl/Date.lua b/library/pl/Date.lua
  ---@nodiscard
  function Date:__add(other) end
  
- ---@class pl.Date.Interval : pl.Class
+----@class pl.Date.Interval : pl.Class
++---@class pl.Date.Interval : pl.Class<pl.Date.Interval>, pl.Date
  ---@overload fun(t: integer): pl.Date.Interval
 -local DateInterval = class()
 +local DateInterval = {}
  
  ---Date.Interval constructor
  ---@param self pl.Date.Interval
-@@ -240,7 +240,7 @@
+@@ -238,13 +239,13 @@
  
- ---@class pl.Date.Format : pl.Class
- ---@overload fun(fmt: string): pl.Date.Format
+ Date.Interval = DateInterval
+ 
+----@class pl.Date.Format : pl.Class
+----@overload fun(fmt: string): pl.Date.Format
 -local DateFormat = class()
++---@class pl.Date.Format : pl.Class<pl.Date.Format>, pl.Instance
++---@overload fun(fmt?: string): pl.Date.Format
 +local DateFormat = {}
  
  ---Date.Format constructor
  ---@param self pl.Date.Format
+----@param fmt string -- a string where the following fields are significant:
++---@param fmt? string -- a string where the following fields are significant:
+ ---
+ --- * `d`: day (either d or dd)
+ --- * `y`: year (either yy or yyy)
 diff --git a/library/pl/List.lua b/library/pl/List.lua
 --- a/library/pl/List.lua
 +++ b/library/pl/List.lua
-@@ -28,7 +28,7 @@
- ---@field [integer] any
- ---@operator concat(pl.List): pl.List
- ---@overload fun(t?: any[]|pl.List): pl.List
+@@ -1,6 +1,45 @@
+ ---@meta
+ 
++--[[@@@ alias(transparent) pl.List.Of<E, Items = pl.List<E>, Ints = pl.List<integer>, Numbers = pl.List<number>, Strings = pl.List<string>, Flags = pl.List<boolean>>
++    local kind
++    E:every(function (item)
++        local t = item:valueType()
++        if t == 'float' then t = 'number' end
++        if not kind or kind == t then
++            kind = t
++        elseif kind == 'integer' and t == 'number' or kind == 'number' and t == 'integer' then
++            kind = 'number'
++        else
++            kind = 'mixed'
++        end
++        return item
++    end)
++    if kind == 'integer' then return Ints end
++    if kind == 'number' then return Numbers end
++    if kind == 'string' then return Strings end
++    if kind == 'boolean' then return Flags end
++    return Items
++]]
++
++--[[@@@ alias(transparent) pl.List.Mapped<E, Items = pl.List.Of<E>, Filled = pl.List<(E - nil) | false>>
++    local missing = false
++    E:every(function (item)
++        if item:valueType() == 'nil' then missing = true end
++        return item
++    end)
++    return missing and Filled or Items
++]]
++
+ local class = require("pl.class")
++
++--[[@@@ alias(transparent, local) PartitionKey<K, Keys = pl.List.Of<K - nil>[1], WithNil = Keys | '<nil>'>
++    local missing = false
++    K:every(function (item)
++        if item:valueType() == 'nil' then missing = true end
++        return item
++    end)
++    return missing and WithNil or Keys
++]]
+ 
+ ---# Class [`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html)
+ ---
+@@ -24,139 +63,147 @@
+ --- [`pl.utils`](https://lunarmodules.github.io/Penlight/libraries/pl.utils.html#),
+ --- [`pl.tablex`](https://lunarmodules.github.io/Penlight/libraries/pl.tablex.html#),
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#)
+----@class pl.List: pl.Class
+----@field [integer] any
+----@operator concat(pl.List): pl.List
+----@overload fun(t?: any[]|pl.List): pl.List
 -local List = class()
++---@class pl.List<T = any>: pl.Class<never>, pl.Instance, T[]
++---@operator concat(pl.List<T>): pl.List<T>
++---@operator concat(table): pl.List<any>
++---@overload fun(): pl.List<any>
++---@overload fun(t: nil): pl.List<any>
++---@overload fun(t: string | Lua.File): pl.List<string>
++---@overload fun<E>(t: fun(): E?): pl.List.Of<E>
++---@overload fun<E>(t: E[]): pl.List.Of<E>
 +local List = {}
  
  ---Create a new list. Can optionally pass a table; passing another instance of
  ---`List` will cause a copy to be created; this will return a plain table with
-@@ -385,7 +385,7 @@
+ ---an appropriate metatable. we pass anything which isn't a simple table to
+ ---`iterate()` to work out an appropriate iterator
+----@param self pl.List
+----@param t? any[]|pl.List -- An optional list-like table
++---@param self pl.List<T>
++---@param t? T[] | string | Lua.File | (fun(): T?) -- An optional list-like table
+ function List:_init(t) end
+ 
+ ---Create a new list. Can optionally pass a table; passing another instance of
+ ---`List` will cause a copy to be created; this will return a plain table with
+ ---an appropriate metatable. we pass anything which isn't a simple table to
+ ---`iterate()` to work out an appropriate iterator
+----@param t? any[]|pl.List -- An optional list-like table
+----@return pl.List -- a new List
++---@overload fun(t?: nil): pl.List<any>
++---@overload fun(t: string | Lua.File): pl.List<string>
++---@overload fun<E>(t: fun(): E?): pl.List.Of<E>
++---@generic E
++---@param t E[] -- An optional list-like table
++---@return pl.List.Of<E> -- a new List
+ ---@nodiscard
+ function List.new(t) end
+ 
+ ---Make a copy of an existing list. The difference from a plain 'copy
+ ---constructor' is that this returns the actual `List` subtype.
+----@param self pl.List
+----@return pl.List
++---@param self pl.List<T>
++---@return pl.List<T>
+ ---@nodiscard
+ function List:clone() end
+ 
+ ---Add an item to the end of the list.
+----@param self pl.List
+----@param i any -- An item
+----@return pl.List self -- the list
++---@param self pl.List<T>
++---@param i T -- An item
++---@return pl.List<T> self -- the list
+ function List:append(i) end
+ 
+ ---Extend the list by appending all the items in the given list.
+----@param self pl.List
+----@param L pl.List -- Another List
+----@return pl.List self -- the list
++---@param self pl.List<T>
++---@param L pl.List<T> -- Another List
++---@return pl.List<T> self -- the list
+ function List:extend(L) end
+ 
+ ---Insert an item at a given position. `i` is the index of the element before which to insert.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param i integer -- index of element before which to insert
+----@param x any -- A data item
+----@return pl.List self -- the list
++---@param x T -- A data item
++---@return pl.List<T> self -- the list
+ function List:insert(i, x) end
+ 
+ ---Insert an item at the beginning of the list.
+----@param self pl.List
+----@param x any -- a data item
+----@return pl.List self -- the list
++---@param self pl.List<T>
++---@param x T -- a data item
++---@return pl.List<T> self -- the list
+ function List:put(x) end
+ 
+ ---Remove an element given its index. (equivalent of Python's del s[i])
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param i integer -- the index
+----@return pl.List self -- the list
++---@return pl.List<T> self -- the list
+ function List:remove(i) end
+ 
+ ---Remove the first item from the list whose value is given. (This is called
+ ---`remove` in Python; renamed to avoid confusion with `table.remove`) Return
+ ---`nil` if there is no such item.
+----@param self pl.List
+----@param x any -- A data value
+----@return pl.List? self -- the list
++---@param self pl.List<T>
++---@param x T -- A data value
++---@return pl.List<T> self -- the list
+ function List:remove_value(x) end
+ 
+ ---Remove the item at the given position in the list, and return it. If no
+ ---index is specified, `a:pop()` returns the last item in the list. The item is
+ ---also removed from the list.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param i? integer -- An index
+----@return any -- the item
++---@return T? -- the item
+ function List:pop(i) end
+ 
+ ---Return the index in the list of the first item whose value is given. Return
+ ---`nil` if there is no such item.
+----@param self pl.List
+----@param x any -- A data value
++---@param self pl.List<T>
++---@param x T -- A data value
+ ---@param idx? integer -- where to start search (default `1`)
+ ---@return integer? -- the index, or nil if not found.
+ ---@nodiscard
+ function List:index(x, idx) end
+ 
+ ---Does this list contain the value?
+----@param self pl.List
+----@param x any -- A data value
++---@param self pl.List<T>
++---@param x T -- A data value
+ ---@return boolean -- true or false
+ ---@nodiscard
+ function List:contains(x) end
+ 
+ ---Return the number of times value appears in the list.
+----@param self pl.List
+----@param x any -- A data value
++---@param self pl.List<T>
++---@param x T -- A data value
+ ---@return integer -- number of times `x` appears
+ ---@nodiscard
+ function List:count(x) end
+ 
+----@param self pl.List
+----@param cmp? fun(a: any, b: any): boolean
+----@return pl.List self
++---@param self pl.List<T>
++---@param cmp? fun(a: T, b: T): boolean
++---@return pl.List<T> self
+ function List:sort(cmp) end
+ 
+ ---Sort the items of the list, in place.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param cmp? pl.BoolBinOpString -- an optional comparison function (default `'<'`)
+----@return pl.List self -- the list
++---@return pl.List<T> self -- the list
+ function List:sort(cmp) end
+ 
+----@param self pl.List
+----@param cmp? fun(a: any, b: any): boolean
+----@return pl.List
++---@param self pl.List<T>
++---@param cmp? fun(a: T, b: T): boolean
++---@return pl.List<T>
+ ---@nodiscard
+ function List:sorted(cmp) end
+ 
+ ---Return a sorted copy of this list.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param cmp? pl.BoolBinOpString -- an optional comparison function (default `'<'`)
+----@return pl.List -- a new list
++---@return pl.List<T> -- a new list
+ ---@nodiscard
+ function List:sorted(cmp) end
+ 
+ ---Reverse the elements of the list, in place.
+----@param self pl.List
+----@return pl.List self -- the list
++---@param self pl.List<T>
++---@return pl.List<T> self -- the list
+ function List:reverse() end
+ 
+ ---Return the minimum and the maximum value of the list.
+----@param self pl.List
+----@return any min -- minimum value
+----@return any max -- maximum value
++---@param self pl.List<T>
++---@return number min -- minimum value
++---@return number max -- maximum value
+ ---@nodiscard
+ function List:minmax() end
+ 
+@@ -164,23 +211,24 @@
+ ---`last` are negative then they are relative to the end of the list eg.
+ ---`slice(-2)` gives last 2 entries in a list, and `slice(-4, -2)` gives from
+ ----4th to -2nd
+----@param self pl.List
+----@param first integer -- An index
+----@param last integer -- An index
+----@return pl.List -- a new List
++---@param self pl.List<T>
++---@param first? integer -- start index (default 1)
++---@param last? integer -- end index (default #self)
++---@return pl.List<T> -- a new List
+ ---@nodiscard
+ function List:slice(first, last) end
+ 
+ ---Empty the list.
+----@param self pl.List
+----@return pl.List self -- the list
++---@param (mutable) self pl.List<T>
++---@return pl.List<T> self -- the list
+ function List:clear() end
+ 
+ ---Emulate Python's `range(x)` function. Included in List table for tidiness
+----@param start integer -- A number
+----@param finish? integer -- A number greater than start; if absent, then start is 1 and finish is start
+----@param incr? integer -- an increment (may be less than 1) (default `1`)
+----@return pl.List -- a List from start .. finish
++---@overload fun(start: integer, finish?: integer, incr?: integer): pl.List<integer>
++---@param start number -- first value, or the upper bound when finish is omitted
++---@param finish? number -- last bound of the range
++---@param incr? number -- an increment (may be less than 1) (default `1`)
++---@return pl.List<number> -- a List from start .. finish
+ ---@nodiscard
+ ---
+ ---Usage:
+@@ -195,23 +243,23 @@
+ function List.range(start, finish, incr) end
+ 
+ ---`list:len()` is the same as `#list`.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@return integer
+ ---@nodiscard
+ function List:len() end
+ 
+ ---Remove a subrange of elements. equivalent to `del s[i1:i2]` in Python.
+----@param self pl.List
+----@param i1 integer -- start of range
+----@param i2 integer -- end of range
+----@return pl.List self -- the list
++---@param (mutable) self pl.List<T>
++---@param i1? integer -- start of range (default 1)
++---@param i2? integer -- end of range (default #self)
++---@return pl.List<T> self -- the list
+ function List:chop(i1, i2) end
+ 
+ ---Insert a sublist into a list. equivalent to `s[idx:idx] = list` in Python
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param idx integer -- index
+----@param list pl.List -- list to insert
+----@return pl.List self -- the list
++---@param list pl.List<T> -- list to insert
++---@return pl.List<T> self -- the list
+ ---
+ ---Usage:
+ ---
+@@ -223,16 +271,16 @@
+ function List:splice(idx, list) end
+ 
+ ---General slice assignment `s[i1:i2] = seq`.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param i1 integer -- start index
+ ---@param i2 integer -- end index
+----@param seq pl.List -- a list
+----@return pl.List self -- the list
++---@param seq pl.List<T> -- a list
++---@return pl.List<T> self -- the list
+ function List:slice_assign(i1, i2, seq) end
+ 
+ ---Join the elements of a list using a delimiter. This method uses `tostring`
+ ---on all elements.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param delim? string -- a delimiter string, can be empty (default `""`)
+ ---@return string -- a string
+ ---@nodiscard
+@@ -241,64 +289,65 @@
+ ---Join a list of strings.
+ ---
+ ---Uses `table.concat` directly.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param delim? string -- a delimiter (default `""`)
+ ---@return string -- a string
+ ---@nodiscard
+ function List:concat(delim) end
+ 
+----@param self pl.List
+----@param fun fun(value: any)
++---@param self pl.List<T>
++---@param fun fun(value: T, ...: any)
+ ---@param ... any
+ function List:foreach(fun, ...) end
+ 
+ ---Call the function on each element of the list.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.OpString -- a function or callable object
+ ---@param ... any -- optional values to pass to function
+ function List:foreach(fun, ...) end
+ 
+ ---Call the named method on each element of the list.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param name string -- the method name
+ ---@param ... any -- optional values to pass to function
+ function List:foreachm(name, ...) end
+ 
+----@param self pl.List
+----@param fun fun(value: any, arg?: any): boolean
++---@param self pl.List<T>
++---@param fun fun(value: T, arg?: any): boolean
+ ---@param arg? any
+----@return pl.List
++---@return pl.List<T>
+ ---@nodiscard
+ function List:filter(fun, arg) end
+ 
+ ---Create a list of all elements which match a function.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.BoolBinOpString -- a boolean function
+ ---@param arg? any -- optional argument to be passed as second argument of the predicate
+----@return pl.List -- a new filtered list.
++---@return pl.List<T> -- a new filtered list.
+ ---@nodiscard
+ function List:filter(fun, arg) end
+ 
+ ---Split a string using a delimiter.
+ ---@param s string -- the string
+ ---@param delim? string -- the delimiter (default spaces)
+----@return pl.List -- a List of strings
++---@return pl.List<string> -- a List of strings
+ ---@nodiscard
+ function List.split(s, delim) end
+ 
+----@param self pl.List
+----@param fun fun(value: any, ...: any): any
++---@param self pl.List<T>
++---@generic U
++---@param fun fun(value: T, ...: any): U
+ ---@param ... any
+----@return pl.List
++---@return pl.List.Mapped<U>
+ ---@nodiscard
+ function List:map(fun, ...) end
+ 
+ ---Apply a function to all elements. Any extra arguments will be passed to the
+ ---function.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.OpString -- a function of at least one argument
+ ---@param ... any -- arbitrary extra arguments.
+----@return pl.List -- a new list: {f(x) for x in self}
++---@return pl.List<any> -- a new list: {f(x) for x in self}
+ ---@nodiscard
+ ---
+ ---Usage:
+@@ -308,85 +357,91 @@
+ ---```
+ function List:map(fun, ...) end
+ 
+----@param self pl.List
+----@param fun fun(value: any, ...: any): any
++---@param self pl.List<T>
++---@generic U
++---@param fun fun(value: T, ...: any): U
+ ---@param ... any
+----@return pl.List self
++---@return pl.List<U> self
+ function List:transform(fun, ...) end
+ 
+ ---Apply a function to all elements, in-place. Any extra arguments are passed
+ ---to the function.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.OpString -- A function that takes at least one argument
+ ---@param ... any -- arbitrary extra arguments.
+----@return pl.List self -- the list.
++---@return pl.List<any> self -- the list.
+ function List:transform(fun, ...) end
+ 
+----@param self pl.List
+----@param fun fun(x: any, y: any, ...: any): any
+----@param ls pl.List
++---@param self pl.List<T>
++---@generic V, U
++---@param fun fun(x: T, y: V, ...: any): U
++---@param ls V[]
+ ---@param ... any
+----@return pl.List
++---@return pl.List<U>
+ ---@nodiscard
+ function List:map2(fun, ls, ...) end
+ 
+ ---Apply a function to elements of two lists. Any extra arguments will be
+ ---passed to the function
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.BinOpString -- a function of at least two arguments
+----@param ls pl.List -- another list
++---@param ls any[] -- another list
+ ---@param ... any -- arbitrary extra arguments.
+----@return pl.List -- a new list: `{fun(x, y) for x, y in zip(self, ls)}`
++---@return pl.List<any> -- a new list: `{fun(x, y) for x, y in zip(self, ls)}`
+ ---@nodiscard
+ function List:map2(fun, ls, ...) end
+ 
+ ---apply a named method to all elements. Any extra arguments will be passed to the method.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param name string -- name of method
+ ---@param ... any -- extra arguments
+----@return pl.List -- a new list of the results
++---@return pl.List<any> -- a new list of the results
+ ---@nodiscard
+ function List:mapm(name, ...) end
+ 
+----@param self pl.List
+----@param fun fun(memo: any, val: any): any
+----@return any
++---@param self pl.List<T>
++---@param fun fun(memo: T, val: T): T
++---@return T?
+ ---@nodiscard
+ function List:reduce(fun) end
+ 
+ ---'reduce' a list using a binary function.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.BinOpString -- a function of two arguments
+ ---@return any -- result of the function
+ ---@nodiscard
+ function List:reduce(fun) end
+ 
+----@param self pl.List
+----@param fun fun(val: any, ...: any): any
++---@param self pl.List<T>
++---@generic K
++---@param fun fun(val: T, ...: any): K
+ ---@param ... any
+----@return pl.MultiMap
++---@return pl.MultiMap<PartitionKey<K>, T>
+ ---@nodiscard
+ function List:partition(fun, ...) end
+ 
+ ---Partition a list using a classifier function. The function may return nil,
+ ---but this will be converted to the string key `"<nil>"`.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@param fun pl.OpString -- a function of at least one argument
+ ---@param ... any -- will also be passed to the function
+----@return pl.MultiMap -- a table where the keys are the returned values, and the values are Lists of values where the function returned that key.
++---@return pl.MultiMap<any, T> -- a table where the keys are the returned values, and the values are Lists of values where the function returned that key.
+ ---@nodiscard
+ function List:partition(fun, ...) end
+ 
+ ---return an iterator over all values.
+----@param self pl.List
+----@return fun(): any
++---@param self pl.List<T>
++---@return fun(): T?
+ ---@nodiscard
+ function List:iter() end
  
  ---Create an iterator over a sequence. This captures the Python concept of
  ---'sequence'. For tables, iterates over all values with integer indices.
 ----@param seq pl.Sequence|string|table|file*|(fun(): any) -- a sequence; a string (over characters), a table, a file object (over lines) or an iterator function
-+---@param seq pl.Sequence|string|table|Lua.File|(fun(): any) -- a sequence; a string (over characters), a table, a file object (over lines) or an iterator function
- ---@return fun(): any
+----@return fun(): any
++---@generic E
++---@overload fun<U>(seq: fun(): U?): (fun(): U?)
++---@overload fun(seq: string | Lua.File): (fun(): string?)
++---@param seq E[] -- a sequence; a string (over characters), a table, a file object (over lines) or an iterator function
++---@return fun(): E?
  ---@nodiscard
  ---
+ ---Usage:
+@@ -399,21 +454,22 @@
+ function List.iterate(seq) end
+ 
+ ---Concatenation operator.
+----@param self pl.List
+----@param L pl.List -- another List
+----@return pl.List -- a new list consisting of the list with the elements of the new list appended
++---@param self pl.List<T>
++---@generic U
++---@param L U[] -- another List
++---@return pl.List<T | U> -- a new list consisting of the list with the elements of the new list appended
+ ---@nodiscard
+ function List:__concat(L) end
+ 
+ ---Equality operator `==`. True iff all elements of two lists are equal.
+----@param self pl.List
+----@param L pl.List -- another List
++---@param self pl.List<T>
++---@param L pl.List<T> -- another List
+ ---@return boolean
+ ---@nodiscard
+ function List:__eq(L) end
+ 
+ ---How our list should be rendered as a string. Uses `List:join()`.
+----@param self pl.List
++---@param self pl.List<T>
+ ---@return string
+ ---@nodiscard
+ function List:__tostring() end
 diff --git a/library/pl/Map.lua b/library/pl/Map.lua
 --- a/library/pl/Map.lua
 +++ b/library/pl/Map.lua
-@@ -20,7 +20,7 @@
+@@ -18,83 +18,101 @@
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#),
+ --- [`pl.tablex`](https://lunarmodules.github.io/Penlight/libraries/pl.tablex.html#),
  --- [`pl.pretty`](https://lunarmodules.github.io/Penlight/libraries/pl.pretty.html#)
- ---@class pl.Map : pl.Class
- ---@overload fun(t?: pl.Map|pl.Set): pl.Map
+----@class pl.Map : pl.Class
+----@overload fun(t?: pl.Map|pl.Set): pl.Map
 -local Map = class()
++---@class pl.Map.Item<K, V>: pl.List<K | V>
++---@field [1] K
++---@field [2] V
++
++---@class pl.Map<K = any, V = any> : pl.Instance
++---@field [K] V?
 +local Map = {}
  
  ---list of keys.
- ---@param self pl.Map
+----@param self pl.Map
+----@return pl.List
++---@param self pl.Map<K, V>
++---@return pl.List<K>
+ ---@nodiscard
+ function Map:keys() end
+ 
+ ---list of values.
+----@param self pl.Map
+----@return pl.List
++---@param self pl.Map<K, V>
++---@return pl.List<V>
+ ---@nodiscard
+ function Map:values() end
+ 
+ ---return an iterator over all key-value pairs.
+----@param self pl.Map
+----@return fun(): (any, any)
++---@param self pl.Map<K, V>
++---@return fun((readonly) map: pl.Map<K, V>, (readonly) key?: K): (K, V)
++---@return pl.Map<K, V>
++---@return nil
+ ---@nodiscard
+ function Map:iter() end
+ 
+ ---return a List of all key-value pairs, sorted by the keys.
+----@param self pl.Map
+----@return pl.List
++---@param self pl.Map<K, V>
++---@return pl.List<pl.Map.Item<K, V>>
+ ---@nodiscard
+ function Map:items() end
+ 
+ ---set a value in the map if it doesn't exist yet.
+----@param self pl.Map
+----@param key any -- the key
+----@param default any -- value to set
+----@return any -- the value stored in the map (existing value, or the new value)
++---@param (mutable) self pl.Map<K, V>
++---@param key K -- the key
++---@param default V -- value to set
++---@return V -- the value stored in the map (existing value, or the new value)
+ function Map:setdefault(key, default) end
+ 
+ ---size of map. note: this is a relatively expensive operation!
+----@param self pl.Map
++---@param self pl.Map<K, V>
+ ---@return integer
+ ---@nodiscard
+ function Map:len() end
+ 
+ ---put a value into the map. This will remove the key if the value is nil
+----@param self pl.Map
+----@param key any -- the key
+----@param val any -- the value
++---@param (mutable) self pl.Map<K, V>
++---@param key K -- the key
++---@param val V? -- the value
+ function Map:set(key, val) end
+ 
+ ---get a value from the map.
+----@param self pl.Map
+----@param key any -- the key
+----@return any val -- the value, or `nil` if not found.
++---@param self pl.Map<K, V>
++---@param key K -- the key
++---@return V? val -- the value, or `nil` if not found.
+ ---@nodiscard
+ function Map:get(key) end
+ 
+ ---get a list of values indexed by a list of keys.
+----@param self pl.Map
+----@param keys pl.List -- a list-like table of keys
+----@return pl.List values -- a new list
++---@param self pl.Map<K, V>
++---@param (readonly) keys K[] -- a list-like table of keys
++---@return pl.List<V?> values -- a new list
+ ---@nodiscard
+ function Map:getvalues(keys) end
+ 
+ ---update the map using key/value pairs from another table.
+----@param self pl.Map
+----@param table pl.Map|table
++---@param (mutable) self pl.Map<K, V>
++---@param (readonly) table { [K]: V }
++---@return pl.Map<K, V>
+ function Map:update(table) end
+ 
+ ---equality between maps.
+----@param self pl.Map
++---@param self pl.Map<K, V>
+ ---@param m pl.Map -- another map.
+ ---@return boolean
+ ---@nodiscard
+ function Map:__eq(m) end
+ 
+ ---string representation of a map.
+----@param self pl.Map
++---@param self pl.Map<K, V>
+ ---@return string
+ ---@nodiscard
+ function Map:__tostring() end
+ 
+-return Map
++--[[@@@ alias(transparent, local) MapFrom<K, V, Empty = pl.Map<K, any>, Typed = pl.Map<K, pl.List.Of<V - nil>[1]>>
++    if V:valueType() == 'any' then return Empty end
++    return Typed
++]]
++
++---@class pl.Map.Class : pl.Class<never>, pl.Map
++---@overload fun(): pl.Map
++---@overload fun(t: nil): pl.Map
++---@overload fun<K, V>(t: { [K]: V }): MapFrom<pl.List.Of<K>[1], V>
++local MapClass = {}
++
++return MapClass
 diff --git a/library/pl/MultiMap.lua b/library/pl/MultiMap.lua
 --- a/library/pl/MultiMap.lua
 +++ b/library/pl/MultiMap.lua
-@@ -15,7 +15,7 @@
- ---@class pl.MultiMap : pl.Map
- ---@field [any] any[]
- ---@overload fun(t?: pl.MultiMap): pl.MultiMap
+@@ -12,20 +12,39 @@
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#),
+ --- [`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html#),
+ --- [`pl.Map`](https://lunarmodules.github.io/Penlight/classes/pl.Map.html#)
+----@class pl.MultiMap : pl.Map
+----@field [any] any[]
+----@overload fun(t?: pl.MultiMap): pl.MultiMap
 -local MultiMap = class()
++---@class pl.MultiMap<K = any, V = any> : pl.Map<K, pl.List<V>>
 +local MultiMap = {}
++
++--[[@@@ alias(transparent, local) UpdateInput<A, K, V, Plain = { [K]: V[] }, Map = pl.Map<K, V>>
++    return A:valueType() == 'table' and Plain or Map
++]]
  
  ---update a MultiMap using a table.
- ---@param self pl.MultiMap
+----@param self pl.MultiMap
+----@param t pl.MultiMap|pl.Map|{ [any]: any[] } -- either a Multimap or a map-like table.
++---@generic A
++---@param (mutable) self pl.MultiMap<K, V>
++---@param t A & UpdateInput<A, K, V> -- either a Multimap or a map-like table.
+ function MultiMap:update(t) end
+ 
+ ---add a new value to a key.  Setting a `nil` value removes the key.
+----@param self pl.MultiMap
+----@param key any -- the key
+----@param val any -- the value
++---@param (mutable) self pl.MultiMap<K, V>
++---@param key K -- the key
++---@param val V? -- the value
+ function MultiMap:set(key, val) end
+ 
+-return MultiMap
++--[[@@@ alias(transparent, local) FromLists<K, V, Empty = pl.MultiMap<pl.List.Of<K>[1], any>, Items = pl.MultiMap<pl.List.Of<K>[1], pl.List.Of<V>[1]>>
++    if V:valueType() ~= 'never' then return Items end
++    local empty = K:valueType() == 'any'
++    K:every(function (key)
++        if key:literal() ~= nil then empty = true end
++        return key
++    end)
++    return empty and Empty or V
++]]
++
++---@class pl.MultiMap.Class : pl.Class<never>, pl.MultiMap
++---@overload fun(): pl.MultiMap
++---@overload fun<K, V>(t?: pl.Map<K, V>): pl.MultiMap<K, V>
++---@overload fun<K, V = never>(t: { [K]: V[] }): FromLists<K, V>
++local MultiMapClass = {}
++
++return MultiMapClass
 diff --git a/library/pl/OrderedMap.lua b/library/pl/OrderedMap.lua
 --- a/library/pl/OrderedMap.lua
 +++ b/library/pl/OrderedMap.lua
-@@ -16,7 +16,7 @@
+@@ -14,31 +14,36 @@
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#),
+ --- [`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html#),
  --- [`pl.Map`](https://lunarmodules.github.io/Penlight/classes/pl.Map.html#)
- ---@class pl.OrderedMap : pl.Map
- ---@overload fun(t?: {[any]: any}|{[any]: any}[]|pl.OrderedMap): pl.OrderedMap
+----@class pl.OrderedMap : pl.Map
+----@overload fun(t?: {[any]: any}|{[any]: any}[]|pl.OrderedMap): pl.OrderedMap
 -local OrderedMap = class()
++---@class pl.OrderedMap<K = any, V = any> : pl.Map<K, V>
 +local OrderedMap = {}
  
  ---construct an `OrderedMap`. Will throw an error if the argument is bad.
- ---@param self pl.OrderedMap
+----@param self pl.OrderedMap
+----@param t? {[any]: any}|{[any]: any}[]|pl.OrderedMap -- optional initialization table, same as for `OrderedMap:update`
++---@param (mutable) self pl.OrderedMap<K, V>
++---@param t? { [K]: V }|{ [K]: V }[]|pl.OrderedMap<K, V> -- optional initialization table, same as for `OrderedMap:update`
+ function OrderedMap:_init(t) end
++
++--[[@@@ alias(transparent, local) UpdateInput<A, K, V, Plain = { [K]: V }, Pairs = { [K]: V }[], Map = pl.Map<K, V>>
++    if A:valueType() ~= 'table' then return Map end
++    return A:get(1) and Pairs or Plain
++]]
+ 
+ ---update an `OrderedMap` using a table. If the table is itself an
+ ---`OrderedMap`, then its entries will be appended. if it is a table of the
+ ---form `{{key1 = val1}, {key2 = val2}, ...}` these will be appended.
+----@param self pl.OrderedMap
+----@param t {[any]: any}|{[any]: any}[]|pl.OrderedMap
+----@return pl.OrderedMap? self -- the map, or `nil` in case of error
++---@generic A
++---@param (mutable) self pl.OrderedMap<K, V>
++---@param t A & UpdateInput<A, K, V>
++---@return pl.OrderedMap<K, V>? self -- the map, or `nil` in case of error
+ ---@return string? error_message -- the error message
+ function OrderedMap:update(t) end
+ 
+ ---set the key's value. This key will be appended at the end of the map.
+ ---
+ ---If the value is nil, then the key is removed.
+----@param self pl.OrderedMap
+----@param key any -- the key
+----@param val any -- the value
+----@return pl.OrderedMap self -- the map
++---@param (mutable) self pl.OrderedMap<K, V>
++---@param key K -- the key
++---@param val V? -- the value
++---@return pl.OrderedMap<K, V> self -- the map
+ function OrderedMap:set(key, val) end
+ 
+ OrderedMap.__newindex = OrderedMap.set
+@@ -47,34 +52,34 @@
+ ---contains the key, then this effectively moves the item to the new position
+ ---by first removing at the old position. Has no effect if the key does not
+ ---exist and val is `nil`
+----@param self pl.OrderedMap
++---@param (mutable) self pl.OrderedMap<K, V>
+ ---@param pos integer -- a position starting at 1
+----@param key any -- the key
+----@param val any -- the value; if `nil` use the old value
+----@return pl.OrderedMap self
++---@param key K -- the key
++---@param val? V -- the value; if `nil` use the old value
++---@return pl.OrderedMap<K, V> self
+ function OrderedMap:insert(pos, key, val) end
+ 
+ ---return the keys in order. (Not a copy!)
+----@param self pl.OrderedMap
+----@return pl.List
++---@param self pl.OrderedMap<K, V>
++---@return pl.List<K>
+ ---@nodiscard
+ function OrderedMap:keys() end
+ 
+ ---return the values in order. this is relatively expensive.
+----@param self pl.OrderedMap
+----@return pl.List
++---@param self pl.OrderedMap<K, V>
++---@return pl.List<V>
+ ---@nodiscard
+ function OrderedMap:values() end
+ 
+ ---sort the keys.
+----@param self pl.OrderedMap
+----@param cmp? fun(key1: any, key2: any): boolean -- a comparison function as for `table.sort`
+----@return pl.OrderedMap self
++---@param (mutable) self pl.OrderedMap<K, V>
++---@param cmp? fun(key1: K, key2: K): boolean -- a comparison function as for `table.sort`
++---@return pl.OrderedMap<K, V> self
+ function OrderedMap:sort(cmp) end
+ 
+ ---iterate over key-value pairs in order.
+----@param self pl.OrderedMap
+----@return fun(): (any, any)
++---@param self pl.OrderedMap<K, V>
++---@return fun(): (K, V)
+ ---@nodiscard
+ function OrderedMap:iter() end
+ 
+@@ -82,9 +87,33 @@
+ OrderedMap.__pairs = OrderedMap.iter
+ 
+ ---string representation of an ordered map.
+----@param self pl.OrderedMap
++---@param self pl.OrderedMap<K, V>
+ ---@return string
+ ---@nodiscard
+ function OrderedMap:__tostring() end
+ 
+-return OrderedMap
++--[[@@@ alias(transparent, local) FromPairs<K, V, Skip = never, Items = pl.OrderedMap<pl.List.Of<K>[1], pl.List.Of<V>[1]>>
++    if K:valueType() == 'never' or K:valueType() == 'any' then return Skip end
++    return Items
++]]
++
++--[[@@@ alias(transparent, local) FromTable<K, V, Empty = pl.OrderedMap<K, any>, Items = pl.OrderedMap<pl.List.Of<K>[1], pl.List.Of<V - nil>[1]>, Skip = never>
++    if V:valueType() == 'any' then return Empty end
++    local pairs = false
++    K:every(function (key)
++        if key:literal() == 1
++        or key:valueType() == 'integer' and not key:literal() and V:valueType() == 'table' then
++            pairs = true
++        end
++        return key
++    end)
++    return pairs and Skip or Items
++]]
++
++---@class pl.OrderedMap.Class : pl.Class<never>, pl.OrderedMap
++---@overload fun(): pl.OrderedMap
++---@overload fun<K = never, V = never>(t: { [K]: V }[]): FromPairs<K, V>
++---@overload fun<K, V>(t?: { [K]: V }): FromTable<K, V>
++local OrderedMapClass = {}
++
++return OrderedMapClass
 diff --git a/library/pl/Set.lua b/library/pl/Set.lua
 --- a/library/pl/Set.lua
 +++ b/library/pl/Set.lua
-@@ -35,7 +35,7 @@
- --- ([`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html#) if `__tostring` is used)
- ---@class pl.Set.Class : pl.Map
- ---@overload fun(t?: any[]|pl.List|pl.Set|pl.Map): pl.Set
--local Set = class()
-+local Set = {}
+@@ -1,6 +1,29 @@
+ local class = require("pl.class")
  
- ---@class pl.Set
+ ---@meta
++--[[@@@ alias(transparent, local) FromArray<T, Items = pl.Set<pl.List.Of<T>[1]>, Skip = never>
++    local optional = false
++    T:every(function (item)
++        if item:valueType() == 'nil' then optional = true end
++        return item
++    end)
++    if optional or T:valueType() == 'never' then return Skip end
++    return Items
++]]
++
++--[[@@@ alias(transparent, local) SetFromSequence<A, Result = pl.Set, Skip = never, Present = pl.Set<pl.List.Of<A[1] - nil>[1]>>
++    if A:valueType() ~= 'table' and A:valueType() ~= 'pl.List' then return Skip end
++    local first = A:get(1)
++    if not first or first:valueType() == 'nil' then return Result end
++    local optional = false
++    first:every(function (item)
++        if item:valueType() == 'nil' then optional = true end
++        return item
++    end)
++    if optional then return Present end
++    return Skip
++]]
++
+ ---# Class [`pl.Set`](https://lunarmodules.github.io/Penlight/classes/pl.Set.html)
+ ---
+ ---A Set class.
+@@ -33,37 +56,51 @@
+ --- [`pl.class`](https://lunarmodules.github.io/Penlight/libraries/pl.class.html#),
+ --- [`pl.Map`](https://lunarmodules.github.io/Penlight/classes/pl.Map.html#),
+ --- ([`pl.List`](https://lunarmodules.github.io/Penlight/classes/pl.List.html#) if `__tostring` is used)
+----@class pl.Set.Class : pl.Map
+----@overload fun(t?: any[]|pl.List|pl.Set|pl.Map): pl.Set
+-local Set = class()
+-
+----@class pl.Set
++---@class pl.Set.Class : pl.Class<never>, pl.Map
++---@overload fun(): pl.Set
++---@overload fun(t: nil): pl.Set
++---@overload fun<T>(t: pl.Set<T>): pl.Set<T>
++---@overload fun<K, V>(t: pl.Map<K, V>): pl.Set<K>
++---@overload fun<A = never>(t: A & {}): SetFromSequence<A>
++---@overload fun<T = never>(t: T[]): FromArray<T>
++local Set = {}
++
++---@class pl.Set<T = any>
++---@field [T] true?
++---@operator add(pl.Set<T>): pl.Set<T>
++---@operator add(T): pl.Set<T>
  ---@operator add(any): pl.Set
+----@operator mul(pl.Set): pl.Set
+----@operator sub(any): pl.Set
++---@operator mul(pl.Set<T>): pl.Set<T>
++---@operator mul(pl.Set): pl.Set<T>
++---@operator sub(any): pl.Set<T>
++---@operator pow(pl.Set<T>): pl.Set<T>
+ ---@operator pow(pl.Set): pl.Set
+ ---@operator len: integer
+ 
+ ---create a set.
+----@param self pl.Set
+----@param t? any[]|pl.List|pl.Set|pl.Map -- may be a Set, Map or list-like table.
++---@generic T
++---@param self pl.Set<T>
++---@param t? T[]|pl.Set<T>|pl.Map<T, any> -- may be a Set, Map or list-like table.
+ function Set:_init(t) end
+ 
+ ---get a list of the values in a set.
+----@param self pl.Set
+----@return pl.List -- a list
++---@generic T
++---@param self pl.Set<T>
++---@return pl.List<T> -- a list
+ ---@nodiscard
+ function Set.values(self) end
+ 
+----@param self pl.Set
+----@param fn fun(val: any, ...: any): any
++---@generic T, U
++---@param self pl.Set<T>
++---@param fn fun(val: T, ...: any): U
+ ---@param ... any
+----@return pl.Set
++---@return pl.Set<pl.List.Of<U>[1]>
+ ---@nodiscard
+ function Set.map(self, fn, ...) end
+ 
+ ---map a function over the values of a set.
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@param fn pl.OpString -- a function
+ ---@param ... any -- extra arguments to pass to the function.
+ ---@return pl.Set -- a new set
+@@ -71,16 +108,18 @@
+ function Set.map(self, fn, ...) end
+ 
+ ---union of two sets (also `+`).
+----@param self pl.Set
+----@param set pl.Set -- another set
+----@return pl.Set -- a new set
++---@generic T, U
++---@param self pl.Set<T>
++---@param set pl.Set<U> -- another set
++---@return pl.Set<T | U> -- a new set
+ ---@nodiscard
+ function Set.union(self, set) end
+ 
+ ---intersection of two sets (also `*`).
+----@param self pl.Set
+----@param set pl.Set -- another set
+----@return pl.Set -- a new set
++---@generic T
++---@param self pl.Set<T>
++---@param set pl.Set -- another set
++---@return pl.Set<T> -- a new set
+ ---@nodiscard
+ ---
+ ---Usage:
+@@ -98,95 +137,109 @@
+ function Set.intersection(self, set) end
+ 
+ ---a new set with elements in *either* one set *or* other but not both (also `^`).
+----@param self pl.Set
+----@param set pl.Set -- another set
+----@return pl.Set -- a new set
++---@generic T, U
++---@param self pl.Set<T>
++---@param set pl.Set<U> -- another set
++---@return pl.Set<T | U> -- a new set
+ function Set.symmetric_difference(self, set) end
+ 
+ ---new set with elements in the set that are not in the other (also `-`).
+----@param self pl.Set
+----@param set pl.Set -- another set
+----@return pl.Set -- a new set
++---@generic T
++---@param self pl.Set<T>
++---@param set pl.Set -- another set
++---@return pl.Set<T> -- a new set
+ ---@nodiscard
+ function Set.difference(self, set) end
+ 
+ ---is the first set a subset of the second (also `<`)?
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@param set pl.Set -- another set
+ ---@return boolean
+ ---@nodiscard
+ function Set.issubset(self, set) end
+ 
+ ---is the set empty?
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@return boolean
+ ---@nodiscard
+ function Set.isempty(self) end
+ 
+ ---are the sets disjoint (no elements in common)? Uses naive definition, i.e.
+ ---that intersection is empty
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@param set pl.Set -- another set
+ ---@return boolean
+ ---@nodiscard
+ function Set.isdisjoint(self, set) end
+ 
+ ---size of this set (also `#` for 5.2).
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@return integer size
+ ---@nodiscard
+ function Set.len(self) end
+ 
+ ---string representation of a set.
+----@param self pl.Set
++---@generic T
++---@param self pl.Set<T>
+ ---@return string
+ ---@nodiscard
+ function Set.__tostring(self) end
+ 
+ ---union of sets.
+----@param self pl.Set
++---@generic T, U
++---@param self pl.Set<T>
++---@param set pl.Set<U> | U
++---@return pl.Set<T | U>
++---@nodiscard
++function Set.__add(self, set) end
++
++---intersection of sets.
++---@generic T
++---@param self pl.Set<T>
+ ---@param set pl.Set
+----@return pl.Set
+----@nodiscard
+-function Set.__add(self, set) end
+-
+----intersection of sets.
+----@param self pl.Set
++---@return pl.Set<T>
++---@nodiscard
++function Set.__mul(self, set) end
++
++---difference of sets.
++---@generic T
++---@param self pl.Set<T>
++---@param set any
++---@return pl.Set<T>
++---@nodiscard
++function Set.__sub(self, set) end
++
++---symmetric difference of sets.
++---@generic T, U
++---@param self pl.Set<T>
++---@param set pl.Set<U>
++---@return pl.Set<T | U>
++---@nodiscard
++function Set.__pow(self, set) end
++
++---first set subset of second?
++---@generic T
++---@param self pl.Set<T>
+ ---@param set pl.Set
+----@return pl.Set
+----@nodiscard
+-function Set.__mul(self, set) end
+-
+----difference of sets.
+----@param self pl.Set
++---@return boolean
++---@nodiscard
++function Set.__lt(self, set) end
++
++---cardinality of set (5.2).
++---@generic T
++---@param self pl.Set<T>
++---@return integer
++---@nodiscard
++function Set.__len(self, set) end
++
++---equality between sets.
++---@generic T
++---@param self pl.Set<T>
+ ---@param set pl.Set
+----@return pl.Set
+----@nodiscard
+-function Set.__sub(self, set) end
+-
+----symmetric difference of sets.
+----@param self pl.Set
+----@param set pl.Set
+----@return pl.Set
+----@nodiscard
+-function Set.__pow(self, set) end
+-
+----first set subset of second?
+----@param self pl.Set
+----@param set pl.Set
+----@return boolean
+----@nodiscard
+-function Set.__lt(self, set) end
+-
+----cardinality of set (5.2).
+----@param self pl.Set
+----@return integer
+----@nodiscard
+-function Set.__len(self, set) end
+-
+----equality between sets.
+----@param self pl.Set
+----@param set pl.Set
+ ---@return boolean
+ ---@nodiscard
+ function Set.__eq(self, set) end
 diff --git a/library/pl/array2d.lua b/library/pl/array2d.lua
 --- a/library/pl/array2d.lua
 +++ b/library/pl/array2d.lua
@@ -166,6 +1289,20 @@ diff --git a/library/pl/array2d.lua b/library/pl/array2d.lua
  ---@param fmt string -- a format string (default is just to use tostring)
  ---@param i1? integer|string -- start row or spreadsheet range passed to parse_range (default 1)
  ---@param j1? integer -- start col (default 1)
+diff --git a/library/pl/class.lua b/library/pl/class.lua
+--- a/library/pl/class.lua
++++ b/library/pl/class.lua
+@@ -17,8 +17,8 @@
+ ---@operator call(pl.Class?): pl.Class
+ local class = {}
+ 
+----@class pl.Class
+----@operator call(...): pl.Instance
++---@class pl.Class<T = pl.Instance>
++---@operator call(...): T
+ local Class = {}
+ 
+ ---initializes an instance upon creation.
 diff --git a/library/pl/compat.lua b/library/pl/compat.lua
 --- a/library/pl/compat.lua
 +++ b/library/pl/compat.lua
@@ -237,6 +1374,123 @@ diff --git a/library/pl/data.lua b/library/pl/data.lua
  ---@param dont_fail boolean -- true if you want to return an error, not just fail
  function data.filter(Q, infile, outfile, dont_fail) end
  
+diff --git a/library/pl/dir.lua b/library/pl/dir.lua
+--- a/library/pl/dir.lua
++++ b/library/pl/dir.lua
+@@ -22,20 +22,20 @@
+ ---Return a list of all file names within an array which match a pattern.
+ ---@param filenames string[] -- An array containing file names.
+ ---@param pattern string -- A shell pattern (see `dir.fnmatch`).
+----@return pl.List -- List of matching file names.
++---@return pl.List<string> -- List of matching file names.
+ ---@nodiscard
+ function dir.filter(filenames, pattern) end
+ 
+ ---return a list of all files in a directory which match a shell pattern.
+ ---@param dirname? string -- A directory. (default `'.'`)
+ ---@param mask? string -- A shell pattern (see `dir.fnmatch`). If not given, all files are returned. (optional)
+----@return pl.List -- list of files
++---@return pl.List<string> -- list of files
+ ---@nodiscard
+ function dir.getfiles(dirname, mask) end
+ 
+ ---return a list of all subdirectories of the directory.
+ ---@param dirname? string -- A directory. (default `'.'`)
+----@return pl.List -- a list of directories
++---@return pl.List<string> -- a list of directories
+ ---@nodiscard
+ ---
+ ---Raises: dir must be a valid directory
+@@ -119,7 +119,7 @@
+ ---only returns files that match `shell_pattern`. If a pattern is given it will do a case insensitive search.
+ ---@param start_path string? -- A directory. (default '.')
+ ---@param shell_pattern string? -- A shell pattern (see `fnmatch`). (default '*')
+----@return pl.List -- list containing all the files found recursively starting at `path` and filtered by `shell_pattern`
++---@return pl.List<string> -- list containing all the files found recursively starting at `path` and filtered by `shell_pattern`
+ ---
+ ---Raises: `start_path` must be a directory
+ function dir.getallfiles(start_path, shell_pattern) end
+diff --git a/library/pl/import_into.lua b/library/pl/import_into.lua
+--- a/library/pl/import_into.lua
++++ b/library/pl/import_into.lua
+@@ -12,9 +12,12 @@
+ ---return a 'shadow table' as the module.
+ ---
+ ---See [the Guide](https://lunarmodules.github.io/Penlight/manual/01-introduction.md.html#To_Inject_or_not_to_Inject_)
+----@param env? table|true
+----@return table -- `env`
+----@return table -- `mod`
++---@overload fun(env?: nil): pl, pl
++---@overload fun(env: true): pl, table
++---@generic T: table
++---@param env T
++---@return Lua.WithFallback<Omit<T, 'utils'>, pl> env
++---@return Lua.WithFallback<Omit<T, 'utils'>, pl> mod
+ local function import_into(env) end
+ 
+ return import_into
+diff --git a/library/pl/init.lua b/library/pl/init.lua
+--- a/library/pl/init.lua
++++ b/library/pl/init.lua
+@@ -21,7 +21,6 @@
+ ---@field pretty pl.pretty
+ ---@field seq pl.seq
+ ---@field sip pl.sip
+----@field strict pl.strict
+ ---@field stringio pl.stringio
+ ---@field stringx pl.stringx
+ ---@field tablex pl.tablex
+@@ -34,7 +33,46 @@
+ ---@field xml pl.xml
+ ---@field Date pl.Date
+ ---@field List pl.List
+----@field Map pl.Map
+----@field MultiMap pl.MultiMap
+----@field OrderedMap pl.OrderedMap
+----@field Set pl.Set
++---@field Map pl.Map.Class
++---@field MultiMap pl.MultiMap.Class
++---@field OrderedMap pl.OrderedMap.Class
++---@field Set pl.Set.Class
++
++app = require 'pl.app'
++array2d = require 'pl.array2d'
++class = require 'pl.class'
++compat = require 'pl.compat'
++comprehension = require 'pl.comprehension'
++config = require 'pl.config'
++data = require 'pl.data'
++dir = require 'pl.dir'
++file = require 'pl.file'
++func = require 'pl.func'
++input = require 'pl.input'
++lapp = require 'pl.lapp'
++lexer = require 'pl.lexer'
++luabalanced = require 'pl.luabalanced'
++operator = require 'pl.operator'
++path = require 'pl.path'
++permute = require 'pl.permute'
++pretty = require 'pl.pretty'
++seq = require 'pl.seq'
++sip = require 'pl.sip'
++stringio = require 'pl.stringio'
++stringx = require 'pl.stringx'
++tablex = require 'pl.tablex'
++template = require 'pl.template'
++test = require 'pl.test'
++text = require 'pl.text'
++types = require 'pl.types'
++url = require 'pl.url'
++utils = require 'pl.utils'
++xml = require 'pl.xml'
++Date = require 'pl.Date'
++List = require 'pl.List'
++Map = require 'pl.Map'
++MultiMap = require 'pl.MultiMap'
++OrderedMap = require 'pl.OrderedMap'
++Set = require 'pl.Set'
++
++return true
 diff --git a/library/pl/input.lua b/library/pl/input.lua
 --- a/library/pl/input.lua
 +++ b/library/pl/input.lua
@@ -376,19 +1630,180 @@ diff --git a/library/pl/sip.lua b/library/pl/sip.lua
  ---@param matches ({[1]: string, [2]: fun(...: string)}|{[1]: string, [2]: fun(matches: {[string]: string })})[] -- optional list of `{spec, fun}` pairs.
  function sip.read(f, matches) end
  
+diff --git a/library/pl/stringx.lua b/library/pl/stringx.lua
+--- a/library/pl/stringx.lua
++++ b/library/pl/stringx.lua
+@@ -86,7 +86,7 @@
+ ---results in an empty list.
+ ---@param s string -- the string.
+ ---@param keep_ends? boolean -- include line ends.
+----@return string[] -- List of lines
++---@return pl.List<string> -- List of lines
+ ---@nodiscard
+ function stringx.splitlines(s, keep_ends) end
+ 
+@@ -94,7 +94,7 @@
+ ---@param s string -- the string
+ ---@param re? string -- a delimiter (defaults to whitespace)
+ ---@param n? integer -- maximum number of results
+----@return pl.List -- List
++---@return pl.List<string> -- List
+ ---@nodiscard
+ ---
+ ---Usage:
+@@ -332,7 +332,7 @@
+ ---@param s string -- the string to format
+ ---@param width? integer -- the margin width (default `70`)
+ ---@param breaklong? boolean -- if truthy, words longer than the width given will be forced split. (default `false`)
+----@return pl.List -- a list of lines (`List` object), use `stringx.fill` to return a string instead of a `List`.
++---@return pl.List<string> | string[] -- a list of lines (`List` object), use `stringx.fill` to return a string instead of a `List`.
+ ---@nodiscard
+ function stringx.wrap(s, width, breaklong) end
+ 
 diff --git a/library/pl/tablex.lua b/library/pl/tablex.lua
 --- a/library/pl/tablex.lua
 +++ b/library/pl/tablex.lua
-@@ -100,7 +100,7 @@
+@@ -10,6 +10,11 @@
+ --- [`pl.types`](https://lunarmodules.github.io/Penlight/libraries/pl.types.html#)
+ ---@class pl.tablex
+ local tablex = {}
++
++--[[@@@ alias(transparent, local) Appended<Dest, Current, Added>
++    if Added:valueType() == 'never' then return Dest end
++    return (Current | Added):array()
++]]
+ 
+ ---total number of elements in this table. Note that this is distinct from
+ ---`#t`, which is the number of values in the array part; this value will
+@@ -52,10 +57,11 @@
+ 
+ ---generate a table of all numbers in a range. This is consistent with a
+ ---numerical for loop.
+----@param start integer -- number
+----@param finish integer -- number
+----@param step? integer -- make this negative for `start < finish` (default 1)
+----@return integer[]|pl.List
++---@overload fun(start: integer, finish: integer, step?: integer): pl.List<integer>
++---@param start number
++---@param finish number
++---@param step? number -- use a negative step for a descending range (default 1)
++---@return pl.List<number>
+ ---@nodiscard
+ function tablex.range(start, finish, step) end
+ 
+@@ -100,7 +106,7 @@
  ---values become keys, and the associated values are all true.
  ---@generic T
  ---@param t T[] -- a list-like table
 ----@return pl.Set<T> -- a set (a map-like table)
-+---@return pl.Set & table<T, boolean> -- a set (a map-like table)
++---@return pl.Set<pl.List.Of<T>[1]> -- a set (a map-like table)
  ---@nodiscard
  function tablex.makeset(t) end
  
-@@ -410,7 +410,7 @@
+@@ -136,16 +142,17 @@
+ 
+ ---set an array range to a value. If it's a function we use the result of applying it to the indices.
+ ---@generic T
+----@param t T[] -- a list-like table
+----@param val T -- a value
++---@param t any[] -- a list-like table
++---@param (readonly) val (fun(i: integer): T) | T -- a value or a function of the index
+ ---@param i1? integer -- start range (default `1`)
+ ---@param i2? integer -- end range (default `#t`)
++---@writes t[]: T
+ function tablex.set(t, val, i1, i2) end
+ 
+ ---create a new array of specified size with initial value.
+ ---@generic T
+ ---@param n integer -- size
+----@param val? T -- an initial value (can be `nil`, but don't expect `#` to work!)
++---@param (readonly) val? (fun(i: integer): T) | T -- a value or a function of the index (can be `nil`, but don't expect `#` to work!)
+ ---@return T[] -- a table
+ ---@nodiscard
+ function tablex.new(n, val) end
+@@ -153,14 +160,21 @@
+ ---clear out the contents of a table.
+ ---@param t any[] -- a list
+ ---@param istart? integer -- optional start position
++---@writes t[]: nil
+ function tablex.clear(t, istart) end
+ 
++--[[@@@ alias(transparent, local) Trimmed<Dest, Array>
++    if Dest:valueType() == 'pl.List' then return Dest end
++    return Array
++]]
++
+ ---remove a range of values from a table. End of range may be negative.
+----@generic T
+----@param t T[] -- a list-like table
++---@generic Dest: table
++---@param t Dest -- a list-like table
+ ---@param i1? integer -- start index
+ ---@param i2? integer -- end index
+----@return T[] t -- the table
++---@return Trimmed<Dest, (Dest[integer] | nil)[]> t -- the table
++---@writes t[]: nil
+ function tablex.removevalues(t, i1, i2) end
+ 
+ ---modifies a table to be read only. This only offers weak protection. Tables
+@@ -195,30 +209,37 @@
+ 
+ ---copy an array into another one, clearing `dest` after `idest+nsrc`, if
+ ---necessary.
+----@param dest any[] -- a list-like table
+----@param src any[] -- a list-like table
++---@generic Dest: any[], Src: any[]
++---@param dest Dest -- a list-like table
++---@param (readonly) src Src -- a list-like table
+ ---@param idest? integer -- where to start copying values into destination (default 1)
+ ---@param isrc? integer -- where to start copying values from source (default 1)
+ ---@param nsrc? integer -- number of elements to copy from source (default `#src`)
+----@return any[] dest
++---@return (Dest[integer] - nil | Src[integer])[] dest
++---@writes dest[]: Src[integer]
+ function tablex.icopy(dest, src, idest, isrc, nsrc) end
+ 
+ ---copy an array into another one.
+----@param dest any[] -- a list-like table
+----@param src any[] -- a list-like table
++---@generic Dest: any[], Src: any[]
++---@param dest Dest -- a list-like table
++---@param (readonly) src Src -- a list-like table
+ ---@param idest? integer -- where to start copying values into destination (default 1)
+ ---@param isrc? integer -- where to start copying values from source (default 1)
+ ---@param nsrc? integer -- number of elements to copy from source (default `#src`)
+----@return any[] dest
++---@return Appended<Dest, Dest[integer] - nil, Src[integer] - nil> dest
++---@writes dest[]: Src[integer] - nil
+ function tablex.move(dest, src, idest, isrc, nsrc) end
+ 
+ ---insert values into a table. similar to `table.insert` but inserts values
+ ---from given table values, not the object itself, into table `t` at position
+ ---`pos`.
+----@param t any[] -- the list
+----@param pos? integer -- (default is at end)
+----@param values any[]
+----@return any[] t -- table argument
++---@generic Dest: any[], Src: any[]
++---@overload fun(t: Dest, (readonly) values: Src): (Appended<Dest, Dest[integer] - nil, Src[integer] - nil>)
++---@param t Dest -- the list
++---@param pos integer -- omit this argument to append the values
++---@param (readonly) values Src
++---@return Appended<Dest, Dest[integer] - nil, Src[integer] - nil> t -- table argument
++---@writes t[]: Src[integer] - nil
+ function tablex.insertvalues(t, pos, values) end
+ 
+ ---compare two values. if they are tables, then compare their keys and fields
+@@ -390,7 +411,7 @@
+ ---@param fun fun(val: T, ...: any): U
+ ---@param t T[]
+ ---@param ... any
+----@return pl.List
++---@return pl.List.Mapped<U>
+ ---@nodiscard
+ function tablex.imap(fun, t, ...) end
+ 
+@@ -410,7 +431,7 @@
  ---```
  function tablex.imap(fun, t, ...) end
  
@@ -397,6 +1812,38 @@ diff --git a/library/pl/tablex.lua b/library/pl/tablex.lua
  
  ---apply a named method to values from a table.
  ---@param name string -- the method name
+@@ -633,14 +654,14 @@
+ ---return all the keys of a table in arbitrary order.
+ ---@generic K
+ ---@param t { [K]: any } -- the table
+----@return K[]|pl.List -- A list-like table where the values are the keys of the input table
++---@return pl.List.Of<K> -- A list-like table where the values are the keys of the input table
+ ---@nodiscard
+ function tablex.keys(t) end
+ 
+ ---return all the values of the table in arbitrary order
+ ---@generic V
+ ---@param t { [any]: V } -- the table
+----@return V[]|pl.List -- A list-like table where the values are the values of the input table
++---@return pl.List.Of<V> -- A list-like table where the values are the values of the input table
+ ---@nodiscard
+ function tablex.values(t) end
+ 
+@@ -648,10 +669,10 @@
+ ---negative then they are relative to the end of the list eg. `sub(t, -2)` gives
+ ---last 2 entries in a list, and `sub(t, -4, -2)` gives from -4th to -2nd
+ ---@generic T
+----@param t T[] -- a list-like table
+----@param first integer -- An index
+----@param last integer -- An index
+----@return pl.List -- a new List
++---@param (readonly) t T[] -- a list-like table
++---@param first? integer -- start index (default 1)
++---@param last? integer -- end index (default #t)
++---@return pl.List.Of<T> -- a new List
+ ---@nodiscard
+ function tablex.sub(t, first, last) end
+ 
 diff --git a/library/pl/text.lua b/library/pl/text.lua
 --- a/library/pl/text.lua
 +++ b/library/pl/text.lua

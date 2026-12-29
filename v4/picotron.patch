@@ -88,6 +88,126 @@ diff --git a/config.json b/config.json
 \ No newline at end of file
 +  }
 +}
+diff --git a/library/graphics.lua b/library/graphics.lua
+--- a/library/graphics.lua
++++ b/library/graphics.lua
+@@ -92,28 +92,13 @@
+ ---?"hi"
+ ---```
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#print)
+----@param str any
+----@param x number
+----@param y number
+----@param col number?
++---@overload fun((readonly) str: any, col?: number): number
++---@param (readonly) str any
++---@param x number
++---@param y number
++---@param col? number
+ ---@return number
+ function print(str, x, y, col) end
+-
+----print a string str and optionally set the draw colour to col.
+----
+----shortcut: written on a single line, ? can be used to call print without brackets:
+----```
+----?"hi"
+----```
+----when x, y are not specified, a newline is automatically appended, printing text below 122 causes the console to scroll. this can be disabled during runtime with poke(0x5f36,0x40).
+----
+----print returns the right-most x position that occurred while printing. this can be used to find out the width of some text by printing it off-screen.
+----
+----[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#print)
+----@param str any
+----@param col number?
+----@return number
+-function print(str, col) end
+ 
+ ---set the cursor position.
+ ---
+diff --git a/library/math.lua b/library/math.lua
+--- a/library/math.lua
++++ b/library/math.lua
+@@ -40,7 +40,10 @@
+ ---Returns the absolute value of x.
+ function abs(x) end
+ 
+----returns a random number n, 0 <= n < x.
++---Returns a random array element or a random number from 0 up to, but excluding, x.
++---@overload fun<T>((readonly) x: T[]): T?
++---@param x? number
++---@return number
+ function rnd(x) end
+ 
+ ---Sets the random number seed. The seed is automatically randomized on cart startup.
+diff --git a/library/metatable.lua b/library/metatable.lua
+--- a/library/metatable.lua
++++ b/library/metatable.lua
+@@ -4,39 +4,51 @@
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#SETMETATABLE)
+ ---@param tbl table
+----@param m table
++---@param m table|nil
+ function setmetatable(tbl, m) end
+ 
+ ---return the current metatable for table t, or nil if none is set
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#GETMETATABLE)
+----@param tbl table
++---@param (readonly) tbl table
++---@return table?
++---@nodiscard
+ function getmetatable(tbl) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWSET)
+----@param tbl any
+----@param key any
+----@param value any
+-function rawset(tbl, key, value) end
++---@generic T: table, K, V
++---@param table T
++---@param (readonly) index K
++---@param (readonly) value V
++---@writes table: { [K]: V }
++function rawset(table, index, value) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWGET)
+----@param tbl any
+----@param key any
+----@return any
+-function rawget(tbl, key) end
++---@generic T: table, K
++---@param (readonly) table T
++---@param (readonly) index K
++---@reads table[index]
++---@return Lua.RawMember<T, K>
++---@nodiscard
++function rawget(table, index) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWRAWEQUAL)
+----@param tbl1 table
+----@param tbl2 table
+-function rawequal(tbl1, tbl2) end
++---@param (readonly) v1 any
++---@param (readonly) v2 any
++---@return boolean
++---@nodiscard
++function rawequal(v1, v2) end
+ 
+ ---Raw access to the table, as if no metamethods were defined.
+ ---
+ ---[View documents](https://www.lexaloffle.com/dl/docs/pico-8_manual.html#RAWLEN)
++---@param (readonly) tbl table|string
++---@return integer
++---@nodiscard
+ function rawlen(tbl) end
 diff --git a/library/picotron.lua b/library/picotron.lua
 --- a/library/picotron.lua
 +++ b/library/picotron.lua
@@ -104,3 +224,103 @@ diff --git a/library/picotron.lua b/library/picotron.lua
  
  --------------------------------------------------------------------------------
  -- OS library functions
+diff --git a/library/system.lua b/library/system.lua
+--- a/library/system.lua
++++ b/library/system.lua
+@@ -21,8 +21,9 @@
+ ---if condition is false, stop the program and print message if it is given. this can be useful for debugging cartridges, by assert()'ing that things that you expect to be true are indeed true.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#assert)
+----@param condition any
+----@param message any?
++---@param (readonly) condition any
++---@param (readonly) message? any
++---@narrow condition
+ function assert(condition, message) end
+ 
+ ---Returns the number of seconds elapsed since the cartridge was run.
+diff --git a/library/table.lua b/library/table.lua
+--- a/library/table.lua
++++ b/library/table.lua
+@@ -5,9 +5,11 @@
+ ---If index is given then the element is inserted at that position.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#add)
+----@param tbl table
+----@param val any
+----@param index number?
++---@generic T
++---@param tbl any[]
++---@param (readonly) val T
++---@param index? number
++---@writes tbl[]: T
+ function add(tbl, val, index) end
+ 
+ ---Delete the first instance of value VAL in table TBL. The remaining entries are shifted left one index to avoid holes.
+@@ -15,38 +17,43 @@
+ ---Note that val is the value of the item to be deleted, not the index into the table.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#del)
+----@param tbl table
+----@param val any
+----@return any -- returns the deleted item, or returns no value when nothing was deleted.
++---@generic T
++---@param (mutable) tbl T[]
++---@param (readonly) val any
++---@return T? # The deleted item, if found.
+ function del(tbl, val) end
+ 
+ ---Like del(), but remove the item from table tbl at index. When index is not given, the last element of the table is removed and returned.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#deli)
+----@param tbl table
+----@param index number?
+----@return any -- returns the deleted item, or returns no value when nothing was deleted.
++---@generic T
++---@param (mutable) tbl T[]
++---@param index? number
++---@return T? # The deleted item, if found.
+ function deli(tbl, index) end
+ 
+ ---Returns the length of table t (same as #tbl) When val is given, returns the number of instances of VAL in that table.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#count)
+----@param tbl table
+----@param val any
++---@param (readonly) tbl table
++---@param (readonly) val? any
+ ---@return number
+ function count(tbl, val) end
+ 
+ ---Used in for loops to iterate over all items in a table (that have a 1-based integer index), in the order they were added.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#all)
+----@param tbl table
++---@generic T
++---@param (readonly) tbl T[]
++---@return fun(): T?
+ function all(tbl) end
+ 
+ ---For each item in table tbl, call function func with the item as a single parameter.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#foreach)
+----@param tbl table
+----@param func function
++---@generic T
++---@param (readonly) tbl T[]
++---@param func fun(item: T)
+ function foreach(tbl, func) end
+ 
+ ---Used in for loops to iterate over table tbl, providing both the key and value for each item.
+@@ -56,5 +63,9 @@
+ ---Order is not guaranteed.
+ ---
+ ---[View Online](https://www.lexaloffle.com/dl/docs/picotron_manual.html#pairs)
+----@param tbl table
+-function pairs(tbl) end
++---@generic T: table
++---@param (readonly) t T
++---@return fun<K, V>((readonly) table: table<K, V>, (readonly) index?: K): (K, V - nil)
++---@return T
++---@return nil
++function pairs(t) end

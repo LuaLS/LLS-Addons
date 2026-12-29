@@ -1,3 +1,28 @@
+diff --git a/config.json b/config.json
+--- a/config.json
++++ b/config.json
+@@ -13,7 +13,19 @@
+       ">>=",
+       "&=",
+       "|=",
+-      "^="
+-    ]
++      "^=",
++      "?.",
++      "?[",
++      "?:",
++      "?(",
++      "in"
++    ],
++    "Lua.runtime.optionalChainMode": "falsy",
++    "[**/fxmanifest.lua]": {
++      "runtime.environment": "FiveM.ManifestEnv"
++    },
++    "[**/__resource.lua]": {
++      "runtime.environment": "FiveM.ManifestEnv"
++    }
+   }
+ }
 diff --git a/library/cfx-runtime/luaglm.lua b/library/cfx-runtime/luaglm.lua
 --- a/library/cfx-runtime/luaglm.lua
 +++ b/library/cfx-runtime/luaglm.lua
@@ -19,3 +44,34 @@ diff --git a/library/cfx-runtime/luaglm.lua b/library/cfx-runtime/luaglm.lua
  function quat(w, x, y, z) end
  
  ---Returns the current time in nanoseconds.
+diff --git a/library/cfx-runtime/manifest.lua b/library/cfx-runtime/manifest.lua
+new file mode 100644
+--- /dev/null
++++ b/library/cfx-runtime/manifest.lua
+@@ -0,0 +1,26 @@
++---@meta
++
++---@class FiveM.ManifestEnv
++---@field [string] fun(value: string|string[]): fun(extra: table)
++---@field fx_version fun(version: string)
++---@field resource_manifest_version fun(version: string)
++---@field game fun(name: string)
++---@field games fun(names: string[])
++---@field author fun(name: string)
++---@field description fun(text: string)
++---@field version fun(version: string)
++---@field client_script fun(path: string)
++---@field client_scripts fun(paths: string[])
++---@field server_script fun(path: string)
++---@field server_scripts fun(paths: string[])
++---@field shared_script fun(path: string)
++---@field shared_scripts fun(paths: string[])
++---@field file fun(path: string)
++---@field files fun(paths: string[])
++---@field ui_page fun(path: string)
++---@field data_file fun(kind: string): fun(path: string)
++---@field dependency fun(resource: string)
++---@field dependencies fun(resources: string[])
++---@field provide fun(resource: string)
++---@field server_only fun(enabled: string)
++---@field lua54 fun(enabled: string)

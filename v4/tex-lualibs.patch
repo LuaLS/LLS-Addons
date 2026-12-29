@@ -74,6 +74,55 @@ diff --git a/library/os.lua b/library/os.lua
  ---
  ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/lualibs/os.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
  function os.date(format, time) end
+diff --git a/library/table.lua b/library/table.lua
+--- a/library/table.lua
++++ b/library/table.lua
+@@ -1,6 +1,11 @@
+ ---@meta
+ ---https://github.com/latex3/lualibs/blob/main/lualibs-util-tab.lua
+ ---https://github.com/contextgarden/context/blob/main/tex/context/base/mkiv/util-tab.lua
++
++--[[@@@ alias(transparent, local) Appended<Dest, Current, Added>
++    if Added:valueType() == 'never' then return Dest end
++    return (Current | Added):array()
++]]
+ 
+ ---
+ ---https://github.com/contextgarden/context/blob/main/tex/context/base/mkiv/l-table.lua
+@@ -406,10 +411,12 @@
+ ---* Context Lua Documents, July 8, 2023: [page 81](https://www.pragma-ade.nl/general/manuals/cld-mkiv.pdf)
+ ---* Corresponding Lua source code: [lualibs-table.lua#L324-L331](https://github.com/latex3/lualibs/blob/26fe094de645fdee79f65d9fc93040a53cb97272/lualibs-table.lua#L324-L331)
+ ---
+----@param tab any[] # An indexed table (array table, table with consecutive integers as indices).
+----@param list any[] # An indexed table (array table, table with consecutive integers as indices).
+----
+----@return any[] tab # An indexed table (array table, table with consecutive integers as indices).
++---@generic Dest: any[], Src: any[]
++---@param tab Dest # An indexed table (array table, table with consecutive integers as indices).
++---@param (readonly) list Src # An indexed table (array table, table with consecutive integers as indices).
++---
++---@writes tab[]: Src[integer] - nil
++---@return Appended<Dest, Dest[integer] - nil, Src[integer] - nil> tab # An indexed table (array table, table with consecutive integers as indices).
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/lualibs/table.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+ function table.append(tab, list) end
+@@ -434,10 +441,12 @@
+ ---* Context Lua Documents, July 8, 2023: [page 81](https://www.pragma-ade.nl/general/manuals/cld-mkiv.pdf)
+ ---* Corresponding Lua source code: [lualibs-table.lua#L333-L344](https://github.com/latex3/lualibs/blob/26fe094de645fdee79f65d9fc93040a53cb97272/lualibs-table.lua#L333-L344)
+ ---
+----@param tab any[] # An indexed table (array table, table with consecutive integers as indices).
+----@param list any[] # An indexed table (array table, table with consecutive integers as indices).
+----
+----@return any[] tab # An indexed table (array table, table with consecutive integers as indices).
++---@generic Dest: any[], Src: any[]
++---@param tab Dest # An indexed table (array table, table with consecutive integers as indices).
++---@param (readonly) list Src # An indexed table (array table, table with consecutive integers as indices).
++---
++---@writes tab[]: Src[integer] - nil
++---@return Appended<Dest, Dest[integer] - nil, Src[integer] - nil> tab # An indexed table (array table, table with consecutive integers as indices).
+ ---
+ ---😱 [Types](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/blob/main/library/lualibs/table.lua) incomplete or incorrect? 🙏 [Please contribute!](https://github.com/Josef-Friedrich/LuaTeX_Lua-API/pulls)
+ function table.prepend(tab, list) end
 diff --git a/library/utilities.lua b/library/utilities.lua
 --- a/library/utilities.lua
 +++ b/library/utilities.lua

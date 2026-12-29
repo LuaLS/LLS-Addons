@@ -10,17 +10,34 @@ diff --git a/library/Color.lua b/library/Color.lua
  ---```
  ---
  ---***
-@@ -356,7 +356,7 @@
- ---    local col = Color({r = 0.118, g = 0.53, b = 1})
- ---
- ---    -- Color : Blue { r = 0.118, g = 0.53, b = 1, a = 1}
-----    tostring(Color(0.118, 0.53, 1))
-+---    tostring(Color(0.118, 0.53, 1.0))
- ---
- ---    --> Color : { r = 0.3, g = 0.5, b = 1, a = 1}
- ---    tostring(Color({r = 0.3, g = 0.5, b = 1}))
-@@ -371,14 +371,14 @@
+@@ -345,40 +345,16 @@
+ ---See: [Color.Blue](https://api.tabletopsimulator.com/color/#colorblue)
+ function Color.Add(name, yourColor) end
  
+----Return a string description of a color.
+----@return string
+----
+----***
+----
+----### Example Usage
+----```
+----function onLoad()
+----    local col = Color({r = 0.118, g = 0.53, b = 1})
+----
+----    -- Color : Blue { r = 0.118, g = 0.53, b = 1, a = 1}
+----    tostring(Color(0.118, 0.53, 1))
+----
+----    --> Color : { r = 0.3, g = 0.5, b = 1, a = 1}
+----    tostring(Color({r = 0.3, g = 0.5, b = 1}))
+----end
+----```
+----
+----***
+----
+----[Open Documentation](https://api.tabletopsimulator.com/color/#tostring_1)
+----
+-function tostring(color) end
+-
  ---Player colors
  
 -Color.White = Color(1, 1, 1)
@@ -772,3 +789,386 @@ diff --git a/library/_JSON.lua b/library/_JSON.lua
  end
  
  function OBJDEF:encode(value, etc, options)
+diff --git a/library/packages/OS_Time.lua b/library/packages/OS_Time.lua
+--- a/library/packages/OS_Time.lua
++++ b/library/packages/OS_Time.lua
+@@ -62,9 +62,10 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-os.date)
+ ---
++---@overload fun(format: "*t"|"!*t", time?: number): osdate
+ ---@param format? string
+----@param time?   integer
+----@return string|osdate
++---@param time? number
++---@return string
+ ---@nodiscard
+ function os.date(format, time) end
+ 
+diff --git a/library/packages/basic.lua b/library/packages/basic.lua
+--- a/library/packages/basic.lua
++++ b/library/packages/basic.lua
+@@ -8,13 +8,10 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-assert)
+ ---
+----@generic T
+----@param v? T
+----@param message? any
+----@param ... any
+----@return T
+----@return any ...
+-function assert(v, message, ...) end
++---@overload fun<T: truly, ...R>((readonly) v: T, (readonly) ...R): (T, ...R)
++---@overload fun(v: falsy, (readonly) msg?: any, (readonly) ...): never
++---@narrow v
++function assert(v, ...) end
+ 
+ ---@alias gcoptions
+ ---|>"collect"      # Performs a full garbage-collection cycle.
+@@ -44,8 +41,9 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-error)
+ ---
+----@param message any
++---@param (readonly) message any
+ ---@param level?  integer
++---@return never
+ function error(message, level) end
+ 
+ ---
+@@ -61,8 +59,8 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-getmetatable)
+ ---
+----@param object any
+----@return table metatable
++---@param (readonly) object any
++---@return table?
+ ---@nodiscard
+ function getmetatable(object) end
+ 
+@@ -77,8 +75,8 @@
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-ipairs)
+ ---
+ ---@generic T: table, V
+----@param t T
+----@return fun(table: V[], i?: integer):integer, V
++---@param (readonly) t T
++---@return fun<V>((readonly) table: V[], i?: integer): (integer, V - nil)
+ ---@return T
+ ---@return integer i
+ function ipairs(t) end
+@@ -94,10 +92,9 @@
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-next)
+ ---
+ ---@generic K, V
+----@param table table<K, V>
+----@param index? K
+----@return K?
+----@return V?
++---@param (readonly) table table<K, V>
++---@param (readonly) index? K
++---@return ...([K, V - nil] | [nil])
+ ---@nodiscard
+ function next(table, index) end
+ 
+@@ -115,10 +112,11 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-pairs)
+ ---
+----@generic T: table, K, V
+----@param t T
+----@return fun(table: table<K, V>, index?: K):K, V
++---@generic T: table
++---@param (readonly) t T
++---@return fun<K, V>((readonly) table: table<K, V>, (readonly) index?: K): (K, V - nil)
+ ---@return T
++---@return nil
+ function pairs(t) end
+ 
+ ---
+@@ -127,12 +125,15 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-pcall)
+ ---
++---@overload async[f] fun<...P, ...R>(f: async fun(...P): (...R), ...P): (true, ...R)
++---@overload async[f] fun<...P>(f: async fun(...P), ...P): (false, any)
++---@async f
+ ---@param f     async fun(...):...
+ ---@param arg1? any
+ ---@param ...   any
+ ---@return boolean success
+ ---@return any result
+----@return any ...
++---@return ... any
+ function pcall(f, arg1, ...) end
+ 
+ ---
+@@ -150,8 +151,8 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-rawequal)
+ ---
+----@param v1 any
+----@param v2 any
++---@param (readonly) v1 any
++---@param (readonly) v2 any
+ ---@return boolean
+ ---@nodiscard
+ function rawequal(v1, v2) end
+@@ -161,9 +162,11 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-rawget)
+ ---
+----@param table table
+----@param index any
+----@return any
++---@generic T: table, K
++---@param (readonly) table T
++---@param (readonly) index K
++---@reads table[index]
++---@return Lua.RawMember<T, K>
+ ---@nodiscard
+ function rawget(table, index) end
+ 
+@@ -172,10 +175,10 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-rawlen)
+ ---
+----@param v table|string
+----@return integer len
+----@nodiscard
+-function rawlen(v) end
++---@param (readonly) tbl table|string
++---@return integer
++---@nodiscard
++function rawlen(tbl) end
+ 
+ ---
+ ---Sets the real value of `table[index]` to `value`, without using the `__newindex` metavalue. `table` must be a table, `index` any value different from `nil` and `NaN`, and `value` any Lua value.
+@@ -184,10 +187,12 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-rawset)
+ ---
+----@param table table
+----@param index any
+----@param value any
+----@return table
++---@generic T: table, K, V
++---@param table T
++---@param (readonly) index K
++---@param (readonly) value V
++---@return T
++---@writes table: { [K]: V }
+ function rawset(table, index, value) end
+ 
+ ---
+@@ -195,9 +200,11 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-select)
+ ---
+----@param index integer|"#"
+----@param ...   any
+----@return any
++---@generic I: integer, ...T
++---@overload fun(index: "#", (readonly) ...): integer
++---@param index I
++---@param (readonly) ...T any
++---@return ...Lua.Select<I, T>
+ ---@nodiscard
+ function select(index, ...) end
+ 
+@@ -234,9 +241,11 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-setmetatable)
+ ---
+----@param table      table
+----@param metatable? metatable|table
+----@return table
++---@generic T: table, MT: table|nil, V
++---@overload fun<K>(table: T, (readonly) metatable: { __index: fun(self: T, key: K): V }): Lua.WithFallback<T, { [K]: V }>
++---@param table      T
++---@param (readonly) metatable  MT
++---@return Lua.WithFallback<T, MT['__index']>
+ function setmetatable(table, metatable) end
+ 
+ ---
+@@ -247,9 +256,10 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-tonumber)
+ ---
+----@overload fun(e: string, base: integer):integer
+----@param e any
+----@return number?
++---@generic S
++---@overload fun<T: string, B: integer>(e: T, base: B):Lua.NumberFromText<T, B>
++---@param (readonly) e S
++---@return Lua.NumberFromText<S>
+ ---@nodiscard
+ function tonumber(e) end
+ 
+@@ -263,7 +273,9 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-tostring)
+ ---
+----@param v any
++---
++---[Color descriptions](https://api.tabletopsimulator.com/color/#tostring_1)
++---@param (readonly) v any
+ ---@return string
+ ---@nodiscard
+ function tostring(v) end
+@@ -284,8 +296,14 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-type)
+ ---
+----@param v any
+----@return type type
++---@overload fun(v: nil): 'nil'
++---@overload fun(v: boolean): 'boolean'
++---@overload fun(v: number): 'number'
++---@overload fun(v: string): 'string'
++---@overload fun((readonly) v: table): 'table'
++---@overload fun(v: function): 'function'
++---@overload fun(v: thread): 'thread'
++---@overload fun(v: userdata): 'userdata'
+ ---@nodiscard
+ function type(v) end
+ 
+@@ -301,27 +319,14 @@
+ ---
+ ---[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-xpcall)
+ ---
++---@overload async[f] fun<...P, ...R>(f: async fun(...P): (...R), msgh: function, ...P): (true, ...R)
++---@overload async[f] fun<...P, H>(f: async fun(...P), msgh: fun(err: any): H, ...P): (false, H)
++---@async f
+ ---@param f     async fun(...):...
+ ---@param msgh  function
+ ---@param arg1? any
+ ---@param ...   any
+ ---@return boolean success
+ ---@return any result
+----@return any ...
++---@return ... any
+ function xpcall(f, msgh, arg1, ...) end
+-
+----Returns the elements from the given `list`. This function is equivalent to
+----```lua
+----    return list[i], list[i+1], ···, list[j]
+----```
+----
+----
+----[View documents](https://www.lua.org/manual/5.2/manual.html#pdf-unpack)
+----
+----@generic T
+----@param list T[]
+----@param i?   integer
+----@param j?   integer
+----@return T   ...
+----@nodiscard
+-function unpack(list, i, j) end
+diff --git a/library/packages/string.lua b/library/packages/string.lua
+--- a/library/packages/string.lua
++++ b/library/packages/string.lua
+@@ -13,10 +13,10 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.byte)
+ ---
+----@param s  string|number
++---@param s string|number
+ ---@param i? integer
+ ---@param j? integer
+----@return integer ...
++---@return ...integer
+ ---@nodiscard
+ function string.byte(s, i, j) end
+ 
+@@ -25,11 +25,10 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.char)
+ ---
+----@param byte integer
+ ---@param ... integer
+ ---@return string
+ ---@nodiscard
+-function string.char(byte, ...) end
++function string.char(...) end
+ 
+ ---
+ ---Returns a string containing a binary representation (a *binary chunk*) of the given function.
+@@ -46,13 +45,13 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.find)
+ ---
+----@param s       string|number
+----@param pattern string|number
++---@generic P: string|number, B: boolean = false, R = Lua.PatternCaptures<P, 'find', B>
++---@param s       string|number
++---@param pattern P
+ ---@param init?   integer
+----@param plain?  boolean
+----@return integer|nil start
+----@return integer|nil end
+----@return any|nil ... captured
++---@param plain?  B
++---@return ...R['results']
++---@return ...R['tail']
+ ---@nodiscard
+ function string.find(s, pattern, init, plain) end
+ 
+@@ -61,8 +60,9 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.format)
+ ---
+----@param s string|number
+----@param ... any
++---@tag $Format s
++---@param s string|number
++---@param (readonly) ... any
+ ---@return string
+ ---@nodiscard
+ function string.format(s, ...) end
+@@ -82,9 +82,10 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.gmatch)
+ ---
+----@param s       string|number
+----@param pattern string|number
+----@return fun():string, ...
++---@generic P: string|number
++---@param s       string|number
++---@param pattern P
++---@return fun(): (...Lua.PatternCaptures<P, 'iterate'>)
+ ---@nodiscard
+ function string.gmatch(s, pattern) end
+ 
+@@ -93,9 +94,10 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.gsub)
+ ---
+----@param s       string|number
+----@param pattern string|number
+----@param repl    string|number|table|function
++---@generic P: string|number
++---@param s       string|number
++---@param pattern P
++---@param (readonly) repl    string|number|table|fun(...Lua.PatternCaptures<P, 'replace'>): ...
+ ---@param n?      integer
+ ---@return string
+ ---@return integer count
+@@ -127,10 +129,11 @@
+ ---
+ ---[Open Documentation](https://www.lua.org/manual/5.2/manual.html#pdf-string.match)
+ ---
+----@param s       string|number
+----@param pattern string|number
+----@param init?   integer
+----@return any ...
++---@generic P: string|number, I: integer = 1
++---@param s       string|number
++---@param pattern P
++---@param init?   I
++---@return ...Lua.PatternCaptures<P, 'match', false, I>
+ ---@nodiscard
+ function string.match(s, pattern, init) end
+ 

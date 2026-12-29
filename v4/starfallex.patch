@@ -258,6 +258,774 @@ diff --git a/library/hooks/hooks.lua b/library/hooks/hooks.lua
  
  ---@alias AddLaw fun(index: number, law: string, player: Player?)
  ---@alias AdjustMouseSensitivity fun(defaultSensitivity: number, localFOV: number, defaultFOV: number) : number?
+diff --git a/library/libraries/builtins.lua b/library/libraries/builtins.lua
+--- a/library/libraries/builtins.lua
++++ b/library/libraries/builtins.lua
+@@ -8,12 +8,12 @@
+ OWNER = nil
+ 
+ --- Returns an iterator for a for loop that iterates over the key-value pairs of a table.
+----@generic T
+----@param tbl T[]
+----@return fun(tbl: T[], index: number): number, T
+----@return T[]
+----@return number
+-function ipairs(tbl) end
++---@generic T: table, V
++---@param (readonly) t T
++---@return fun<V>((readonly) table: V[], i?: integer): (integer, V - nil)
++---@return T
++---@return integer i
++function ipairs(t) end
+ 
+ ---@enum BLEND
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -863,10 +863,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- If the result of the first argument is false or nil, an error is thrown with the second argument as the message.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1155).
+----@param expression any # Anything that will be evaluated to be true or false
+----@param msg string? # Error message. Default "assertion failed!"
+----@param ... any # Any arguments to return if the assertion is successful
+-function assert(expression, msg, ...) end
++---@overload fun<T: truly, ...R>((readonly) v: T, (readonly) ...R): (T, ...R)
++---@overload fun(v: falsy, (readonly) msg?: any, (readonly) ...): never
++---@narrow v
++function assert(v, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the entity representing a processor that this script is running on.
+@@ -974,8 +974,9 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Throws an error. Similar to 'throw' but throws whatever you want instead of an SF Error.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1146).
+----@param msg string # Message string
+----@param level number? # Which level in the stacktrace to blame. Defaults to 1. 0 for no stacktrace.
++---@param msg string
++---@param level? number
++---@return never
+ function error(msg, level) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
+@@ -1036,8 +1037,9 @@
+ --- Doesn't work on most internal metatables.
+ --- For any types other than table, nil will be returned.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L205).
+----@param tbl any # Table to get metatable of
+----@return table? # The metatable of tbl
++---@param (readonly) tbl any
++---@return table|string|nil
++---@nodiscard
+ function getmetatable(tbl) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -1122,11 +1124,12 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the next key and value pair in a table.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L144).
+----@param tbl table # Table to get the next key-value pair of
+----@param k any # Previous key (can be nil)
+----@return any # Key or nil
+----@return any # Value or nil
+-function next(tbl, k) end
++---@generic K, V
++---@param (readonly) table table<K, V>
++---@param (readonly) index? K
++---@return ...([K, V - nil] | [nil])
++---@nodiscard
++function next(table, index) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns whoever created the chip.
+@@ -1137,21 +1140,27 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns an iterator function for a for loop that will return the values of the specified table in an arbitrary order.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L126).
+----@param tbl table # Table to iterate over
+----@return function # Iterator function
+----@return table # Table being iterated over
+----@return any # Nil as current index (for the constructor)
+-function pairs(tbl) end
++---@generic T: table
++---@param (readonly) t T
++---@return fun<K, V>((readonly) table: table<K, V>, (readonly) index?: K): (K, V - nil)
++---@return T
++---@return nil
++function pairs(t) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Lua's pcall with SF throw implementation.
+ --- Calls a function and catches an error that can be thrown while the execution of the call.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1060).
+----@param func function # Function to be executed and of which the errors should be caught of
+----@param ... any # Arguments to call the function with.
+----@return boolean # If the function had no errors occur within it.
+----@return ... # If an error occurred, this will be a string containing the error message. Otherwise, this will be the return values of the function passed in.
+-function pcall(func, ...) end
++---@overload async[f] fun<...P, ...R>(f: async fun(...P): (...R), ...P): (true, ...R)
++---@overload async[f] fun<...P>(f: async fun(...P), ...P): (false, any)
++---@async f
++---@param f     async fun(...):...
++---@param arg1? any
++---@param ...   any
++---@return boolean success
++---@return any result
++---@return ... any
++function pcall(f, arg1, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
+ --- Is permission request fully satisfied.
+@@ -1232,18 +1241,23 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Gets the value of a table index without invoking a metamethod.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L464).
+----@param table table # The table to get the value from
+----@param key any # The index of the table
+----@return any # The value of the index
+-function rawget(table, key) end
++---@generic T: table, K
++---@param (readonly) table T
++---@param (readonly) index K
++---@reads table[index]
++---@return Lua.RawMember<T, K>
++---@nodiscard
++function rawget(table, index) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Set the value of a table index without invoking a metamethod.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L455).
+----@param tbl table # The table to modify
+----@param key any # The index of the table
+----@param value any # The value to set the index equal to
+-function rawset(tbl, key, value) end
++---@generic T: table, K, V
++---@param table T
++---@param (readonly) index K
++---@param (readonly) value V
++---@writes table: { [K]: V }
++function rawset(table, index, value) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Runs an included script and caches the result.
+@@ -1273,10 +1287,13 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Used to select single values from a vararg or get the count of values in it.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L94).
+----@param parameter any #
+----@param ... any # Args to select from
+----@return any # Returns a number or vararg, depending on the select method.
+-function select(parameter, ...) end
++---@generic I: integer, ...T
++---@overload fun(index: "#", (readonly) ...): integer
++---@param index I
++---@param (readonly) ...T any
++---@return ...Lua.Select<I, T>
++---@nodiscard
++function select(index, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
+ --- Opens the permission request dialogue if the player is connected to HUD. setupPermissionRequest must be called first.
+@@ -1316,10 +1333,12 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Sets, changes or removes a table's metatable. Doesn't work on most internal metatables.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L162).
+----@param tbl table # The table to set the metatable of
+----@param meta table # The metatable to use
+----@return table # tbl with metatable set to meta
+-function setmetatable(tbl, meta) end
++---@generic T: table, MT: table|nil, V
++---@overload fun<K>(table: T, (readonly) metatable: { __index: fun(self: T, key: K): V }): Lua.WithFallback<T, { [K]: V }>
++---@param table      T
++---@param (readonly) metatable  MT
++---@return Lua.WithFallback<T, MT['__index']>
++function setmetatable(table, metatable) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/client.png?raw=true)
+ --- Setups request for overriding permissions.
+@@ -1346,10 +1365,12 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Attempts to convert the value to a number.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L109).
+----@param value any # Either a string or a number to convert into a number.
+----@param base number? # The numerical base of the digits in the string. Must be between 2 and 36. Default is 10.
+----@return number? # The number representation of the input value or nil if it couldn't be converted.
+-function tonumber(value, base) end
++---@generic S
++---@overload fun<T: string, B: integer>(e: T, base: B):Lua.NumberFromText<T, B>
++---@param (readonly) e S
++---@return Lua.NumberFromText<S>
++---@nodiscard
++function tonumber(e) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Attempts to convert the value to a string.
+@@ -1376,11 +1397,13 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- This function takes a numeric indexed table and return all the members as a vararg.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L153).
+----@param tbl table # Table to get elements out of
+----@param startIndex number? # Which index to start from (default 1)
+----@param endIndex number? # Which index to end at (default #tbl)
+----@return ... # Elements of tbl
+-function unpack(tbl, startIndex, endIndex) end
++---@generic T: any[], I: integer = 1, J: integer = nil
++---@param (readonly) list T
++---@param i?   I
++---@param j?   J
++---@return ...Lua.Unpack<T, I, J>
++---@nodiscard
++function unpack(list, i, j) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Gets the starfall version.
+@@ -1404,9 +1427,14 @@
+ --- Attempts to call the first function. If the execution succeeds, this returns true followed by the returns of the function.
+ --- If execution fails, this returns false and the second function is called with the error message, and the stack trace.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1089).
+----@param func function # The function to call initially.
+----@param callback function # The function to be called if execution of the first fails; the error message and stack trace are passed.
+----@param ... any # Varargs to pass to the initial function.
+----@return boolean # Status of the execution; true for success, false for failure.
+----@return ... # The returns of the first function if execution succeeded, otherwise the return values of the error callback.
+-function xpcall(func, callback, ...) end
++---@overload async[f] fun<...P, ...R>(f: async fun(...P): (...R), msgh: function, ...P): (true, ...R)
++---@overload async[f] fun<...P, H>(f: async fun(...P), msgh: fun(err: any, traceback: string): H, ...P): (false, H)
++---@async f
++---@param f     async fun(...):...
++---@param msgh  fun(err: any, traceback: string)
++---@param arg1? any
++---@param ...   any
++---@return boolean success
++---@return any result
++---@return ... any
++function xpcall(f, msgh, arg1, ...) end
+diff --git a/library/libraries/coroutine.lua b/library/libraries/coroutine.lua
+--- a/library/libraries/coroutine.lua
++++ b/library/libraries/coroutine.lua
+@@ -8,9 +8,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Creates a new coroutine.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/coroutine.lua#L69).
+----@param func function # Function of the coroutine
+----@return thread # Created coroutine
+-function coroutine.create(func) end
++---@param f async fun(...):...
++---@return thread
++---@nodiscard
++function coroutine.create(f) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Resumes a suspended coroutine. Note that, in contrast to Lua's native coroutine.resume function, it will not run in protected mode and can throw an error.
+@@ -23,15 +24,21 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the coroutine that is currently running.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/coroutine.lua#L118).
+----@return thread # Currently running coroutine
++---@return thread?
++---@nodiscard
+ function coroutine.running() end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the status of the coroutine.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/coroutine.lua#L109).
+----@param coroutine thread # The coroutine
+----@return string # Either "suspended", "running", "normal" or "dead"
+-function coroutine.status(coroutine) end
++---@param co thread
++---@return
++---| "running"   # Is running.
++---| "suspended" # Is suspended or not started.
++---| "normal"    # Is active but not running.
++---| "dead"      # Has finished or stopped with an error.
++---@nodiscard
++function coroutine.status(co) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Suspends the coroutine for a number of seconds. Note that the coroutine will not resume automatically, but any attempts to resume the coroutine while it is waiting will not resume the coroutine and act as if the coroutine suspended itself immediately.
+@@ -42,13 +49,15 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Creates a new coroutine.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/coroutine.lua#L78).
+----@param func function # Function of the coroutine
+----@return function # A function that, when called, resumes the created coroutine. Any parameters to that function will be passed to the coroutine.
+-function coroutine.wrap(func) end
++---@generic ...P, ...R
++---@param f async fun(...P): (...R)
++---@return async fun(...P): (...R)
++---@nodiscard
++function coroutine.wrap(f) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Suspends the currently running coroutine. May not be called outside a coroutine.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/coroutine.lua#L97).
+----@param ... any # parameters that will be returned to the main thread
+----@return ... # Any values passed to the coroutine
++---@async
++---@return ... any
+ function coroutine.yield(...) end
+diff --git a/library/libraries/debug.lua b/library/libraries/debug.lua
+--- a/library/libraries/debug.lua
++++ b/library/libraries/debug.lua
+@@ -10,8 +10,8 @@
+ --- Returns a DebugInfo structure containing the passed function's info https://wiki.facepunch.com/gmod/Structures/DebugInfo.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1021).
+ ---@param funcOrStackLevel function|number # Function or stack level to get info about. Defaults to stack level 0.
+----@param fields string? # A string that specifies the information to be retrieved. Defaults to all (flnSu).
+----@return table # DebugInfo table
++---@param fields? string # A string that specifies the information to be retrieved. Defaults to all (flnSu).
++---@return table? # DebugInfo table
+ function debug.getinfo(funcOrStackLevel, fields) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -20,15 +20,17 @@
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L1037).
+ ---@param funcOrStackLevel function|number # Function or stack level to get info about. Defaults to stack level 0.
+ ---@param index number # The index of the local to get
+----@return string # The name of the local
++---@return string? # The name of the local
+ function debug.getlocal(funcOrStackLevel, index) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- GLua's debug.traceback().
+ --- Returns a string containing a stack trace of the given thread.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L994).
+----@param A thread? # thread to get the stack trace of. If nil, this argument will be used as the message and the current thread becomes the target.
+----@param message string? # A message to be included at the beginning of the stack trace. Default: ""
+----@param stacklevel number? # Which position in the execution stack to start the traceback at. Default: 1
+----@return string # A dump of the execution stack.
+-function debug.traceback(A, message, stacklevel) end
++---@overload fun(message?: string, level?: number): string
++---@param thread thread
++---@param message? string
++---@param level? number
++---@return string
++---@nodiscard
++function debug.traceback(thread, message, level) end
+diff --git a/library/libraries/math.lua b/library/libraries/math.lua
+--- a/library/libraries/math.lua
++++ b/library/libraries/math.lua
+@@ -117,9 +117,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Rounds a number up.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L104).
+----@param n number # Number to be rounded
+----@return number # Rounded number
+-function math.ceil(n) end
++---@param x number
++---@return integer
++---@nodiscard
++function math.ceil(x) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Clamps a number between a minimum and maximum value.
+@@ -394,9 +395,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Rounds a number down.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L159).
+----@param n number # Number to be rounded
+----@return number # Rounded number
+-function math.floor(n) end
++---@param x number
++---@return integer
++---@nodiscard
++function math.floor(x) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Calculates the modulus of the specified values.
+@@ -409,9 +411,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Used to split the number value into a normalized fraction and an exponent.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L172).
+----@param x number # The value to get the normalized fraction and the exponent from
+----@return number # Multiplier between 0.5 and 1
+----@return number # Exponent integer
++---@param x number
++---@return number m
++---@return integer e
++---@nodiscard
+ function math.frexp(x) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -475,9 +478,12 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Picks the largest value of all provided arguments.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L208).
+----@param ... number # Any amount of number values
+----@return number # The largest number
+-function math.max(...) end
++---@generic Number: number
++---@param x Number
++---@param ... Number
++---@return Number
++---@nodiscard
++function math.max(x, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the averaged of all numbers provided.
+@@ -489,17 +495,21 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Picks the smallest value of all provided arguments.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L214).
+----@param ... number # Any amount of number values
+----@return number # The smallest number
+-function math.min(...) end
++---@generic Number: number
++---@param x Number
++---@param ... Number
++---@return Number
++---@nodiscard
++function math.min(x, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the integral and fractional component of the modulo operation.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L220).
+----@param base number # The base value
+----@return number # The integral component
+----@return number # The fractional component
+-function math.modf(base) end
++---@param x number
++---@return integer
++---@return number
++---@nodiscard
++function math.modf(x) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Performs normalized linear interpolation between two quaternions.
+@@ -545,9 +555,12 @@
+ --- When called with an integer number m, returns a uniform pseudo-random integer in the range 1 to m inclusive.
+ --- When called with two integer numbers m and n, returns a uniform pseudo-random integer in the range m to n inclusive.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/math.lua#L263).
+----@param m number? # Optional integer value. If n is not provided - upper limit; if n is provided - lower limit
+----@param n number? # Optional integer value. Upper value
+----@return number # Random value
++---@overload fun():number
++---@overload fun(m: integer):integer
++---@param m integer
++---@param n integer
++---@return integer
++---@nodiscard
+ function math.random(m, n) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+diff --git a/library/libraries/os.lua b/library/libraries/os.lua
+--- a/library/libraries/os.lua
++++ b/library/libraries/os.lua
+@@ -16,9 +16,11 @@
+ --- Returns the date/time as a formatted string or in a table.
+ --- See https://wiki.facepunch.com/gmod/Structures/DateData for the table structure.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/builtins.lua#L404).
+----@param format string? # The format string. If starts with an '!', it will use UTC timezone rather than the local timezone
+----@param time number? # Time to use for the format. Default os.time()
+----@return string|table # If format is equal to '*t' or '!*t' then it will return a table with DateData structure, otherwise a string
++---@overload fun(format: "*t"|"!*t", time?: number): table
++---@param format? string
++---@param time? number
++---@return string
++---@nodiscard
+ function os.date(format, time) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+diff --git a/library/libraries/string.lua b/library/libraries/string.lua
+--- a/library/libraries/string.lua
++++ b/library/libraries/string.lua
+@@ -9,17 +9,20 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the given string's characters in their numeric ASCII representation.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L33).
+----@param str string # The string to get the chars from
+----@param start number? # The first character of the string to get the byte of. Defaults to 1
+----@param _end number? # The last character of the string to get the byte of. Defaults to 'start'
+----@return ... # Vararg numerical bytes
+-function string.byte(str, start, _end) end
++---@generic S: string|number, I: integer = 1, J: integer = I
++---@param s  S
++---@param i? I
++---@param j? J
++---@return ...Lua.StringBytes<S, I, J>
++---@nodiscard
++function string.byte(s, i, j) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Takes the given numerical bytes and converts them to a string.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L41).
+----@param ... any # The bytes to create the string from
+----@return string # String built from given bytes
++---@param ... integer
++---@return string
++---@nodiscard
+ function string.char(...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -32,10 +35,11 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the binary bytecode of the given function.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L53).
+----@param func function # The function to get the bytecode of
+----@param strip boolean? # True to strip the debug data, false to keep it. Defaults to false
+----@return string # The bytecode
+-function string.dump(func, strip) end
++---@param f      async fun(...):...
++---@param strip? boolean
++---@return string
++---@nodiscard
++function string.dump(f, strip) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Whether or not the second passed string matches the end of the first.
+@@ -64,22 +68,25 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Attempts to find the specified substring in a string, uses Patterns by default. https://wiki.facepunch.com/gmod/Patterns.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L75).
+----@param haystack string # The string to search in
+----@param needle string # The string to find, can contain patterns if enabled
+----@param start number? # The position to start the search from, negative start position will be relative to the end position
+----@param noPatterns boolean? # Disable patterns. Defaults to false
+----@return number? # Starting position of the found text, or nil if the text wasn't found
+----@return number? # Ending position of found text, or nil if the text wasn't found
+----@return string? # Matched text for each group if patterns are enabled and used, or nil if the text wasn't found
+-function string.find(haystack, needle, start, noPatterns) end
++---@generic P: string|number, B: boolean = false, R = Lua.PatternCaptures<P, 'find', B>
++---@param s       string|number
++---@param pattern P
++---@param init?   integer
++---@param plain?  B
++---@return ...R['results']
++---@return ...R['tail']
++---@nodiscard
++function string.find(s, pattern, init, plain) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Formats the specified values into the string given. http://www.cplusplus.com/reference/cstdio/printf/.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L86).
+----@param str string # The string to be formatted
+----@param ... any # Vararg values to be formatted into the string
+----@return string # The formatted string
+-function string.format(str, ...) end
++---@tag $Format s
++---@param s string|number
++---@param (readonly) ... any
++---@return string
++---@nodiscard
++function string.format(s, ...) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the time as a formatted string or table. http://www.cplusplus.com/reference/cstdio/printf/.
+@@ -121,21 +128,25 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Using Patterns, returns an iterator which will return either one value if no capture groups are defined, or any capture group matches.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L119).
+----@param data string # The string to search in
+----@param pattern string # The pattern to search for
+----@return function # The iterator function that can be used in a for-in loop
+-function string.gmatch(data, pattern) end
++---@generic P: string|number
++---@param s       string|number
++---@param pattern P
++---@return fun(): (...Lua.PatternCaptures<P, 'iterate'>)
++---@nodiscard
++function string.gmatch(s, pattern) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- This functions main purpose is to replace certain character sequences in a string using Patterns.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L126).
+----@param str string # String which should be modified.
+----@param pattern string # The pattern that defines what should be matched and eventually be replaced.
+----@param replacement string|table|function # If string: matched sequence will be replaced with it; If table: matched sequence will be used as key; If function: matches will be passed as parameters to the function (return to replace)
+----@param max number? # Optional maximum number of replacements to be made
+----@return string # String with replaced parts
+----@return number # Replacements count
+-function string.gsub(str, pattern, replacement, max) end
++---@generic P: string|number
++---@param s       string|number
++---@param pattern P
++---@param (readonly) repl    string|number|table|fun(...Lua.PatternCaptures<P, 'replace'>): ...
++---@param n?      integer
++---@return string
++---@return integer count
++---@nodiscard
++function string.gsub(s, pattern, repl, n) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Escapes special characters for JavaScript in a string, making the string safe for inclusion in to JavaScript strings.
+@@ -155,25 +166,30 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Counts the number of characters in the string. This is equivalent to using the # operator.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L149).
+----@param str string # The string to find the length of
+----@return number # Length of the string
+-function string.len(str) end
++---@generic S: string|number
++---@param s S
++---@return Lua.ByteLength<S>
++---@nodiscard
++function string.len(s) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Changes any upper-case letters in a string to lower-case letters.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L155).
+----@param str string # The string to convert
+----@return string # String with all uppercase letters replaced with their lowercase variants
+-function string.lower(str) end
++---@param s string|number
++---@return string
++---@nodiscard
++function string.lower(s) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Finds a Pattern in a string.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L161).
+----@param str string # String which should be searched in for matches
+----@param pattern string # The pattern that defines what should be matched
+----@param start number? # The start index to start the matching from, negative to start the match from a position relative to the end. Default 1
+----@return ... # Vararg matched string(s)
+-function string.match(str, pattern, start) end
++---@generic P: string|number, I: integer = 1
++---@param s       string|number
++---@param pattern P
++---@param init?   I
++---@return ...Lua.PatternCaptures<P, 'match', false, I>
++---@nodiscard
++function string.match(s, pattern, init) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Converts a digital filesize to human-readable text.
+@@ -206,11 +222,12 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Repeats the given string n times.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L195).
+----@param str string # The string to repeat
+----@param rep number # Number of times to repeat the string
+----@param sep string? # (Optional) seperator string between each repeated string
+----@return string # String result
+-function string.rep(str, rep, sep) end
++---@param s    string|number
++---@param n    integer
++---@param sep? string|number
++---@return string
++---@nodiscard
++function string.rep(s, n, sep) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Replaces all occurrences of the supplied second string.
+@@ -224,9 +241,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Reverses a string.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L211).
+----@param str string # String to be reversed
+----@return string # Reversed string
+-function string.reverse(str) end
++---@param s string|number
++---@return string
++---@nodiscard
++function string.reverse(s) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns the last n-th characters of the string.
+@@ -273,11 +291,12 @@
+ --- and optionally ending at the character at position endPos of the string (also inclusive).
+ --- If EndPos is not given, the rest of the string is returned.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L254).
+----@param str string # The string you'll take a sub-string out of
+----@param startPos number # The position of the first character that will be included in the sub-string
+----@param endPos number? # The position of the last character to be included in the sub-string. It can be negative to count from the end
+----@return string # The sub-string
+-function string.sub(str, startPos, endPos) end
++---@param s  string|number
++---@param i  integer
++---@param j? integer
++---@return string
++---@nodiscard
++function string.sub(s, i, j) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Converts string with RGBA values separated by spaces into a color.
+@@ -350,9 +369,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Changes any lower-case letters in a string to upper-case letters.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/string.lua#L323).
+----@param str string # The string to convert
+----@return string # String with all letters upper case
+-function string.upper(str) end
++---@param s string|number
++---@return string
++---@nodiscard
++function string.upper(s) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Receives zero or more integers, converts each one to its corresponding UTF-8 byte sequence.
+diff --git a/library/libraries/table.lua b/library/libraries/table.lua
+--- a/library/libraries/table.lua
++++ b/library/libraries/table.lua
+@@ -38,12 +38,13 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Concatenates the contents of a table to a string.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/table.lua#L42).
+----@param tbl table # The table to concatenate
+----@param concatenator string? # A seperator to insert between each string. Defaults to ""
+----@param startPos number? # Optional key to start at. Defaults to 1
+----@param endPos number? # Optional key to end at. Defaults to #tbl
+----@return string # Concatenated string
+-function table.concat(tbl, concatenator, startPos, endPos) end
++---@param (readonly) list any[]
++---@param sep? string
++---@param i?   integer
++---@param j?   integer
++---@return string
++---@nodiscard
++function table.concat(list, sep, i, j) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Creates a deep copy and returns that copy. This function does NOT copy userdata, such as Vectors and Angles!.
+@@ -113,10 +114,13 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Inserts a value into a table at the end of the table or at the given position.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/table.lua#L107).
+----@param tbl table # The table to insert the variable into
+----@param pos any # The position in the table to insert the variable. If the third argument is not provided, this argument becomes the value to insert at the end of given table
+----@param val any # The variable to insert into the table
+----@return number # The index the variable was placed at.
++---@generic T
++---@overload fun(tbl: T[], (readonly) val: T): number
++---@param tbl T[]
++---@param pos number
++---@param (readonly) val T
++---@return number index
++---@writes tbl[]: T
+ function table.insert(tbl, pos, val) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+@@ -182,10 +186,13 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Removes a value from a table and shifts any other values down to fill the gap.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/table.lua#L154).
+----@param tbl table # The table to remove the value from
+----@param index number? # Optional index of the value to remove. Defaults to #tbl
+----@return any # The value that was removed
+-function table.remove(tbl, index) end
++---@generic T
++---@overload fun<A: any[]>((mutable) list: A, pos: 1): A[1]
++---@overload fun((mutable) list: T[]): T
++---@param (mutable) list T[]
++---@param pos integer
++---@return T?
++function table.remove(list, pos) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Removes the first instance of a given value from the specified table with table.remove, then returns the key that the value was found at.
+@@ -211,9 +218,10 @@
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Sorts a table either ascending or by the given sort function.
+ --- View [source](https://github.com/thegrb93/StarfallEx/blob/master/lua/starfall/libs_sh/table.lua#L179).
+----@param tbl table # The table to sort
+----@param sorter function? # If specified, the function will be called with 2 parameters each. Return true in this function if you want the first parameter to come first in the sorted array
+-function table.sort(tbl, sorter) end
++---@generic T
++---@param (mutable) list T[]
++---@param comp? fun(a: T, b: T):boolean
++function table.sort(list, comp) end
+ 
+ --- ![](https://github.com/Periapsises/Starfall-LLS/blob/generator/resources/shared.png?raw=true)
+ --- Returns a list of keys sorted based on values of those keys.
 diff --git a/library/types/Entity.lua b/library/types/Entity.lua
 --- a/library/types/Entity.lua
 +++ b/library/types/Entity.lua

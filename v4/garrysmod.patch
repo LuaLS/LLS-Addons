@@ -40,6 +40,108 @@ diff --git a/library/_globals.lua b/library/_globals.lua
  ---Represents a non existent entity.
  NULL = nil
  
+diff --git a/library/bit.lua b/library/bit.lua
+--- a/library/bit.lua
++++ b/library/bit.lua
+@@ -3,98 +3,3 @@
+ --- The bitwise library contains useful functions for bitwise operations.
+ --- Make sure you're familiar with [Bitwise Operators](https://code.tutsplus.com/articles/understanding-bitwise-operators--active-11301)
+ bit = {}
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the arithmetically shifted value.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.arshift)
+----@param value number The value to be manipulated.
+----@param shiftCount number Amounts of bits to shift.
+----@return number # The shifted value.
+-function bit.arshift(value, shiftCount) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Performs the bitwise `and` for all values specified.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.band)
+----@param value number The value to be manipulated.
+----@param ... any Values bit to perform bitwise "and" with. Optional.
+----@return number # Result of bitwise "and" operation.
+-function bit.band(value, ...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the bitwise not of the value. Inverts every bit of the 32bit integer.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.bnot)
+----@param value number The value to be inverted.
+----@return number # The result of bitwise not. 0101 becomes 1010, etc.
+-function bit.bnot(value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the bitwise OR of all values specified.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.bor)
+----@param value1 number The first value.
+----@param ... any Extra values to be evaluated. (must all be numbers)
+----@return number # The bitwise OR result between all numbers.
+-function bit.bor(value1, ...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Swaps the byte order.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.bswap)
+----@param value number The value to be byte swapped.
+----@return number # The resulting swapped value.
+-function bit.bswap(value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the bitwise xor of all values specified.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.bxor)
+----@param value number The value to be manipulated.
+----@param otherValues? number Values bit xor with. Optional.
+----@return number # The XORed value.
+-function bit.bxor(value, otherValues) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the result of shifting given value left bitwise by given number of bits. See [this wiki article](https://en.wikipedia.org/wiki/Bitwise_operation#Bit_shifts) for more details.
+---- **NOTE**: The returned value will be clamped to a signed 32-bit integer, even on 64-bit builds.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.lshift)
+----@param value number The value to be manipulated.
+----@param shiftCount number Amounts of bits to shift left by.
+----@return number # The resulting value. Input of `0b1001` will become `0b10010` for one left shift, etc.
+-function bit.lshift(value, shiftCount) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the left rotated value.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.rol)
+----@param value number The value to be manipulated.
+----@param shiftCount number Amounts of bits to rotate left by.
+----@return number # The shifted value.
+-function bit.rol(value, shiftCount) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the right rotated value.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.ror)
+----@param value number The value to be manipulated.
+----@param shiftCount number Amounts of bits to rotate right by.
+----@return number # The shifted value.
+-function bit.ror(value, shiftCount) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the right shifted value.
+---- **NOTE**: The returned value will be clamped to a signed 32-bit integer, even on 64-bit builds.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.rshift)
+----@param value number The value to be manipulated.
+----@param shiftCount number Amounts of bits to shift right by.
+----@return number # The shifted value.
+-function bit.rshift(value, shiftCount) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Normalizes the specified value and clamps it in the range of a signed 32bit integer.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.tobit)
+----@param value number The value to be normalized.
+----@return number # The 32 bits of the provided value.
+-function bit.tobit(value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the hexadecimal representation of the number with the specified number of characters.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/bit.tohex)
+----@param value number The value to be normalized.
+----@param characters? number Maximum number of characters, if set. The absolute maximum is 8.
+----@return string # The hexadecimal representation, such as "00000001".
+-function bit.tohex(value, characters) end
 diff --git a/library/controlpanel.lua b/library/controlpanel.lua
 --- a/library/controlpanel.lua
 +++ b/library/controlpanel.lua
@@ -79,6 +181,277 @@ diff --git a/library/controlpanel.lua b/library/controlpanel.lua
  
  --- Used by the context menu in sandbox.
  ---@class ControlPanel : DForm
+diff --git a/library/coroutine.lua b/library/coroutine.lua
+--- a/library/coroutine.lua
++++ b/library/coroutine.lua
+@@ -2,43 +2,6 @@
+ 
+ --- Coroutines are similar to threads, however they do not run simultaneously. They offer a way to split up tasks and dynamically pause & resume functions.
+ coroutine = {}
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Creates a coroutine of the given function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.create)
+----@param func function The function for the coroutine to use.
+----@return thread # The created coroutine.
+-function coroutine.create(func) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns whether the running coroutine can yield.
+---- A running coroutine is yieldable if it is not in the main thread, and it is not inside a non-yieldable C function.
+---- **NOTE**: This is only available on the x86-64 versions, because of the difference in the LuaJIT version. [See here](https://wiki.facepunch.com/gmod/jit.version)
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.isyieldable)
+----@return boolean # Returns true when the running coroutine can yield.
+-function coroutine.isyieldable() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Resumes the given coroutine and passes the given vararg to either the function arguments or the [coroutine.yield](https://wiki.facepunch.com/gmod/coroutine.yield) that is inside that function and returns whatever yield is called with the next time or by the final return in the function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.resume)
+----@param coroutine thread Coroutine to resume.
+----@param ... any Arguments to be returned by coroutine.yield.
+----@return boolean # If the executed thread code had no errors occur within it.
+----@return any ... # If an error occurred, this will be a string containing the error message. Otherwise, this will be arguments that were yielded.
+-function coroutine.resume(coroutine, ...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the active coroutine or nil if we are not within a coroutine.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.running)
+----@return thread # The active coroutine.
+-function coroutine.running() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the status of the coroutine passed to it, the possible statuses are "suspended", "running", and "dead".
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.status)
+----@param coroutine thread Coroutine to check the status of.
+----@return string # The coroutine's status.
+-function coroutine.status(coroutine) end
+ 
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Repeatedly yields the coroutine for the given duration before continuing.
+ ---
+@@ -49,19 +12,3 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/coroutine.wait)
+ ---@param duration number The number of seconds to wait.
+ function coroutine.wait(duration) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a function which calling is equivalent with calling [coroutine.resume](https://wiki.facepunch.com/gmod/coroutine.resume) with the coroutine and all extra parameters.
+----
+---- The values returned by the returned function only contain the values passed to the inner [coroutine.yield](https://wiki.facepunch.com/gmod/coroutine.yield) call and do not include the *no error* status that [coroutine.resume](https://wiki.facepunch.com/gmod/coroutine.resume) provides. In case of failure, an error is thrown instead.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.wrap)
+----@param coroutine function Coroutine to resume.
+----@return function #
+-function coroutine.wrap(coroutine) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Pauses the active coroutine and passes all additional variables to the call of [coroutine.resume](https://wiki.facepunch.com/gmod/coroutine.resume) that resumed the coroutine last time, and returns all additional variables that were passed to the previous call of resume.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/coroutine.yield)
+----@param ... any Arguments to be returned by the last call of coroutine.resume.
+----@return any ... # Arguments that were set previously by coroutine.resume.
+-function coroutine.yield(...) end
+diff --git a/library/debug.lua b/library/debug.lua
+--- a/library/debug.lua
++++ b/library/debug.lua
+@@ -3,39 +3,11 @@
+ --- The debug library is intended to help you debug your scripts, however it also has several other powerful uses. Some builtin debug function were removed in GMod due to security reasons
+ debug = {}
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) **NOTE**: This only works on the source dedicated server.
+----
+---- Enters an interactive mode with the user, running each string that the user enters. Using simple commands and other debug facilities, the user can inspect global and local variables, change their values, evaluate expressions, and so on. A line containing only the word cont finishes this function, so that the caller continues its execution.
+----
+---- * Commands for debug.debug are not lexically nested within any function, and so have no direct access to local variables.
+---- * To exit this interactive mode, you can press Ctrl + Z then Enter OR type the word 'cont' on a single line and press enter.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.debug)
+-function debug.debug() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the environment of the passed object. This can be set with [debug.setfenv](https://wiki.facepunch.com/gmod/debug.setfenv).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.getfenv)
+----@param object table Object to get environment of.
+----@return table # The environment.
+-function debug.getfenv(object) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the current hook settings of the passed thread. The thread argument can be omitted. This is completely different to gamemode hooks. More information on hooks can be found at http://www.lua.org/pil/23.2.html. This function will simply return the function, mask, and count of the last called [debug.sethook](https://wiki.facepunch.com/gmod/debug.sethook).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.gethook)
+----@param thread? thread Which thread to retrieve it's hook from, doesn't seem to actually work.
+----@return function # Hook function.
+----@return string # Hook mask. This is reversed of the debug.sethook mask ("clr" would be "rlc").
+----@return number # Hook count.
+-function debug.gethook(thread) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns debug information about a function.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/debug.getinfo)
+----@param funcOrStackLevel function|number Takes either a function or a number representing the stack level as an argument. Stack level 0 always corresponds to the debug.getinfo call, 1 would be the function calling debug.getinfo in most cases, and so on.
+ ---
+ --- Returns useful information about that function in a table.
+----@param fields? string A string whose characters specify the information to be retrieved.
+ ---
+ --- * `f` - Populates the func field.
+ --- * `l` - Populates the currentline field.
+@@ -44,39 +16,14 @@
+ --- * `S` - Populates the location fields (lastlinedefined, linedefined, short_src, source and what).
+ --- * `u` - Populates the argument and upvalue fields (isvararg, nparams, nups).
+ --- * `>` - Causes this function to use the last argument to get the data from.
+----@param _function function|nil Function to use. (Only used by the `>` field)
+----@return table # A table as a Structures/DebugInfo containing information about the function you passed. Can return nil if the stack level didn't point to a valid stack frame.
+-function debug.getinfo(funcOrStackLevel, fields, _function) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Gets the name and value of a local variable indexed from the level.
+---- 	**WARNING**: When a function has a tailcall return, you cannot access the locals of this function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.getlocal)
+----@param thread? thread The thread.
+----@param level number The level above the thread.
+---- * 0 = the function that was called (most always this function)'s arguments.
+---- * 1 = the thread that had called this function.
+---- * 2 = the thread that had called the function that started the thread that called this function.
+----
+---- A function defined in Lua can also be passed as the level. The index will specify the parameter's name to be returned (a parameter will have a value of nil).
+----@param index number The variable's index you want to get.
+---- * 1 = the first local defined in the thread.
+---- * 2 = the second local defined in the thread.
+---- * etc...
+----@return string # The name of the variable.
+----
+---- Sometimes this will be `(*temporary)` if the local variable had no name.
+----
+---- Variables with names starting with **(** are **internal variables**.
+----@return any # The value of the local variable.
+-function debug.getlocal(thread, level, index) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the metatable of an object. This function ignores the metatable's __metatable field.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.getmetatable)
+----@param object any The object to retrieve the metatable from.
+----@return table # The metatable of the given object.
+-function debug.getmetatable(object) end
++---@generic W: Lua.InfoWhat = 'flnSu'
++---@overload fun(funcOrStackLevel: function|number, fields: string, _function: function): DebugInfo
++---@overload fun(f: function, fields?: W): Lua.DebugInfoFor<W>
++---@param funcOrStackLevel number
++---@param fields? W
++---@return Lua.DebugInfoFor<W>?
++---@nodiscard
++function debug.getinfo(funcOrStackLevel, fields) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the internal Lua registry table.
+ ---
+@@ -89,71 +36,28 @@
+ ---@deprecated This function now returns a table that serves as a proxy to Global.FindMetaTable and Global.RegisterMetaTable. If you previously used the registry to get/add metatables, you should use those functions directly instead. ```lua -- -- Hack for debug.getregistry -- local meta = {} function meta.__index( self, key ) 	return FindMetaTable( key ) end function meta.__newindex( self, key, value ) 	rawset( self, key, value )  	if ( isstring( key ) and istable( value ) ) then 		RegisterMetaTable( key, value ) 	end end  local tbl = {} setmetatable( tbl, meta ) function debug.getregistry() return tbl end ```
+ function debug.getregistry() end
+ 
+----![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Used for getting variable values in an index from the passed function. This does nothing for C functions.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.getupvalue)
+----@param func function Function to get the upvalue indexed from.
+----@param index number The index in the upvalue array. The max number of entries can be found in debug.getinfo's "Structures/DebugInfo" key.
+----@return string # Name of the upvalue. Will be nil if the index was out of range (< 1 or > debug.getinfo.nups), or the function was defined in C.
+----@return any # Value of the upvalue.
+-function debug.getupvalue(func, index) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets the environment of the passed object.
+----
+---- Unlike [Global.setfenv](https://wiki.facepunch.com/gmod/Global.setfenv), this also works on **any** userdata, allowing you to save data stored to it which can be accessed using [debug.getfenv](https://wiki.facepunch.com/gmod/debug.getfenv).
+---- Userdata seem to intentionally support this & setting/changing it does not affect anything (though unused by gmod / Entities and such don't this)
+---- This can be useful when trying to store data on a [IGModAudioChannel](https://wiki.facepunch.com/gmod/IGModAudioChannel), [Vector](https://wiki.facepunch.com/gmod/Vector), [Angle](https://wiki.facepunch.com/gmod/Angle) or any other that doesn't already allow you to store data on it.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.setfenv)
+----@param object any Object to set environment of. Valid types: userdata, thread, function.
+----@param env table Environment to set.
+----@return table # The object.
+-function debug.setfenv(object, env) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets the given function as a Lua hook. This is completely different to gamemode hooks. The thread argument can be completely omitted and calling this function with no arguments will remove the current hook. This is used by default for infinite loop detection. More information on hooks can be found at http://www.lua.org/pil/23.2.html and https://www.gammon.com.au/scripts/doc.php?lua=debug.sethook
+----
+---- Hooks are not always ran when code that has been compiled by LuaJIT's JIT compiler is being executed, this is due to Intermediate Representation internally storing constantly running bytecode for performance reasons.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.sethook)
+----@param thread thread Thread to set the hook on. This argument can be omitted.
+----@param hook function Function for the hook to call. First argument in this function will be the mask event that called the hook as a full string (not as 'c' but instead as 'call').
+----@param mask string The hook's mask. Can be one or more of the following events:
+---- * c - Triggers the hook on each function call made from Lua.
+---- * r - Triggers the hook on each function return made from Lua.
+---- * l - Triggers the hook on each line compiled of code.
+----@param count number How often to call the hook (in instructions). 0 for every instruction. Can be omitted.
+-function debug.sethook(thread, hook, mask, count) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function was removed due to security concerns.
+ ---
+ --- Sets a local variable's value.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/debug.setlocal)
+----@param thread? thread The thread.
+----@param level number The level above the thread.
+ ---
+ --- 0 is the function that was called (most always this function)'s arguments.
+ ---
+ --- 1 is the thread that had called this function.
+ ---
+ --- 2 is the thread that had called the function that started the thread that called this function.
+----@param index number The variable's index you want to get.
+ ---
+ --- 1 = the first local defined in the thread.
+ ---
+ --- 2 = the second local defined in the thread.
++---@param thread? thread The thread.
++---@param level number The level above the thread.
++---@param index number The variable's index you want to get.
+ ---@param value? any The value to set the local to.
+ ---@return string # The name of the local variable if the local at the index exists, otherwise nil is returned.
++---@deprecated Removed in Garry’s Mod.
+ function debug.setlocal(thread, level, index, value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets the object's metatable. Unlike [Global.setmetatable](https://wiki.facepunch.com/gmod/Global.setmetatable), this function works regardless of whether the first object passed is a valid table or not; this function even works on primitive datatypes such as numbers, functions, and even nil.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.setmetatable)
+----@param object any Object to set the metatable for.
+----@param metatable table The metatable to set for the object.
+---- If this argument is nil, then the object's metatable is removed.
+----@return boolean # true if the object's metatable was set successfully.
+-function debug.setmetatable(object, metatable) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function was removed due to security concerns.
+ ---
+@@ -164,21 +68,13 @@
+ ---@param index number The index from func.
+ ---@param val? any The value to set the upvalue to.
+ ---@return string # Returns nil if there is no upvalue with the given index, otherwise it returns the upvalue's name.
++---@deprecated Removed in Garry’s Mod.
+ function debug.setupvalue(func, index, val) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Prints out the lua function call stack to the console.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/debug.Trace)
+ function debug.Trace() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a full execution stack trace.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/debug.traceback)
+----@param thread? thread Thread (ie. error object from xpcall error handler) to build traceback for. If this argument is not set to a proper thread it will act as the next argument.
+----@param message? string Appended at the beginning of the traceback.
+----@param level? number Which level to start the traceback.
+----@return string # A dump of the execution stack.
+-function debug.traceback(thread, message, level) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function was removed due to security concerns.
+ ---
+@@ -188,6 +84,7 @@
+ ---@param func function The function to index the upvalue from.
+ ---@param index number The index from func.
+ ---@return number # A unique identifier.
++---@deprecated Removed in Garry’s Mod.
+ function debug.upvalueid(func, index) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function was removed due to security concerns.
+@@ -199,4 +96,5 @@
+ ---@param upvalueIndex1 number The index of the upvalue in `func1`.
+ ---@param func2 function
+ ---@param upvalueIndex2 number The index of the upvalue in `func2`.
++---@deprecated Removed in Garry’s Mod.
+ function debug.upvaluejoin(func1, upvalueIndex1, func2, upvalueIndex2) end
 diff --git a/library/file.lua b/library/file.lua
 --- a/library/file.lua
 +++ b/library/file.lua
@@ -106,7 +479,109 @@ diff --git a/library/game.lua b/library/game.lua
 diff --git a/library/global.lua b/library/global.lua
 --- a/library/global.lua
 +++ b/library/global.lua
-@@ -1618,14 +1618,15 @@
+@@ -143,19 +143,6 @@
+ ---@return Angle # The randomly generated angle.
+ function _G.AngleRand(min, max) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) If the result of the first argument is false or nil, an error is thrown with the second argument as the message.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.assert)
+----@param expression any The expression to assert.
+----@param errorMessage? string The error message to throw when assertion fails. This is only type-checked if the assertion fails.
+----@param ...? any Any arguments past the error message will be returned by a successful assert.
+----@return any # If successful, returns the first argument.
+----@return any # If successful, returns the error message. This will be nil if the second argument wasn't specified.
+----
+---- Since the second argument is only type-checked if the assertion fails, this doesn't have to be a string.
+----@return any ... # Returns any arguments past the error message.
+-function _G.assert(expression, errorMessage, ...) end
+-
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Sends the specified Lua code to all connected clients and executes it.
+ --- **NOTE**: If you need to use this function more than once, consider using [net](https://wiki.facepunch.com/gmod/net) library.
+ --- 	Send net message and make the entire code you want to execute in [net.Receive](https://wiki.facepunch.com/gmod/net.Receive) on client.
+@@ -258,21 +245,6 @@
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.CloseDermaMenus)
+ function _G.CloseDermaMenus() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Executes the specified action on the garbage collector.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.collectgarbage)
+----@param action? string The action to run.
+----
+---- Valid actions are `collect`, `stop`, `restart`, `count`, `step`, `setpause`, `setstepmul` and `isrunning`.
+---- `isrunning` is only available on the x86-64 versions, because of the difference in the LuaJIT version. [See here](https://wiki.facepunch.com/gmod/jit.version)
+----@param arg number The argument of the specified action, only applicable for `step`, `setpause` and `setstepmul`.
+----@return any # If the action is count this is the number of kilobytes of memory used by Lua.
+---- If the action is step this is true if a garbage collection cycle was finished.
+----
+---- If the action is setpause this is the previous value for the GC's pause.
+---- If the action is setstepmul this is the previous value for the GC's step.
+-function _G.collectgarbage(action, arg) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Creates a [Color](https://wiki.facepunch.com/gmod/Color).
+ --- 	**WARNING**: This function is relatively expensive when used in rendering hooks or in operations requiring very frequent calls (like loops for example) due to object creation and garbage collection. It is better to store the color in a variable or to use the [default colors](https://wiki.facepunch.com/gmod/Global_Variables#misc) available.
+@@ -948,13 +920,6 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.Error)
+ ---@param ... any Converts all arguments to strings and prints them with no spacing or line breaks.
+ function _G.Error(...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Throws a Lua error and breaks out of the current call stack.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.error(lowercase))
+----@param message string The error message to throw.
+----@param errorLevel? number The level to throw the error at.
+-function _G.error(message, errorLevel) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Throws a Lua error but does not break out of the current call stack.
+ --- This function will not print a stack trace like a normal error would.
+@@ -1117,13 +1082,6 @@
+ ---@param gamemode string Server's current gamemode's folder name.
+ function _G.GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the current floored dynamic memory usage of Lua in kilobytes.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.gcinfo)
+----@return number # The current floored dynamic memory usage of Lua, in kilobytes.
+----@deprecated This function was deprecated in Lua 5.1 and is removed in Lua 5.2. Use Global.collectgarbage( "count" ) instead.
+-function _G.gcinfo() end
+-
+ ---![(Menu)](https://github.com/user-attachments/assets/62703d98-767e-4cf2-89b3-390b1c2c5cd9) Returns if the game was started with either -noaddons or -noworkshop
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.GetAddonStatus)
+@@ -1261,13 +1219,6 @@
+ ---@return string[] # table of file names
+ function _G.GetDownloadables() end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the environment table of either the stack level or the function specified.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.getfenv)
+----@param location? function|number The object to get the enviroment from. Can also be a number that specifies the function at that stack level: Level 1 is the function calling getfenv. Level 0 is the base Garry's Mod environment (_G).
+----@return table # The environment.
+-function _G.getfenv(location) end
+-
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Returns an angle that is shared between the server and all clients.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.GetGlobal2Angle)
+@@ -1433,17 +1384,6 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.GetMapList)
+ ---@return table # Table of map names and categories.
+ function _G.GetMapList() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the metatable of an object. This function obeys the metatable's __metatable field, and will return that field if the metatable has it set.
+----
+---- Use [debug.getmetatable](https://wiki.facepunch.com/gmod/debug.getmetatable) if you want the true metatable of the object.
+----
+---- If you want to modify the metatable, check out [Global.FindMetaTable](https://wiki.facepunch.com/gmod/Global.FindMetaTable)
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.getmetatable)
+----@param object any The value to return the metatable of.
+----@return any # The metatable of the value. This is not always a table.
+-function _G.getmetatable(object) end
+ 
+ ---![(Menu)](https://github.com/user-attachments/assets/62703d98-767e-4cf2-89b3-390b1c2c5cd9) Returns the menu overlay panel, a container for panels like the error panel created in [GM:OnLuaError](https://wiki.facepunch.com/gmod/GM:OnLuaError).
+ ---
+@@ -1618,14 +1558,15 @@
  --- If the file you are including is clientside or shared, it **must** be [Global.AddCSLuaFile](https://wiki.facepunch.com/gmod/Global.AddCSLuaFile)'d or this function will error saying the file doesn't exist.
  ---
  ---[View wiki](https://wiki.facepunch.com/gmod/Global.include)
@@ -124,7 +599,7 @@ diff --git a/library/global.lua b/library/global.lua
  function _G.include(fileName) end
  
  ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function works exactly the same as [Global.include](https://wiki.facepunch.com/gmod/Global.include) both clientside and serverside.
-@@ -1633,8 +1634,9 @@
+@@ -1633,25 +1574,11 @@
  --- The only difference is that on the serverside it also calls [Global.AddCSLuaFile](https://wiki.facepunch.com/gmod/Global.AddCSLuaFile) on the filename, so that it gets sent to the client.
  ---
  ---[View wiki](https://wiki.facepunch.com/gmod/Global.IncludeCS)
@@ -135,7 +610,301 @@ diff --git a/library/global.lua b/library/global.lua
 +---@return ...Lua.FileReturns<T> # Anything that the executed Lua script returns.
  ---@deprecated To send the target file to the client simply call AddCSLuaFile() in the target file itself.
  function _G.IncludeCS(filename) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a [Stateless Iterator](https://www.lua.org/pil/7.3.html) for a [Generic For Loops](https://www.lua.org/pil/4.3.5.html), to return ordered key-value pairs from a table.
+----
+---- This will only iterate through **numerical** keys, and these must also be **sequential**; starting at 1 with no gaps.
+----
+---- For unordered pairs, see [Global.pairs](https://wiki.facepunch.com/gmod/Global.pairs).
+----
+---- For pairs sorted by key in alphabetical order, see [Global.SortedPairs](https://wiki.facepunch.com/gmod/Global.SortedPairs).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.ipairs)
+----@param tab table The table to iterate over.
+----@return function # The iterator function.
+----@return table # The table being iterated over.
+----@return number # The origin index **=0**.
+-function _G.ipairs(tab) end
  
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns if the passed object is an [Angle](https://wiki.facepunch.com/gmod/Angle).
+ ---
+@@ -2138,15 +2065,6 @@
+ ---@return string # The same string entered as an argument.
+ function _G.Model(model) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Creates a table with the specified module name and sets the function environment for said table.
+----
+---- Any passed loaders are called with the table as an argument. An example of this is [package.seeall](https://wiki.facepunch.com/gmod/package.seeall).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.module)
+----@param name string The name of the module. This will be used to access the module table in the runtime environment.
+----@param ... any Calls each function passed with the new table as an argument.
+-function _G.module(name, ...) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Writes every given argument to the console. Limitations of [Global.print](https://wiki.facepunch.com/gmod/Global.print) apply.
+ ---
+ --- Automatically attempts to convert each argument to a string. (See [Global.tostring](https://wiki.facepunch.com/gmod/Global.tostring))
+@@ -2187,33 +2105,6 @@
+ ---@param name string Name of color
+ ---@return Color # A Color or nil
+ function _G.NamedColor(name) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Fails under certain conditions when called in coroutines. Fixed in the next update.
+---- Creates a new [userdata](https://wiki.facepunch.com/gmod/userdata) object.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.newproxy)
+----@param addMetatable? boolean If true, the created userdata will be given its own metatable.
+----@return userdata # The newly created userdata.
+-function _G.newproxy(addMetatable) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Fails under certain conditions when called in coroutines. Fixed in the next update.
+---- Creates a new [userdata](https://wiki.facepunch.com/gmod/userdata) object.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.newproxy)
+----@param userData userdata Creates a new userdata with the same metatable the userdata passed in had. The userdata passed in **must be** a userdata that has a metatable that was created from this function.
+----@return userdata # The newly created userdata.
+-function _G.newproxy(userData) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the next key and value pair in a table.
+----
+---- **NOTE**: Table keys in Lua have no specific order, and will be returned in whatever order they exist in memory. This may not always be in ascending order or alphabetical order. If you need to iterate over an array in order, use [Global.ipairs](https://wiki.facepunch.com/gmod/Global.ipairs).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.next)
+----@param tab table The table
+----@param prevKey? any The previous key in the table.
+----@return any # The next key for the table. If the previous key was nil, this will be the first key in the table. If the previous key was the last key in the table, this will be nil.
+----@return any # The value associated with that key. If the previous key was the last key in the table, this will be nil.
+-function _G.next(tab, prevKey) end
+ 
+ ---![(Menu)](https://github.com/user-attachments/assets/62703d98-767e-4cf2-89b3-390b1c2c5cd9) Returns the number of files needed from the server you are currently joining.
+ ---
+@@ -2265,18 +2156,6 @@
+ ---@param vector2 Vector Vector 2. This will become a "maxs" vector of the resulting bounding box.
+ function _G.OrderVectors(vector1, vector2) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns an iterator function([Global.next](https://wiki.facepunch.com/gmod/Global.next)) for a for loop that will return the values of the specified table in an arbitrary order.
+----
+---- * For alphabetical **key** order use [Global.SortedPairs](https://wiki.facepunch.com/gmod/Global.SortedPairs).
+---- * For alphabetical **value** order use [Global.SortedPairsByValue](https://wiki.facepunch.com/gmod/Global.SortedPairsByValue).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.pairs)
+----@param tab table The table to iterate over.
+----@return function # The iterator (Global.next).
+----@return table # The table being iterated over.
+----@return any # **nil** (for the constructor).
+-function _G.pairs(tab) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Calls [game.AddParticles](https://wiki.facepunch.com/gmod/game.AddParticles) and returns given string.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.Particle)
+@@ -2337,19 +2216,6 @@
+ ---@return PathFollower # The path
+ function _G.Path(type) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Calls a function and catches an error that can be thrown while the execution of the call.
+----
+---- This cannot stop errors from hooks called from the engine.
+----
+---- This does not stop [Global.Error](https://wiki.facepunch.com/gmod/Global.Error) and [Global.ErrorNoHalt](https://wiki.facepunch.com/gmod/Global.ErrorNoHalt) from sending error messages to the server (if called clientside) or calling the [GM:OnLuaError](https://wiki.facepunch.com/gmod/GM:OnLuaError) hook. The success boolean returned will always return true and thus you will not get the error message returned. [Global.error](https://wiki.facepunch.com/gmod/Global.error) does not exhibit these behaviours.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.pcall)
+----@param func function Function to be executed and of which the errors should be caught of
+----@param ... any Arguments to call the function with.
+----@return boolean # If the function had no errors occur within it.
+----@return any ... # If an error occurred, this will be a string containing the error message. Otherwise, this will be the return values of the function passed in.
+-function _G.pcall(func, ...) end
+-
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Returns the player with the matching [Player:UserID](https://wiki.facepunch.com/gmod/Player:UserID).
+ ---
+ --- For a function that returns a player based on their [Entity:EntIndex](https://wiki.facepunch.com/gmod/Entity:EntIndex), see [Global.Entity](https://wiki.facepunch.com/gmod/Global.Entity).
+@@ -2402,21 +2268,6 @@
+ ---@param group string The group to precache.
+ function _G.PrecacheSentenceGroup(group) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Writes every given argument to the console.
+---- Automatically attempts to convert each argument to a string. (See [Global.tostring](https://wiki.facepunch.com/gmod/Global.tostring))
+----
+---- Separates lines with a line break (`"\n"`)
+----
+---- Separates arguments with a tab character (`"\t"`).
+----
+---- Can only print up to `4096` characters at a time, and will stop at NULL character. (`"\0"`)
+----
+---- See [Global.Msg](https://wiki.facepunch.com/gmod/Global.Msg) for alternative that doesn't force add a new line, and [Global.MsgC](https://wiki.facepunch.com/gmod/Global.MsgC) for adding colored text to the console.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.print)
+----@param ... any List of values to print.
+-function _G.print(...) end
+-
+ ---![(Server)](https://github.com/user-attachments/assets/d8fbe13a-6305-4e16-8698-5be874721ca1) Displays a message in the chat, console, or center of screen of every player.
+ ---
+ --- This uses the archaic user message system ([umsg](https://wiki.facepunch.com/gmod/umsg)) and hence is limited to 255 characters.
+@@ -2460,30 +2311,6 @@
+ ---@return function # Iterator function
+ ---@return table # Internal iterator state, not the source table. It must be passed straight through to the generic for loop; capturing only the first return value and iterating over that will error.
+ function _G.RandomPairs(table, descending) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Compares the two values without calling their __eq operator.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.rawequal)
+----@param value1 any The first value to compare.
+----@param value2 any The second value to compare.
+----@return boolean # Whether or not the two values are equal.
+-function _G.rawequal(value1, value2) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Gets the value with the specified key from the table without calling the __index method.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.rawget)
+----@param table table Table to get the value from.
+----@param index any The index to get the value from.
+----@return any # The value.
+-function _G.rawget(table, index) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets the value with the specified key from the table without calling the __newindex method.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.rawset)
+----@param table table Table to get the value from.
+----@param index any The index to get the value from.
+----@param value any The value to set for the specified key.
+-function _G.rawset(table, index, value) end
+ 
+ ---![(Client)](https://github.com/user-attachments/assets/a5f6ba64-374d-42f0-b2f4-50e5c964e808) Returns the real frame-time which is unaffected by host_timescale. To be used for GUI effects (for example)
+ --- **NOTE**: The returned number is clamped between `0` and `0.1`.
+@@ -2624,7 +2451,7 @@
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.require)
+ ---@param name string The name of the module to be loaded.
+-function _G.require(name) end
++function require(name) end
+ 
+ ---![(Client and menu)](https://github.com/user-attachments/assets/25d1a1c8-4288-4a51-9867-5e3bb51b9981) Restores position of your cursor on screen. You can save it by using [Global.RememberCursorPosition](https://wiki.facepunch.com/gmod/Global.RememberCursorPosition).
+ ---
+@@ -2773,17 +2600,6 @@
+ ---@return number # The width of the game's window in pixels
+ function _G.ScrW() end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Used to select single values from a vararg or get the count of values in it.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.select)
+----@param parameter any Can be a number or string.
+---- * If it's a string and starts with "#", the function will return the amount of values in the vararg (ignoring the rest of the string).
+---- * If it's a positive number, the function will return all values starting from the given index.
+---- * If the number is negative, it will return the amount specified from the end instead of the beginning. This mode will not be compiled by LuaJIT.
+----@param ... any The vararg. These are the values from which you want to select.
+----@return any # Returns a number or vararg, depending on the select method.
+-function _G.select(parameter, ...) end
+-
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Send a usermessage
+ ---
+ ---
+@@ -2816,14 +2632,6 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.SetClipboardText)
+ ---@param text string The text to add to the clipboard.
+ function _G.SetClipboardText(text) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets the environment for a function or a stack level. Can be used to sandbox code.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.setfenv)
+----@param location function The function to set the environment for, or a number representing stack level.
+----@param environment table Table to be used as the the environment.
+----@return function # The function passed, otherwise nil.
+-function _G.setfenv(location, environment) end
+ 
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Defines an angle to be automatically networked to clients
+ ---
+@@ -3016,14 +2824,6 @@
+ ---@param vec Vector Vector to be networked
+ function _G.SetGlobalVector(index, vec) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets, changes or removes a table's metatable. Returns Tab (the first argument).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.setmetatable)
+----@param Tab table The table who's metatable to change.
+----@param Metatable table The metatable to assign.  If it's nil, the metatable will be removed.
+----@return table # The first argument.
+-function _G.setmetatable(Tab, Metatable) end
+-
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Called by the engine to set which [constraint system](https://developer.valvesoftware.com/wiki/Phys_constraintsystem) the next created constraints should use.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.SetPhysConstraintSystem)
+@@ -3181,30 +2981,6 @@
+ ---@param map string Map to toggle favorite.
+ function _G.ToggleFavourite(map) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts strings containing numbers into actual [number](https://wiki.facepunch.com/gmod/number)s.
+----
+---- Can also convert numbers from other [numerical bases](https://www.mathsisfun.com/numbers/bases.html) to base 10.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.tonumber)
+----@param value string The value to be converted.
+----
+---- This string can contain digits from `0` to `9` (inclusive) for numerical bases from `2` to `10` (inclusive), and from `0` to `z` for bases greater than `10`.
+----
+---- The maximum value depends on the specific base value provided, for example for base 3 `0, 1, 2` are permitted. For base 11, `0-9` and `a` are permitted.
+----@param base? number The numerical base of the digits in the input value.
+---- Must be an integer between `2` and `36` (inclusive)
+----@return number|nil # The base `10` number representation of the input value, or `nil` if the conversion failed.
+-function _G.tonumber(value, base) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Attempts to convert the value to a string. If the value is an object and its metatable has defined the __tostring metamethod, this will call that function.
+----
+---- [Global.print](https://wiki.facepunch.com/gmod/Global.print) also uses this functionality.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.tostring)
+----@param value any The object to be converted to a string.
+----@return string # The string representation of the value.
+-function _G.tostring(value) end
+-
+ ---![(Menu)](https://github.com/user-attachments/assets/62703d98-767e-4cf2-89b3-390b1c2c5cd9) **INTERNAL**: This is used internally - although you're able to use it you probably shouldn't.
+ ---
+ --- Returns "Lua Cache File" if the given file name is in a certain string table, nothing otherwise.
+@@ -3220,7 +2996,7 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/Global.type)
+ ---@param var any The object to get the type of.
+ ---@return string # The name of the object's type.
+-function _G.type(var) end
++function type(var) end
+ 
+ ---![(Shared)](https://github.com/user-attachments/assets/a356f942-57d7-4915-a8cc-559870a980fc) Gets the associated type ID of the variable. Unlike [Global.type](https://wiki.facepunch.com/gmod/Global.type), this does not work with [no value](https://wiki.facepunch.com/gmod/no_value) - an argument must be provided.
+ ---
+@@ -3235,15 +3011,6 @@
+ ---@param variable any The variable to get the type ID of.
+ ---@return number # The type ID of the variable. See the Enums/TYPE.
+ function _G.TypeID(variable) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function takes a numeric indexed table and return all the members as a vararg. If specified, it will start at the given index and end at end index.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.unpack)
+----@param tbl table The table to generate the vararg from.
+----@param startIndex? number Which index to start from. Optional.
+----@param endIndex? number Which index to end at. Optional, even if you set StartIndex.
+----@return any ... # Output values
+-function _G.unpack(tbl, startIndex, endIndex) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the current asynchronous in-game time. This will not be synced with the players current clock allowing you to get [Global.CurTime](https://wiki.facepunch.com/gmod/Global.CurTime) without interference from [Prediction](https://wiki.facepunch.com/gmod/Prediction).
+ ---
+@@ -3420,21 +3187,3 @@
+ ---@return Vector # The corresponding local space `position`
+ ---@return Angle # The corresponding local space `angle`
+ function _G.WorldToLocal(position, angle, newSystemOrigin, newSystemAngles) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Attempts to call the first function. If the execution succeeds, this returns `true` followed by the returns of the function. If execution fails, this returns `false` and the second function is called with the error message.
+----
+---- Unlike in [Global.pcall](https://wiki.facepunch.com/gmod/Global.pcall), the stack is not unwound and can therefore be used for stack analyses with the [debug](https://wiki.facepunch.com/gmod/debug).
+----
+---- This cannot stop errors from hooks called from the engine.
+----
+---- This does not stop [Global.Error](https://wiki.facepunch.com/gmod/Global.Error) and [Global.ErrorNoHalt](https://wiki.facepunch.com/gmod/Global.ErrorNoHalt) (As well as [Global.include](https://wiki.facepunch.com/gmod/Global.include)) from sending error messages to the server (if called clientside) or calling the [GM:OnLuaError](https://wiki.facepunch.com/gmod/GM:OnLuaError) hook. The success boolean returned will always return true and thus you will not get the error message returned. [Global.error](https://wiki.facepunch.com/gmod/Global.error) does not exhibit these behaviours.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/Global.xpcall)
+----@param func function The function to call initially.
+----@param errorCallback function The function to be called if execution of the first fails; the error message is passed as a string.
+----
+---- You cannot throw an Global.error() from this callback: it will have no effect (not even stopping the callback).
+----@param ... any Arguments to pass to the initial function.
+----@return boolean # Status of the execution; `true` for success, `false` for failure.
+----@return any ... # The returns of the first function if execution succeeded, otherwise the **first** return value of the error callback.
+-function _G.xpcall(func, errorCallback, ...) end
 diff --git a/library/jit.lua b/library/jit.lua
 --- a/library/jit.lua
 +++ b/library/jit.lua
@@ -147,6 +916,458 @@ diff --git a/library/jit.lua b/library/jit.lua
  
  ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) You can attach callbacks to a number of compiler events with jit.attach. The callback can be called:
  ---
+@@ -42,43 +43,6 @@
+ ---@param event string The event to hook into.
+ ---@deprecated This function was disabled due to security concerns.
+ function jit.attach(callback, event) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Flushes the whole cache of compiled code.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/jit.flush)
+-function jit.flush() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Disables LuaJIT Lua compilation.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/jit.off)
+-function jit.off() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Enables LuaJIT Lua compilation.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/jit.on)
+-function jit.on() end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) JIT compiler optimization control. The opt sub-module provides the backend for the -O command line LuaJIT option.
+---- You can also use it programmatically, e.g.:
+----
+---- ```
+---- jit.opt.start(2) -- same as -O2
+---- jit.opt.start("-dce")
+---- jit.opt.start("hotloop=10", "hotexit=2")
+---- ```
+----
+---- 	A list of LuaJIT -O command line options can be found here(a table of various optimization levels are displayed towards the bottom of the page along with exactly which optimization options are enabled for each level): http://luajit.org/running.html
+----
+----[View wiki](https://wiki.facepunch.com/gmod/jit.opt.start)
+----@param ... any
+-function jit.opt.start(...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the status of the JIT compiler and the current optimizations enabled.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/jit.status)
+----@return boolean # Is JIT enabled
+----@return any # Strings for CPU-specific features and enabled optimizations
+-function jit.status() end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns bytecode of a function at a position.
+ --- 		**NOTE**: This function only works for Lua defined functions.
+diff --git a/library/math.lua b/library/math.lua
+--- a/library/math.lua
++++ b/library/math.lua
+@@ -32,22 +32,6 @@
+ ---
+ --- 		A brief visual example of different easing methods
+ math.ease = {}
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Calculates the absolute value of a number (effectively removes any negative sign).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.abs)
+----@param x number The number to get the absolute value of.
+----@return number # The absolute value.
+-function math.abs(x) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [arccosine](https://en.wikipedia.org/wiki/Arccosine) of the given number.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.acos)
+----@param cos number Cosine value in range of -1 to 1.
+----@return number # An angle in radians, between 0 and pi, which has the given cos value.
+----
+---- nan if the argument is out of range.
+-function math.acos(cos) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Calculates the difference between two angles.
+ ---
+@@ -76,32 +60,6 @@
+ ---@param rate number The amount to approach the target angle by
+ ---@return number # Modified angle
+ function math.ApproachAngle(currentAngle, targetAngle, rate) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [arcsine](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) of the given number.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.asin)
+----@param normal number Sine value in the range of -1 to 1.
+----@return number # An angle in radians, in the range -pi/2 to pi/2, which has the given sine value.
+----
+---- nan if the argument is out of range.
+-function math.asin(normal) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [arctangent](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) of the given number.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.atan)
+----@param normal number Tangent value.
+----@return number # An angle in radians, in the range -pi/2 to pi/2, which has the given tangent.
+-function math.atan(normal) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) functions like [math.atan](https://wiki.facepunch.com/gmod/math.atan)(y / x), except it also takes into account the quadrant of the angle and so doesn't have a limited range of output.
+----
+---- **NOTE**: The Y argument comes first!
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.atan2)
+----@param y number Y coordinate.
+----@param x number X coordinate.
+----@return number # The angle of the line from (0, 0) to (x, y) in radians, in the left-open interval (-pi, pi]
+-function math.atan2(y, x) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts a binary string into a number.
+ ---
+@@ -134,15 +92,6 @@
+ ---@param tinc number
+ ---@return number #
+ function math.calcBSplineN(i, k, t, tinc) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Ceils or rounds a number up.
+----
+---- 	See [math.floor](https://wiki.facepunch.com/gmod/math.floor) for the inverse of this function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.ceil)
+----@param number number The number to be rounded up.
+----@return number # ceiled numbers
+-function math.ceil(number) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Cubic Hermite spline algorithm.
+ ---
+@@ -164,20 +113,6 @@
+ ---@return number # The clamped value.
+ function math.Clamp(input, min, max) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [cosine](https://en.wikipedia.org/wiki/Trigonometric_functions#cos) of given angle.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.cos)
+----@param number number Angle in radians
+----@return number # Cosine of given angle in the range (-1, 1)
+-function math.cos(number) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [hyperbolic cosine](https://en.wikipedia.org/wiki/Cosh_(mathematical_function)) of the given angle.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.cosh)
+----@param number number Angle in radians.
+----@return number # The hyperbolic cosine of the given angle.
+-function math.cosh(number) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Lerp point between 4 control points with cubic bezier.
+ ---
+ --- See [math.QuadraticBezier](https://wiki.facepunch.com/gmod/math.QuadraticBezier) for a similar function which works with 3 control points.
+@@ -191,13 +126,6 @@
+ ---@return Vector # Point between control points at the specified fraction
+ function math.CubicBezier(frac, p0, p1, p2, p3) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts radians to degrees.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.deg)
+----@param radians number Value to be converted to degrees.
+----@return number # degrees
+-function math.deg(radians) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the difference between two points in 2D space. Alias of [math.Distance](https://wiki.facepunch.com/gmod/math.Distance).
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/math.Dist)
+@@ -457,52 +385,12 @@
+ ---@return number # "Eased" Value, from 0 to 1
+ function math.EaseInOut(progress, easeIn, easeOut) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns e to the power of the input.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.exp)
+----@param exponent number The exponent for the function.
+----@return number # e to the specified power
+-function math.exp(exponent) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Simple function that calculates [factorial](https://en.wikipedia.org/wiki/Factorial) of a whole number.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/math.Factorial)
+ ---@param val_in number An whole number to get a factorial of. Decimal numbers will be treated as whole numbers.
+ ---@return number # The factorial of given number.
+ function math.Factorial(val_in) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Floors or rounds a number down.
+----
+---- 	See [math.ceil](https://wiki.facepunch.com/gmod/math.ceil) for the inverse of this function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.floor)
+----@param number number The number to be rounded down.
+----@return number # floored numbers
+-function math.floor(number) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the modulus of the specified values.
+----
+---- While this is similar to the `%` operator, **it will return a negative value if the first argument is negative**, whereas the % operator will return a **positive** value **even if the first operand is negative**.
+----
+---- This function is also slower than the `%` operator.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.fmod)
+----@param base number The base value.
+----@param modulator number The modulator.
+----@return number # The calculated modulus.
+-function math.fmod(base, modulator) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) **Lua reference description**: Returns `m` and `e` such that `x = m2e`, `e` is an integer and the absolute value of `m` is in the range ((0.5, 1) (or zero when x is zero).
+----
+---- Used to split the number value into a normalized fraction and an exponent. Two values are returned: the first is a multiplier in the range `1/2` (**inclusive**) to `1` (**exclusive**) and the second is an integer exponent.
+----
+---- The result is such that `x = m*2^e`.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.frexp)
+----@param x number The value to get the normalized fraction and the exponent from.
+----@return number # m, multiplier - between `0.5` and `1`.
+----@return number # e, exponent - **always** an integer.
+-function math.frexp(x) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts an integer to a binary (base-2) string.
+ ---
+@@ -522,47 +410,6 @@
+ ---@return boolean # True if the difference between the two numbers is less than or equal to the tolerance.
+ function math.IsNearlyEqual(a, b, tolerance) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Takes a normalised number and returns the floating point representation.
+----
+---- Effectively it returns the result of `normalizedFraction * 2.0 ^ exponent`. [math.frexp](https://wiki.facepunch.com/gmod/math.frexp) is the opposite function.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.ldexp)
+----@param normalizedFraction number The value to get the normalized fraction and the exponent from.
+----@param exponent number The value to get the normalized fraction and the exponent from.
+----@return number # result
+-function math.ldexp(normalizedFraction, exponent) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) With one argument, return the natural logarithm of x (to base e).
+----
+---- With two arguments, return the logarithm of x to the given base, calculated as log(x)/log(base).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.log)
+----@param x number The value to get the base from exponent from.
+----@param base? number The logarithmic base.
+----@return number # Logarithm of x to the given base
+-function math.log(x, base) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the base-10 logarithm of x. This is usually more accurate than math.log(x, 10).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.log10)
+----@param x number The value to get the base from exponent from.
+----@return number # The result.
+-function math.log10(x) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the largest value of all arguments.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.max)
+----@param ... any Numbers to get the largest from
+----@return number # The largest number
+-function math.max(...) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the smallest value of all arguments.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.min)
+----@param ... any Numbers to get the smallest from.
+----@return number # The smallest number
+-function math.min(...) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the modulus of the specified values. Same as [math.fmod](https://wiki.facepunch.com/gmod/math.fmod).
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/math.mod)
+@@ -572,31 +419,12 @@
+ ---@deprecated This is removed in Lua versions later than what GMod is currently using. You should use the % operator or math.fmod instead.
+ function math.mod(base, modulator) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the integral and fractional component of the modulo operation.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.modf)
+----@param base number The base value.
+----@return number # The integral component.
+----@return number # The fractional component.
+-function math.modf(base) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Normalizes angle, so it returns value between -180 and 180.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/math.NormalizeAngle)
+ ---@param angle number The angle to normalize, in degrees.
+ ---@return number # The normalized angle, in the range of -180 to 180 degrees.
+ function math.NormalizeAngle(angle) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns `x` raised to the power `y`.
+---- In particular, `math.pow(1.0, x)` and `math.pow(x, 0.0)` always return `1`, even when `x` is a zero or a [nan](https://wiki.facepunch.com/gmod/nan). If both `x` and `y` are finite, `x` is negative, and `y` is not an integer then `math.pow(x, y)` is undefined.
+----
+---- Alias of `x ^ y`
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.pow)
+----@param x number Base.
+----@param y number Exponent.
+----@return number # y power of x
+-function math.pow(x, y) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Lerp point between 3 control points with quadratic bezier.
+ ---
+@@ -610,13 +438,6 @@
+ ---@return Vector # Point between control points at the specified fraction
+ function math.QuadraticBezier(frac, p0, p1, p2) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts an angle in degrees to it's equivalent in radians.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.rad)
+----@param degrees number The angle measured in degrees.
+----@return number # radians
+-function math.rad(degrees) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a random float between min and max.
+ ---
+ --- See also [math.random](https://wiki.facepunch.com/gmod/math.random)
+@@ -626,38 +447,6 @@
+ ---@param max number The maximum value.
+ ---@return number # Random float between min and max.
+ function math.Rand(min, max) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) When called without arguments, returns a uniform pseudo-random real number in the range 0 to 1 which includes 0 but excludes 1.
+----
+---- When called with an integer number m, returns a uniform pseudo-random integer in the range 1 to m inclusive.
+----
+---- When called with two integer numbers m and n, returns a uniform pseudo-random integer in the range m to n inclusive.
+----
+---- See also [math.Rand](https://wiki.facepunch.com/gmod/math.Rand)
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.random)
+----@param m? number If m is the only parameter: upper limit.
+----
+---- If n is also provided: lower limit.
+----
+---- If provided, this must be an integer.
+----@param n? number Upper limit.
+----
+---- If provided, this must be an integer.
+----@return number # Random value
+-function math.random(m, n) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Seeds the random number generator. The same seed will guarantee the same sequence of numbers each time with [math.random](https://wiki.facepunch.com/gmod/math.random).
+----
+---- For shared random values across predicted realms, use [util.SharedRandom](https://wiki.facepunch.com/gmod/util.SharedRandom).
+----
+---- **WARNING**: Usage of this function affects **ALL** random numbers in the game. This means that improper use (such as setting the seed to a static value that doesn't change with time) can negatively affect other addons or the base game.
+----
+---- It is a good idea to set the seed back to at least something like [Global.SysTime](https://wiki.facepunch.com/gmod/Global.SysTime) in those cases.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.randomseed)
+----@param seed number The new seed
+-function math.randomseed(seed) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Remaps the value from one range to another
+ ---
+@@ -685,20 +474,6 @@
+ ---@return number # `-1` for inputs of less than 0, `0` if given a 0, `1` for inputs above 0.
+ function math.Sign(value) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [sine](https://en.wikipedia.org/wiki/Trigonometric_functions) of given angle.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.sin)
+----@param number number Angle in radians
+----@return number # Sine for given angle in the range (-1, 1)
+-function math.sin(number) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [hyperbolic sine](https://en.wikipedia.org/wiki/Hyperbolic_functions) of the given angle.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.sinh)
+----@param number number Angle in radians.
+----@return number # The hyperbolic sine of the given angle.
+-function math.sinh(number) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Snaps a number to the closest multiplicative of given number. See also [Angle:SnapTo](https://wiki.facepunch.com/gmod/Angle:SnapTo).
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/math.SnapTo)
+@@ -706,27 +481,6 @@
+ ---@param snapTo number What to snap the input number to.
+ ---@return number # The clamped value.
+ function math.SnapTo(input, snapTo) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the square root of the number.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.sqrt)
+----@param value number Value to get the square root of.
+----@return number # squareRoot
+-function math.sqrt(value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the tangent of the given angle.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.tan)
+----@param value number Angle in radians
+----@return number # The tangent of the given angle.
+-function math.tan(value) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the [hyperbolic tangent](https://en.wikipedia.org/wiki/Hyperbolic_functions) of the given number.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/math.tanh)
+----@param number number Angle in radians.
+----@return number # The hyperbolic tangent of the given angle.
+-function math.tanh(number) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the fraction of where the current time is relative to the start and end times
+ ---
+diff --git a/library/os.lua b/library/os.lua
+--- a/library/os.lua
++++ b/library/os.lua
+@@ -3,18 +3,9 @@
+ --- The os library is a standard Lua library originally intended to allow Lua access to various features of the Operating System it's running on, however many of the features and functions have been removed in Garry's Mod due to security issues. It's only used in Garry's Mod for date & time operations.
+ os = {}
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the approximate cpu time the application ran.
+---- See also [Global.SysTime](https://wiki.facepunch.com/gmod/Global.SysTime)
+---- **NOTE**: This function has different precision on Linux (1/100).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/os.clock)
+----@return number # runtime
+-function os.clock() end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the date/time as a formatted string or in a table.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/os.date)
+----@param format string The format string.
+ --[[
+ 
+ If this is equal to `*t` or `!*t` then this function will return a Structures/DateData, otherwise it will return a string.
+@@ -51,22 +42,10 @@
+ | `%z` | Timezone | `-0300` |
+ | `%%` | A percent sign | `%` |
+ --]]
+----@param time? number Time to use for the format.
+----@return string # Formatted date
+ --- This will be a [Structures/DateData](https://wiki.facepunch.com/gmod/Structures/DateData) if the first argument equals to `*t` or `!*t`
++---@overload fun(format: "*t"|"!*t", time?: number): DateData
++---@param format? string
++---@param time? number
++---@return string
++---@nodiscard
+ function os.date(format, time) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Subtracts the second from the first value and rounds the result.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/os.difftime)
+----@param timeA number The first value.
+----@param timeB number The value to subtract.
+----@return number # diffTime
+-function os.difftime(timeA, timeB) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the system time in seconds past the unix epoch. If a table is supplied, the function attempts to build a system time with the specified table members.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/os.time)
+----@param dateData? table Table to generate the time from. This table's data is interpreted as being in the local timezone. See Structures/DateData
+----@return number # Seconds passed since Unix epoch
+-function os.time(dateData) end
+diff --git a/library/package.lua b/library/package.lua
+--- a/library/package.lua
++++ b/library/package.lua
+@@ -2,9 +2,3 @@
+ 
+ --- The package library is a standard Lua library, it's mainly for use with the module system built into Lua.
+ package = {}
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sets a metatable for module with its __index field referring to the global environment, so that this module inherits values from the global environment. To be used as an option to [Global.module](https://wiki.facepunch.com/gmod/Global.module).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/package.seeall)
+----@param module table The module table to be given a metatable
+-function package.seeall(module) end
 diff --git a/library/player.lua b/library/player.lua
 --- a/library/player.lua
 +++ b/library/player.lua
@@ -189,6 +1410,221 @@ diff --git a/library/steamworks.lua b/library/steamworks.lua
  ---
  --- Function argument(s):
  --- * string `path` - Contains a path to the saved file, or nil if the download failed for any reason.
+diff --git a/library/string.lua b/library/string.lua
+--- a/library/string.lua
++++ b/library/string.lua
+@@ -35,16 +35,6 @@
+ --- This category lists functions available in the string *library*.
+ string = {}
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the given string's characters in their numeric ASCII representation.
+---- **WARNING**: This function will throw an error if the slice length is greater than 8000 characters.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.byte)
+----@param string string The string to get the chars from.
+----@param startPos? number The first character of the string to get the byte of.
+----@param endPos? number The last character of the string to get the byte of.
+----@return any ... # Numerical bytes
+-function string.byte(string, startPos, endPos) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts a cardinal (`111`) number to its [ordinal/sequential variation](https://en.wikipedia.org/wiki/Ordinal_numeral) (`111th`).
+ ---
+ --- See also [Global.STNDRD](https://wiki.facepunch.com/gmod/Global.STNDRD) for a function that returns just the suffix.
+@@ -53,13 +43,6 @@
+ ---@param input number A number to convert to ordinal.
+ ---@return string # The ordinal numeral.
+ function string.CardinalToOrdinal(input) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Takes the given numerical bytes and converts them to a string.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.char)
+----@param ... any The bytes to create the string from.
+----@return string # String built from given bytes, see binary_string.
+-function string.char(...) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Inserts commas for every third digit of a given number.
+ ---
+@@ -68,16 +51,6 @@
+ ---@param separator? string An optional string that will be used instead of the default comma.
+ ---@return string # The commafied string
+ function string.Comma(value, separator) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the binary bytecode of the given function.
+----
+---- **NOTE**: This does not work with functions created in C/C++. An error will be thrown if it is
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.dump)
+----@param func function The function to get the bytecode of
+----@param stripDebugInfo? boolean True to strip the debug data, false to keep it
+----@return string # Bytecode, a binary_string.
+-function string.dump(func, stripDebugInfo) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns whether or not the second passed string matches the end of the first.
+ ---
+@@ -100,44 +73,6 @@
+ ---@return string[] # Exploded string as a numerical sequential table.
+ function string.Explode(separator, str, withPattern) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Attempts to find the specified substring in a string.
+----
+---- **WARNING**: This function uses [Lua Patterns](https://wiki.facepunch.com/gmod/Patterns) by default.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.find)
+----@param haystack string The string to search in.
+----@param needle string The string to find, can contain patterns if enabled.
+----@param startPos? number The position to start the search from, can be negative start position will be relative to the end position.
+----@param noPatterns? boolean Disable patterns.
+----@return number # Starting position of the found text, or nil if the text wasn't found
+----@return number # Ending position of found text, or nil if the text wasn't found
+----@return string # Matched text for each group if patterns are enabled and used, or nil if the text wasn't found
+-function string.find(haystack, needle, startPos, noPatterns) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Formats the specified values into the string given.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.format)
+----@param format string The string to be formatted.
+---[[
+-Follows this format: http://www.cplusplus.com/reference/cstdio/printf/
+-
+-The following features are not supported in Lua:
+-* The `n` specifier
+-* The `*` width modifier
+-* The `.*` precision modifier
+-* All length modifiers
+-
+-The following specifiers are exclusive to LuaJIT:
+-
+-| Format | Description | Example of the output |
+-|:------:|:-----------:|:---------------------:|
+-| %p | Returns pointer to supplied structure (table/function) | `0xf20a8968` |
+-| %q | Formats a string between double quotes, using escape sequences when necessary to ensure that it can safely be read back by the Lua interpreter | `"test\1\2test"` |
+---]]
+----@param ... any Values to be formatted into the string.
+----@return string # The formatted string
+-function string.format(format, ...) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the time as a formatted string or as a table if no format is given.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/string.FormattedTime)
+@@ -205,29 +140,6 @@
+ ---@deprecated This function is removed in Lua versions later than what GMod is currently using. Use string.gmatch instead.
+ function string.gfind(data, pattern) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Using [Patterns](https://wiki.facepunch.com/gmod/Patterns), returns an iterator which will return either one value if no capture groups are defined, or any capture group matches.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.gmatch)
+----@param data string The string to search in
+----@param pattern string The pattern to search for
+----@return function # The iterator function that can be used in a for-in loop
+-function string.gmatch(data, pattern) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) This function's main purpose is to replace certain character sequences in a string using [Patterns](https://wiki.facepunch.com/gmod/Patterns).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.gsub)
+----@param string string String which should be modified.
+----@param pattern string The pattern that defines what should be matched and eventually be replaced.
+----@param replacement string In case of a string, the matched sequence will be replaced with it.
+----
+---- In case of a table, the matched sequence will be used as a key, and the table will be tested for the key. If a value exists, it will be used as the replacement.
+----
+---- In case of a function, all matches will be passed as parameters to the function. The return value(s) of the function will then be used as the replacement.
+----@param maxReplaces? number Maximum number of replacements to be made. Leave it empty to replace all matches.
+----@return string # replaceResult
+----@return number # replaceCount
+-function string.gsub(string, pattern, replacement, maxReplaces) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Joins the values of a table together to form a string.
+ ---
+ --- This is the reverse of [string.Explode](https://wiki.facepunch.com/gmod/string.Explode) and is functionally identical to [table.concat](https://wiki.facepunch.com/gmod/table.concat), but with less features.
+@@ -262,30 +174,6 @@
+ ---@return string # Returns a string containing a specified number of characters from the left side of a string.
+ function string.Left(str, num) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Counts the number of characters in the string (length). This is equivalent to using the length operator (#).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.len)
+----@param str string The string to find the length of.
+----@return number # Length of the string
+-function string.len(str) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Changes any upper-case letters in a string to lower-case letters.
+---- **NOTE**: This function doesn't work on special non-English UTF-8 characters.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.lower)
+----@param str string The string to convert.
+----@return string # A string representing the value of a string converted to lower-case.
+-function string.lower(str) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Finds a [Pattern](https://wiki.facepunch.com/gmod/Patterns) in a string.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.match)
+----@param string string String which should be searched in for matches.
+----@param pattern string The pattern that defines what should be matched.
+----@param startPosition? number The start index to start the matching from, can be negative to start the match from a position relative to the end.
+----@return any ... # Matched text(s)
+-function string.match(string, pattern, startPosition) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Converts a `"string_likeThis"` to a more human-friendly `"String like This"`.
+ ---
+ --- This is used internally by Faceposer and other code to transform flex and bodygroup names to a more friendly format.
+@@ -315,15 +203,6 @@
+ ---@param str string The string to be sanitized
+ ---@return string # The string that has been sanitized for inclusion in Lua patterns
+ function string.PatternSafe(str) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Repeats a string by the provided number, with an optional separator.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.rep)
+----@param str string The string to convert.
+----@param repetitions number Times to repeat, this value gets rounded internally.
+----@param separator? string String that will separate the repeated piece. Notice that it doesn't add this string to the start or the end of the result, only between the repeated parts.
+----@return string # Repeated string.
+-function string.rep(str, repetitions, separator) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Replaces all occurrences of the supplied second string.
+ ---
+@@ -334,13 +213,6 @@
+ ---@return string # The processed string with replacements.
+ function string.Replace(str, find, replace) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Reverses a string.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.reverse)
+----@param str string The string to be reversed.
+----@return string # reversed string
+-function string.reverse(str) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the last n-th characters of the string.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/string.Right)
+@@ -394,15 +266,6 @@
+ ---@return string # File-path without extension or unmodified string.
+ function string.StripExtension(path) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a substring, starting from the character at position `StartPos` of the string (inclusive), and optionally ending at the character at position `EndPos` of the string (also inclusive). If EndPos is not given, the rest of the string is returned.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.sub)
+----@param string string The string you'll take a sub-string out of.
+----@param StartPos number The position of the first character that will be included in the substring. It can be negative to count from the end.
+----@param EndPos? number The position of the last character to be included in the substring. It can be negative to count from the end. In case this argument is omitted, all the characters to the end are returned.
+----@return string # The substring.
+-function string.sub(string, StartPos, EndPos) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Attempts to create a Color from a string.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/string.ToColor)
+@@ -464,11 +327,3 @@
+ ---@param char? string Custom character to remove, default is a space
+ ---@return string # Trimmed string
+ function string.TrimRight(str, char) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Changes any lower-case letters in a string to upper-case letters.
+---- **NOTE**: This function doesn't work on special non-English UTF-8 characters.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/string.upper)
+----@param str string The string to convert.
+----@return string # A string representing the value of a string converted to upper-case.
+-function string.upper(str) end
 diff --git a/library/structures.lua b/library/structures.lua
 --- a/library/structures.lua
 +++ b/library/structures.lua
@@ -264,6 +1700,216 @@ diff --git a/library/structures.lua b/library/structures.lua
  Trace.filter = nil
  
  ---The trace mask Enums/MASK. This determines what the trace should hit and what it shouldn't hit. A mask is a combination of Enums/CONTENTS - you can use these for more advanced masks.
+diff --git a/library/table.lua b/library/table.lua
+--- a/library/table.lua
++++ b/library/table.lua
+@@ -1,4 +1,9 @@
+ ---@meta
++
++--[[@@@ alias(transparent, local) Appended<Dest, Current, Added>
++    if Added:valueType() == 'never' then return Dest end
++    return (Current | Added):array()
++]]
+ 
+ --- The [table](https://wiki.facepunch.com/gmod/Beginner_Tutorial_Tables) **type** is an object that can store multiple values.
+ ---
+@@ -12,9 +17,11 @@
+ --- See [table.insert](https://wiki.facepunch.com/gmod/table.insert) for a function that adds a single value, and [table.Inherit](https://wiki.facepunch.com/gmod/table.Inherit) for a function that inherits keys from one table to another.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/table.Add)
+----@param target table The table to insert the new values into.
+----@param source table The table to retrieve the values from.
+----@return table # The target table.
++---@generic Dest: table, Src: table
++---@param target Dest # The table to insert the new values into.
++---@param (readonly) source Src # The table to retrieve the values from.
++---@return Appended<Dest, Dest[integer] - nil, Src[any] - nil> # The target table.
++---@writes target[]: Src[any] - nil
+ function table.Add(target, source) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Changes all keys to sequential integers. This creates a new table object and does not affect the original.
+@@ -31,16 +38,6 @@
+ ---@param input table Input table
+ ---@return table # Output table
+ function table.CollapseKeyValue(input) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Concatenates the contents of a table to a string.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/table.concat)
+----@param tbl table The table to concatenate.
+----@param concatenator? string A separator to insert between strings
+----@param startPos? number The key to start at
+----@param endPos? number The key to end at
+----@return string # Concatenated values
+-function table.concat(tbl, concatenator, startPos, endPos) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Creates a deep copy and returns that copy. Preserves metatables using [debug.getmetatable](https://wiki.facepunch.com/gmod/debug.getmetatable).
+ ---
+@@ -232,10 +229,13 @@
+ --- 	**NOTE**: This function does not call the `__newindex` [metamethod](https://wiki.facepunch.com/gmod/Metamethods).
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/table.insert)
+----@param tbl table The table to insert the variable into.
++---@generic T
++---@overload fun(tbl: T[], (readonly) value: T): number
++---@param tbl T[] The table to insert the variable into.
+ ---@param position number The position in the table to insert the variable. If the third argument is nil this argument becomes the value to insert at the end of given table.
+----@param value any The variable to insert into the table.
++---@param (readonly) value T The variable to insert into the table.
+ ---@return number # The index the object was placed at.
++---@writes tbl[]: T
+ function table.insert(tbl, position, value) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns whether or not the given table is empty.
+@@ -278,13 +278,6 @@
+ ---@param tbl table Table to convert
+ ---@return table # New table
+ function table.LowerKeyNames(tbl) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the highest numerical key.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/table.maxn)
+----@param tbl table The table to search.
+----@return number # The highest numerical key.
+-function table.maxn(tbl) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns an array of values of given with given key from each table of given table.
+ ---
+@@ -311,17 +304,6 @@
+ ---@return table # Destination table
+ function table.Merge(destination, source, forceOverride) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Moves elements from one part of a table to another part a given table. This is similar to assigning elements from the source table to the destination table in multiple assignments.
+----
+----[View wiki](https://wiki.facepunch.com/gmod/table.move)
+----@param sourceTbl table The source table from which the elements are to be moved.
+----@param from number The start index of the source range from which the elements are to be moved.
+----@param to number The end index of the source range until which the elements are to be moved.
+----@param dest number The index within the destination table where the moved elements should be inserted.
+----@param destTbl? table The destination table to which the elements are to be moved. By default, this is the same as the source table.
+----@return table # The modified destination table.
+-function table.move(sourceTbl, from, to, dest, destTbl) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Packs a set of items into a table and returns the new table. It is meant as an alternative implementation of `table.pack` from newer versions of Lua.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/table.Pack)
+@@ -344,15 +326,6 @@
+ ---@return any # The key associated with the random value.
+ function table.Random(haystack) end
+ 
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Removes a value from a table and shifts any other values down to fill the gap.
+---- **NOTE**: Does nothing if index is less than 1 or greater than `#tbl`
+----
+----[View wiki](https://wiki.facepunch.com/gmod/table.remove)
+----@param tbl table The table to remove the value from.
+----@param index? number The index of the value to remove.
+----@return any # The value that was removed.
+-function table.remove(tbl, index) end
+-
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Removes only the first instance of the given value from the specified table.
+ ---
+ --- If the key for the value is a number, it will be removed using [table.remove](https://wiki.facepunch.com/gmod/table.remove).  In all other cases, keys will have their values set to `nil`.
+@@ -384,21 +357,6 @@
+ ---[View wiki](https://wiki.facepunch.com/gmod/table.Shuffle)
+ ---@param target table The table to shuffle.
+ function table.Shuffle(target) end
+-
+----![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Sorts a sequential table either ascending or by the given sort function.
+---- **NOTE**: This function modifies the table you give to it and internally uses the [quick sort algorithm](http://www.lua.org/source/5.2/ltablib.c.html#sort).
+----
+----[View wiki](https://wiki.facepunch.com/gmod/table.sort)
+----@param tbl table The table to sort.
+----@param sorter? fun(a: any, b: any):(result: boolean) If specified, the sorting function.
+----
+---- Function argument(s):
+---- * any `a` - Item A to test.
+---- * any `b` - Item B to test.
+----
+---- Function return value(s):
+---- * boolean `result` - Result of the comparison. Return true in this function if you want the first parameter to come first in the sorted array.
+-function table.sort(tbl, sorter) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns a list of keys sorted based on values of those keys.
+ ---
+diff --git a/library/utf8.lua b/library/utf8.lua
+--- a/library/utf8.lua
++++ b/library/utf8.lua
+@@ -8,25 +8,30 @@
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Receives zero or more integers, converts each one to its corresponding UTF-8 byte sequence and returns a string with the concatenation of all these sequences.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/utf8.char)
+----@param ... any Unicode code points to be converted in to a UTF-8 string.
+----@return string # UTF-8 string generated from given arguments.
++---@param ... integer
++---@return string
++---@nodiscard
+ function utf8.char(...) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the codepoints (as numbers) from all characters in the given string that start between byte position startPos and endPos. It raises an error if it meets any invalid byte sequence. This functions similarly to [string.byte](https://wiki.facepunch.com/gmod/string.byte).
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/utf8.codepoint)
+----@param string string The string that you will get the code(s) from.
+----@param startPos? number The starting byte of the string to get the codepoint of.
+----@param endPos? number The ending byte of the string to get the codepoint of.
+----@return any ... # The codepoint number(s).
+-function utf8.codepoint(string, startPos, endPos) end
++---@param s string
++---@param i? integer
++---@param j? integer
++---@return ...integer
++---@nodiscard
++function utf8.codepoint(s, i, j) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns an iterator (like [string.gmatch](https://wiki.facepunch.com/gmod/string.gmatch)) which returns both the position and codepoint of each utf8 character in the string. It raises an error if it meets any invalid byte sequence.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/utf8.codes)
+----@param string string The string that you will get the codes from.
+----@return function # The iterator (to be used in a for loop).
+-function utf8.codes(string) end
++---@param s string
++---@return fun(s: string, i: integer): (integer, integer)
++---@return string
++---@return integer
++---@nodiscard
++function utf8.codes(s) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Forces a string to contain only valid UTF-8 data. Invalid sequences are replaced with U+FFFD (the Unicode replacement character).
+ ---
+@@ -48,21 +53,23 @@
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the number of UTF-8 sequences in the given string between positions startPos and endPos (both inclusive). If it finds any invalid UTF-8 byte sequence, returns false as well as the position of the first invalid byte.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/utf8.len)
+----@param string string The string to calculate the length of.
+----@param startPos? number The starting position to get the length from.
+----@param endPos? number The ending position to get the length from.
+----@return number # The number of UTF-8 characters in the string. If there are invalid bytes, this will be false.
+----@return number # The position of the first invalid byte. If there were no invalid bytes, this will be nil.
+-function utf8.len(string, startPos, endPos) end
++---@param s string
++---@param i? integer
++---@param j? integer
++---@return integer?
++---@return integer? invalidPosition
++---@nodiscard
++function utf8.len(s, i, j) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) Returns the byte-index of the n'th UTF-8-character after the given startPos (nil if none). startPos defaults to 1 when n is positive and -1 when n is negative. If n is zero, this function instead returns the byte-index of the UTF-8-character startPos lies within.
+ ---
+ ---[View wiki](https://wiki.facepunch.com/gmod/utf8.offset)
+----@param string string The string that you will get the byte position from.
+----@param n number The position to get the beginning byte position from.
+----@param startPos? number The offset for n.
+----@return number # Starting byte-index of the given position.
+-function utf8.offset(string, n, startPos) end
++---@param s string
++---@param n integer
++---@param i? integer
++---@return integer?
++---@nodiscard
++function utf8.offset(s, n, i) end
+ 
+ ---![(Shared and Menu)](https://github.com/user-attachments/assets/8f5230ff-38f7-493b-b9fc-cc70ffd5b3f4) A UTF-8 compatible version of [string.sub](https://wiki.facepunch.com/gmod/string.sub).
+ --- 	**WARNING**: Avoid using this function on large strings every tick/frame, as it may cause lags.
 diff --git a/library/util.lua b/library/util.lua
 --- a/library/util.lua
 +++ b/library/util.lua
