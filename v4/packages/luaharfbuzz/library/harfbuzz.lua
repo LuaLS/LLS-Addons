@@ -1,0 +1,3 @@
+---@meta
+
+return require 'luaharfbuzz'

@@ -1,0 +1,20 @@
+{
+  "name": "ESP8266",
+  "settings": {
+    "Lua.runtime.builtin": {
+      "bit": "disable",
+      "bit32": "disable",
+      "io": "disable",
+      "math": "disable",
+      "os": "disable",
+      "utf8": "disable"
+    },
+    "Lua.runtime.version": "Lua 5.3"
+  },
+  "words": [
+    "%-%-%-esp8266\r?\n",
+    "wifi%.sta%.status",
+    "wifi%.sta%.getip",
+    "gpio%.mode"
+  ]
+}

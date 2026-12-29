@@ -1,0 +1,23 @@
+{
+  "name": "ESP32",
+  "settings": {
+    "Lua.runtime.builtin": {
+      "bit": "disable",
+      "bit32": "disable",
+      "math": "disable",
+      "os": "disable",
+      "utf8": "disable"
+    },
+    "Lua.runtime.version": "Lua 5.3"
+  },
+  "words": [
+    "%-%-%-esp32\r?\n",
+    "eromfs%.%l+",
+    "heaptrace%.%l+",
+    "rmt%.%l+",
+    "wifi%.start",
+    "wifi%.sta%.on",
+    "wifi%.ap%.on",
+    "gpio%.config"
+  ]
+}

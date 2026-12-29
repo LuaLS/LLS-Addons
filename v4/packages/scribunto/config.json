@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+  "settings": {
+    "Lua.runtime.builtin": {
+      "coroutine": "disable",
+      "debug": "disable",
+      "io": "disable",
+      "os": "disable",
+      "package": "disable"
+    },
+    "Lua.runtime.version": "Lua 5.1"
+  },
+  "words": [
+    "mw\\."
+  ]
+}

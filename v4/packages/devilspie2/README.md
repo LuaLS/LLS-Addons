@@ -1,0 +1,2 @@
+# Devilspie2 Addon for Lua Language Server
+This addon will enable LuaLS to recognize [devispie2](https://www.nongnu.org/devilspie2/) lua scripts and config and provide annotations for the expected global functions and arrays.

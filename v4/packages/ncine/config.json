@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+  "description": "Definitions for the nCine, a cross-platform 2D game framework with an emphasis on performance",
+  "name": "nCine",
+  "settings": {
+    "Lua.runtime.version": "Lua 5.5"
+  },
+  "words": [
+    "require[%s%(\"']+ncine[%)\"']"
+  ]
+}

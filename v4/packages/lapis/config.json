@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+  "name": "Lapis",
+  "settings": {
+    "Lua.diagnostics.globals": [
+      "ngx"
+    ],
+    "Lua.runtime.version": "LuaJIT"
+  },
+  "words": [
+    "require%s*%(%s*(['\"])lapis%1%s*%)",
+    "require%s*(['\"])lapis%1",
+    "require%s*%(%s*(['\"])lapis%.%w+%1%s*%)",
+    "require%s*(['\"])lapis%.%w+%1"
+  ]
+}

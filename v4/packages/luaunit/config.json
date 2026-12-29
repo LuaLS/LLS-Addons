@@ -1,0 +1,5 @@
+{
+  "words": [
+    "require[%s%(\"']+luaunit[%)\"']"
+  ]
+}
