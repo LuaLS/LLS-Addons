@@ -1,0 +1,31 @@
+{
+    "name": "fivem",
+    "settings": {
+        "Lua.runtime.version": "Lua 5.4",
+        "Lua.runtime.nonstandardSymbol": [
+            "`",
+            "/**/",
+            "?.",
+            "?[",
+            "?:",
+            "?(",
+            "in",
+            "+=",
+            "-=",
+            "*=",
+            "/=",
+            "^=",
+            "&=",
+            "|=",
+            "<<=",
+            ">>="
+        ],
+        "Lua.runtime.optionalChainMode": "falsy",
+        "[**/fxmanifest.lua]": {
+            "Lua.runtime.environment": "FiveM.Manifest"
+        },
+        "[**/__resource.lua]": {
+            "Lua.runtime.environment": "FiveM.Manifest"
+        }
+    }
+}

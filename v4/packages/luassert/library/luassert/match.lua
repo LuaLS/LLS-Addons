@@ -1,0 +1,130 @@
+---@meta luassert.match
+
+---@import 'luassert.util' { Arguments }
+
+---@class luassert.matcher
+---@overload fun(value: any): boolean
+---@field name? string
+---@field mod boolean
+---@field callback fun(value: any): boolean
+---@field arguments? Arguments
+
+---@class(local) Equality
+---@overload fun(expected: any): luassert.matcher
+---@field Not Equality
+
+---@class(local) Match
+---@field is Match
+---@field are Match
+---@field has Match
+---@field was Match
+---@field does Match
+---@field Not Match
+---@field no Match
+---@field is_not Match
+---@field are_not Match
+---@field has_no Match
+---@field has_not Match
+---@field was_not Match
+---@field does_not Match
+---@field True fun(): luassert.matcher
+---@field False fun(): luassert.matcher
+---@field Nil fun(): luassert.matcher
+---@field boolean fun(): luassert.matcher
+---@field number fun(): luassert.matcher
+---@field string fun(): luassert.matcher
+---@field table fun(): luassert.matcher
+---@field Function fun(): luassert.matcher
+---@field thread fun(): luassert.matcher
+---@field userdata fun(): luassert.matcher
+---@field truthy fun(): luassert.matcher
+---@field falsy fun(): luassert.matcher
+---@field equal Equality
+---@field equals Equality
+---@field same Equality
+---@field ref fun(expected: table|function|thread|userdata): luassert.matcher
+---@field near fun(expected: number|string, tolerance: number|string): luassert.matcher
+---@field unique fun(deep?: boolean): luassert.matcher
+---@field is_true fun(): luassert.matcher
+---@field is_false fun(): luassert.matcher
+---@field is_nil fun(): luassert.matcher
+---@field is_boolean fun(): luassert.matcher
+---@field is_number fun(): luassert.matcher
+---@field is_string fun(): luassert.matcher
+---@field is_table fun(): luassert.matcher
+---@field is_function fun(): luassert.matcher
+---@field is_thread fun(): luassert.matcher
+---@field is_userdata fun(): luassert.matcher
+---@field is_truthy fun(): luassert.matcher
+---@field is_falsy fun(): luassert.matcher
+---@field is_equal Equality
+---@field is_equals Equality
+---@field is_same Equality
+---@field is_ref fun(expected: table|function|thread|userdata): luassert.matcher
+---@field is_near fun(expected: number|string, tolerance: number|string): luassert.matcher
+---@field is_unique fun(deep?: boolean): luassert.matcher
+---@field is_not_true fun(): luassert.matcher
+---@field is_not_false fun(): luassert.matcher
+---@field is_not_nil fun(): luassert.matcher
+---@field is_not_boolean fun(): luassert.matcher
+---@field is_not_number fun(): luassert.matcher
+---@field is_not_string fun(): luassert.matcher
+---@field is_not_table fun(): luassert.matcher
+---@field is_not_function fun(): luassert.matcher
+---@field is_not_thread fun(): luassert.matcher
+---@field is_not_userdata fun(): luassert.matcher
+---@field is_not_truthy fun(): luassert.matcher
+---@field is_not_falsy fun(): luassert.matcher
+---@field is_not_equal Equality
+---@field is_not_equals Equality
+---@field is_not_same Equality
+---@field is_not_ref fun(expected: table|function|thread|userdata): luassert.matcher
+---@field is_not_near fun(expected: number|string, tolerance: number|string): luassert.matcher
+---@field is_not_unique fun(deep?: boolean): luassert.matcher
+---@field not_true fun(): luassert.matcher
+---@field not_false fun(): luassert.matcher
+---@field not_nil fun(): luassert.matcher
+---@field not_boolean fun(): luassert.matcher
+---@field not_number fun(): luassert.matcher
+---@field not_string fun(): luassert.matcher
+---@field not_table fun(): luassert.matcher
+---@field not_function fun(): luassert.matcher
+---@field not_thread fun(): luassert.matcher
+---@field not_userdata fun(): luassert.matcher
+---@field not_truthy fun(): luassert.matcher
+---@field not_falsy fun(): luassert.matcher
+---@field not_equal Equality
+---@field not_equals Equality
+---@field not_same Equality
+---@field not_ref fun(expected: table|function|thread|userdata): luassert.matcher
+---@field not_near fun(expected: number|string, tolerance: number|string): luassert.matcher
+---@field not_unique fun(deep?: boolean): luassert.matcher
+---@field match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field has_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field has_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field has_no_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field has_no_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field not_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field not_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field no_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field no_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field does_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field does_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field does_not_match fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field does_not_matches fun(pattern: string, init?: integer, plain?: boolean): luassert.matcher
+---@field all_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+---@field any_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+---@field none_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+---@field not_all_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+---@field not_any_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+---@field not_none_of fun(first: luassert.matcher, ...: luassert.matcher): luassert.matcher
+
+---@class(local) Matchers: Match
+---@field _ luassert.matcher
+---@field state fun(): Match
+---@field is_matcher fun(object: any): boolean
+---@field is_ref_matcher fun(object: any): boolean
+local matchers = {}
+
+return matchers

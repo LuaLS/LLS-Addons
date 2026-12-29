@@ -1,0 +1,346 @@
+[love.physics]
+getDistance fixtureA:Fixture fixtureB:Fixture -> number,number,number,number,number
+getMeter -> integer
+setMeter scale:number
+newWorld gravityX:number? gravityY:number? sleep:boolean? -> World
+newBody world:World x:number? y:number? bodyType:BodyType? -> Body
+newFixture body:Body shape:Shape density:number? -> Fixture
+newCircleShape radius:number -> CircleShape
+newCircleShape x:number y:number radius:number -> CircleShape
+newRectangleShape width:number height:number -> PolygonShape
+newRectangleShape x:number y:number width:number height:number angle:number? -> PolygonShape
+newEdgeShape x1:number y1:number x2:number y2:number -> EdgeShape
+newPolygonShape vertices:number[] -> PolygonShape
+newPolygonShape x1:number y1:number x2:number y2:number x3:number y3:number ...:number -> PolygonShape
+newChainShape loop:boolean vertices:number[] -> ChainShape
+newChainShape loop:boolean x1:number y1:number x2:number y2:number ...:number -> ChainShape
+newDistanceJoint bodyA:Body bodyB:Body x1:number y1:number x2:number y2:number collideConnected:boolean? -> DistanceJoint
+newMouseJoint body:Body x:number y:number -> MouseJoint
+newPulleyJoint bodyA:Body bodyB:Body groundX1:number groundY1:number groundX2:number groundY2:number x1:number y1:number x2:number y2:number ratio:number? collideConnected:boolean? -> PulleyJoint
+newGearJoint joint1:RevoluteJoint|PrismaticJoint joint2:RevoluteJoint|PrismaticJoint ratio:number? collideConnected:boolean? -> GearJoint
+newRopeJoint bodyA:Body bodyB:Body x1:number y1:number x2:number y2:number maxLength:number collideConnected:boolean? -> RopeJoint
+newMotorJoint bodyA:Body bodyB:Body correctionFactor:number? collideConnected:boolean? -> MotorJoint
+newFrictionJoint bodyA:Body bodyB:Body x:number y:number collideConnected:boolean? -> FrictionJoint
+newFrictionJoint bodyA:Body bodyB:Body xA:number yA:number xB:number yB:number collideConnected:boolean? -> FrictionJoint
+newPrismaticJoint bodyA:Body bodyB:Body x:number y:number axisX:number axisY:number collideConnected:boolean? -> PrismaticJoint
+newPrismaticJoint bodyA:Body bodyB:Body xA:number yA:number xB:number yB:number axisX:number axisY:number collideConnected:boolean? referenceAngle:number? -> PrismaticJoint
+newRevoluteJoint bodyA:Body bodyB:Body x:number y:number collideConnected:boolean? -> RevoluteJoint
+newRevoluteJoint bodyA:Body bodyB:Body xA:number yA:number xB:number yB:number collideConnected:boolean? referenceAngle:number? -> RevoluteJoint
+newWeldJoint bodyA:Body bodyB:Body x:number y:number collideConnected:boolean? -> WeldJoint
+newWeldJoint bodyA:Body bodyB:Body xA:number yA:number xB:number yB:number collideConnected:boolean? referenceAngle:number? -> WeldJoint
+newWheelJoint bodyA:Body bodyB:Body x:number y:number axisX:number axisY:number collideConnected:boolean? -> WheelJoint
+newWheelJoint bodyA:Body bodyB:Body xA:number yA:number xB:number yB:number axisX:number axisY:number collideConnected:boolean? -> WheelJoint
+
+[Body]
+applyAngularImpulse impulse:number awake:boolean?
+applyForce fx:number fy:number awake:boolean?
+applyForce fx:number fy:number x:number y:number awake:boolean?
+applyLinearImpulse jx:number jy:number awake:boolean?
+applyLinearImpulse jx:number jy:number x:number y:number awake:boolean?
+applyTorque torque:number awake:boolean?
+destroy
+getAngle -> number
+getAngularDamping -> number
+getAngularVelocity -> number
+getContactList -> Contact[]
+getContacts -> Contact[]
+getFixtureList -> Fixture[]
+getFixtures -> Fixture[]
+getGravityScale -> number
+getInertia -> number
+getJointList -> Joint[]
+getJoints -> Joint[]
+getLinearDamping -> number
+getLinearVelocity -> number,number
+getLinearVelocityFromLocalPoint x:number y:number -> number,number
+getLinearVelocityFromWorldPoint x:number y:number -> number,number
+getLocalCenter -> number,number
+getLocalPoint x:number y:number -> number,number
+getLocalPoints x:number y:number ...:number -> ...number
+getLocalVector x:number y:number -> number,number
+getMass -> number
+getMassData -> number,number,number,number
+getPosition -> number,number
+getTransform -> number,number,number
+getType -> BodyType
+getUserData -> any
+getWorld -> World
+getWorldCenter -> number,number
+getWorldPoint x:number y:number -> number,number
+getWorldPoints x:number y:number ...:number -> ...number
+getWorldVector x:number y:number -> number,number
+getX -> number
+getY -> number
+isActive -> boolean
+isAwake -> boolean
+isBullet -> boolean
+isDestroyed -> boolean
+isFixedRotation -> boolean
+isSleepingAllowed -> boolean
+isTouching other:Body -> boolean
+resetMassData
+setActive active:boolean
+setAngle angle:number
+setAngularDamping angularDamping:number
+setAngularVelocity angularVelocity:number
+setAwake awake:boolean
+setBullet bullet:boolean
+setFixedRotation fixedRotation:boolean
+setGravityScale gravityScale:number
+setInertia inertia:number
+setLinearDamping linearDamping:number
+setLinearVelocity vx:number vy:number
+setMass mass:number
+setMassData x:number y:number m:number i:number
+setPosition x:number y:number
+setSleepingAllowed sleepingAllowed:boolean
+setTransform x:number y:number angle:number
+setType bodyType:BodyType
+setUserData data:any
+setX x:number
+setY y:number
+
+[ChainShape]
+getChildEdge index:integer -> EdgeShape
+getNextVertex -> ...([number,number]|[nil,nil])
+getPoint index:integer -> number,number
+getPoints -> ...number
+getPreviousVertex -> ...([number,number]|[nil,nil])
+getVertexCount -> integer
+setNextVertex x:number y:number
+setNextVertex x:nil?
+setPreviousVertex x:number y:number
+setPreviousVertex x:nil?
+
+[CircleShape]
+getPoint -> number,number
+getRadius -> number
+setPoint x:number y:number
+setRadius radius:number
+
+[Contact]
+getChildren -> integer,integer
+getFixtures -> Fixture,Fixture
+getFriction -> number
+getNormal -> number,number
+getPositions -> ...([number,number,number,number]|[number,number,nil,nil]|[nil,nil,nil,nil])
+getRestitution -> number
+getTangentSpeed -> number
+isDestroyed -> boolean
+isEnabled -> boolean
+isTouching -> boolean
+resetFriction
+resetRestitution
+setEnabled enabled:boolean
+setFriction friction:number
+setRestitution restitution:number
+setTangentSpeed tangentSpeed:number
+
+[DistanceJoint]
+getDampingRatio -> number
+getFrequency -> number
+getLength -> number
+setDampingRatio dampingRatio:number
+setFrequency frequency:number
+setLength length:number
+
+[EdgeShape]
+getNextVertex -> ...([number,number]|[nil,nil])
+getPoints -> number,number,number,number
+getPreviousVertex -> ...([number,number]|[nil,nil])
+setNextVertex x:number y:number
+setNextVertex x:nil?
+setPreviousVertex x:number y:number
+setPreviousVertex x:nil?
+
+[Fixture]
+destroy
+getBody -> Body?
+getBoundingBox childIndex:integer? -> number,number,number,number
+getCategory -> ...integer
+getDensity -> number
+getFilterData -> integer,integer,integer
+getFriction -> number
+getGroupIndex -> integer
+getMask -> ...integer
+getMassData -> number,number,number,number
+getRestitution -> number
+getShape -> Shape?
+getType -> ShapeType
+getUserData -> any
+isDestroyed -> boolean
+isSensor -> boolean
+rayCast x1:number y1:number x2:number y2:number maxFraction:number childIndex:integer? -> ...([number,number,number]|[nil,nil,nil])
+setCategory ...:integer
+setCategory categories:integer[]
+setDensity density:number
+setFilterData categories:integer mask:integer group:integer
+setFriction friction:number
+setGroupIndex groupIndex:integer
+setMask ...:integer
+setMask categories:integer[]
+setRestitution restitution:number
+setSensor sensor:boolean
+setUserData data:any
+testPoint x:number y:number -> boolean
+
+[FrictionJoint]
+getMaxForce -> number
+getMaxTorque -> number
+setMaxForce maxForce:number
+setMaxTorque maxTorque:number
+
+[GearJoint]
+getJoints -> Joint,Joint
+getRatio -> number
+setRatio ratio:number
+
+[Joint]
+destroy
+getAnchors -> number,number,number,number
+getBodies -> Body,Body
+getCollideConnected -> boolean
+getReactionForce inverseDt:number -> number,number
+getReactionTorque inverseDt:number -> number
+getType -> JointType
+getUserData -> any
+isDestroyed -> boolean
+setUserData data:any
+
+[MotorJoint]
+getAngularOffset -> number
+getCorrectionFactor -> number
+getLinearOffset -> number,number
+getMaxForce -> number
+getMaxTorque -> number
+setAngularOffset angularOffset:number
+setCorrectionFactor correctionFactor:number
+setLinearOffset x:number y:number
+setMaxForce maxForce:number
+setMaxTorque maxTorque:number
+
+[MouseJoint]
+getDampingRatio -> number
+getFrequency -> number
+getMaxForce -> number
+getTarget -> number,number
+setDampingRatio dampingRatio:number
+setFrequency frequency:number
+setMaxForce maxForce:number
+setTarget x:number y:number
+
+[PolygonShape]
+getPoints -> ...number
+validate -> boolean
+
+[PrismaticJoint]
+areLimitsEnabled -> boolean
+getAxis -> number,number
+getJointSpeed -> number
+getJointTranslation -> number
+getLimits -> number,number
+getLowerLimit -> number
+getMaxMotorForce -> number
+getMotorForce inverseDt:number -> number
+getMotorSpeed -> number
+getReferenceAngle -> number
+getUpperLimit -> number
+hasLimitsEnabled -> boolean
+isMotorEnabled -> boolean
+setLimits lower:number upper:number
+setLimitsEnabled limitsEnabled:boolean
+setLowerLimit lowerLimit:number
+setMaxMotorForce maxMotorForce:number
+setMotorEnabled motorEnabled:boolean
+setMotorSpeed motorSpeed:number
+setUpperLimit upperLimit:number
+
+[PulleyJoint]
+getGroundAnchors -> number,number,number,number
+getLengthA -> number
+getLengthB -> number
+getRatio -> number
+
+[RevoluteJoint]
+areLimitsEnabled -> boolean
+getJointAngle -> number
+getJointSpeed -> number
+getLimits -> number,number
+getLowerLimit -> number
+getMaxMotorTorque -> number
+getMotorSpeed -> number
+getMotorTorque inverseDt:number -> number
+getReferenceAngle -> number
+getUpperLimit -> number
+hasLimitsEnabled -> boolean
+isMotorEnabled -> boolean
+setLimits lower:number upper:number
+setLimitsEnabled limitsEnabled:boolean
+setLowerLimit lowerLimit:number
+setMaxMotorTorque maxMotorTorque:number
+setMotorEnabled motorEnabled:boolean
+setMotorSpeed motorSpeed:number
+setUpperLimit upperLimit:number
+
+[RopeJoint]
+getMaxLength -> number
+setMaxLength maxLength:number
+
+[Shape]
+computeAABB x:number y:number angle:number childIndex:integer? -> number,number,number,number
+computeMass density:number -> number,number,number,number
+getChildCount -> integer
+getRadius -> number
+getType -> ShapeType
+rayCast x1:number y1:number x2:number y2:number maxFraction:number x:number y:number angle:number childIndex:integer? -> ...([number,number,number]|[nil,nil,nil])
+testPoint x:number y:number r:number px:number py:number -> boolean
+
+[WeldJoint]
+getDampingRatio -> number
+getFrequency -> number
+getReferenceAngle -> number
+setDampingRatio dampingRatio:number
+setFrequency frequency:number
+
+[WheelJoint]
+getAxis -> number,number
+getJointSpeed -> number
+getJointTranslation -> number
+getMaxMotorTorque -> number
+getMotorSpeed -> number
+getMotorTorque inverseDt:number -> number
+getSpringDampingRatio -> number
+getSpringFrequency -> number
+isMotorEnabled -> boolean
+setMaxMotorTorque maxMotorTorque:number
+setMotorEnabled motorEnabled:boolean
+setMotorSpeed motorSpeed:number
+setSpringDampingRatio springDampingRatio:number
+setSpringFrequency springFrequency:number
+
+[World]
+destroy
+getBodies -> Body[]
+getBodyCount -> integer
+getBodyList -> Body[]
+getCallbacks -> ContactCallback?,ContactCallback?,ContactCallback?,PostSolveCallback?
+getContactCount -> integer
+getContactFilter -> ContactFilter?
+getContactList -> Contact[]
+getContacts -> Contact[]
+getGravity -> number,number
+getJointCount -> integer
+getJointList -> Joint[]
+getJoints -> Joint[]
+isDestroyed -> boolean
+isLocked -> boolean
+isSleepingAllowed -> boolean
+queryBoundingBox lowerX:number lowerY:number upperX:number upperY:number callback:BoundingBoxCallback
+rayCast x1:number y1:number x2:number y2:number callback:RayCastCallback
+setCallbacks beginContact:ContactCallback? endContact:ContactCallback? preSolve:ContactCallback? postSolve:PostSolveCallback?
+setContactFilter filter:ContactFilter?
+setGravity x:number y:number
+setSleepingAllowed sleepingAllowed:boolean
+translateOrigin x:number y:number
+update dt:number
+update dt:number velocityIterations:integer positionIterations:integer

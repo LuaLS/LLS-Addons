@@ -1,0 +1,40 @@
+---@alias love.OperatingSystem 'OS X'|'Windows'|'Linux'|'Android'|'iOS'|'Unknown'
+---@class love.FileInfo
+---@field type love.FileType
+---@field size? number
+---@field modtime? number
+
+---@class love.ScreenSize
+---@field width number
+---@field height number
+
+---@class love.WindowSettings
+---@field fullscreen? boolean
+---@field fullscreentype? love.FullscreenType
+---@field vsync? number|boolean
+---@field msaa? number
+---@field stencil? boolean
+---@field depth? number
+---@field resizable? boolean
+---@field minwidth? number
+---@field minheight? number
+---@field borderless? boolean
+---@field centered? boolean
+---@field display? number
+---@field highdpi? boolean
+---@field usedpiscale? boolean
+---@field x? number
+---@field y? number
+---@field refreshrate? number
+
+---@class love.Configuration
+---@field identity string?
+---@field appendidentity boolean
+---@field version string
+---@field console boolean
+---@field accelerometerjoystick boolean
+---@field externalstorage boolean
+---@field gammacorrect boolean
+---@field audio { mic: boolean, mixwithsystem: boolean }
+---@field window love.WindowSettings & { title: string, icon: string?, width: number, height: number }
+---@field modules { [string]: boolean }

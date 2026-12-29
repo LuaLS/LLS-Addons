@@ -1,0 +1,3211 @@
+{
+  "luafilesystem": {
+    "source": [
+      "local fs = require 'lfs'",
+      "local attrs, problem = fs.attributes('demo.txt')",
+      "if attrs then",
+      "    local mode = attrs.mode",
+      "    local size = attrs.size",
+      "end",
+      "local stamp = fs.attributes('demo.txt', 'modification')",
+      "local link = fs.symlinkattributes('link')",
+      "local cwd = fs.currentdir()",
+      "local results = {}",
+      "fs.attributes('.', results)",
+      "local length = results.size",
+      "for name in fs.dir('.') do",
+      "    local entry = name",
+      "end"
+    ],
+    "types": {
+      "attrs": "LuaFileSystem.Attributes | nil",
+      "problem": "nil | string",
+      "mode": "LuaFileSystem.AttributeMode",
+      "size": "integer",
+      "stamp": "integer | nil",
+      "link": "LuaFileSystem.LinkAttributes | nil",
+      "cwd": "string | nil",
+      "length": "integer | nil",
+      "entry": "string"
+    },
+    "invalid": [
+      [
+        "local fs = require 'lfs'",
+        null
+      ],
+      [
+        "local item = fs.attributes('info')",
+        null
+      ],
+      [
+        "local size = item.size",
+        "type-need-check-nil"
+      ],
+      [
+        "fs.attributes(123)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "penlight": {
+    "source": [
+      "local List = require 'pl.List'",
+      "local Map = require 'pl.Map'",
+      "local path = require 'pl.path'",
+      "local strings = List({'a','b'}):append('c'):reverse()",
+      "local first = strings[1]",
+      "local values = Map({ name = 12 })",
+      "local number = values.name",
+      "local full = path.join('root', 'data.txt')",
+      "local dir, name = path.splitpath(full)",
+      "local stem, ext = path.splitext(name)",
+      "local text = strings:join(',')",
+      "local array = require 'pl.array2d'",
+      "local row, col, stopRow, stopCol = array.parse_range('A1:B2')",
+      "if stopRow then",
+      "    local lastCol = stopCol",
+      "end",
+      "local xml = require 'pl.xml'",
+      "local tree = xml.new('root', {})",
+      "local child = tree:first_childtag()"
+    ],
+    "types": {
+      "strings": "pl.List<string>",
+      "first": "string",
+      "values": "pl.Map<string, integer>",
+      "number": "integer | nil",
+      "full": "string",
+      "dir": "string",
+      "name": "string",
+      "stem": "string",
+      "ext": "string",
+      "text": "string",
+      "array": "pl.array2d",
+      "row": "integer",
+      "col": "integer",
+      "stopRow": "nil | integer",
+      "stopCol": "nil | integer",
+      "lastCol": "integer",
+      "xml": "pl.xml",
+      "tree": "pl.XMLNode",
+      "child": "pl.XMLNode | nil"
+    },
+    "invalid": [
+      [
+        "local List = require 'pl.List'",
+        null
+      ],
+      [
+        "local values = List({'a', 'b'})",
+        null
+      ],
+      [
+        "values:append(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local path = require 'pl.path'",
+        null
+      ],
+      [
+        "local name = path.splitext(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local array = require 'pl.array2d'",
+        null
+      ],
+      [
+        "local row, col, stopRow = array.parse_range('A1')",
+        null
+      ],
+      [
+        "---@type integer",
+        null
+      ],
+      [
+        "local last = stopRow",
+        "type-assign-mismatch"
+      ]
+    ]
+  },
+  "luassert": {
+    "source": [
+      "local check = require 'luassert'",
+      "local spy = require 'luassert.spy'",
+      "local stub = require 'luassert.stub'",
+      "local match = require 'luassert.match'",
+      "local mock = require 'luassert.mock'",
+      "check.are.same({x = 1}, {x = 1})",
+      "check.is_true(true)",
+      "local number, detail = check(42, 'ok')",
+      "local watcher = spy.new(function() end)",
+      "watcher(1)",
+      "local called, times = watcher:called()",
+      "local matcher = match.is_number()",
+      "local matched = matcher(1)",
+      "check.spy(watcher).was.called_with(matcher)",
+      "local mod = { read = function() return 1 end }",
+      "local fake = stub(mod, 'read')",
+      "local fallback = fake.by_default.returns(0)",
+      "local custom = fake.on_call_with('a').invokes(function() return 1 end)",
+      "local blank = stub.new()",
+      "blank.returns(1)",
+      "check.stub(fake).was.called()",
+      "fake:revert()",
+      "local watched = mock(function() end)",
+      "mock.clear(watched)",
+      "mock.revert(watched)",
+      "---@param value string|nil",
+      "local function use(value)",
+      "    check(value)",
+      "    local text = value",
+      "    return text",
+      "end",
+      "check.array({1, 2}).has.no.holes()",
+      "local hole = check.array({1, nil, 3}).has.holes(3)",
+      "local _, actual, message = check.are.same(1, 1, 'ok')",
+      "local _, second = check.is_string('value', 'detail')",
+      "local missingIndex = check.state().array({1}).has.holes(2)",
+      "local original = mock.revert(spy.new(function() end))",
+      "local missing = mock.revert(stub.new())",
+      "---@param value string|number",
+      "local function asString(value)",
+      "    local narrowed = check.is_string(value)",
+      "    return narrowed",
+      "end",
+      "local plain = mock.revert({ state = 'ok' })",
+      "local retained = plain.state"
+    ],
+    "types": {
+      "number": "42",
+      "detail": "'ok'",
+      "watcher": "luassert.spy",
+      "called": "boolean",
+      "times": "integer",
+      "matcher": "luassert.matcher",
+      "matched": "boolean",
+      "fake": "luassert.stub.instance",
+      "fallback": "luassert.stub.instance",
+      "custom": "luassert.stub.instance",
+      "blank": "luassert.stub.instance",
+      "watched": "luassert.spy",
+      "text": "string",
+      "hole": "integer",
+      "actual": "1",
+      "message": "'ok'",
+      "second": "'detail'",
+      "missingIndex": "integer",
+      "original": "function | table",
+      "missing": "function | table | nil",
+      "narrowed": "string",
+      "retained": "'ok'"
+    },
+    "functions": [
+      "check(42",
+      "matcher(1"
+    ],
+    "invalid": [
+      [
+        "local stub = require 'luassert.stub'",
+        null
+      ],
+      [
+        "local spy = require 'luassert.spy'",
+        null
+      ],
+      [
+        "local obj = stub()",
+        null
+      ],
+      [
+        "obj.invokes(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "spy.new(true)",
+        "type-param-mismatch"
+      ],
+      [
+        "local watcher = spy.new(function() end)",
+        null
+      ],
+      [
+        "watcher:called('twice')",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "busted": {
+    "source": [
+      "local busted = require 'busted'",
+      "busted.describe('module', function() end)",
+      "pending('later')",
+      "describe('sum', function()",
+      "    it('works', function()",
+      "        assert.are.equal(2, 1 + 1)",
+      "        assert.is_true(true)",
+      "        local number, detail = assert(42, 'ok')",
+      "        local watcher = spy.new(function() end)",
+      "        watcher(1)",
+      "        assert.spy(watcher).was.called_with(match.is_number())",
+      "        local fake = stub()",
+      "        fake.returns(42)",
+      "        assert.stub(fake).was.called()",
+      "        fake:revert()",
+      "    end)",
+      "end)",
+      "---@param value string|false|nil",
+      "local function use(value)",
+      "    assert(value)",
+      "    local text = value",
+      "    return text",
+      "end",
+      "local done = require 'busted.done'.new(function() end)",
+      "done:wait('first', 'second')",
+      "done('first')",
+      "done:done('second')",
+      "randomize()",
+      "randomize(123)",
+      "randomize(true, 56789)",
+      "randomize(nil)"
+    ],
+    "types": {
+      "number": "42",
+      "detail": "'ok'",
+      "watcher": "luassert.spy",
+      "fake": "luassert.stub.instance",
+      "text": "string"
+    },
+    "functions": [
+      "pending(",
+      "assert(42",
+      "randomize(true"
+    ],
+    "invalid": [
+      [
+        "assert.spy(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "assert.stub(1)",
+        "type-param-mismatch"
+      ],
+      [
+        "local obj = stub()",
+        null
+      ],
+      [
+        "obj.invokes(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "randomize('invalid')",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "lua-cjson": {
+    "source": [
+      "local json = require 'cjson'",
+      "local copy = json.new()",
+      "local depth = copy.encode_max_depth()",
+      "local text = copy.encode({a = 1})",
+      "local value = copy.decode(text)",
+      "local safe = require 'cjson.safe'",
+      "local result, problem = safe.encode({a = 2})",
+      "local instance = safe.new()",
+      "local obj, err = instance.decode('[]')",
+      "local numeric = json.decode(42)",
+      "local decoded, failure = instance.decode('bad')",
+      "local convert, ratio, safeLimit = json.encode_sparse_array()",
+      "local util = require 'cjson.util'",
+      "local rendered = util.serialise_value({}, false)",
+      "local same = util.compare_values(true, true)",
+      "local passed, total = util.run_test_summary()",
+      "local environment = util.run_script('', { name = 'ok' })",
+      "local name = environment.name"
+    ],
+    "types": {
+      "copy": "cjson",
+      "depth": "integer",
+      "text": "string",
+      "safe": "cjson.safe",
+      "result": "string | nil",
+      "problem": "string | nil",
+      "instance": "cjson.safe",
+      "decoded": "cjson.value | nil",
+      "failure": "nil | string",
+      "convert": "boolean",
+      "ratio": "integer",
+      "safeLimit": "integer",
+      "rendered": "string",
+      "same": "boolean",
+      "passed": "integer",
+      "total": "integer",
+      "name": "'ok'"
+    },
+    "invalid": [
+      [
+        "local json = require 'cjson'",
+        null
+      ],
+      [
+        "json.decode(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "json.encode_max_depth(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local safe = require 'cjson.safe'",
+        null
+      ],
+      [
+        "safe.decode(true)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "lsqlite3": {
+    "source": [
+      "local sqlite = require 'lsqlite3'",
+      "local db = assert(sqlite.open_memory())",
+      "local stmt, tail = db:prepare('select ?; select 2')",
+      "if not stmt then",
+      "    local errorCode = tail",
+      "    return",
+      "end",
+      "local rest = tail",
+      "local a, b = stmt:get_unames()",
+      "local x, y = stmt:get_uvalues()",
+      "local step = stmt:step()",
+      "local bound = stmt:bind_values(nil)",
+      "local key = stmt:bind_parameter_name(1)",
+      "for row in db:nrows('select 1 as id') do",
+      "    local value = row.id",
+      "end",
+      "local code = db:exec('create table test(id)')",
+      "local closed = db:close()",
+      "local complete = require 'lsqlite3complete'",
+      "local handle = assert(complete.open(':memory:'))",
+      "local alternative = handle:prepare('select 2')"
+    ],
+    "types": {
+      "db": "SQLiteDatabase",
+      "stmt": "SQLiteStatment | nil",
+      "tail": "string | SQLiteStatusCode",
+      "errorCode": "SQLiteStatusCode",
+      "rest": "string",
+      "a": "string",
+      "b": "string",
+      "x": "SQLiteValue",
+      "y": "SQLiteValue",
+      "step": "SQLiteStatusCode",
+      "bound": "SQLiteStatusCode",
+      "key": "string | nil",
+      "value": "SQLiteValue",
+      "code": "SQLiteStatusCode",
+      "closed": "SQLiteStatusCode",
+      "handle": "SQLiteDatabase",
+      "alternative": "SQLiteStatment | nil"
+    },
+    "invalid": [
+      [
+        "local sqlite = require 'lsqlite3'",
+        null
+      ],
+      [
+        "local db = assert(sqlite.open_memory())",
+        null
+      ],
+      [
+        "local stmt = db:prepare('bad')",
+        null
+      ],
+      [
+        "stmt:step()",
+        "type-need-check-nil"
+      ],
+      [
+        "db:prepare(23)",
+        "type-param-mismatch"
+      ],
+      [
+        "local good = assert(db:prepare('select ?'))",
+        null
+      ],
+      [
+        "good:bind_parameter_name(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "good:bind_values({})",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "openresty": {
+    "source": [
+      "local escaped = ngx.escape_uri('a b')",
+      "local args, err = ngx.req.get_uri_args()",
+      "local method = ngx.req.get_method()",
+      "local headers, truncated = ngx.req.get_headers()",
+      "local post, failure = ngx.req.get_post_args()",
+      "local time = ngx.now()",
+      "local client = ngx.socket.tcp()",
+      "client:settimeout(1200)",
+      "local connected, problem = client:connect('localhost', 80)",
+      "if not connected then",
+      "    local detail = problem",
+      "end",
+      "local closed = client:close()",
+      "local udp = ngx.socket.udp()",
+      "local selected = udp:setpeername('localhost', 53)",
+      "local sent = udp:send('data')",
+      "local destroyed = udp:close()",
+      "local started = ngx.timer.at(0, function(premature) end)",
+      "local dict = ngx.shared.cache",
+      "local ok, msg, forced = dict:set('key', 1)",
+      "local value, flags = dict:get('key')",
+      "local json = require 'cjson.safe'",
+      "local text, reason = json.encode({a = 1})",
+      "local decoded = ngx.decode_base64('YQ==')",
+      "if decoded then",
+      "    local length = #decoded",
+      "end"
+    ],
+    "types": {
+      "escaped": "string",
+      "args": "table",
+      "err": "'truncated' | nil",
+      "method": "string",
+      "headers": "{ [string]: string | string[] }",
+      "truncated": "'truncated' | nil",
+      "post": "table | nil",
+      "failure": "string | nil",
+      "time": "number",
+      "client": "ngx.socket.tcp",
+      "connected": "1 | nil",
+      "detail": "string",
+      "closed": "1 | nil",
+      "udp": "ngx.socket.udp",
+      "selected": "1 | nil",
+      "sent": "1 | nil",
+      "destroyed": "1 | nil",
+      "started": "1 | nil",
+      "dict": "ngx.shared.DICT",
+      "ok": "boolean",
+      "msg": "ngx.shared.DICT.error | nil",
+      "forced": "boolean",
+      "value": "ngx.shared.DICT.value | nil",
+      "flags": "ngx.shared.DICT.flags | string | nil",
+      "text": "string | nil",
+      "reason": "string | nil",
+      "decoded": "string | nil",
+      "length": "integer"
+    },
+    "invalid": [
+      [
+        "local client = ngx.socket.tcp()",
+        null
+      ],
+      [
+        "local ok = client:connect('localhost', 80)",
+        null
+      ],
+      [
+        "---@type boolean",
+        null
+      ],
+      [
+        "local result = ok",
+        "type-assign-mismatch"
+      ],
+      [
+        "ngx.req.get_headers('all')",
+        "type-param-mismatch"
+      ],
+      [
+        "ngx.timer.at('now', function() end)",
+        "type-param-mismatch"
+      ],
+      [
+        "local args = ngx.req.get_post_args()",
+        null
+      ],
+      [
+        "local id = args.id",
+        "type-need-check-nil"
+      ],
+      [
+        "local decoded = ngx.decode_base64('!')",
+        null
+      ],
+      [
+        "---@type string",
+        null
+      ],
+      [
+        "local data = decoded",
+        "type-assign-mismatch"
+      ]
+    ]
+  },
+  "skynet": {
+    "source": [
+      "local skynet = require 'skynet'",
+      "local id = skynet.self()",
+      "local name = skynet.address(id)",
+      "local clock = skynet.now()",
+      "local started = skynet.newservice('worker')",
+      "local localId = skynet.localname('.worker')",
+      "local current = skynet.time()",
+      "local harbor = require 'skynet.harbor'",
+      "local handle = harbor.queryname('LOG')",
+      "local multicast = require 'skynet.multicast'",
+      "local channel = multicast.new({})",
+      "local cid = channel.channel",
+      "channel:subscribe()",
+      "channel:publish('message')",
+      "channel:unsubscribe()",
+      "local unique = skynet.uniqueservice('worker')",
+      "local existing = skynet.queryservice('worker')",
+      "local driver = require 'skynet.socketdriver'",
+      "local buffer = driver.buffer()",
+      "local data, bytes = driver.pop(buffer, {}, 4)",
+      "local checking = driver.readline(buffer, nil, '\\n')",
+      "local line = driver.readline(buffer, {}, '\\n')",
+      "local cluster = require 'skynet.cluster'",
+      "local proxy = cluster.proxy('node@service')",
+      "local provider = require 'skynet.service'",
+      "local service = provider.query('name')",
+      "local socket = require 'skynet.socket'",
+      "local udp = socket.udp_dial('127.0.0.1:80')",
+      "local message, size = skynet.pack(1)",
+      "skynet.rawsend(id, 'lua', message, size)",
+      "skynet.rawsend(id, 'text', 'hi')",
+      "skynet.tracelog('tag', 'call', coroutine.running(), 1)",
+      "local mysql = require 'skynet.db.mysql'",
+      "local conn = mysql.connect({host='localhost'})",
+      "local version = conn:server_ver()",
+      "local quoted = mysql.quote_sql_str('hello')",
+      "conn:disconnect()",
+      "local sp = require 'sproto'",
+      "local packed = sp.pack('hello')",
+      "local unpacked = sp.unpack(packed)",
+      "local redisCluster = require 'skynet.db.redis.cluster'",
+      "local store = redisCluster.new({{host='localhost',port=6379}})",
+      "store:close_all_connection()"
+    ],
+    "types": {
+      "id": "integer",
+      "name": "string",
+      "clock": "integer",
+      "started": "integer | nil",
+      "localId": "integer | nil",
+      "current": "number",
+      "handle": "integer | nil",
+      "channel": "multicastchannel",
+      "cid": "integer",
+      "unique": "integer",
+      "existing": "integer",
+      "bytes": "integer",
+      "checking": "true | nil",
+      "line": "string | nil",
+      "proxy": "integer",
+      "service": "integer",
+      "udp": "integer",
+      "version": "string",
+      "quoted": "string",
+      "packed": "string",
+      "unpacked": "string"
+    },
+    "invalid": [
+      [
+        "local skynet = require 'skynet'",
+        null
+      ],
+      [
+        "skynet.newservice(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "skynet.localname(3)",
+        "type-param-mismatch"
+      ],
+      [
+        "local harbor = require 'skynet.harbor'",
+        null
+      ],
+      [
+        "harbor.queryname(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "local channel = require 'skynet.multicast'.new({})",
+        null
+      ],
+      [
+        "channel:subscribe(1)",
+        "redundant-parameter"
+      ],
+      [
+        "skynet.newservice('worker', {})",
+        "type-param-mismatch"
+      ],
+      [
+        "local message = skynet.pack(1)",
+        null
+      ],
+      [
+        "skynet.trash(message)",
+        "type-param-mismatch"
+      ],
+      [
+        "local mysql = require 'skynet.db.mysql'",
+        null
+      ],
+      [
+        "mysql.quote_sql_str(false)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "love2d": {
+    "source": [
+      "local image = love.graphics.newImage('sprite.png')",
+      "local width = image:getWidth()",
+      "local w, h = image:getDimensions()",
+      "local target = love.graphics.newCanvas(320, 240)",
+      "local tw, th = target:getDimensions()",
+      "love.graphics.draw(image, 2, 3)",
+      "local source = love.audio.newSource('example.ogg', 'static')",
+      "local playing = source:isPlaying()",
+      "local text, bytes = love.filesystem.read('file.txt')",
+      "local info = love.filesystem.getInfo('app.lua')",
+      "if info then",
+      "    local kind = info.type",
+      "end",
+      "local data, size = love.filesystem.read('data', 'file.bin')",
+      "if data then",
+      "    local filename = data:getFilename()",
+      "    local ok, err = love.filesystem.write('copy', data)",
+      "end",
+      "local success, message = love.filesystem.append('log', 'text')",
+      "local screen = love.graphics.getCanvas()",
+      "local shader = love.graphics.getShader()",
+      "local valid, log = love.graphics.validateShader(false, 'shader')",
+      "if not valid then",
+      "    local failure = log",
+      "end",
+      "local vs, reason = love.graphics.validateShader(false, 'pixel', 'vertex')",
+      "local red, green, blue, a = love.math.colorFromBytes(0, 128, 64)",
+      "local r1, g1, b1, alpha = love.math.colorFromBytes(0, 128, 64, 255)",
+      "local cursor = love.mouse.getCursor()",
+      "local power, percent, seconds = love.system.getPowerInfo()",
+      "---@type love.EdgeShape",
+      "local edge",
+      "local nextX, nextY = edge:getNextVertex()",
+      "if nextX then",
+      "    local y2 = nextY",
+      "end",
+      "local sr, sg, sb, sa = love.math.colorToBytes({1, 0.5, 0.25, 1})",
+      "---@type number?",
+      "local opacity",
+      "local rr, gg, bb, aa = love.math.colorToBytes(1, 0.5, 0.25, opacity)",
+      "local transform = love.math.newTransform(20, 15)",
+      "local x, y = transform:transformPoint(1, 2)",
+      "local pixels = love.image.newImageData(8, 8)",
+      "local pixelWidth = pixels:getWidth()",
+      "local sample = love.sound.newSoundData(44100)",
+      "local sampleCount = sample:getSampleCount()",
+      "local devices = love.audio.getRecordingDevices()",
+      "local world = love.physics.newWorld(0, 9.8)",
+      "local body = love.physics.newBody(world, 10, 20, 'dynamic')",
+      "local circle = love.physics.newCircleShape(4)",
+      "local fixture = love.physics.newFixture(body, circle)",
+      "local down = love.keyboard.isDown('space')",
+      "local joysticks = love.joystick.getJoysticks()",
+      "local canvasWidth = target:getWidth()",
+      "local font = love.graphics.newFont(14)",
+      "local labelWidth = font:getWidth('label')"
+    ],
+    "types": {
+      "image": "love.Image",
+      "width": "number",
+      "w": "number",
+      "h": "number",
+      "target": "love.Canvas",
+      "tw": "number",
+      "th": "number",
+      "source": "love.Source",
+      "playing": "boolean",
+      "text": "string | nil",
+      "bytes": "number | string",
+      "kind": "love.FileType",
+      "data": "love.FileData | nil",
+      "size": "number | string",
+      "filename": "string",
+      "ok": "true | nil",
+      "err": "nil | string",
+      "success": "true | nil",
+      "message": "nil | string",
+      "screen": "love.Canvas | nil",
+      "shader": "love.Shader | nil",
+      "valid": "true | false",
+      "log": "nil | string",
+      "failure": "string",
+      "vs": "true | false",
+      "reason": "nil | string",
+      "red": "number",
+      "green": "number",
+      "blue": "number",
+      "a": "nil",
+      "alpha": "number",
+      "cursor": "love.Cursor | nil",
+      "power": "love.PowerState",
+      "percent": "number | nil",
+      "seconds": "number | nil",
+      "nextX": "number | nil",
+      "nextY": "number | nil",
+      "y2": "number",
+      "sr": "number",
+      "sa": "number | nil",
+      "aa": "number | nil",
+      "transform": "love.Transform",
+      "x": "number",
+      "y": "number",
+      "pixels": "love.ImageData",
+      "pixelWidth": "number",
+      "sample": "love.SoundData",
+      "sampleCount": "number",
+      "devices": "love.RecordingDevice[]",
+      "world": "love.World",
+      "body": "love.Body",
+      "circle": "love.CircleShape",
+      "fixture": "love.Fixture",
+      "down": "boolean",
+      "joysticks": "love.Joystick[]",
+      "canvasWidth": "number",
+      "font": "love.Font",
+      "labelWidth": "number"
+    },
+    "invalid": [
+      [
+        "local info = love.filesystem.getInfo('missing')",
+        null
+      ],
+      [
+        "local t = info.type",
+        "type-need-check-nil"
+      ],
+      [
+        "local bad = love.filesystem.read(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local ok = love.filesystem.write('file', true)",
+        "type-param-mismatch"
+      ],
+      [
+        "local canvas = love.graphics.getCanvas()",
+        null
+      ],
+      [
+        "local width = canvas:getWidth()",
+        "type-need-check-nil"
+      ],
+      [
+        "local color = love.math.colorFromBytes(1, 2, 3, 'bad')",
+        "type-param-mismatch"
+      ],
+      [
+        "local badKey = love.keyboard.isDown('invalid_unknown')",
+        "type-param-mismatch"
+      ],
+      [
+        "local invalidImage = love.image.newImageData(true)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "fivem": {
+    "source": [
+      "local ped = PlayerPedId()",
+      "local pos = GetEntityCoords(ped)",
+      "local home = vector3(0, 0, 0)",
+      "local x = home.x",
+      "local distance = #(pos - home)",
+      "local a = GetPlayerName(PlayerId())",
+      "local gameTime = GetGameTimer()",
+      "Citizen.CreateThread(function()",
+      "    Citizen.Wait(0)",
+      "end)",
+      "local text = json.encode({ok = true})",
+      "local remote = GetPlayerName('1')",
+      "local coords = GetEntityCoords(ped, true)",
+      "local vehicles = GetAllVehicles()",
+      "local first = vehicles[1]",
+      "local hash = GetHashKey('test')",
+      "local norm = #vector4(1, 2, 3, 4)",
+      "local saved = GetResourceKvpString('theme')",
+      "local external = GetExternalKvpString('settings', 'theme')",
+      "local timeout = SetTimeout(100, function() end)",
+      "local canceled = ClearTimeout(timeout)",
+      "local task = Citizen.CreateThread(function() end)",
+      "local now = Citizen.CreateThreadNow(function() end)",
+      "local event = RegisterNetEvent('status', function() end)",
+      "RemoveEventHandler(event)",
+      "RegisterNetEvent('start')",
+      "local message = promise.new()",
+      "local resolved = message:resolve('ok')",
+      "local up = vector3(vector2(1, 2), 3)",
+      "local rotation = quat(up)",
+      "local direction = rotation * up",
+      "local IDs = GetPlayerIdentifiers('1')",
+      "local currentVehicle = GetVehiclePedIsIn(ped, false)",
+      "local model = GetEntityModel(currentVehicle)",
+      "local active = GetActivePlayers()",
+      "local state = Entity(ped).state",
+      "state:set('ready', true, true)",
+      "local data = msgpack.pack('text', 1)",
+      "local hashName = joaat('car')",
+      "local view = vec3(1.0)",
+      "local matrix = mat4(1)",
+      "local inverse = inv(matrix)",
+      "local modelHash = `adder`",
+      "local tick = 1",
+      "tick += 1 /* host syntax */"
+    ],
+    "types": {
+      "ped": "Ped",
+      "pos": "vector3",
+      "home": "vector3",
+      "x": "number",
+      "distance": "number",
+      "a": "string",
+      "gameTime": "number",
+      "text": "string",
+      "remote": "string",
+      "coords": "vector3",
+      "vehicles": "Vehicle[]",
+      "first": "Vehicle",
+      "hash": "Hash",
+      "norm": "number",
+      "saved": "string | nil",
+      "external": "string | nil",
+      "timeout": "integer",
+      "canceled": "boolean",
+      "task": "integer",
+      "now": "boolean",
+      "event": "FiveM.Handler",
+      "resolved": "FiveM.Promise",
+      "up": "vector3",
+      "rotation": "quat",
+      "direction": "vector3",
+      "IDs": "string[]",
+      "currentVehicle": "Vehicle",
+      "model": "Hash",
+      "active": "Player[]",
+      "state": "FiveM.State",
+      "data": "string",
+      "hashName": "Hash",
+      "view": "vector3",
+      "matrix": "FiveM.Matrix",
+      "inverse": "FiveM.Matrix"
+    },
+    "functions": [
+      "PlayerPedId(",
+      "GetEntityCoords(",
+      "GetPlayerName(",
+      "PlayerId(",
+      "GetGameTimer(",
+      "GetAllVehicles(",
+      "GetHashKey(",
+      "GetResourceKvpString(",
+      "GetExternalKvpString(",
+      "GetVehiclePedIsIn(",
+      "GetEntityModel(",
+      "SetTimeout(",
+      "ClearTimeout(",
+      "RegisterNetEvent("
+    ],
+    "invalid": [
+      [
+        "local name = GetPlayerName(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local pos = GetEntityCoords(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local timer = GetGameTimer(true)",
+        "redundant-parameter"
+      ],
+      [
+        "local hash = GetHashKey(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "---@type string",
+        null
+      ],
+      [
+        "local value = GetResourceKvpString('unknown')",
+        "type-assign-mismatch"
+      ],
+      [
+        "local nope = ClearTimeout('bad')",
+        "type-param-mismatch"
+      ],
+      [
+        "local bad = GetEntityModel('bad')",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "garrysmod": {
+    "source": [
+      "local me = LocalPlayer()",
+      "local nick = me:Nick()",
+      "local pos = me:GetPos()",
+      "local len = pos:Length()",
+      "local delta = Vector(1, 2, 3)",
+      "local sum = pos + delta",
+      "local nearby = ents.FindInSphere(pos, 10)",
+      "hook.Add('PlayerSpawn', 'example', function(ply)",
+      "    local name = ply:Nick()",
+      "end)",
+      "local id = util.TableToJSON({ok = true})",
+      "---@type NPC",
+      "local npc",
+      "local enemy = npc:GetEnemy()",
+      "local target = npc:GetTarget()",
+      "if IsValid(target) then",
+      "    local point = target:GetPos()",
+      "else",
+      "    local invalid = target",
+      "end",
+      "local valid = IsValid(npc)",
+      "local absent = IsValid(nil)",
+      "---@type DPanel",
+      "local panel",
+      "local background = panel:GetBackgroundColor()",
+      "local parent = panel:GetParent()",
+      "---@type IMaterial",
+      "local mat",
+      "local texture = mat:GetString('$basetexture')",
+      "local color = mat:GetVector('$color')",
+      "---@type PathFollower",
+      "local path",
+      "local goal = path:GetCurrentGoal()",
+      "local shot = render.Capture({format = 'png', x = 0, y = 0, w = 128, h = 128})",
+      "local weld = constraint.Weld(me, npc, 0, 1, 0)",
+      "local hit = constraint.FindConstraint(me, 'Weld')",
+      "local collision = constraint.NoCollide(me, npc, 0, 1)",
+      "local cfgVar = GetConVar('sv_gravity')",
+      "if cfgVar then",
+      "    local cfgText = cfgVar:GetString()",
+      "end",
+      "local cfgFile = file.Read('example.txt', 'DATA')",
+      "local cfgFiles, cfgDirs = file.Find('*', 'DATA')",
+      "local hitMins, hitMaxs = me:GetHitBoxBounds(0, 0)",
+      "if hitMaxs then",
+      "    local hitLength = hitMins:Length()",
+      "end",
+      "local pausedTimer = timer.IsPaused('example')",
+      "---@type Panel",
+      "local siblingPanel",
+      "local movedAfter = panel:MoveToAfter(siblingPanel)",
+      "local movedBefore = panel:MoveToBefore(siblingPanel)",
+      "local gmodMotor, gmodAxis = constraint.Motor(me, npc, 0, 1, pos, delta, 0, 10, 0)",
+      "if gmodMotor then",
+      "    local gmodAxisPos = gmodAxis:GetPos()",
+      "end",
+      "local gmodSlide, gmodCord = constraint.Slider(me, npc, 0, 1, pos, delta, 0)",
+      "local gmodPlane, gmodDistance = util.IntersectRayWithPlane(pos, delta, pos, delta)",
+      "if gmodPlane then",
+      "    local gmodDoubleDistance = gmodDistance * 2",
+      "end",
+      "local gmodNear, gmodFar = util.IntersectRayWithSphere(pos, delta, pos, 8)",
+      "local gmodNetName = util.NetworkIDToString(12)",
+      "local gmodAddon = util.RelativePathToGMA_Menu('lua/example.lua')",
+      "if cfgFiles then",
+      "    local checkedDirs = cfgDirs",
+      "end",
+      "local cloned = table.Copy({})",
+      "local clonedNil = table.Copy(nil)",
+      "local act, anim = GM:CalcMainActivity(me, delta)",
+      "if IsValid(parent) then",
+      "    local parentWidth = parent:GetWide()",
+      "end",
+      "local frame = vgui.Create('DFrame')",
+      "frame:SetTitle('View')",
+      "local button = vgui.Create('DButton', frame)",
+      "button:SetText('Play')",
+      "local trace = util.TraceLine({ start = pos, endpos = pos + delta })",
+      "local where = trace.HitPos",
+      "local channel = net.ReadUInt(16)",
+      "local handle = file.Open('save.txt', 'rb', 'DATA')",
+      "if handle then",
+      "    local fileSize = handle:Size()",
+      "    handle:Close()",
+      "end",
+      "local filter = RecipientFilter()",
+      "filter:AddPlayer(me)",
+      "local recipients = filter:GetPlayers()",
+      "local turned = Angle(0, 90, 0):Forward()",
+      "local colorValue = Color(255, 0, 0)",
+      "local range = math.Clamp(len, 0, 5)",
+      "local identifier = KEY_A",
+      "local server = SERVER",
+      "hook.Add('Think', 'refresh', function() end)",
+      "hook.Add('Local.CustomEvent', 'example', function() end)",
+      "local owner = SWEP:GetOwner()",
+      "local entPosition = ENT:GetPos()",
+      "local toolOwner = TOOL:GetOwner()",
+      "local isMissing = IsValid(false)",
+      "local damage = DamageInfo()",
+      "damage:SetDamage(8)",
+      "local amount = damage:GetDamage()",
+      "local ang = Angle(0, 90, 0)",
+      "if CLIENT && !SERVER && ang != nil then",
+      "    // client path",
+      "    local right = ang:Right()",
+      "end"
+    ],
+    "types": {
+      "me": "Player",
+      "nick": "string",
+      "pos": "Vector",
+      "len": "number",
+      "delta": "Vector",
+      "sum": "Vector",
+      "nearby": "Entity[]",
+      "name": "string",
+      "id": "string",
+      "enemy": "NPC | nil",
+      "target": "Entity | nil",
+      "point": "Vector",
+      "invalid": "Entity | nil",
+      "valid": "false | true",
+      "absent": "false",
+      "background": "Color | nil",
+      "parent": "Panel | nil",
+      "texture": "string | nil",
+      "color": "Vector | nil",
+      "goal": "table | nil",
+      "shot": "string | nil",
+      "weld": "Entity | false",
+      "hit": "table | nil",
+      "collision": "Entity | false | nil",
+      "cfgVar": "ConVar | nil",
+      "cfgText": "string",
+      "cfgFile": "string | nil",
+      "cfgFiles": "table | nil",
+      "cfgDirs": "table | nil",
+      "hitMins": "Vector | nil",
+      "hitMaxs": "Vector | nil",
+      "hitLength": "number",
+      "pausedTimer": "boolean | nil",
+      "movedAfter": "false | nil",
+      "movedBefore": "false | nil",
+      "gmodMotor": "Entity | false",
+      "gmodAxis": "Entity | nil",
+      "gmodAxisPos": "Vector",
+      "gmodSlide": "Entity | false | nil",
+      "gmodCord": "Entity | nil",
+      "gmodPlane": "Vector | nil",
+      "gmodDistance": "number | nil",
+      "gmodDoubleDistance": "number",
+      "gmodNear": "number | nil",
+      "gmodFar": "number | nil",
+      "gmodNetName": "string | nil",
+      "gmodAddon": "table | nil",
+      "checkedDirs": "table",
+      "cloned": "table",
+      "clonedNil": "nil",
+      "act": "number | nil",
+      "anim": "number | nil",
+      "parentWidth": "number",
+      "frame": "DFrame",
+      "button": "DButton",
+      "where": "Vector",
+      "channel": "number",
+      "fileSize": "number",
+      "recipients": "Player[]",
+      "turned": "Vector",
+      "colorValue": "Color",
+      "range": "number",
+      "identifier": "integer",
+      "server": "boolean",
+      "owner": "Entity",
+      "entPosition": "Vector",
+      "toolOwner": "Player",
+      "isMissing": "false",
+      "amount": "number",
+      "right": "Vector"
+    },
+    "functions": [
+      "LocalPlayer(",
+      "Vector(",
+      "IsValid(",
+      "GetConVar("
+    ],
+    "invalid": [
+      [
+        "local me = LocalPlayer()",
+        null
+      ],
+      [
+        "local bad = me:NotARealMethod()",
+        "type-undefined-field"
+      ],
+      [
+        "local res = ents.FindInSphere(me:GetPos(), 'x')",
+        "type-param-mismatch"
+      ],
+      [
+        "---@type NPC",
+        null
+      ],
+      [
+        "local npc",
+        null
+      ],
+      [
+        "local target = npc:GetTarget()",
+        null
+      ],
+      [
+        "local position = target:GetPos()",
+        "type-need-check-nil"
+      ],
+      [
+        "---@type Panel",
+        null
+      ],
+      [
+        "local panel",
+        null
+      ],
+      [
+        "local parent = panel:GetParent()",
+        null
+      ],
+      [
+        "local missing = parent:GetParent()",
+        "type-need-check-nil"
+      ],
+      [
+        "local uncheckedVar = GetConVar('sv_gravity')",
+        null
+      ],
+      [
+        "local uncheckedText = uncheckedVar:GetString()",
+        "type-need-check-nil"
+      ],
+      [
+        "local uncheckedMin, uncheckedMax = me:GetHitBoxBounds(0, 0)",
+        null
+      ],
+      [
+        "local uncheckedLength = uncheckedMax:Length()",
+        "type-need-check-nil"
+      ],
+      [
+        "local gmodRayOrigin = Vector(0, 0, 0)",
+        null
+      ],
+      [
+        "local gmodRayDir = Vector(0, 0, 1)",
+        null
+      ],
+      [
+        "local gmodHit = util.IntersectRayWithPlane(gmodRayOrigin, gmodRayDir, gmodRayOrigin, gmodRayDir)",
+        null
+      ],
+      [
+        "local gmodHitLength = gmodHit:Length()",
+        "type-need-check-nil"
+      ],
+      [
+        "local wrongCopy = table.Copy(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "local wrongWidth = net.ReadUInt(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local badVector = Vector(1, 'bad', 3)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "xmake": {
+    "source": [
+      "set_project('demo')",
+      "target('app')",
+      "set_kind('binary')",
+      "add_files('src/*.cpp')",
+      "local host = is_os('windows')",
+      "local arch = is_arch('x86_64')",
+      "local cwd = os.curdir()",
+      "on_build(function(target)",
+      "    local name = target:name()",
+      "    local kind = target:kind()",
+      "    target:add('defines', 'FOO')",
+      "end)",
+      "---@param pkg Package",
+      "local function configure(pkg)",
+      "    local version = pkg:version()",
+      "    if not version then return end",
+      "    local major = version:major()",
+      "    local minor = version:minor()",
+      "    local patch = version:patch()",
+      "end",
+      "on_load(configure)",
+      "on_build('windows', function(winTarget)",
+      "    local winName = winTarget:name()",
+      "end)",
+      "on_build('linux', 'macosx', function(unixTarget)",
+      "    local unixName = unixTarget:name()",
+      "end)",
+      "on_build('scripts.build')",
+      "on_build('linux', 'scripts.build')",
+      "on_build('windows', 'macosx', 'linux', 'scripts.build')",
+      "on_build('bsd', 'windows', 'linux', function(otherTarget)",
+      "    local alternative = otherTarget:kind()",
+      "end, { override = true })",
+      "before_build(function(item, options)",
+      "    local buildName = item:name()",
+      "    local progress = options.progress",
+      "end, { override = true })",
+      "on_build('scripts.build', { override = true })",
+      "local directory = path.join('src', 'main.c')",
+      "local filename = path.filename(directory)",
+      "local sources = os.files('src/*.c')"
+    ],
+    "types": {
+      "host": "boolean | nil",
+      "arch": "boolean",
+      "cwd": "string",
+      "name": "string",
+      "kind": "TargetKind",
+      "version": "Version | nil",
+      "major": "integer",
+      "minor": "integer",
+      "patch": "integer",
+      "winName": "string",
+      "unixName": "string",
+      "alternative": "TargetKind",
+      "buildName": "string",
+      "progress": "number | nil",
+      "directory": "string",
+      "filename": "string",
+      "sources": "string[]"
+    },
+    "functions": [
+      "set_project(",
+      "target(",
+      "set_kind(",
+      "add_files(",
+      "is_os(",
+      "is_arch(",
+      "on_build(",
+      "on_load("
+    ],
+    "invalid": [
+      [
+        "set_kind(0)",
+        "type-param-mismatch"
+      ],
+      [
+        "on_build(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "on_load(5)",
+        "type-param-mismatch"
+      ],
+      [
+        "add_deps(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "---@param item Package",
+        null
+      ],
+      [
+        "local function inspect(item)",
+        null
+      ],
+      [
+        "    local v = item:version()",
+        null
+      ],
+      [
+        "    return v:major()",
+        "type-need-check-nil"
+      ],
+      [
+        "end",
+        null
+      ],
+      [
+        "on_build(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "on_build('windows', 42)",
+        "type-param-mismatch"
+      ],
+      [
+        "before_build(false)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "luvit": {
+    "source": [
+      "local Buffer = require('buffer').Buffer",
+      "local path = require 'path'",
+      "local buf = Buffer:new('abcdef')",
+      "local size = buf.length",
+      "local first = buf:readUInt8(1)",
+      "buf:writeUInt8(1, 65)",
+      "local part = buf:toString(1, 3)",
+      "local isBuffer = Buffer.isBuffer(buf)",
+      "local file = path.join('parent', 'item.lua')",
+      "local ext = path.extname(file)",
+      "local base = path.basename(file)",
+      "local fs = require 'fs'",
+      "local data, err = fs.readFileSync(file)",
+      "local http = require 'http'",
+      "local server = http.createServer(function(request, response)",
+      "    local method = request.method",
+      "    local status = response.statusCode",
+      "    response:setHeader('Content-Type', 'text/plain')",
+      "    response:finish('OK')",
+      "end)",
+      "local timer = require 'timer'",
+      "local delay = timer.setTimeout(100, function() end)",
+      "timer.clearTimeout(delay)",
+      "fs.readFile(file, function(problem, contents)",
+      "    if not contents then return end",
+      "    local bytes = #contents",
+      "end)",
+      "local hasData = data and #data",
+      "local badPath, why = fs.readFileSync('absent')",
+      "if badPath then",
+      "    local text = badPath",
+      "end"
+    ],
+    "types": {
+      "buf": "luvit.buffer.Buffer",
+      "size": "integer",
+      "first": "integer",
+      "part": "string",
+      "isBuffer": "boolean",
+      "file": "string",
+      "ext": "string",
+      "base": "string",
+      "data": "string | false | nil",
+      "err": "string | nil",
+      "server": "luvit.net.Server",
+      "method": "string | nil",
+      "status": "integer",
+      "delay": "luvit.timer.Handle",
+      "text": "string"
+    },
+    "invalid": [
+      [
+        "local Buffer = require('buffer').Buffer",
+        null
+      ],
+      [
+        "local b = Buffer:new('example')",
+        null
+      ],
+      [
+        "local byte = b:readUInt8(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "b:writeUInt8(1, 'bad')",
+        "type-param-mismatch"
+      ],
+      [
+        "local timer = require 'timer'",
+        null
+      ],
+      [
+        "timer.setTimeout(false, function() end)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "cc-tweaked": {
+    "source": [
+      "local path = fs.combine('dir', 'name.txt')",
+      "local file, reason = fs.open(path, 'r')",
+      "if file then",
+      "    local text = file.readAll()",
+      "    local row = file.readLine()",
+      "    file.close()",
+      "end",
+      "local out = assert(fs.open('name', 'w'))",
+      "out.write('text')",
+      "out.close()",
+      "local w, h = term.getSize()",
+      "local rgb = colors.combine(colors.blue, colors.green)",
+      "local json = textutils.serializeJSON({a = 1})",
+      "local strings = require 'cc.strings'",
+      "local lines = strings.wrap('test', 20)",
+      "local bin = assert(fs.open('binary', 'rb'))",
+      "local byte = bin.read()",
+      "local block = bin.read(8)",
+      "local both = assert(fs.open('test', 'w+'))",
+      "both.write('content')",
+      "local mark = both.seek('set', 0)",
+      "local line = both.readLine()",
+      "both.close()",
+      "local name = peripheral.getType('left')",
+      "local input = io.read('l')",
+      "---@type ccTweaked.fs.Handle",
+      "local stream",
+      "local value = stream:read('a')",
+      "local timer = os.startTimer(0.5)",
+      "local event, token = os.pullEvent('timer')",
+      "local success, block = turtle.inspect()",
+      "if success then",
+      "    local blockName = block.name",
+      "else",
+      "    local missing = block",
+      "end",
+      "local item = turtle.getItemDetail()",
+      "if item then",
+      "    local amount = item.count",
+      "end",
+      "local button = keys['end']",
+      "local display = peripheral.wrap('left')",
+      "local monitor = peripheral.find('monitor')",
+      "local count = turtle.getItemCount(1)",
+      "local combined = colors.combine(colors.red, colors.blue)",
+      "local hasRed = colors.test(combined, colors.red)"
+    ],
+    "types": {
+      "path": "string",
+      "file": "ccTweaked.fs.ReadHandle | nil",
+      "reason": "nil | string",
+      "text": "string | nil",
+      "row": "string | nil",
+      "out": "ccTweaked.fs.WriteHandle",
+      "w": "integer",
+      "h": "integer",
+      "rgb": "ccTweaked.colors.colorSet",
+      "json": "string",
+      "lines": "string[]",
+      "bin": "ccTweaked.fs.BinaryReadHandle",
+      "byte": "ccTweaked.os.ASCII | nil",
+      "block": "string | nil",
+      "both": "ccTweaked.fs.ReadWriteHandle",
+      "mark": "integer | nil",
+      "line": "string | nil",
+      "name": "ccTweaked.peripherals.type | nil",
+      "input": "string | nil",
+      "value": "string | nil",
+      "timer": "integer",
+      "token": "integer",
+      "blockName": "string",
+      "missing": "string",
+      "amount": "integer",
+      "button": "integer",
+      "display": "ccTweaked.peripherals.Device | nil",
+      "monitor": "ccTweaked.peripherals.Monitor | nil",
+      "count": "integer",
+      "hasRed": "boolean"
+    },
+    "invalid": [
+      [
+        "local f = assert(fs.open('file', 'r'))",
+        null
+      ],
+      [
+        "f.write('data')",
+        "type-undefined-field"
+      ],
+      [
+        "local out = assert(fs.open('file','w'))",
+        null
+      ],
+      [
+        "local text = out.readAll()",
+        "type-undefined-field"
+      ],
+      [
+        "local missing = fs.open('file', 'q')",
+        "type-param-mismatch"
+      ],
+      [
+        "local binary = assert(fs.open('file','rb'))",
+        null
+      ],
+      [
+        "local byte = binary.read(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "---@type string",
+        null
+      ],
+      [
+        "local line = io.read('l')",
+        "type-assign-mismatch"
+      ],
+      [
+        "os.startTimer(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "turtle.getItemCount(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local stock = io.popen('test')",
+        "type-undefined-field"
+      ]
+    ]
+  },
+  "rapidjson": {
+    "source": [
+      "local json = require 'rapidjson'",
+      "local content = json.object()",
+      "local encoded = assert(json.encode(content))",
+      "local doc = json.Document()",
+      "local loaded, problem = doc:parse(encoded)",
+      "doc:set('/x', 42)",
+      "local value = doc:get('/x')",
+      "local schema = json.SchemaDocument('{}')",
+      "local validator = json.SchemaValidator(schema)",
+      "local valid = validator:validate(doc)",
+      "if not loaded then",
+      "    local parseError = problem",
+      "end",
+      "local checked, why = validator:validate(doc)",
+      "if not checked then",
+      "    local validationError = why",
+      "end",
+      "local entries = json.array({1,2,3})",
+      "local raw = json.encode(entries, {pretty = true, sort_keys = true})",
+      "local parsed, explanation = json.decode(raw)",
+      "local fromTable = json.Document({x = 1})",
+      "local formatted = fromTable:stringify({pretty = true})",
+      "local fromFile, failure = doc:parseFile('input.json')",
+      "local definition = json.SchemaDocument(doc)",
+      "json.dump(entries, 'output.json', {empty_table_as_array = false})",
+      "doc:save('copy.json')"
+    ],
+    "types": {
+      "content": "table",
+      "encoded": "string",
+      "doc": "rapidjson.Document",
+      "loaded": "true | nil",
+      "problem": "string | nil",
+      "schema": "rapidjson.SchemaDocument",
+      "validator": "rapidjson.SchemaValidator",
+      "valid": "true | false",
+      "parseError": "string",
+      "validationError": "string",
+      "entries": "table",
+      "raw": "string",
+      "explanation": "string | nil",
+      "fromTable": "rapidjson.Document",
+      "formatted": "string",
+      "fromFile": "true | nil",
+      "failure": "string | nil",
+      "definition": "rapidjson.SchemaDocument"
+    },
+    "invalid": [
+      [
+        "local json = require 'rapidjson'",
+        null
+      ],
+      [
+        "local doc = json.Document()",
+        null
+      ],
+      [
+        "doc:parse({})",
+        "type-param-mismatch"
+      ],
+      [
+        "doc:set(true, 2)",
+        "type-param-mismatch"
+      ],
+      [
+        "json.SchemaValidator('string')",
+        "type-param-mismatch"
+      ],
+      [
+        "local schema = json.SchemaDocument('{}')",
+        null
+      ],
+      [
+        "local checker = json.SchemaValidator(schema)",
+        null
+      ],
+      [
+        "checker:validate('text')",
+        "type-param-mismatch"
+      ],
+      [
+        "json.Document(42)",
+        "type-param-mismatch"
+      ],
+      [
+        "json.decode(false)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "luasql": {
+    "source": [
+      "local driver = require 'luasql.sqlite3'",
+      "local env = driver.sqlite3()",
+      "local conn = assert(env:connect(':memory:'))",
+      "local result, err = conn:execute('select 1 as id')",
+      "if not result or type(result) == 'number' then return end",
+      "local names = result:getcolnames()",
+      "local data = result:fetch({}, 'a')",
+      "local ok = result:close()",
+      "local mysql = require 'luasql.mysql'",
+      "local db = assert(mysql.mysql():connect('db', 'user', 'pass', 'localhost', 3306))",
+      "local ping = db:ping()",
+      "local insertId = db:getlastautoid()",
+      "local rows = db:execute('select 1')",
+      "if rows and type(rows) ~= 'number' then",
+      "    local rowCount = rows:numrows()",
+      "    local more = rows:hasnextresult()",
+      "    local nextSet, status, errorMessage = rows:nextresult()",
+      "    local row = rows:fetch({}, 'n')",
+      "end",
+      "local pg = require 'luasql.postgres'",
+      "local postgres = assert(pg.postgres():connect('db', 'user', 'pass', 'localhost', '5432'))",
+      "local escaped, pgProblem = postgres:escape('example')",
+      "local odbc = require 'luasql.odbc'",
+      "local environment = assert(odbc.odbc())",
+      "local connection = assert(environment:connect('dsn'))",
+      "local prepared = assert(connection:prepare('select ?'))",
+      "local paramTypes = prepared:getparamtypes()",
+      "local records, issue = prepared:execute({1})",
+      "local changed = conn:execute('insert into t values (?)', 42)",
+      "local selected = conn:execute('select :val', {[':val'] = 'hello'})",
+      "local duck = require 'luasql.duckdb'",
+      "local analytics = assert(duck.duckdb():connect('db'))",
+      "local embedded = require 'luasql.sqlite'",
+      "local sqlite = embedded.sqlite()",
+      "local oracleDriver = require 'luasql.oci8'",
+      "local oracle = oracleDriver.oci8()",
+      "local fire = require 'luasql.firebird'",
+      "local firebird = assert(fire.firebird():connect('db'))",
+      "local fireRows = firebird:execute('select * from t', 3)",
+      "local done = conn:close()",
+      "local released = env:close()"
+    ],
+    "types": {
+      "env": "env.sqlite3",
+      "conn": "conn.sqlite3",
+      "result": "cursor.sqlite3 | number | nil",
+      "err": "string | nil",
+      "names": "string[]",
+      "data": "{ [string]: any } | nil",
+      "ok": "boolean",
+      "done": "boolean",
+      "released": "boolean",
+      "db": "conn.mysql",
+      "ping": "boolean",
+      "insertId": "integer",
+      "rowCount": "number",
+      "more": "boolean",
+      "status": "integer | nil",
+      "row": "any[] | nil",
+      "postgres": "conn.postgres",
+      "escaped": "string | nil",
+      "pgProblem": "string | nil",
+      "environment": "env.odbc",
+      "connection": "conn.odbc",
+      "prepared": "stmt.odbc",
+      "paramTypes": "string[] | nil",
+      "records": "cursor.odbc | number | nil",
+      "issue": "string | nil",
+      "changed": "cursor.sqlite3 | number | nil",
+      "selected": "cursor.sqlite3 | number | nil",
+      "analytics": "conn.duckdb",
+      "sqlite": "env.sqlite",
+      "oracle": "env.oci8",
+      "firebird": "conn.firebird",
+      "fireRows": "cursor.firebird | number | nil"
+    },
+    "invalid": [
+      [
+        "local driver = require 'luasql.sqlite3'",
+        null
+      ],
+      [
+        "local env = driver.sqlite3()",
+        null
+      ],
+      [
+        "local conn = env:connect(':memory:')",
+        null
+      ],
+      [
+        "conn:execute('select 1')",
+        "type-need-check-nil"
+      ],
+      [
+        "local result = assert(conn):execute('select 2')",
+        null
+      ],
+      [
+        "if not result then return end",
+        null
+      ],
+      [
+        "result:fetch({})",
+        "type-not-indexable"
+      ],
+      [
+        "local sqlite = assert(env:connect(':memory:'))",
+        null
+      ],
+      [
+        "sqlite:prepare('select 1')",
+        "type-undefined-field"
+      ],
+      [
+        "sqlite:ping()",
+        "type-undefined-field"
+      ],
+      [
+        "sqlite:execute(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local odbc = require 'luasql.odbc'",
+        null
+      ],
+      [
+        "local env2 = odbc.odbc()",
+        null
+      ],
+      [
+        "env2:connect('test')",
+        "type-need-check-nil"
+      ]
+    ]
+  },
+  "lua-enet": {
+    "source": [
+      "local enet = require 'enet'",
+      "local host, err = enet.host_create()",
+      "if not host then",
+      "    local reason = err",
+      "    return",
+      "end",
+      "local peer = host:connect('localhost:1234')",
+      "peer:send('hello')",
+      "local name = peer:index()",
+      "local event = host:service(0)",
+      "if event then",
+      "    local kind = event.type",
+      "    local state = event.peer:state()",
+      "end",
+      "local other = host:get_peer(1)",
+      "local compressed = host:compress_with_range_coder()",
+      "local data, channel = peer:receive()",
+      "local rtt = peer:round_trip_time()",
+      "local prev = peer:last_round_trip_time(20)",
+      "local interval = peer:ping_interval()",
+      "local limit, min, max = peer:timeout()",
+      "local limit1 = peer:timeout(2)",
+      "local limit2, lower, upper = peer:timeout(2, 30, 500)",
+      "if data then",
+      "    local channelNumber = channel",
+      "end",
+      "local address = host:get_socket_address()",
+      "local count = host:peer_count()",
+      "local outgoing = host:total_sent_data()",
+      "local version = enet.linked_version()",
+      "local index = peer:index()",
+      "local received = host:check_events()",
+      "if received then",
+      "    local body = received.data",
+      "    local source = received.peer",
+      "end",
+      "host:broadcast('hello', 0, 'unreliable')",
+      "peer:throttle_configure(5000, 2, 2)",
+      "peer:disconnect_later(10)",
+      "host:flush()"
+    ],
+    "types": {
+      "host": "ENetHost | nil",
+      "reason": "string",
+      "peer": "ENetPeer",
+      "event": "ENetEvent | nil",
+      "kind": "ENetEventType",
+      "state": "ENetPeerState",
+      "other": "ENetPeer",
+      "compressed": "boolean",
+      "data": "string | nil",
+      "channel": "integer | nil",
+      "rtt": "number",
+      "prev": "number",
+      "interval": "integer",
+      "limit": "number",
+      "min": "number",
+      "max": "number",
+      "limit1": "number",
+      "limit2": "number",
+      "lower": "number",
+      "upper": "number",
+      "channelNumber": "integer",
+      "address": "string",
+      "count": "integer",
+      "outgoing": "integer",
+      "version": "string",
+      "index": "integer",
+      "received": "ENetEvent | nil",
+      "body": "string | integer",
+      "source": "ENetPeer"
+    },
+    "invalid": [
+      [
+        "local enet = require 'enet'",
+        null
+      ],
+      [
+        "local host = enet.host_create()",
+        null
+      ],
+      [
+        "host:connect('localhost:1')",
+        "type-need-check-nil"
+      ],
+      [
+        "local connected = assert(host)",
+        null
+      ],
+      [
+        "local event = connected:service(0)",
+        null
+      ],
+      [
+        "local kind = event.type",
+        "type-need-check-nil"
+      ],
+      [
+        "connected:connect(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local peer = connected:connect('localhost:1')",
+        null
+      ],
+      [
+        "peer:send(true)",
+        "type-param-mismatch"
+      ],
+      [
+        "peer:send('data', 0, 'best-effort')",
+        "type-param-mismatch"
+      ],
+      [
+        "connected:get_peer(false)",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "pico8": {
+    "source": [
+      "local items = {}",
+      "local inserted = add(items, 'first')",
+      "add(items, 'second')",
+      "local first = items[1]",
+      "local size = count(items)",
+      "local chosen = rnd(items)",
+      "local names = split('a,b', ',', false)",
+      "local name = names[1]",
+      "local mixed = split('12ab', 2)",
+      "local item = mixed[1]",
+      "local down = btn(0)",
+      "local state = btn()",
+      "local pressed = btnp(1)",
+      "local buttons = btnp()",
+      "local pixel = pget(1, 2)",
+      "local int = flr(1.25)",
+      "local source = { tag = 'ok' }",
+      "local existing = rawget(source, 'tag')",
+      "local t = {}",
+      "local set = rawset",
+      "set(t, 'tag', 'written')",
+      "local direct = t.tag",
+      "local fetched = rawget(t, 'tag')",
+      "---@param obj { tag?: string }",
+      "local function readTag(obj)",
+      "    local beforeCheck = obj.tag",
+      "    if rawget(obj, 'tag') then",
+      "        local afterCheck = obj.tag",
+      "    end",
+      "end",
+      "local cursor = print('x', 1)",
+      "local positioned = print('x', 3, 4, 5)",
+      "local length = rawlen({})",
+      "local equal = rawequal(t, source)",
+      "local meta = getmetatable(t)",
+      "local entries = {}",
+      "local appended = add(entries, 'one')",
+      "local firstEntry = entries[1]",
+      "local insert = add",
+      "local other = {}",
+      "insert(other, 'two', 1)",
+      "local positionedEntry = other[1]",
+      "local total = count(entries)",
+      "local matches = count(entries, 'one')",
+      "local nextEntry = all(entries)()",
+      "for entry in all(entries) do",
+      "    local loopItem = entry",
+      "end",
+      "local records = {}",
+      "add(records, { name = 'ok' })",
+      "foreach(records, function(record)",
+      "    local entryName = record.name",
+      "end)",
+      "local numeric = rnd(3)",
+      "local unit = rnd()",
+      "local pickedItem = rnd(entries)",
+      "local removedValue = del(entries, 'none')",
+      "local removedIndex = deli(other, 1)",
+      "local removedLast = deli(other)",
+      "local varied = {}",
+      "add(varied, 'one')",
+      "add(varied, 2)",
+      "local variedItem = varied[1]",
+      "local picked = select(2, true, 'picked', 33)",
+      "local unpacked = unpack({11, 'y'})",
+      "local flag = fget(1, 0)",
+      "local flags = fget(1)",
+      "local clock = stat(80)",
+      "local playing = stat(57)",
+      "local initial = sub('abc', 1, true)",
+      "local output = split('12,ok', ',', btn(1))",
+      "local elem = output[1]",
+      "local speed = 1",
+      "speed += 1 // extended dialect",
+      "if speed != 0 then spr(1, 2, 3) end",
+      "local vectorType = type({})",
+      "local p8Count = select('#', 'a', 4)",
+      "local p8Assert = assert(tonum('42'))",
+      "local p8Proxy = setmetatable({}, {__index = {speed = 9}})",
+      "local p8Default = p8Proxy.speed",
+      "local p8Own = rawget(p8Proxy, 'speed')",
+      "local p8Keys, p8Value = inext(items)",
+      "for k, v in ipairs(items) do",
+      "    local p8Index = k",
+      "    local p8Element = v",
+      "end",
+      "---@type table<string, number>",
+      "local scores = {}",
+      "for k, v in pairs(scores) do",
+      "    local p8Name = k",
+      "    local p8Score = v",
+      "end",
+      "local p8Key, p8Record = next(scores)",
+      "local p8Index2 = inext(items, nil)",
+      "local p8Packed = pack(1, 't', nil)",
+      "local p8First = p8Packed[1]",
+      "local p8Last = p8Packed[3]",
+      "local p8Total = p8Packed.n",
+      "local p8K, p8Word = unpack(p8Packed, 1, p8Packed.n)",
+      "local p8DX = stat(38)",
+      "local p8DY = stat(39)"
+    ],
+    "types": {
+      "items": "string[]",
+      "inserted": "'first'",
+      "first": "string",
+      "size": "number",
+      "chosen": "string | nil",
+      "names": "string[]",
+      "name": "string",
+      "mixed": "(string | number)[]",
+      "item": "string | number",
+      "down": "boolean",
+      "state": "number",
+      "pressed": "boolean",
+      "buttons": "number",
+      "pixel": "number",
+      "int": "number",
+      "existing": "'ok'",
+      "direct": "'written'",
+      "fetched": "'written'",
+      "beforeCheck": "string | nil",
+      "afterCheck": "string",
+      "appended": "'one'",
+      "cursor": "number",
+      "positioned": "number",
+      "length": "integer",
+      "equal": "boolean",
+      "meta": "table | nil",
+      "firstEntry": "string",
+      "positionedEntry": "string",
+      "total": "number",
+      "matches": "number",
+      "nextEntry": "string | nil",
+      "loopItem": "string",
+      "entryName": "string",
+      "numeric": "number",
+      "unit": "number",
+      "pickedItem": "string | nil",
+      "removedValue": "string | nil",
+      "removedIndex": "string | nil",
+      "removedLast": "string | nil",
+      "variedItem": "string | integer",
+      "picked": "'picked'",
+      "unpacked": "11",
+      "flag": "boolean",
+      "flags": "number",
+      "clock": "number",
+      "playing": "boolean",
+      "initial": "string",
+      "elem": "string | number",
+      "vectorType": "'table'",
+      "p8Count": "integer",
+      "p8Assert": "number",
+      "p8Default": "9",
+      "p8Own": "nil",
+      "p8Keys": "integer | nil",
+      "p8Value": "string | nil",
+      "p8Index": "integer",
+      "p8Element": "string",
+      "p8Name": "string",
+      "p8Score": "number",
+      "p8Key": "string | nil",
+      "p8Record": "number | nil",
+      "p8Index2": "integer | nil",
+      "p8First": "1",
+      "p8Last": "nil",
+      "p8Total": "integer",
+      "p8K": "1",
+      "p8Word": "'t'",
+      "p8DX": "number",
+      "p8DY": "number"
+    },
+    "functions": [
+      "add(",
+      "count(",
+      "rnd(",
+      "split(",
+      "btn(0)",
+      "btnp(",
+      "pget(",
+      "flr(",
+      "btn()",
+      "btnp()",
+      "fget(1,",
+      "stat(80)",
+      "all(",
+      "foreach(",
+      "del(",
+      "deli(",
+      "select(",
+      "unpack(",
+      "print(",
+      "pack(1,",
+      "inext(",
+      "pairs(scores)",
+      "ipairs(items)",
+      "next(scores)",
+      "type({})",
+      "assert(tonum",
+      "setmetatable("
+    ],
+    "invalid": [
+      [
+        "local button = btn('left')",
+        "type-param-mismatch"
+      ],
+      [
+        "local edge = btnp(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local words = split('1', true)",
+        "type-param-mismatch"
+      ],
+      [
+        "local names = split('1,a', ',', false)",
+        null
+      ],
+      [
+        "---@type number",
+        null
+      ],
+      [
+        "local bad = names[1]",
+        "type-assign-mismatch"
+      ],
+      [
+        "add({}, 'bad', false)",
+        "type-param-mismatch"
+      ],
+      [
+        "rnd(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local flag = fget(1, 'bad')",
+        "type-param-mismatch"
+      ],
+      [
+        "local disk = dofile('room.lua')",
+        "undefined-global"
+      ],
+      [
+        "local loader = loadfile('config.lua')",
+        "undefined-global"
+      ],
+      [
+        "local status = collectgarbage()",
+        "undefined-global"
+      ],
+      [
+        "local mod = require 'room'",
+        "undefined-global"
+      ],
+      [
+        "local err = inext({'a'}, 'bad')",
+        "type-param-mismatch"
+      ]
+    ]
+  },
+  "darkrp": {
+    "source": [
+      "local ply = LocalPlayer()",
+      "local nick = ply:Nick()",
+      "local can = ply:canAfford(100)",
+      "local money = DarkRP.formatMoney(5)",
+      "local role = ply:getDarkRPVar('job')",
+      "hook.Add('PlayerSpawn', 'base', function(p)",
+      "    local name = p:Nick()",
+      "end)",
+      "hook.Add('playerGetSalary', 'salary', function(p, amount)",
+      "    local display = p:Nick()",
+      "end)",
+      "hook.Add('playerGetSalary', 'custom', function(p, amount)",
+      "    local salary = amount + 1",
+      "    return false, 'paid', salary",
+      "end)",
+      "local lookingAt, distance = ply:getEyeSightHitEntity()",
+      "if lookingAt then",
+      "    local units = distance",
+      "end",
+      "---@type DarkRP.Job",
+      "local listing = {",
+      "    color = Color(130, 150, 170),",
+      "    model = 'models/player/male_02.mdl',",
+      "    description = 'Clerk',",
+      "    command = 'clerk',",
+      "    max = 2,",
+      "    salary = 65,",
+      "    PlayerSpawn = function(member)",
+      "        local employee = member:Nick()",
+      "    end,",
+      "}",
+      "local clerk = DarkRP.createJob('Clerk', listing)",
+      "local job, jobId = DarkRP.getJobByCommand('clerk')",
+      "if job then",
+      "    local pay = job.salary",
+      "    local teamId = jobId",
+      "end",
+      "local doorTitle = Entity(1):getKeysTitle()",
+      "local balance = ply:getDarkRPVar('money')",
+      "local wallet = ply:getDarkRPVar('money', 0)",
+      "local init = GAMEMODE.Config.startingmoney",
+      "local ownerName = ply:SteamName()",
+      "hook.Add('playerWalletChanged', 'audit', function(who, change, before)",
+      "    local total = change + before",
+      "    local playerName = who:Nick()",
+      "end)",
+      "local legacyTeam = DarkRP.createJob('Job', Color(20, 90, 130), 'model', 'sample', {}, 'worker', 0, 12, 0, false, false)",
+      "local defaulted = ply:getDarkRPVar('money', false)",
+      "local greeting = ply:getDarkRPVar('rpname', 'Anonymous')",
+      "DarkRP.defineChatCommand('hello', function(sender, text)",
+      "    local speaker = sender:Nick()",
+      "    local line = text:upper()",
+      "end)",
+      "local worker = DarkRP.createJob('Worker', Color(30, 80, 25), 'model', 'build', nil, 'build', 0, 95)",
+      "local voter = DarkRP.createJob('Voter', Color(30, 80, 25), 'model', 'vote', {}, 'vote', 0, 95, 0, true)",
+      "DarkRP.createShipment('Bulk', 'model', 'weapon_1', 500, 10)",
+      "DarkRP.createShipment('Retail', 'model', 'weapon_2', 500, 10, true, 65)",
+      "DarkRP.createShipment('Trade', 'model', 'weapon_3', '500', 10, false, nil, false, 2)",
+      "DarkRP.createVehicle('Van', 'model', 2500, 2)",
+      "DarkRP.createCategory({name = 'Tools', categorises = 'entities', color = Color(128, 180, 210), startExpanded = false})",
+      "DarkRP.createShipment('Classic', {model = 'model', entity = 'weapon_4', price = 100, amount = 2, seperate = true, pricesep = 60})",
+      "---@type DarkRP.Category",
+      "local jobGroup",
+      "local headingColor = jobGroup.color",
+      "local expanded = jobGroup.startExpanded",
+      "DarkRP.createCategory({",
+      "    name = 'Tools', categorises = 'entities', color = Color(128, 180, 210), startExpanded = false,",
+      "    canSee = function(ply)",
+      "        local audience = ply",
+      "        local nickName = ply:Nick()",
+      "        return true",
+      "    end,",
+      "})"
+    ],
+    "types": {
+      "ply": "Player",
+      "nick": "string",
+      "can": "boolean",
+      "money": "string",
+      "name": "string",
+      "display": "string",
+      "salary": "number",
+      "lookingAt": "Entity | nil",
+      "distance": "number | nil",
+      "units": "number",
+      "clerk": "number | nil",
+      "employee": "string",
+      "pay": "number",
+      "teamId": "number",
+      "doorTitle": "string | nil",
+      "balance": "number | nil",
+      "wallet": "number",
+      "init": "number",
+      "ownerName": "string",
+      "total": "number",
+      "playerName": "string",
+      "role": "string | nil",
+      "legacyTeam": "number | nil",
+      "defaulted": "number | false",
+      "greeting": "string",
+      "speaker": "string",
+      "line": "string",
+      "worker": "number | nil",
+      "voter": "number | nil",
+      "headingColor": "Color",
+      "expanded": "boolean",
+      "audience": "Player",
+      "nickName": "string"
+    },
+    "functions": [
+      "LocalPlayer("
+    ],
+    "invalid": [
+      [
+        "local bad = LocalPlayer():canAfford('cash')",
+        "type-param-mismatch"
+      ],
+      [
+        "hook.Add('playerGetSalary', 'bad', false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local money = DarkRP.formatMoney(true)",
+        "type-param-mismatch"
+      ],
+      [
+        "local ent = LocalPlayer():getEyeSightHitEntity()",
+        null
+      ],
+      [
+        "local hit = ent:GetPos()",
+        "type-need-check-nil"
+      ],
+      [
+        "local invalid = DarkRP.getJobByCommand(4)",
+        "type-param-mismatch"
+      ],
+      [
+        "LocalPlayer():setKeysTitle(100)",
+        "type-param-mismatch"
+      ],
+      [
+        "local job = DarkRP.createJob('Bad', Color(30, 80, 25), 'model', 'bad', nil, 'bad', 0)",
+        "missing-parameter"
+      ],
+      [
+        "DarkRP.createShipment('Retail', 'model', 'weapon_bad', 500, 10, true)",
+        "type-param-mismatch"
+      ],
+      [
+        "DarkRP.createShipment('Invalid', 'model', 'weapon_bad', 500, 10, true, 'price')",
+        "type-param-mismatch"
+      ],
+      [
+        "DarkRP.createCategory({name = 'Tools', categorises = 'entities', startExpanded = 'yes', color = Color(40, 50, 60)})",
+        "type-param-mismatch"
+      ],
+      [
+        "local group = {name = 'Tools', categorises = 'entities'}",
+        null
+      ],
+      [
+        "DarkRP.createCategory(group)",
+        "type-param-mismatch"
+      ],
+      [
+        "DarkRP.createCategory({name = 'Raw', categorises = 'jobs'})",
+        "type-param-mismatch"
+      ],
+      [
+        "---@type DarkRP.Category",
+        null
+      ],
+      [
+        "local group2 = {name='Test', categorises='jobs'}",
+        "type-assign-mismatch"
+      ],
+      [
+        "DarkRP.createCategory(group2)",
+        null
+      ]
+    ],
+    "fields": [
+      [
+        "canAfford(",
+        [
+          "Nick",
+          "getDarkRPVar",
+          "addMoney",
+          "getJobTable"
+        ]
+      ],
+      [
+        "formatMoney(",
+        [
+          "createJob",
+          "getJobByCommand",
+          "notify"
+        ]
+      ],
+      [
+        "getKeysTitle(",
+        [
+          "getDoorOwner",
+          "GetPos"
+        ]
+      ]
+    ]
+  },
+  "starfallex": {
+    "source": [
+      "local me = owner()",
+      "local name = me:getName()",
+      "local id = me:getSteamID()",
+      "local entity = chip()",
+      "local pos = entity:getPos()",
+      "local delta = Vector(1, 2, 3)",
+      "local nextPos = pos + delta",
+      "local len = nextPos:getLength()",
+      "local dir = delta:getNormalized()",
+      "hook.add('think', 'example', function() end)",
+      "local x = nextPos.x",
+      "local component = delta[2]",
+      "local scaled = dir * 2",
+      "local diff = Angle(0, 0, 0) - Angle(0, 1, 0)",
+      "local master = entity:entOwner()",
+      "local weapon = me:getWeapon('weapon_pistol')",
+      "---@type Wirelink",
+      "local link",
+      "local input = link:inputType('A')",
+      "local output = link:outputType('B')",
+      "local masterPos = master:getPos()",
+      "local weaponPos = weapon:getPos()",
+      "local sfMinimum = convar.getMin('volume')",
+      "local sfReps = timer.repsleft('example')",
+      "local sfTime = timer.timeleft('example')",
+      "local sfVehicle = owner():getVehicle()",
+      "local sfExit = sfVehicle:checkExitPoint(0, 64)",
+      "local sfClient, sfConnectError = socket.connect('localhost', 80)",
+      "local sfTcp, sfTcpError = socket.tcp4()",
+      "local sfUdp, sfUdpError = socket.udp6()",
+      "local proxy = setmetatable({}, { __index = { field = 23 } })",
+      "local inherited = proxy.field",
+      "local absent = rawget(proxy, 'field')",
+      "local captured = string.match('z', '()z')",
+      "local replaced = string.gsub('z', 'z', function(s) return s end)",
+      "local parsed = tonumber('37')",
+      "local date = os.date('*t')",
+      "local rows = {}",
+      "local index = table.insert(rows, 'ok')",
+      "local element = rows[1]",
+      "local removed = table.remove(rows)",
+      "local formatted = tostring(3)",
+      "local checked = assert('ok')",
+      "local picked = select(2, true, 'picked', 33)",
+      "local unpacked = unpack({11, 'y'})",
+      "local position = table.insert(rows, 1, 'first')",
+      "local status = xpcall(function() return 'ok' end, function(err, trace) return trace end)",
+      "hook.add('playersay', 'chat', function(sender, text, team)",
+      "    local talker = sender:getName()",
+      "    local shouted = text:upper()",
+      "    local restricted = team",
+      "end)",
+      "local closest = find.allPlayers()[1]",
+      "local tr = trace.line(pos, nextPos)",
+      "local impact = tr.HitPos",
+      "local color = Color(255, 20, 40)",
+      "local red = color.r",
+      "local layer = material.load('models/debug/debugwhite')",
+      "local matName = layer:getName()",
+      "local mouseLeft = MOUSE.LEFT",
+      "local protected, result = xpcall(function() return 9 end, function(err, stack) return 0 end)",
+      "if protected then",
+      "    local successValue = result",
+      "else",
+      "    local errorValue = result",
+      "end",
+      "local ignored, after = select(2, true, 'picked', 33)",
+      "local count = select('#', 1, 2, 3)",
+      "local env = {}",
+      "rawset(env, 'tag', 1)",
+      "local tag = rawget(env, 'tag')",
+      "local script, reason = loadstring('return 1')",
+      "if not script then",
+      "    local why = reason",
+      "end",
+      "local sfQuote = KEY[\"'\"]",
+      "local sfBracket = KEY['[']",
+      "local sfBackslash = KEY['\\\\']",
+      "local sfComma = KEY[',']",
+      "local sfMouse = MOUSE['4']",
+      "local sfAction = VR.BOOLEAN_JUMP",
+      "local sfBinding = vr.getInput(sfAction)",
+      "local sfEncoded = von.serialize({key = sfQuote})",
+      "local sfDecoded = von.deserialize(sfEncoded)",
+      "local sfFeet = UNIT.FEET"
+    ],
+    "types": {
+      "me": "Player",
+      "name": "string",
+      "id": "string",
+      "entity": "Entity",
+      "pos": "Vector",
+      "delta": "Vector",
+      "nextPos": "Vector",
+      "len": "number",
+      "dir": "Vector",
+      "x": "number",
+      "component": "number",
+      "scaled": "Vector",
+      "diff": "Angle",
+      "master": "Entity",
+      "weapon": "Weapon",
+      "input": "string | nil",
+      "output": "string | nil",
+      "masterPos": "Vector",
+      "weaponPos": "Vector",
+      "sfMinimum": "number | nil",
+      "sfReps": "number | nil",
+      "sfTime": "number | nil",
+      "sfVehicle": "Vehicle",
+      "sfExit": "Vector | nil",
+      "sfClient": "table | nil",
+      "sfConnectError": "nil | string",
+      "sfTcp": "table | nil",
+      "sfTcpError": "nil | string",
+      "sfUdp": "table | nil",
+      "sfUdpError": "nil | string",
+      "inherited": "23",
+      "absent": "nil",
+      "captured": "integer | nil",
+      "replaced": "string",
+      "parsed": "37",
+      "date": "table",
+      "index": "number",
+      "element": "string",
+      "removed": "string",
+      "formatted": "string",
+      "checked": "'ok'",
+      "picked": "'picked'",
+      "unpacked": "11",
+      "position": "number",
+      "status": "true | false",
+      "talker": "string",
+      "shouted": "string",
+      "restricted": "boolean",
+      "closest": "Player",
+      "impact": "Vector",
+      "red": "number",
+      "matName": "string",
+      "mouseLeft": "number",
+      "protected": "true | false",
+      "result": "9 | 0",
+      "successValue": "9",
+      "errorValue": "0",
+      "after": "33",
+      "count": "integer",
+      "tag": "1",
+      "script": "function | nil",
+      "why": "string",
+      "sfQuote": "number",
+      "sfBracket": "number",
+      "sfBackslash": "number",
+      "sfComma": "number",
+      "sfMouse": "number",
+      "sfAction": "string",
+      "sfEncoded": "string",
+      "sfDecoded": "table",
+      "sfFeet": "number"
+    },
+    "functions": [
+      "owner(",
+      "chip(",
+      "Vector(",
+      "Angle(",
+      "Color(",
+      "xpcall(",
+      "select(",
+      "rawset(",
+      "loadstring("
+    ],
+    "invalid": [
+      [
+        "local pos = Vector('x', 0, 0)",
+        "type-param-mismatch"
+      ],
+      [
+        "local invalid = pos:getLength('y')",
+        "redundant-parameter"
+      ],
+      [
+        "local p = owner()",
+        null
+      ],
+      [
+        "local bad = p:unknownMethod()",
+        "type-undefined-field"
+      ],
+      [
+        "local sfMissingExit = owner():getVehicle():checkExitPoint(0, 64)",
+        null
+      ],
+      [
+        "local sfExitX = sfMissingExit.x",
+        "type-need-check-nil"
+      ],
+      [
+        "local locked = material.load('models/debug/debugwhite')",
+        null
+      ],
+      [
+        "locked:setFloat('x', 1)",
+        "type-undefined-field"
+      ],
+      [
+        "vr.getInput(KEY.SPACE)",
+        "type-param-mismatch"
+      ]
+    ],
+    "fields": [
+      [
+        "getName(",
+        [
+          "getPos",
+          "getSteamID",
+          "getVehicle"
+        ]
+      ],
+      [
+        "inputType(",
+        [
+          "outputType",
+          "isWired"
+        ]
+      ],
+      [
+        "repsleft(",
+        [
+          "timeleft",
+          "simple",
+          "create"
+        ]
+      ]
+    ]
+  },
+  "lovr": {
+    "source": [
+      "local v = lovr.math.newVec3(1, 2, 3)",
+      "local x, y, z = v:unpack()",
+      "local len = v:length()",
+      "local n = v:normalize()",
+      "local sum = v + n",
+      "local tex = lovr.graphics.newTexture(32, 32)",
+      "local width = tex:getWidth()",
+      "local model = lovr.graphics.newModel('model.glb')",
+      "local count = model:getNodeCount()",
+      "local time = lovr.timer.getTime()",
+      "local point = vector(1, 2, 3)",
+      "local mag = vector.length(point)",
+      "local delta = (point - v) * .5",
+      "local canvas = lovr.graphics.newTexture(16, 16, {mipmaps = false})",
+      "local options = lovr.graphics.newModel('other.gltf', {materials = false})",
+      "local file, problem = lovr.filesystem.newFile('notes.txt', 'r')",
+      "if file then",
+      "    local total, sizeError = file:getSize()",
+      "    local text, bytes = file:read()",
+      "    if text then",
+      "        local consumed = bytes",
+      "    else",
+      "        local failure = bytes",
+      "    end",
+      "end",
+      "---@type World",
+      "local world",
+      "local collider, shape, hx, hy, hz, nx, ny, nz, triangle, fraction = world:raycast(0, 1, 2, 3, 4, 5)",
+      "if collider then",
+      "    local hit = fraction",
+      "    local normal = nx",
+      "end",
+      "local material = model:getMaterialName(1)",
+      "local angle = vector.angle(point, v)",
+      "local q = quaternion()",
+      "local rotated = q * v",
+      "local translated = lovr.math.newMat4():translate(v)",
+      "local a = world:newBoxCollider()",
+      "local b = world:newBoxCollider(v, point)",
+      "local joint = lovr.physics.newBallJoint(a, b, point)",
+      "local strength = joint:getForce()",
+      "local side, detail = world:raycast(v, point)",
+      "if side then",
+      "    local shapeType = detail:getType()",
+      "end",
+      "local success, message = lovr.filesystem.write('out', 'data')",
+      "if not success then",
+      "    local why = message",
+      "end",
+      "local source, problemText = lovr.filesystem.read('out')",
+      "if source then",
+      "    local output = source",
+      "else",
+      "    local issue = problemText",
+      "end",
+      "local texture = lovr.graphics.newTexture(24, 16, {type = '2d', mipmaps = 1, usage = {'sample'}})",
+      "local mode = texture:getType()",
+      "local sampler = lovr.graphics.newSampler({filter = 'linear', wrap = 'repeat'})",
+      "local compat = vec3(1, 2, 3)",
+      "local compatQuat = Quat()",
+      "local compatMatrix = mat4()",
+      "local moved = compatMatrix:translate(compat)",
+      "world:setCallbacks({ filter = function(left, right)",
+      "    local attached = left:getShape()",
+      "    return true",
+      "end })",
+      "world:setCallbacks()",
+      "local apiMajor = lovr.getVersion()",
+      "---@type Pass",
+      "local drawPass",
+      "local skipSubmit = lovr.draw(drawPass)",
+      "local stayOpen = lovr.quit()",
+      "lovr.log('started', 'info')",
+      "lovr.update(0.01)"
+    ],
+    "types": {
+      "v": "vector",
+      "x": "number",
+      "y": "number",
+      "z": "number",
+      "len": "number",
+      "n": "vector",
+      "sum": "vector",
+      "tex": "Texture",
+      "width": "number",
+      "model": "Model",
+      "count": "number",
+      "time": "number",
+      "point": "vector",
+      "mag": "number",
+      "delta": "vector",
+      "canvas": "Texture",
+      "options": "Model",
+      "file": "File | nil",
+      "problem": "nil | string",
+      "total": "number | nil",
+      "sizeError": "nil | string",
+      "text": "string | nil",
+      "bytes": "number | string",
+      "consumed": "number",
+      "failure": "string",
+      "collider": "Collider | nil",
+      "shape": "Shape | nil",
+      "hx": "number | nil",
+      "nx": "number | nil",
+      "triangle": "number | nil",
+      "fraction": "number | nil",
+      "hit": "number",
+      "normal": "number",
+      "material": "string | nil",
+      "angle": "number",
+      "q": "quaternion",
+      "rotated": "vector",
+      "translated": "Mat4",
+      "a": "Collider",
+      "b": "Collider",
+      "joint": "BallJoint",
+      "strength": "number",
+      "side": "Collider | nil",
+      "detail": "Shape | nil",
+      "shapeType": "ShapeType",
+      "success": "true | false",
+      "why": "string",
+      "source": "string | nil",
+      "output": "string",
+      "issue": "string",
+      "mode": "TextureType",
+      "sampler": "Sampler",
+      "compat": "vector",
+      "compatQuat": "quaternion",
+      "compatMatrix": "Mat4",
+      "moved": "Mat4",
+      "attached": "Shape | nil",
+      "apiMajor": "number",
+      "skipSubmit": "boolean | nil",
+      "stayOpen": "boolean | nil"
+    },
+    "functions": [
+      "vector(",
+      "quaternion(",
+      "vec3(",
+      "Quat(",
+      "mat4("
+    ],
+    "invalid": [
+      [
+        "local v = vector('a')",
+        "type-param-mismatch"
+      ],
+      [
+        "local t = lovr.graphics.newTexture(32, false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local m = lovr.graphics.newModel('obj', {materials = 1})",
+        "type-param-mismatch"
+      ],
+      [
+        "local x = vector.length(1)",
+        "type-param-mismatch"
+      ],
+      [
+        "local missing = lovr.filesystem.newFile('file', 'r')",
+        null
+      ],
+      [
+        "local length = missing:getSize()",
+        "type-need-check-nil"
+      ],
+      [
+        "local result = lovr.filesystem.newFile('file', 'missing')",
+        "type-param-mismatch"
+      ],
+      [
+        "local wrong = lovr.graphics.newTexture(10, 10, {mipmaps = 'all'})",
+        "type-param-mismatch"
+      ],
+      [
+        "local badVector = vector.angle(vector(), 3)",
+        "type-param-mismatch"
+      ],
+      [
+        "function lovr.resize(w, h)",
+        null
+      ],
+      [
+        "    ---@type string",
+        null
+      ],
+      [
+        "    local invalidWidth = w",
+        "type-assign-mismatch"
+      ],
+      [
+        "end",
+        null
+      ],
+      [
+        "function lovr.log(message, level, tag)",
+        null
+      ],
+      [
+        "    local upperTag = tag:upper()",
+        "type-need-check-nil"
+      ],
+      [
+        "end",
+        null
+      ],
+      [
+        "---@type Lovr.Callbacks.Conf.T",
+        null
+      ],
+      [
+        "local settings",
+        null
+      ],
+      [
+        "settings.modules.task = 'bad'",
+        "type-assign-mismatch"
+      ],
+      [
+        "settings.window = false",
+        null
+      ],
+      [
+        "settings.window = nil",
+        null
+      ],
+      [
+        "settings.window = 1",
+        "type-assign-mismatch"
+      ],
+      [
+        "settings.window = { width = 640, height = 480 }",
+        null
+      ],
+      [
+        "settings.window.title = false",
+        "type-assign-mismatch"
+      ]
+    ],
+    "fields": [
+      [
+        "getNodeCount(",
+        [
+          "getMaterialName",
+          "getNodeName",
+          "getMeshCount"
+        ]
+      ],
+      [
+        "getSize(",
+        [
+          "read",
+          "write",
+          "seek"
+        ]
+      ],
+      [
+        "newModel(",
+        [
+          "newTexture",
+          "newPass",
+          "newBuffer"
+        ]
+      ],
+      [
+        "getVersion(",
+        [
+          "conf",
+          "draw",
+          "update",
+          "mousepressed",
+          "graphics",
+          "timer"
+        ]
+      ]
+    ]
+  },
+  "luanti": {
+    "source": [
+      "local pos = vector.new(1, 2, 3)",
+      "local other = vector.new(3, 4, 5)",
+      "local dist = vector.distance(pos, other)",
+      "local x = pos.x",
+      "local sum = pos + other",
+      "local node = core.get_node(pos)",
+      "local name = node.name",
+      "local path = minetest.get_modpath('default')",
+      "local current = core.get_current_modname()",
+      "local yes = core.is_yes('yes')",
+      "local zero = vector.zero()",
+      "local delta = vector.subtract(pos, other)",
+      "local len = vector.length(delta)",
+      "local normal = vector.normalize(delta)",
+      "local currentName = minetest.get_current_modname()",
+      "local user = core.get_player_by_name('test')",
+      "if user then",
+      "    local username = user:get_player_name()",
+      "    local where = user:get_pos()",
+      "end",
+      "local stack = ItemStack('default:dirt 2')",
+      "local count = stack:get_count()",
+      "local item = stack:get_name()",
+      "local empty = ItemStack()",
+      "local typed = ItemStack({name = 'default:dirt'})",
+      "local qty = typed:get_count()",
+      "local origin = vector.new()",
+      "local parsed = minetest.string_to_pos('(1,2,3)')",
+      "if parsed then",
+      "    local y = parsed.y",
+      "end",
+      "local rounded = pos:round()",
+      "local size = rounded:length()",
+      "local shifted = pos + vector.new(1, 0, 1)",
+      "local horizontal = vector2.new(0, 1)",
+      "local xy = horizontal:rotate(1)",
+      "local plain = core.get_node({x=1,y=2,z=3})",
+      "local zone = VoxelArea:new({MinEdge=pos, MaxEdge=other})",
+      "local index = zone:indexp(other)",
+      "local coords = zone:position(index)",
+      "local desc = stack:get_description()",
+      "local label = stack:get_meta():get_string('label')",
+      "local free, rest = stack:item_fits('default:cobble')",
+      "local leftovers = rest:get_count()",
+      "local meta = core.get_meta(pos)",
+      "local inv = meta:get_inventory()",
+      "local first = inv:get_stack('main', 1)",
+      "local timer = core.get_node_timer(pos)",
+      "local started = timer:is_started()",
+      "local title = core.settings:get('name')",
+      "local enabled = core.settings:get_bool('enabled', false)",
+      "local tr, plural = minetest.get_translator('example')",
+      "local message = tr('Hello @1', title)",
+      "local text = plural('Once', 'Many', 4)",
+      "local clear, obstacle = core.line_of_sight(pos, other)",
+      "if not clear then",
+      "    local wall = obstacle.y",
+      "end",
+      "local nodes = core.find_nodes_in_area(pos, other, 'air', true)",
+      "local found = nodes.air",
+      "local vm, minp = core.get_mapgen_object('voxelmanip')",
+      "local written = vm:was_modified()",
+      "core.register_on_joinplayer(function(guest, last)",
+      "    local joined = guest:get_player_name()",
+      "    local pocket = guest:get_inventory():get_stack('main', 1)",
+      "end)",
+      "core.register_node('example:stone', {",
+      "    description = 'Stone',",
+      "    tiles = {'stone.png'},",
+      "    groups = {cracky = 1},",
+      "    on_construct = function(at)",
+      "        local atY = at.y",
+      "    end,",
+      "    on_timer = function(at, elapsed)",
+      "        local elapsedTime = elapsed",
+      "        return true",
+      "    end,",
+      "})",
+      "core.register_entity('example:ball', {",
+      "    on_step = function(self, time)",
+      "        local center = self.object:get_pos()",
+      "    end,",
+      "})",
+      "local currentJob = core.after(1, function() end)",
+      "currentJob:cancel()",
+      "core.after(1, function(name)",
+      "    local nameValue = name",
+      "    core.chat_send_player(name, 'hello')",
+      "end, 'player')",
+      "local job = core.after(1, function(player)",
+      "    local playerName = player:get_player_name()",
+      "end, core.get_connected_players()[1])",
+      "local background = core.handle_async(function(a, b) return a + b end, function(result)",
+      "    local value = result",
+      "end, 1, 2)",
+      "---@param count number",
+      "---@return string, number",
+      "local function process(count) return 'ok',count end",
+      "local more = core.handle_async(process, function(text,n)",
+      "    local msg = text",
+      "    local bgCount = n",
+      "end,1)",
+      "local no = core.after(1,function() end)",
+      "local noResult = core.handle_async(function() end,function() end)",
+      "",
+      "local defaultValue = core.settings:get_bool('test')",
+      "local localVM = VoxelManip()",
+      "local localVMPos = localVM:get_emerged_area()",
+      "local serial = core.write_json({a=1})",
+      "local scalar = vector2.from_angle(0)",
+      "local myCast = core.raycast(pos,other)",
+      "local target = myCast()",
+      "local nextHit = myCast:next()",
+      "local region = VoxelArea(pos, other)",
+      "local volume = region:getVolume()",
+      "local known = core.protocol_versions['5.8.0']",
+      "local waiting = core.registered_on_joinplayers[1]",
+      "local avatar = core.objects_by_guid['active']",
+      "local valid = avatar:is_valid()"
+    ],
+    "types": {
+      "pos": "vector.Vector",
+      "other": "vector.Vector",
+      "dist": "number",
+      "x": "number",
+      "sum": "vector.Vector",
+      "node": "core.Node",
+      "name": "string",
+      "path": "string | nil",
+      "current": "string | nil",
+      "yes": "boolean",
+      "zero": "vector.Vector",
+      "delta": "vector.Vector",
+      "len": "number",
+      "normal": "vector.Vector",
+      "currentName": "string | nil",
+      "user": "Player | nil",
+      "username": "string",
+      "where": "vector.Vector",
+      "stack": "ItemStack",
+      "count": "number",
+      "item": "string",
+      "empty": "ItemStack",
+      "typed": "ItemStack",
+      "qty": "number",
+      "origin": "vector.Vector",
+      "parsed": "vector.Vector | nil",
+      "y": "number",
+      "rounded": "vector.Vector",
+      "size": "number",
+      "shifted": "vector.Vector",
+      "horizontal": "vector2.Vector",
+      "xy": "vector2.Vector",
+      "plain": "core.Node",
+      "index": "number",
+      "coords": "vector.Vector",
+      "desc": "string",
+      "label": "string",
+      "free": "boolean",
+      "rest": "ItemStack",
+      "leftovers": "number",
+      "meta": "NodeMetaRef",
+      "inv": "InvRef",
+      "first": "ItemStack",
+      "timer": "NodeTimerRef",
+      "started": "boolean",
+      "title": "string | nil",
+      "enabled": "boolean",
+      "message": "string",
+      "text": "string",
+      "wall": "number",
+      "found": "vector.Vector[]",
+      "vm": "VoxelManip",
+      "minp": "vector.Vector",
+      "written": "boolean",
+      "joined": "string",
+      "pocket": "ItemStack",
+      "atY": "number",
+      "elapsedTime": "number",
+      "center": "vector.Vector",
+      "currentJob": "AsyncJob",
+      "nameValue": "'player'",
+      "job": "AsyncJob",
+      "background": "AsyncJob",
+      "value": "3",
+      "msg": "string",
+      "more": "AsyncJob",
+      "no": "AsyncJob",
+      "defaultValue": "boolean | nil",
+      "localVMPos": "vector.Vector",
+      "serial": "string | nil",
+      "scalar": "vector2.Vector",
+      "target": "core.PointedNode | core.PointedObject | nil",
+      "nextHit": "core.PointedNode | core.PointedObject | nil",
+      "playerName": "string",
+      "bgCount": "number",
+      "region": "VoxelArea",
+      "volume": "number",
+      "known": "number",
+      "valid": "boolean"
+    },
+    "invalid": [
+      [
+        "local bad = vector.new('abc')",
+        "type-param-mismatch"
+      ],
+      [
+        "local dist = vector.distance(vector.zero(), 1)",
+        "type-param-mismatch"
+      ],
+      [
+        "local s = core.get_current_modname(false)",
+        "redundant-parameter"
+      ],
+      [
+        "local bad = ItemStack(false)",
+        "type-param-mismatch"
+      ],
+      [
+        "local parsed = minetest.string_to_pos('bad')",
+        null
+      ],
+      [
+        "local y = parsed.y",
+        "type-need-check-nil"
+      ],
+      [
+        "local badPos = vector2.new()",
+        "missing-parameter"
+      ],
+      [
+        "core.set_node(vector.zero(), {name = false})",
+        "type-param-mismatch"
+      ],
+      [
+        "local o = core.get_player_by_name('test')",
+        null
+      ],
+      [
+        "local p = o:get_pos()",
+        "type-need-check-nil"
+      ],
+      [
+        "core.register_node('example:bad', {walkable='maybe'})",
+        "type-param-mismatch"
+      ],
+      [
+        "core.register_globalstep('step')",
+        "type-param-mismatch"
+      ]
+    ],
+    "functions": [
+      "ItemStack(",
+      "VoxelManip(",
+      "VoxelArea("
+    ],
+    "fields": [
+      [
+        "get_node(",
+        [
+          "register_node",
+          "get_voxel_manip",
+          "register_on_joinplayer"
+        ]
+      ],
+      [
+        "get_count(",
+        [
+          "get_meta",
+          "item_fits",
+          "get_description"
+        ]
+      ],
+      [
+        "round(",
+        [
+          "normalize",
+          "dot",
+          "cross"
+        ]
+      ]
+    ]
+  }
+}

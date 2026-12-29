@@ -1,0 +1,6 @@
+{
+    "name": "luvit",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT"
+    }
+}

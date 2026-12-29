@@ -1,0 +1,4 @@
+{
+    "name": "openresty",
+    "dependencies": ["lua-cjson"]
+}

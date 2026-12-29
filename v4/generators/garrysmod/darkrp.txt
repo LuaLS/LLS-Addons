@@ -1,0 +1,119 @@
+CanChangeRPName ply:Player name:string -> boolean? string?
+DarkRPDBInitialized
+DarkRPFinishedLoading
+DarkRPLogPrinted message:string color:Color
+DarkRPPreLoadModules
+DarkRPStartedLoading
+DarkRPVarChanged ply:Player name:string old:any new:any
+DatabaseInitialized
+DrawChatIndicator ply:Player -> boolean?
+F4MenuTabs
+FSpectate_canSpectate ply:Player target:Player -> boolean?
+FSpectate_start ply:Player target:Player
+FSpectate_stop ply:Player
+FTPToPos ply:Player pos:Vector
+HUDDrawDoorData door:Entity -> boolean?
+PostPlayerSay ply:Player text:string teamOnly:boolean dead:boolean
+UpdatePlayerSpeed ply:Player
+agendaUpdated ply:Player? agenda:DarkRP.Agenda text:string -> string?
+calculateNPCKillPay ply:Player npc:NPC -> number?
+canArrest officer:Player suspect:Player -> boolean? string?
+canBuyAmmo ply:Player item:DarkRP.Ammo -> boolean? boolean? string? number?
+canBuyCustomEntity ply:Player item:DarkRP.CustomEntity -> boolean? boolean? string? number?
+canBuyPistol ply:Player item:DarkRP.Shipment -> boolean? boolean? string? number?
+canBuyShipment ply:Player item:DarkRP.Shipment -> boolean? boolean? string? number?
+canBuyVehicle ply:Player item:DarkRP.Vehicle -> boolean? boolean? string? number?
+canChangeJob ply:Player title:string -> boolean? string?
+canChatCommand ply:Player command:string args?:string -> boolean?
+canChatSound ply:Player match:string text:string -> boolean?
+canDemote ply:Player target:Player reason:string -> boolean? string?
+canDropWeapon ply:Player weapon:Weapon -> boolean?
+canEarnNPCKillPay ply:Player npc:NPC -> boolean?
+canGiveLicense ply:Player target:Player -> boolean? string?
+canGoAFK ply:Player afk:boolean -> boolean? string?
+canKeysLock ply:Player ent:Entity -> boolean?
+canKeysUnlock ply:Player ent:Entity -> boolean?
+canPropertyTax ply:Player tax:number -> boolean? number?
+canRemoveWarrant target:Player ply:Player reason:string -> boolean? string?
+canRequestHit hitman:Player customer:Player target:Player price:number -> boolean? string?
+canRequestWarrant target:Player ply:Player reason:string -> boolean? string?
+canSeeLogMessage ply:Player text:string color:Color -> boolean?
+canSleep ply:Player force:boolean -> boolean?
+canStartVote vote:DarkRP.Vote -> boolean? string?
+canTax ply:Player -> boolean?
+canTaxEntity ply:Player ent:Entity -> boolean?
+canUnwant target:Player actor:Player -> boolean? string?
+canVote ply:Player vote:DarkRP.Vote -> boolean?
+canWanted target:Player actor:Player reason:string -> boolean? string?
+chatHideRecipient ply:Player -> boolean?
+demoteTeam ply:Player -> number?
+getDoorCost ply:Player door:Entity -> number?
+getVehicleCost ply:Player vehicle:Vehicle -> number?
+getVoteResults vote:DarkRP.Vote yes:number no:number -> number?
+hideSellDoorMessage ply:Player ent:Entity -> boolean?
+hungerUpdate ply:Player energy:number -> number?
+loadCustomDarkRPItems
+lockdownEnded ply:Player
+lockdownStarted ply:Player
+lotteryEnded players:Player[]
+lotteryStarted ply:Player amount:number
+onAgendaRemoved title:string agenda:DarkRP.Agenda
+onAllowedToOwnAdded ply:Player door:Entity target:Player
+onAllowedToOwnRemoved ply:Player door:Entity target:Player
+onAmmoTypeRemoved id:number item:DarkRP.Ammo
+onChatCommand ply:Player command:string args:string results:table -> string? function?
+onChatSound ply:Player match:string text:string
+onDemoteGroupRemoved name:string group:DarkRP.DemoteGroup
+onEntityGroupRemoved name:string teams:table
+onEntityRemoved id:number item:DarkRP.CustomEntity
+onFoodItemRemoved id:number food:DarkRP.Food
+onGroupChatRemoved id:number check:function
+onHitAccepted hitman:Player target:Player customer:Player
+onHitCompleted hitman:Player target:Player customer:Player
+onHitFailed hitman:Player target:Player message:string
+onJobRemoved id:number job:DarkRP.Job
+onKeysLocked door:Entity
+onKeysUnlocked door:Entity
+onNotify recipient:Player|Player[] messageType:number duration:number message:string -> boolean?
+onPaidTax ply:Player tax:number money:number
+onPlayerChangedName ply:Player old:string new:string
+onPlayerDemoted source:Player target:Player reason:string
+onPlayerFirstJoined ply:Player data:DarkRP.PlayerData -> DarkRP.PlayerData?
+onPropertyTax ply:Player tax:number affordable:boolean
+onShipmentRemoved id:number item:DarkRP.Shipment
+onSimplerrError error:any
+onVehicleRemoved id:number item:DarkRP.Vehicle
+onVoteStarted vote:DarkRP.Vote
+playerAFKDemoted ply:Player
+playerArrested ply:Player duration:number officer?:Player
+playerBoughtAmmo ply:Player item:DarkRP.Ammo ammo:Entity cost:number
+playerBoughtCustomEntity ply:Player item:DarkRP.CustomEntity ent:Entity cost:number
+playerBoughtCustomVehicle ply:Player item:DarkRP.Vehicle vehicle:Vehicle cost:number
+playerBoughtDoor ply:Player ent:Entity cost:number
+playerBoughtFood ply:Player item:DarkRP.Food food:Entity cost:number
+playerBoughtPistol ply:Player item:DarkRP.Shipment weapon:Weapon cost:number
+playerBoughtShipment ply:Player item:DarkRP.Shipment crate:Entity cost:number
+playerBoughtVehicle ply:Player ent:Vehicle cost:number
+playerBuyDoor ply:Player door:Entity -> boolean? string? boolean?
+playerBuyVehicle ply:Player vehicle:Vehicle -> boolean? string? boolean?
+playerCanChangeTeam ply:Player team:number force:boolean -> boolean? string?
+playerClassVarsApplied ply:Player
+playerDroppedCheque ply:Player recipient:Player amount:number cheque:Entity
+playerDroppedMoney ply:Player amount:number bag:Entity
+playerEnteredLottery ply:Player
+playerGaveMoney ply:Player recipient:Player amount:number
+playerGetSalary ply:Player amount:number -> boolean? string? number?
+playerGotLicense ply:Player issuer:Player
+playerKeysSold ply:Player ent:Entity refund:number
+playerSellDoor ply:Player door:Entity -> boolean? string?
+playerSellVehicle ply:Player vehicle:Vehicle -> boolean? string?
+playerSetAFK ply:Player afk:boolean
+playerStarved ply:Player
+playerUnArrested ply:Player officer?:Player teleport?:Vector|boolean
+playerUnWanted ply:Player actor?:Player
+playerUnWarranted ply:Player actor?:Player
+playerWalletChanged ply:Player amount:number previous:number -> number?
+playerWanted ply:Player actor:Player reason:string
+playerWarranted ply:Player actor:Player reason:string
+postLoadCustomDarkRPItems gamemode?:GM
+teamChanged before:number after:number

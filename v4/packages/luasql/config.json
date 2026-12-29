@@ -1,0 +1,13 @@
+{
+    "name": "luasql",
+    "words": [
+        "require%s*%(?%s*['\"]luasql%.duckdb['\"]",
+        "require%s*%(?%s*['\"]luasql%.firebird['\"]",
+        "require%s*%(?%s*['\"]luasql%.mysql['\"]",
+        "require%s*%(?%s*['\"]luasql%.oci8['\"]",
+        "require%s*%(?%s*['\"]luasql%.odbc['\"]",
+        "require%s*%(?%s*['\"]luasql%.postgres['\"]",
+        "require%s*%(?%s*['\"]luasql%.sqlite['\"]",
+        "require%s*%(?%s*['\"]luasql%.sqlite3['\"]"
+    ]
+}

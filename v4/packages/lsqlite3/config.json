@@ -1,0 +1,7 @@
+{
+    "name": "lsqlite3",
+    "words": [
+        "require%s*%(?%s*['\"]lsqlite3['\"]",
+        "require%s*%(?%s*['\"]lsqlite3complete['\"]"
+    ]
+}

@@ -1,0 +1,204 @@
+Initialize
+InitPostEntity
+OnReloaded
+ShutDown
+Think
+Tick
+PreCleanupMap
+PostCleanupMap
+PostGamemodeLoaded
+OnGamemodeLoaded
+OnEntityCreated entity:Entity
+EntityRemoved entity:Entity fullUpdate?:boolean
+NetworkEntityCreated entity:Entity
+NotifyShouldTransmit entity:Entity transmit:boolean
+EntityNetworkedVarChanged entity:Entity key:string oldValue:any newValue:any
+EntityTakeDamage target:Entity damage:DamageInfo -> boolean?
+PostEntityTakeDamage target:Entity damage:DamageInfo applied:boolean
+EntityFireBullets source:Entity bullet:table -> boolean?
+PostEntityFireBullets source:Entity bullet:table
+EntityEmitSound sound:table -> boolean?
+EntityKeyValue entity:Entity key:string value:string -> string?
+AcceptInput entity:Entity input:string activator:Entity caller:Entity value:string -> boolean?
+ShouldCollide first:Entity second:Entity -> boolean?
+PhysgunPickup player:Player entity:Entity -> boolean?
+PhysgunDrop player:Player entity:Entity
+OnPhysgunFreeze weapon:Weapon physics:PhysObj entity:Entity player:Player -> boolean?
+CanPlayerUnfreeze player:Player entity:Entity physics:PhysObj -> boolean?
+OnPhysgunReload weapon:Weapon player:Player -> boolean?
+GravGunPickupAllowed player:Player entity:Entity -> boolean?
+GravGunPunt player:Player entity:Entity -> boolean?
+GravGunOnPickedUp player:Player entity:Entity
+GravGunOnDropped player:Player entity:Entity
+AllowPlayerPickup player:Player entity:Entity -> boolean?
+OnPlayerPhysicsPickup player:Player entity:Entity
+OnPlayerPhysicsDrop player:Player entity:Entity thrown:boolean
+CreateEntityRagdoll owner:Entity ragdoll:Entity
+CreateClientsideRagdoll owner:Entity ragdoll:Entity
+OnNPCKilled npc:NPC attacker:Entity inflictor:Entity
+ScaleNPCDamage npc:NPC hitGroup:number damage:DamageInfo
+OnDamagedByExplosion player:Player damage:DamageInfo
+CanProperty player:Player property:string entity:Entity -> boolean?
+CanDrive player:Player entity:Entity -> boolean?
+CanEditVariable entity:Entity player:Player key:string value:string editor:table -> boolean?
+CanTool player:Player trace:table toolName:string tool?:table button?:number -> boolean?
+CheckPassword steamId64:string address:string serverPassword:string password:string name:string -> boolean? string?
+PlayerConnect name:string address:string
+PlayerAuthed player:Player steamId:string uniqueId:string
+NetworkIDValidated name:string steamId:string
+PlayerInitialSpawn player:Player transition?:boolean
+PlayerSpawn player:Player transition?:boolean
+PlayerDisconnected player:Player
+PlayerLoadout player:Player -> boolean?
+PlayerSetModel player:Player
+PlayerSelectSpawn player:Player transition?:boolean -> Entity?
+PlayerSpawnAsSpectator player:Player
+PlayerDeath victim:Player inflictor:Entity attacker:Entity
+PlayerSilentDeath player:Player
+DoPlayerDeath victim:Player attacker:Entity damage:DamageInfo
+PlayerDeathThink player:Player -> boolean?
+PlayerDeathSound player:Player -> boolean?
+PlayerHurt victim:Player attacker:Entity health:number amount:number
+PlayerShouldTakeDamage player:Player attacker:Entity -> boolean?
+ScalePlayerDamage player:Player hitGroup:number damage:DamageInfo
+GetFallDamage player:Player speed:number -> number?
+PlayerTick player:Player move:MoveData
+PlayerPostThink player:Player
+PlayerNoClip player:Player enabled:boolean -> boolean?
+PlayerSwitchFlashlight player:Player enabled:boolean -> boolean?
+PlayerUse player:Player entity:Entity -> boolean?
+FindUseEntity player:Player entity:Entity -> Entity?
+PlayerSpray player:Player -> boolean?
+PlayerCanPickupWeapon player:Player weapon:Weapon -> boolean?
+PlayerCanPickupItem player:Player item:Entity -> boolean?
+PlayerCanSeePlayersChat text:string teamOnly:boolean listener:Player speaker:Player -> boolean?
+PlayerCanHearPlayersVoice listener:Player speaker:Player -> boolean? boolean?
+PlayerSay player:Player text:string teamOnly:boolean -> string?
+OnPlayerChangedTeam player:Player oldTeam:number newTeam:number
+PlayerCanJoinTeam player:Player teamId:number -> boolean?
+PlayerRequestTeam player:Player teamId:number
+PlayerEnteredVehicle player:Player vehicle:Vehicle role:number
+PlayerLeaveVehicle player:Player vehicle:Vehicle
+CanPlayerEnterVehicle player:Player vehicle:Vehicle role:number -> boolean?
+CanExitVehicle vehicle:Vehicle player:Player -> boolean?
+PlayerSwitchWeapon player:Player previous:Weapon nextWeapon:Weapon -> boolean?
+WeaponEquip weapon:Weapon owner:Entity
+PlayerAmmoChanged player:Player ammoId:number oldAmount:number newAmount:number
+PlayerSpawnProp player:Player model:string -> boolean?
+PlayerSpawnedProp player:Player model:string prop:Entity
+PlayerSpawnNPC player:Player npcType:string weapon:string -> boolean?
+PlayerSpawnedNPC player:Player npc:NPC
+PlayerSpawnRagdoll player:Player model:string -> boolean?
+PlayerSpawnedRagdoll player:Player model:string ragdoll:Entity
+PlayerSpawnEffect player:Player model:string -> boolean?
+PlayerSpawnedEffect player:Player model:string effect:Entity
+PlayerSpawnSENT player:Player className:string -> boolean?
+PlayerSpawnedSENT player:Player entity:Entity
+PlayerSpawnSWEP player:Player className:string data:table -> boolean?
+PlayerSpawnedSWEP player:Player weapon:Weapon
+PlayerGiveSWEP player:Player className:string data:table -> boolean?
+PlayerSpawnVehicle player:Player model:string name:string data:table -> boolean?
+PlayerSpawnedVehicle player:Player vehicle:Vehicle
+PlayerFootstep player:Player position:Vector foot:number sound:string volume:number filter?:any -> boolean?
+PlayerStepSoundTime player:Player stepType:number walking:boolean -> number?
+OnPlayerHitGround player:Player inWater:boolean onFloater:boolean speed:number -> boolean?
+StartCommand player:Player command:CUserCmd
+SetupMove player:Player move:MoveData command:CUserCmd
+Move player:Player move:MoveData -> boolean?
+FinishMove player:Player move:MoveData -> boolean?
+SetupPlayerVisibility player:Player viewEntity:Entity
+KeyPress player:Player key:number
+KeyRelease player:Player key:number
+PlayerButtonDown player:Player button:number
+PlayerButtonUp player:Player button:number
+CalcMainActivity player:Player velocity:Vector -> number? number?
+UpdateAnimation player:Player velocity:Vector maxSpeed:number -> boolean?
+DoAnimationEvent player:Player event:number data:number -> number?
+TranslateActivity player:Player activity:number -> number?
+HandlePlayerJumping player:Player velocity:Vector -> boolean?
+HandlePlayerSwimming player:Player velocity:Vector -> boolean?
+HandlePlayerDucking player:Player velocity:Vector -> boolean?
+ShowHelp player:Player
+ShowTeam player:Player
+ShowSpare1 player:Player
+ShowSpare2 player:Player
+HUDPaint
+HUDPaintBackground
+HUDShouldDraw element:string -> boolean?
+HUDDrawTargetID -> boolean?
+HUDDrawScoreBoard
+HUDDrawPickupHistory
+HUDWeaponPickedUp weapon:Weapon
+HUDItemPickedUp item:string
+HUDAmmoPickedUp ammo:string amount:number
+PreDrawHUD
+PostDrawHUD
+DrawOverlay
+DrawDeathNotice x:number y:number
+DrawPhysgunBeam player:Player weapon:Weapon enabled:boolean target:Entity bone:number position:Vector -> boolean?
+ScoreboardShow -> boolean?
+ScoreboardHide
+OnScreenSizeChanged oldWidth:number oldHeight:number
+CalcView player:Player origin:Vector angles:Angle fov:number nearPlane:number farPlane:number -> table?
+CalcViewModelView weapon:Weapon viewModel:Entity oldPosition:Vector oldAngles:Angle position:Vector angles:Angle -> Vector? Angle?
+ShouldDrawLocalPlayer player:Player -> boolean?
+PrePlayerDraw player:Player flags:number -> boolean?
+PostPlayerDraw player:Player flags:number
+PreDrawViewModel viewModel:Entity player:Player weapon:Weapon -> boolean?
+PostDrawViewModel viewModel:Entity player:Player weapon:Weapon
+PreDrawPlayerHands hands:Entity viewModel:Entity player:Player weapon:Weapon -> boolean?
+PostDrawPlayerHands hands:Entity viewModel:Entity player:Player weapon:Weapon
+PreDrawEffects
+PostDrawEffects
+PreDrawHalos
+PreDrawSkyBox -> boolean?
+PostDrawSkyBox
+PostDraw2DSkyBox
+PreDrawOpaqueRenderables depth:boolean skybox:boolean skybox3D:boolean -> boolean?
+PostDrawOpaqueRenderables depth:boolean skybox:boolean skybox3D:boolean
+PreDrawTranslucentRenderables depth:boolean skybox:boolean skybox3D:boolean -> boolean?
+PostDrawTranslucentRenderables depth:boolean skybox:boolean skybox3D:boolean
+PreRender -> boolean?
+PostRender
+RenderScene origin:Vector angles:Angle fov:number -> boolean?
+RenderScreenspaceEffects
+SetupWorldFog -> boolean?
+SetupSkyboxFog scale:number -> boolean?
+NeedsDepthPass -> boolean?
+GetMotionBlurValues horizontal:number vertical:number forward:number rotation:number -> number? number? number? number?
+AdjustMouseSensitivity sensitivity:number -> number?
+InputMouseApply command:CUserCmd x:number y:number angles:Angle -> boolean?
+CreateMove command:CUserCmd -> boolean?
+PlayerBindPress player:Player bind:string pressed:boolean code?:number -> boolean?
+GUIMousePressed button:number mouse:Vector
+GUIMouseReleased button:number mouse:Vector
+PreventScreenClicks mouse:Vector button:number pressed:boolean -> boolean?
+OnContextMenuOpen
+OnContextMenuClose
+ContextMenuOpen -> boolean?
+OnSpawnMenuOpen
+OnSpawnMenuClose
+SpawnMenuOpen -> boolean?
+SpawnMenuEnabled -> boolean?
+PopulateToolMenu
+AddToolMenuTabs
+AddToolMenuCategories
+PopulateContent panel:Panel tree:Panel node:Panel
+PopulateVehicles panel:Panel tree:Panel node:Panel
+PopulateNPCs panel:Panel tree:Panel node:Panel
+PopulatePostProcess panel:Panel tree:Panel node:Panel
+PopulateSENTs panel:Panel tree:Panel node:Panel
+PopulateSWEPs panel:Panel tree:Panel node:Panel
+StartChat teamOnly:boolean -> boolean?
+FinishChat
+ChatTextChanged text:string
+OnChatTab text:string -> string?
+ChatText playerIndex:number name:string text:string kind:string -> boolean?
+OnPlayerChat player:Player text:string teamOnly:boolean dead:boolean -> boolean?
+PlayerStartVoice player:Player -> boolean?
+PlayerEndVoice player:Player
+OnPauseMenuShow -> boolean?
+VGUIMousePressed panel:Panel button:number
+OnTextEntryGetFocus panel:Panel
+OnTextEntryLoseFocus panel:Panel
+OnAchievementAchieved player:Player achievement:number

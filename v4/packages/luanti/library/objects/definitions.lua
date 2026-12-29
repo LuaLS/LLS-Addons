@@ -1,0 +1,163 @@
+---@meta
+
+---@class core.ObjectProperties
+---@field hp_max? number
+---@field breath_max? number
+---@field zoom_fov? number
+---@field eye_height? number
+---@field physical? boolean
+---@field collide_with_objects? boolean
+---@field collisionbox? number[]
+---@field selectionbox? number[]|table
+---@field pointable? boolean|'blocking'
+---@field visual? 'cube'|'sprite'|'upright_sprite'|'mesh'|'wielditem'|'item'
+---@field visual_size? core.Position|core.Position2D
+---@field mesh? string
+---@field textures? string[]
+---@field colors? core.Color[]
+---@field use_texture_alpha? boolean
+---@field spritediv? core.Position2D
+---@field initial_sprite_basepos? core.Position2D
+---@field is_visible? boolean
+---@field makes_footstep_sound? boolean
+---@field sounds? table<string,core.Sound>
+---@field automatic_rotate? number
+---@field stepheight? number
+---@field automatic_face_movement_dir? number|boolean
+---@field automatic_face_movement_max_rotation_per_sec? number
+---@field backface_culling? boolean
+---@field glow? number
+---@field nametag? string
+---@field nametag_color? core.Color
+---@field nametag_bgcolor? core.Color|false
+---@field infotext? string
+---@field static_save? boolean
+---@field damage_texture_modifier? string
+---@field shaded? boolean
+---@field show_on_minimap? boolean
+---@field wield_item? string
+---@field node? core.NodeSpec
+
+---@class core.Collision
+---@field type 'node'|'object'
+---@field axis 'x'|'y'|'z'
+---@field node_pos? vector.Vector
+---@field object? ObjectRef
+---@field old_velocity vector.Vector
+---@field new_velocity vector.Vector
+
+---@class core.MoveResult
+---@field touching_ground boolean
+---@field collides boolean
+---@field standing_on_object boolean
+---@field collisions core.Collision[]
+
+---@class core.EntityDef
+---@field initial_properties? core.ObjectProperties
+---@field on_activate? fun(self:core.LuaEntity,staticdata:string,elapsed:number)
+---@field on_deactivate? fun(self:core.LuaEntity,removal:boolean)
+---@field on_step? fun(self:core.LuaEntity,dtime:number,movement:core.MoveResult?)
+---@field on_punch? fun(self:core.LuaEntity,puncher:ObjectRef,elapsed:number,tool:core.ToolCapabilities,dir:vector.Vector,damage:number):boolean?
+---@field on_death? fun(self:core.LuaEntity,killer:ObjectRef?)
+---@field on_rightclick? fun(self:core.LuaEntity,clicker:ObjectRef)
+---@field on_attach_child? fun(self:core.LuaEntity,child:ObjectRef)
+---@field on_detach_child? fun(self:core.LuaEntity,child:ObjectRef)
+---@field on_detach? fun(self:core.LuaEntity,parent:ObjectRef)
+---@field get_staticdata? fun(self:core.LuaEntity):string
+
+---@class core.LuaEntity: core.EntityDef
+---@field name string
+---@field object ObjectRef
+
+---@class core.HPChangeReason
+---@field type 'set_hp'|'punch'|'fall'|'node_damage'|'drown'|'respawn'
+---@field from? 'mod'|'engine'
+---@field object? ObjectRef
+---@field node? string
+---@field node_pos? vector.Vector
+
+---@alias core.BonePart {vec?:core.Position,interpolation?:number,absolute?:boolean}
+---@alias core.BoneOverride {position?:core.BonePart,rotation?:core.BonePart,scale?:core.BonePart}
+---@alias core.Nametag {text?:string,color?:core.Color,bgcolor?:core.Color|false}
+
+---@class core.PlayerControl
+---@field up boolean
+---@field down boolean
+---@field left boolean
+---@field right boolean
+---@field jump boolean
+---@field aux1 boolean
+---@field sneak boolean
+---@field dig boolean
+---@field place boolean
+---@field zoom boolean
+---@field movement_x number
+---@field movement_y number
+
+---@class core.PhysicsOverride
+---@field speed? number
+---@field speed_walk? number
+---@field speed_climb? number
+---@field speed_crouch? number
+---@field speed_fast? number
+---@field jump? number
+---@field gravity? number
+---@field sneak? boolean
+---@field sneak_glitch? boolean
+---@field new_move? boolean
+---@field liquid_fluidity? number
+---@field liquid_fluidity_smooth? number
+---@field liquid_sink? number
+---@field acceleration_default? number
+---@field acceleration_air? number
+---@field acceleration_fast? number
+
+---@class core.HudDef
+---@field type? 'image'|'text'|'statbar'|'inventory'|'waypoint'|'image_waypoint'|'compass'|'minimap'|'hotbar'
+---@field hud_elem_type? string
+---@field position? core.Position2D
+---@field alignment? core.Position2D
+---@field offset? core.Position2D
+---@field scale? core.Position2D
+---@field size? core.Position2D
+---@field world_pos? core.Position
+---@field name? string
+---@field text? string
+---@field text2? string
+---@field number? number
+---@field item? number
+---@field direction? number
+---@field z_index? number
+---@field style? number
+---@field precision? number
+
+---@class core.HudFlags
+---@field hotbar? boolean
+---@field healthbar? boolean
+---@field crosshair? boolean
+---@field wielditem? boolean
+---@field breathbar? boolean
+---@field minimap? boolean
+---@field minimap_radar? boolean
+---@field basic_debug? boolean
+---@field chat? boolean
+
+---@class core.Sky
+---@field type? 'regular'|'skybox'|'plain'
+---@field base_color? core.Color
+---@field textures? string[]
+---@field clouds? boolean
+---@field sky_color? table<string,core.Color>
+---@field fog? table
+---@field body_orbit_tilt? number
+
+---@class core.CelestialBody
+---@field visible? boolean
+---@field texture? string
+---@field tonemap? string
+---@field sunrise? string
+---@field sunrise_visible? boolean
+---@field scale? number
+
+---@alias core.Stars {visible?:boolean,count?:number,star_color?:core.Color,scale?:number,day_opacity?:number}
+---@alias core.Clouds {density?:number,color?:core.Color,ambient?:core.Color,height?:number,thickness?:number,speed?:core.Position2D}

@@ -1,0 +1,10 @@
+---@class love.EffectSettings
+---@field type love.EffectType
+---@field volume? number
+---@field [string] any
+
+---@class love.FilterSettings
+---@field type love.FilterType
+---@field volume? number
+---@field highgain? number
+---@field lowgain? number

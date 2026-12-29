@@ -1,0 +1,29 @@
+{
+    "name": "pico8",
+    "settings": {
+        "Lua.runtime.version": "Lua 5.2",
+        "Lua.runtime.nonstandardSymbol": [
+            "//",
+            "!=",
+            "+=",
+            "-=",
+            "*=",
+            "/=",
+            "%=",
+            "^=",
+            "..="
+        ],
+        "Lua.runtime.builtin": {
+            "basic": "disable",
+            "bit32": "disable",
+            "coroutine": "disable",
+            "debug": "disable",
+            "io": "disable",
+            "math": "disable",
+            "os": "disable",
+            "package": "disable",
+            "string": "disable",
+            "table": "disable"
+        }
+    }
+}

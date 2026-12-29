@@ -1,0 +1,15 @@
+{
+    "name": "garrysmod",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT",
+        "Lua.runtime.nonstandardSymbol": [
+            "continue",
+            "//",
+            "/**/",
+            "!=",
+            "!",
+            "&&",
+            "||"
+        ]
+    }
+}

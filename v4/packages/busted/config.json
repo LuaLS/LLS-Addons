@@ -1,0 +1,6 @@
+{
+    "name": "busted",
+    "dependencies": [
+        "luassert"
+    ]
+}

@@ -1,0 +1,63 @@
+[love.font]
+newBMFontRasterizer source:s|File|FileData images:FontImageSource|FontImageSource[]? dpiScale:n? -> Rasterizer
+newGlyphData rasterizer:Rasterizer glyph:s|n -> GlyphData
+newImageRasterizer source:FontImageSource glyphs:s extraSpacing:n? dpiScale:n? -> Rasterizer
+newRasterizer size:n? hinting:HintingMode? dpiScale:n? -> Rasterizer
+newRasterizer source:s|File|Data size:n hinting:HintingMode? dpiScale:n? -> Rasterizer
+newRasterizer source:s|File|FileData -> Rasterizer
+newRasterizer source:s|File|FileData images:FontImageSource|FontImageSource[] dpiScale:n? -> Rasterizer
+newTrueTypeRasterizer size:n? hinting:HintingMode? dpiScale:n? -> Rasterizer
+newTrueTypeRasterizer source:s|File|Data size:n? hinting:HintingMode? dpiScale:n? -> Rasterizer
+
+[Rasterizer]
+getAdvance -> n
+getAscent -> n
+getDescent -> n
+getGlyphCount -> n
+getGlyphData glyph:s|n -> GlyphData
+getHeight -> n
+getLineHeight -> n
+hasGlyphs glyph:s|n ...:s|n -> b
+
+[GlyphData]
+clone -> GlyphData
+getAdvance -> n
+getBearing -> n,n
+getBoundingBox -> n,n,n,n
+getDimensions -> n,n
+getFormat -> PixelFormat
+getGlyph -> n
+getGlyphString -> s
+getHeight -> n
+getWidth -> n
+
+[love.image]
+isCompressed source:ImageSource -> b
+newCompressedData source:ImageSource -> CompressedImageData
+newCubeFaces image:ImageData -> ImageData,ImageData,ImageData,ImageData,ImageData,ImageData
+newImageData width:n height:n format:PixelFormat? data:s|Data? -> ImageData
+newImageData source:ImageSource -> ImageData
+
+[CompressedImageData]
+clone -> CompressedImageData
+getDimensions mipmap:n? -> n,n
+getFormat -> PixelFormat
+getHeight mipmap:n? -> n
+getMipmapCount -> n
+getWidth mipmap:n? -> n
+
+[ImageData]
+clone -> ImageData
+encode format:ImageFormat filename:s? -> FileData
+getDimensions -> n,n
+getFormat -> PixelFormat
+getHeight -> n
+getPixel x:n y:n -> n,n,n,n
+getWidth -> n
+mapPixel callback:PixelMapper x:n? y:n? width:n? height:n?
+paste source:ImageData destX:n destY:n sourceX:n? sourceY:n? width:n? height:n?
+release -> b
+setPixel x:n y:n red:n green:n blue:n alpha:n?
+setPixel x:n y:n color:n[]
+setPixel x:n y:n red:n
+setPixel x:n y:n red:n green:n

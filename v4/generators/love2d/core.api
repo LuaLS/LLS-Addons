@@ -1,0 +1,206 @@
+[love]
+getVersion -> n,n,n,s
+hasDeprecationOutput -> b
+setDeprecationOutput enabled:b
+isVersionCompatible version:s -> b
+isVersionCompatible major:n minor:n revision:n -> b
+
+[Object]
+type -> s
+typeOf name:s -> b
+release -> b
+
+[love.filesystem]
+init executable:s
+setFused fused:b
+isFused -> b
+setIdentity name:s append:b?
+getIdentity -> s
+setSource path:s
+getSource -> s
+mount archive:s|FileData|DroppedFile mountpoint:s append:b? -> b
+mount archive:Data name:s mountpoint:s append:b? -> b
+unmount archive:s|Data|DroppedFile -> b
+newFile filename:s mode:FileMode? -> File
+getWorkingDirectory -> s
+getUserDirectory -> s
+getAppdataDirectory -> s
+getSaveDirectory -> s
+getSourceBaseDirectory -> s
+getRealDirectory filepath:s -> s
+getExecutablePath -> s
+createDirectory name:s -> b
+remove filename:s -> b
+read filename:s size:n? -> ...([s,n]|[nil,s])
+read container:'string' filename:s size:n? -> ...([s,n]|[nil,s])
+read container:'data' filename:s size:n? -> ...([FileData,n]|[nil,s])
+write filename:s data:s|Data size:n? -> ...([true]|[nil,s])
+append filename:s data:s|Data size:n? -> ...([true]|[nil,s])
+getDirectoryItems path:s -> s[]
+lines name:s -> fun():string?
+load name:s -> ...([f]|[nil,s])
+getInfo path:s info:t? -> FileInfo?
+getInfo path:s kind:FileType info:t? -> FileInfo?
+setSymlinksEnabled enabled:b
+areSymlinksEnabled -> b
+newFileData contents:s|Data filename:s -> FileData
+newFileData file:s|File -> ...([FileData]|[nil,s])
+getRequirePath -> s
+setRequirePath paths:s
+getCRequirePath -> s
+setCRequirePath paths:s
+exists filename:s -> b
+isDirectory path:s -> b
+isFile filename:s -> b
+isSymlink path:s -> b
+getLastModified filename:s -> ...([n]|[nil,s])
+getSize filename:s -> ...([n]|[nil,s])
+
+[File]
+getSize -> n
+open mode:FileMode -> ...([true]|[nil,s])
+close -> b
+isOpen -> b
+read bytes:n? -> ...([s,n]|[nil,s])
+read container:'data' bytes:n? -> ...([FileData,n]|[nil,s])
+read container:'string' bytes:n? -> ...([s,n]|[nil,s])
+write data:s|Data size:n? -> ...([true]|[nil,s])
+flush -> ...([true]|[nil,s])
+isEOF -> b
+tell -> n
+seek position:n -> b
+lines -> fun():string?
+setBuffer mode:BufferMode size:n? -> ...([true]|[nil,s])
+getBuffer -> BufferMode,n
+getMode -> FileMode
+getFilename -> s
+getExtension -> s
+
+[FileData]
+clone -> FileData
+getFilename -> s
+getExtension -> s
+
+[love.data]
+newDataView data:Data offset:n size:n -> DataView
+newByteData size:n -> ByteData
+newByteData data:s|Data offset:n? size:n? -> ByteData
+compress container:'string' format:CompressedDataFormat data:s|Data level:n? -> s
+compress container:'data' format:CompressedDataFormat data:s|Data level:n? -> CompressedData
+decompress container:'string' data:CompressedData -> s
+decompress container:'data' data:CompressedData -> ByteData
+decompress container:'string' format:CompressedDataFormat data:s|Data -> s
+decompress container:'data' format:CompressedDataFormat data:s|Data -> ByteData
+encode container:'string' format:EncodeFormat data:s|Data lineLength:n? -> s
+encode container:'data' format:EncodeFormat data:s|Data lineLength:n? -> ByteData
+decode container:'string' format:EncodeFormat data:s|Data -> s
+decode container:'data' format:EncodeFormat data:s|Data -> ByteData
+hash algorithm:HashFunction data:s|Data -> s
+hash container:'string' algorithm:HashFunction data:s|Data -> s
+hash container:'data' algorithm:HashFunction data:s|Data -> ByteData
+pack container:'string' format:s ...:a -> s
+pack container:'data' format:s ...:a -> ByteData
+pack buffer:ByteData offset:n format:s ...:a -> ByteData
+unpack format:s data:s|Data offset:n? -> ...any
+getPackedSize format:s -> n
+
+[Data]
+getString -> s
+getPointer -> lightuserdata
+getFFIPointer -> any
+getSize -> n
+[ByteData]
+clone -> ByteData
+[DataView]
+clone -> DataView
+[CompressedData]
+clone -> CompressedData
+getFormat -> CompressedDataFormat
+
+[love.system]
+getOS -> OperatingSystem
+getProcessorCount -> n
+setClipboardText text:s
+getClipboardText -> s
+getPowerInfo -> PowerState,n?,n?
+openURL url:s -> b
+vibrate seconds:n?
+hasBackgroundMusic -> b
+
+[love.timer]
+step -> n
+getDelta -> n
+getFPS -> n
+getAverageDelta -> n
+sleep seconds:n
+getTime -> n
+
+[love.thread]
+newThread source:s|File|FileData -> Thread
+newChannel -> Channel
+getChannel name:s -> Channel
+[Thread]
+start ...:a -> b
+wait
+getError -> s?
+isRunning -> b
+[Channel]
+push value:a -> n
+supply value:a timeout:n? -> b
+pop -> a
+demand timeout:n? -> a
+peek -> a
+getCount -> n
+hasRead id:n -> b
+clear
+performAtomic callback:f ...:a -> ...any
+
+[love.event]
+pump
+poll -> fun():(string?,...any)
+wait -> s,...any
+push name:s ...:a -> b
+clear
+quit code:n|'restart'? -> b
+
+[love.window]
+getDisplayCount -> n
+getDisplayName display:n? -> s
+setMode width:n height:n flags:WindowSettings? -> b
+updateMode width:n height:n flags:WindowSettings? -> b
+getMode -> n,n,WindowSettings
+getDisplayOrientation display:n? -> DisplayOrientation
+getFullscreenModes display:n? -> ScreenSize[]
+setFullscreen fullscreen:b mode:FullscreenType? -> b
+getFullscreen -> b,FullscreenType
+isOpen -> b
+close
+getDesktopDimensions display:n? -> n,n
+setPosition x:n y:n display:n?
+getPosition -> n,n,n
+getSafeArea -> n,n,n,n
+setIcon icon:ImageData -> b
+getIcon -> ImageData?
+setVSync interval:n|b
+getVSync -> n
+setDisplaySleepEnabled enabled:b
+isDisplaySleepEnabled -> b
+setTitle title:s
+getTitle -> s
+hasFocus -> b
+hasMouseFocus -> b
+isVisible -> b
+getDPIScale -> n
+getNativeDPIScale -> n
+toPixels value:n -> n
+toPixels x:n y:n -> n,n
+fromPixels value:n -> n
+fromPixels x:n y:n -> n,n
+minimize
+maximize
+restore
+isMaximized -> b
+isMinimized -> b
+showMessageBox title:s message:s kind:MessageBoxType? attach:b? -> b
+showMessageBox title:s message:s buttons:t kind:MessageBoxType? attach:b? -> n
+requestAttention continuous:b?

@@ -1,0 +1,87 @@
+[love.math]
+colorFromBytes red:n green:n blue:n -> n,n,n,nil
+colorFromBytes red:n green:n blue:n alpha:n -> n,n,n,n
+colorFromBytes red:n green:n blue:n alpha:n|nil -> n,n,n,n?
+colorFromBytes color:n[] -> n,n,n,n?
+colorToBytes red:n green:n blue:n -> n,n,n,nil
+colorToBytes red:n green:n blue:n alpha:n -> n,n,n,n
+colorToBytes red:n green:n blue:n alpha:n|nil -> n,n,n,n?
+colorToBytes color:n[] -> n,n,n,n?
+gammaToLinear red:n green:n blue:n -> n,n,n,nil
+gammaToLinear red:n green:n blue:n alpha:n -> n,n,n,n
+gammaToLinear red:n green:n blue:n alpha:n|nil -> n,n,n,n?
+gammaToLinear color:n[] -> n,n?,n?,n?
+gammaToLinear value:n -> n
+gammaToLinear first:n second:n -> n,n
+linearToGamma red:n green:n blue:n -> n,n,n,nil
+linearToGamma red:n green:n blue:n alpha:n -> n,n,n,n
+linearToGamma red:n green:n blue:n alpha:n|nil -> n,n,n,n?
+linearToGamma color:n[] -> n,n?,n?,n?
+linearToGamma value:n -> n
+linearToGamma first:n second:n -> n,n
+compress data:s|Data format:CompressedDataFormat? level:n? -> CompressedData
+decompress data:CompressedData -> s
+decompress data:s|Data format:CompressedDataFormat -> s
+getRandomSeed -> n,n
+getRandomState -> s
+isConvex vertices:n[] -> b
+isConvex ...:n -> b
+newBezierCurve vertices:n[] -> BezierCurve
+newBezierCurve ...:n -> BezierCurve
+newRandomGenerator low:n? high:n? -> RandomGenerator
+newTransform -> Transform
+newTransform x:n y:n angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> Transform
+noise x:n y:n? z:n? w:n? -> n
+random -> n
+random upper:n -> n
+random lower:n upper:n -> n
+randomNormal stddev:n? mean:n? -> n
+setRandomSeed low:n high:n?
+setRandomState state:s
+triangulate vertices:n[] -> n[][]
+triangulate x1:n y1:n x2:n y2:n x3:n y3:n ...:n -> n[][]
+
+[BezierCurve]
+evaluate parameter:n -> n,n
+getControlPoint index:n -> n,n
+getControlPointCount -> n
+getDegree -> n
+getDerivative -> BezierCurve
+getSegment first:n last:n -> BezierCurve
+insertControlPoint x:n y:n index:n?
+removeControlPoint index:n
+render accuracy:n? -> n[]
+renderSegment first:n last:n accuracy:n? -> n[]
+rotate angle:n originX:n? originY:n?
+scale scale:n originX:n? originY:n?
+setControlPoint index:n x:n y:n
+translate dx:n dy:n
+
+[RandomGenerator]
+getSeed -> n,n
+getState -> s
+random -> n
+random upper:n -> n
+random lower:n upper:n -> n
+randomNormal stddev:n? mean:n? -> n
+setSeed low:n high:n?
+setState state:s
+
+[Transform]
+apply other:Transform -> Transform
+clone -> Transform
+getMatrix -> n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n
+inverse -> Transform
+inverseTransformPoint x:n y:n -> n,n
+isAffine2DTransform -> b
+reset -> Transform
+rotate angle:n -> Transform
+scale sx:n sy:n? -> Transform
+setMatrix matrix:n[]|n[][] -> Transform
+setMatrix layout:MatrixLayout matrix:n[]|n[][] -> Transform
+setMatrix m11:n m12:n m13:n m14:n m21:n m22:n m23:n m24:n m31:n m32:n m33:n m34:n m41:n m42:n m43:n m44:n -> Transform
+setMatrix layout:MatrixLayout m11:n m12:n m13:n m14:n m21:n m22:n m23:n m24:n m31:n m32:n m33:n m34:n m41:n m42:n m43:n m44:n -> Transform
+setTransformation x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> Transform
+shear kx:n ky:n -> Transform
+transformPoint x:n y:n -> n,n
+translate dx:n dy:n -> Transform

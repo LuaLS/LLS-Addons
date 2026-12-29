@@ -1,0 +1,10 @@
+{
+    "name": "cc-tweaked",
+    "settings": {
+        "Lua.runtime.version": "Lua 5.2",
+        "Lua.runtime.builtin": {
+            "io": "disable",
+            "os": "disable"
+        }
+    }
+}

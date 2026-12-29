@@ -1,0 +1,178 @@
+---@meta
+
+---@alias core.Color string|number|{ r:number,g:number,b:number,a?:number }
+---@alias core.Groups table<string, number>
+---@alias core.Box number[]
+---@alias core.Texture string|core.Tile
+---@alias core.Sound string|core.SoundSpec
+
+---@class core.SoundSpec
+---@field name? string
+---@field gain? number
+---@field pitch? number
+---@field fade? number
+
+---@class core.TileAnimation
+---@field type 'vertical_frames'|'sheet_2d'
+---@field aspect_w? number
+---@field aspect_h? number
+---@field length? number
+---@field frames_w? number
+---@field frames_h? number
+---@field frame_length? number
+
+---@class core.Tile
+---@field name string
+---@field backface_culling? boolean
+---@field tileable_vertical? boolean
+---@field tileable_horizontal? boolean
+---@field align_style? 'node'|'world'|'user'
+---@field scale? number
+---@field color? core.Color
+---@field animation? core.TileAnimation
+
+---@class core.NodeBox
+---@field type 'regular'|'fixed'|'wallmounted'|'connected'|'leveled'
+---@field fixed? core.Box|core.Box[]
+---@field wall_top? core.Box
+---@field wall_bottom? core.Box
+---@field wall_side? core.Box
+---@field connect_top? core.Box[]
+---@field connect_bottom? core.Box[]
+---@field connect_right? core.Box[]
+---@field connect_left? core.Box[]
+---@field connect_front? core.Box[]
+---@field connect_back? core.Box[]
+---@field disconnected? core.Box[]
+---@field disconnected_sides? core.Box[]
+
+---@class core.Drop
+---@field max_items? number
+---@field items { items:string[],rarity?:number,tools?:string[],tool_groups?:table,inherit_color?:boolean }[]
+
+---@class core.PointedNode
+---@field type 'node'
+---@field under vector.Vector
+---@field above vector.Vector
+---@field intersection_point? vector.Vector
+---@field intersection_normal? vector.Vector
+---@field box_id? number
+
+---@class core.PointedObject
+---@field type 'object'
+---@field ref ObjectRef
+---@field intersection_point? vector.Vector
+---@field intersection_normal? vector.Vector
+---@field box_id? number
+---@field pointability? string
+
+---@alias core.PointedThing core.PointedNode|core.PointedObject|{type:'nothing'}
+---@alias core.ItemUse fun(stack:ItemStack,user:ObjectRef,pointed:core.PointedThing):ItemStack?
+
+---@class core.ItemDef
+---@field name? string
+---@field type? 'none'|'node'|'craft'|'tool'
+---@field mod_origin? string
+---@field description? string
+---@field short_description? string
+---@field groups? core.Groups
+---@field inventory_image? string|table
+---@field inventory_overlay? string
+---@field wield_image? string|table
+---@field wield_overlay? string
+---@field wield_scale? core.Position
+---@field palette? string
+---@field color? core.Color
+---@field stack_max? number
+---@field range? number
+---@field liquids_pointable? boolean
+---@field pointabilities? table
+---@field light_source? number
+---@field tool_capabilities? core.ToolCapabilities
+---@field wear_color? core.WearBar
+---@field node_placement_prediction? string
+---@field node_dig_prediction? string
+---@field sound? table<string,core.Sound>
+---@field touch_interaction? table
+---@field on_place? core.ItemUse
+---@field on_use? core.ItemUse
+---@field on_secondary_use? core.ItemUse
+---@field on_drop? fun(stack:ItemStack,dropper:ObjectRef,pos:vector.Vector):ItemStack?
+---@field on_pickup? fun(stack:ItemStack,picker:ObjectRef,pointed:core.PointedThing,elapsed:number,...:any):ItemStack?
+---@field after_use? fun(stack:ItemStack,user:ObjectRef,node:core.Node,params:core.DigParams):ItemStack?
+---@field on_destroy? fun(stack:ItemStack)
+
+---@class core.NodeSpec
+---@field name string
+---@field param1? number
+---@field param2? number
+
+---@class core.Node
+---@field name string
+---@field param1 number
+---@field param2 number
+
+---@alias core.DrawType 'normal'|'airlike'|'liquid'|'flowingliquid'|'glasslike'|'glasslike_framed'|'glasslike_framed_optional'|'allfaces'|'allfaces_optional'|'torchlike'|'signlike'|'plantlike'|'firelike'|'fencelike'|'raillike'|'nodebox'|'mesh'|'plantlike_rooted'
+---@alias core.ParamType2 'none'|'full'|'flowingliquid'|'facedir'|'wallmounted'|'leveled'|'degrotate'|'meshoptions'|'color'|'colorfacedir'|'colorwallmounted'|'glasslikeliquidlevel'|'colordegrotate'|'4dir'|'color4dir'
+
+---@class core.NodeDef: core.ItemDef
+---@field drawtype? core.DrawType
+---@field visual_scale? number
+---@field tiles? core.Texture[]
+---@field overlay_tiles? core.Texture[]
+---@field special_tiles? core.Texture[]
+---@field use_texture_alpha? 'opaque'|'clip'|'blend'|boolean
+---@field paramtype? 'none'|'light'
+---@field paramtype2? core.ParamType2
+---@field place_param2? number
+---@field sunlight_propagates? boolean
+---@field walkable? boolean
+---@field pointable? boolean|'blocking'
+---@field diggable? boolean
+---@field climbable? boolean
+---@field move_resistance? number
+---@field buildable_to? boolean
+---@field floodable? boolean
+---@field liquidtype? 'none'|'source'|'flowing'
+---@field liquid_alternative_flowing? string
+---@field liquid_alternative_source? string
+---@field liquid_viscosity? number
+---@field liquid_renewable? boolean
+---@field liquid_range? number
+---@field waving? number
+---@field leveled? number
+---@field leveled_max? number
+---@field drowning? number
+---@field damage_per_second? number
+---@field post_effect_color? core.Color
+---@field post_effect_color_shaded? boolean
+---@field node_box? core.NodeBox
+---@field connects_to? string[]
+---@field connect_sides? string[]
+---@field mesh? string
+---@field selection_box? core.NodeBox
+---@field collision_box? core.NodeBox
+---@field legacy_facedir_simple? boolean
+---@field legacy_wallmounted? boolean
+---@field sounds? table<string,core.Sound>
+---@field drop? string|core.Drop
+---@field on_construct? fun(pos:vector.Vector)
+---@field on_destruct? fun(pos:vector.Vector)
+---@field after_destruct? fun(pos:vector.Vector,old:core.Node)
+---@field on_flood? fun(pos:vector.Vector,old:core.Node,new:core.Node):boolean?
+---@field preserve_metadata? fun(pos:vector.Vector,old:core.Node,meta:table,drops:ItemStack[])
+---@field after_place_node? fun(pos:vector.Vector,placer:ObjectRef,stack:ItemStack,pointed:core.PointedThing):boolean?
+---@field after_dig_node? fun(pos:vector.Vector,node:core.Node,meta:core.Metadata,digger:ObjectRef)
+---@field can_dig? fun(pos:vector.Vector,player:Player):boolean
+---@field on_punch? fun(pos:vector.Vector,node:core.Node,puncher:ObjectRef,pointed:core.PointedThing)
+---@field on_rightclick? fun(pos:vector.Vector,node:core.Node,clicker:ObjectRef,stack:ItemStack,pointed:core.PointedThing):ItemStack?
+---@field on_dig? fun(pos:vector.Vector,node:core.Node,digger:ObjectRef)
+---@field on_timer? fun(pos:vector.Vector,elapsed:number):boolean?
+---@field on_receive_fields? fun(pos:vector.Vector,formname:string,fields:table<string,string>,player:Player)
+---@field allow_metadata_inventory_move? fun(pos:vector.Vector,from:string,fromIndex:number,to:string,toIndex:number,count:number,player:Player):number
+---@field allow_metadata_inventory_put? fun(pos:vector.Vector,list:string,index:number,stack:ItemStack,player:Player):number
+---@field allow_metadata_inventory_take? fun(pos:vector.Vector,list:string,index:number,stack:ItemStack,player:Player):number
+---@field on_metadata_inventory_move? fun(pos:vector.Vector,from:string,fromIndex:number,to:string,toIndex:number,count:number,player:Player)
+---@field on_metadata_inventory_put? fun(pos:vector.Vector,list:string,index:number,stack:ItemStack,player:Player)
+---@field on_metadata_inventory_take? fun(pos:vector.Vector,list:string,index:number,stack:ItemStack,player:Player)
+---@field on_blast? fun(pos:vector.Vector,intensity:number):string[]?

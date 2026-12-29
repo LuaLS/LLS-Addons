@@ -1,0 +1,50 @@
+---@alias love.GraphicsColor number[]
+---@alias love.ColoredText string|number|(string|number|love.GraphicsColor)[]
+---@alias love.ImageSource string|love.File|love.Data
+---@alias love.FontImageSource string|love.File|love.FileData|love.ImageData
+---@alias love.ShaderSource string|love.File|love.FileData
+---@alias love.ShaderValue number|boolean|number[]|boolean[]|number[][]|love.Transform|love.Texture
+---@alias love.VertexFormat [string,love.VertexAttributeType,integer][]
+---@alias love.PixelFormatSupport table<love.PixelFormat,boolean>
+---@alias love.TextureTypeSupport table<love.TextureType,boolean>
+---@alias love.GraphicsSupport table<love.GraphicsFeature,boolean>
+---@alias love.GraphicsLimits table<love.GraphicsLimit,number>
+
+---@class love.ImageSettings
+---@field mipmaps? boolean
+---@field linear? boolean
+---@field dpiscale? number
+
+---@class love.VideoSettings
+---@field audio? boolean
+---@field dpiscale? number
+
+---@class love.CanvasSettings
+---@field type? love.TextureType
+---@field format? love.PixelFormat
+---@field readable? boolean
+---@field msaa? number
+---@field dpiscale? number
+---@field mipmaps? love.MipmapMode
+
+---@class love.CanvasTarget
+---@field [1] love.Canvas
+---@field layer? integer
+---@field face? integer
+---@field mipmap? integer
+
+---@class love.CanvasTargets
+---@field [integer] love.Canvas|love.CanvasTarget
+---@field depthstencil? boolean|love.Canvas|love.CanvasTarget
+---@field depth? boolean
+---@field stencil? boolean
+
+---@class love.GraphicsStats
+---@field drawcalls integer
+---@field drawcallsbatched integer
+---@field canvasswitches integer
+---@field shaderswitches integer
+---@field canvases integer
+---@field images integer
+---@field fonts integer
+---@field texturememory integer

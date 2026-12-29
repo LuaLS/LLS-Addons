@@ -1,0 +1,132 @@
+[love.audio]
+getActiveEffects -> s[]
+getActiveSourceCount -> n
+getDistanceModel -> DistanceModel
+getDopplerScale -> n
+getEffect name:s settings:t? -> EffectSettings?
+getMaxSceneEffects -> n
+getMaxSourceEffects -> n
+getOrientation -> n,n,n,n,n,n
+getPosition -> n,n,n
+getRecordingDevices -> RecordingDevice[]
+getSourceCount -> n
+getVelocity -> n,n,n
+getVolume -> n
+isEffectsSupported -> b
+newQueueableSource sampleRate:n bitDepth:n channels:n buffers:n? -> Source?
+newSource source:s|File|FileData kind:'stream'|'static' -> Source
+newSource source:SoundData -> Source
+newSource decoder:Decoder -> Source
+pause -> Source[]
+pause source:Source ...:Source
+pause sources:Source[]
+play ...:Source -> b
+play sources:Source[] -> b
+setDistanceModel model:DistanceModel
+setDopplerScale scale:n
+setEffect name:s settings:EffectSettings|false? -> b
+setMixWithSystem mix:b -> b
+setOrientation fx:n fy:n fz:n ux:n uy:n uz:n
+setPosition x:n y:n z:n
+setVelocity x:n y:n z:n
+setVolume volume:n
+stop ...:Source
+stop sources:Source[]
+
+[Source]
+clone -> Source
+getActiveEffects -> s[]
+getAirAbsorption -> n
+getAttenuationDistances -> n,n
+getChannelCount -> n
+getChannels -> n
+getCone -> n,n,n,n
+getDirection -> n,n,n
+getDuration unit:TimeUnit? -> n
+getEffect name:s filter:t? -> ...([true,FilterSettings?]|[false,nil])
+getFilter filter:t? -> FilterSettings?
+getFreeBufferCount -> n
+getPitch -> n
+getPosition -> n,n,n
+getRolloff -> n
+getType -> SourceType
+getVelocity -> n,n,n
+getVolume -> n
+getVolumeLimits -> n,n
+isLooping -> b
+isPlaying -> b
+isRelative -> b
+pause
+play -> b
+queue data:SoundData length:n? -> b
+queue data:SoundData offset:n length:n -> b
+queue data:lightuserdata offset:n length:n sampleRate:n bitDepth:n channels:n -> b
+seek offset:n unit:TimeUnit?
+setAirAbsorption amount:n
+setAttenuationDistances reference:n maximum:n
+setCone inner:n outer:n outerVolume:n? outerHighGain:n?
+setDirection x:n y:n z:n
+setEffect name:s settings:b|FilterSettings? -> b
+setFilter settings:FilterSettings? -> b
+setLooping looping:b
+setPitch pitch:n
+setPosition x:n y:n z:n
+setRelative relative:b
+setRolloff rolloff:n
+setVelocity x:n y:n z:n
+setVolume volume:n
+setVolumeLimits minimum:n maximum:n
+stop
+tell unit:TimeUnit? -> n
+
+[RecordingDevice]
+getBitDepth -> n
+getChannelCount -> n
+getData -> SoundData?
+getName -> s
+getSampleCount -> n
+getSampleRate -> n
+isRecording -> b
+start samples:n rate:n? bits:n? channels:n? -> b
+stop -> SoundData?
+
+[love.sound]
+newDecoder file:s|File|FileData bufferSize:n? -> Decoder
+newSoundData source:s|File|FileData|Decoder -> SoundData
+newSoundData samples:n rate:n? bits:n? channels:n? -> SoundData
+
+[Decoder]
+clone -> Decoder
+decode -> SoundData?
+getBitDepth -> n
+getChannelCount -> n
+getChannels -> n
+getDuration -> n
+getSampleRate -> n
+seek offset:n
+
+[SoundData]
+clone -> SoundData
+getBitDepth -> n
+getChannelCount -> n
+getChannels -> n
+getDuration -> n
+getSample index:n channel:n? -> n
+getSampleCount -> n
+getSampleRate -> n
+release -> b
+setSample index:n sample:n
+setSample index:n channel:n sample:n
+
+[love.video]
+newVideoStream file:s|File -> VideoStream
+
+[VideoStream]
+getFilename -> s
+isPlaying -> b
+pause
+play
+rewind
+seek offset:n
+setSync source:Source|VideoStream?
+tell -> n

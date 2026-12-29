@@ -4,6 +4,8 @@
 ![Addons count](https://img.shields.io/github/directory-file-count/LuaLS/LLS-Addons/addons?label=Addons&type=dir&color=097aba)
 ![Contributors](https://img.shields.io/github/contributors/LuaLS/LLS-Addons?label=Contributors)
 
+For LuaLS V4, see the [maintained declarations, package credits and verification instructions](v4/README.md). Only the published index lists packages available for download. The submodule instructions below describe the earlier registry.
+
 Welcome to the repository of [addons][addon-wiki] for the [Lua Language Server][lls-github] by [sumneko](https://github.com/sumneko)!
 
 This repository is a highly collaborative project, with the community contributing addons through pull requests. The goal is to provide a central location where the community can collaborate on creating addons. Addons are added to this repository as a git submodule, allowing each project to have its own issues, pull requests, and fork-able repo - they can even live on GitLab. The addons in this repository can be fetched by the [addon manager](https://luals.github.io/wiki/addons#addon-manager) in the [VS Code extension](https://github.com/sumneko/vscode-lua) that communicates with the Lua Language Server in VS Code.
@@ -41,4 +43,3 @@ As already said, this is a very collaborative project, so anyone is welcome to h
 
 [lls-github]: https://github.com/LuaLS/lua-language-server
 [addon-wiki]: https://luals.github.io/wiki/addons
-

@@ -1,0 +1,7 @@
+# Luanti
+
+LuaLS independently maintains these declarations under [LICENSE.registry](LICENSE.registry). The API reference is [Luanti 5.18.1](https://github.com/luanti-org/luanti/tree/d4692a50d06084b2ad422a8c6b050693563225af) at `d4692a50d06084b2ad422a8c6b050693563225af`. We checked public signatures in the [server mod API](https://github.com/luanti-org/luanti/blob/d4692a50d06084b2ad422a8c6b050693563225af/doc/lua_api.md), [Lua registrations](https://github.com/luanti-org/luanti/tree/d4692a50d06084b2ad422a8c6b050693563225af/builtin) and [native bindings](https://github.com/luanti-org/luanti/tree/d4692a50d06084b2ad422a8c6b050693563225af/src/script/lua_api). The package contains no Luanti implementation, documentation text, game assets or third-party declaration files.
+
+Enable `luanti` for server mods. One package provides `core`, the compatibility alias `minetest`, vector helpers, item stacks, inventories, players, entities, callbacks, map generation and storage. Use this package alone instead of combining overlapping Luanti API declarations.
+
+The declarations model valid object references. Runtime object lifetime, mod permissions, optional HTTP access and the load phase can further restrict individual calls. The mapgen worker's alternate global environment, client mods, menus and individual games have separate contracts. Some dynamic tables, custom entity state and extra asynchronous return values have broad types.

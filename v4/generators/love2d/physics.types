@@ -1,0 +1,8 @@
+---@alias love.BodyType 'static'|'dynamic'|'kinematic'
+---@alias love.ShapeType 'circle'|'polygon'|'edge'|'chain'
+---@alias love.JointType 'distance'|'revolute'|'prismatic'|'mouse'|'pulley'|'gear'|'friction'|'weld'|'wheel'|'rope'|'motor'
+---@alias love.ContactCallback fun(fixtureA: love.Fixture, fixtureB: love.Fixture, contact: love.Contact)
+---@alias love.PostSolveCallback fun(fixtureA: love.Fixture, fixtureB: love.Fixture, contact: love.Contact, normalImpulse1: number, tangentImpulse1: number, normalImpulse2?: number, tangentImpulse2?: number)
+---@alias love.ContactFilter fun(fixtureA: love.Fixture, fixtureB: love.Fixture): boolean
+---@alias love.BoundingBoxCallback fun(fixture: love.Fixture): boolean
+---@alias love.RayCastCallback fun(fixture: love.Fixture, x: number, y: number, normalX: number, normalY: number, fraction: number): number

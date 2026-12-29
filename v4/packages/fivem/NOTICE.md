@@ -1,0 +1,9 @@
+# FiveM
+
+LuaLS maintains the runtime and manifest declarations under the [registry MIT license](LICENSE.registry). The engine and scripts are installed separately.
+
+The native bindings are generated from the signature records in [@citizenfx/client 2.0.38784-1](https://registry.npmjs.org/@citizenfx/client/-/client-2.0.38784-1.tgz) and [@citizenfx/server 2.0.38789-1](https://registry.npmjs.org/@citizenfx/server/-/server-2.0.38789-1.tgz). Both package manifests specify ISC. See [source and license details](LICENSE-natives.txt). The registry generator checks the archive hashes before reading the type records. It excludes documentation and runtime code.
+
+The hand-maintained layer uses the [CfxLua runtime](https://github.com/citizenfx/fivem/tree/7ed0acb05ce13a581b6b244ccddee724dfe4a9ea/code/components/citizen-scripting-lua), [scheduler](https://github.com/citizenfx/fivem/tree/7ed0acb05ce13a581b6b244ccddee724dfe4a9ea/data/shared/citizen/scripting/lua), [Lua bindings](https://github.com/citizenfx/lua/tree/4b086dc082da96a8e21aaa38ef7c0f4a7697f2a4), [MessagePack bindings](https://github.com/citizenfx/lua-cmsgpack/tree/f46b4a3a7f5fb9d9a05f994ae717a5bb9a3f7122) and the [resource manifest reference](https://docs.fivem.net/docs/scripting-reference/resource-manifest/resource-manifest/) as API references.
+
+The package presents a combined client and server environment. It does not check the current side, game build or resource permissions. Native signatures often represent distinct handles by numbers. Matrix dimensions, bag keys and exported resource members are dynamic. Only fxmanifest.lua and __resource.lua get the manifest environment. The supported syntax settings cover common CfxLua code. LuaLS compound assignments follow its own operator model, including the difference between exponentiation and the CfxLua XOR assignment.

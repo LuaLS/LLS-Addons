@@ -1,0 +1,15 @@
+{
+    "name": "lovr",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT"
+    },
+    "features": {
+        "globals": {
+            "default": true,
+            "library": [
+                "features/globals"
+            ],
+            "type": "boolean"
+        }
+    }
+}

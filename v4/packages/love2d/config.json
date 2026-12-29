@@ -1,0 +1,6 @@
+{
+    "name": "love2d",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT"
+    }
+}

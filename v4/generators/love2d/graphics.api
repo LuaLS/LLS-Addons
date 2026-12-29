@@ -1,0 +1,379 @@
+[love.graphics]
+applyTransform transform:Transform
+arc mode:DrawMode x:n y:n radius:n angle1:n angle2:n segments:n?
+arc mode:DrawMode arcType:ArcType x:n y:n radius:n angle1:n angle2:n segments:n?
+captureScreenshot destination:s|Channel|fun(image:ImageData)
+circle mode:DrawMode x:n y:n radius:n segments:n?
+clear red:n green:n blue:n alpha:n? stencil:b|n? depth:b|n?
+clear color:b? stencil:b|n? depth:b|n?
+clear color:GraphicsColor ...:GraphicsColor|b|n|nil
+discard colors:b|b[]? depthStencil:b?
+draw drawable:Drawable x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+draw drawable:Drawable transform:Transform
+draw texture:Texture quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+draw texture:Texture quad:Quad transform:Transform
+drawInstanced mesh:Mesh instanceCount:n x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+drawInstanced mesh:Mesh instanceCount:n transform:Transform
+drawLayer texture:Texture layer:n x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+drawLayer texture:Texture layer:n transform:Transform
+drawLayer texture:Texture layer:n quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+drawLayer texture:Texture layer:n quad:Quad transform:Transform
+ellipse mode:DrawMode x:n y:n radiusX:n radiusY:n segments:n?
+flushBatch
+getBackgroundColor -> n,n,n,n
+getBlendMode -> BlendMode,BlendAlphaMode
+getCanvas -> Canvas?
+getCanvasFormats formats:t? -> PixelFormatSupport
+getCanvasFormats readable:b formats:t? -> PixelFormatSupport
+getColor -> n,n,n,n
+getColorMask -> b,b,b,b
+getDPIScale -> n
+getDefaultFilter -> FilterMode,FilterMode,n
+getDefaultMipmapFilter -> FilterMode?,n
+getDepthMode -> CompareMode,b
+getDimensions -> n,n
+getFont -> Font
+getFrontFaceWinding -> VertexWinding
+getHeight -> n
+getImageFormats formats:t? -> PixelFormatSupport
+getLineJoin -> LineJoin
+getLineStyle -> LineStyle
+getLineWidth -> n
+getMeshCullMode -> CullMode
+getPixelDimensions -> n,n
+getPixelHeight -> n
+getPixelWidth -> n
+getPointSize -> n
+getRendererInfo -> s,s,s,s
+getScissor -> ...([n,n,n,n]|[nil,nil,nil,nil])
+getShader -> Shader?
+getStackDepth -> n
+getStats stats:t? -> GraphicsStats
+getStencilTest -> CompareMode,n
+getSupported features:t? -> GraphicsSupport
+getSystemLimits limits:t? -> GraphicsLimits
+getTextureTypes types:t? -> TextureTypeSupport
+getWidth -> n
+intersectScissor x:n y:n width:n height:n
+inverseTransformPoint x:n y:n -> n,n
+isActive -> b
+isCreated -> b
+isGammaCorrect -> b
+isWireframe -> b
+line x1:n y1:n x2:n y2:n ...:n
+line vertices:n[]
+newArrayImage slices:ImageSource|ImageSource[]|ImageSource[][] settings:ImageSettings? -> Image
+newCanvas width:n? height:n? settings:CanvasSettings? -> Canvas
+newCanvas width:n height:n layers:n settings:CanvasSettings? -> Canvas
+newCubeImage faces:ImageSource|ImageSource[]|ImageSource[][] settings:ImageSettings? -> Image
+newFont size:n? hinting:HintingMode? dpiScale:n? -> Font
+newFont source:s|File|Data size:n? hinting:HintingMode? dpiScale:n? -> Font
+newFont source:s|File|FileData images:FontImageSource|FontImageSource[] dpiScale:n? -> Font
+newFont rasterizer:Rasterizer -> Font
+newImage source:ImageSource|ImageSource[] settings:ImageSettings? -> Image
+newImageFont source:FontImageSource glyphs:s extraSpacing:n? dpiScale:n? -> Font
+newImageFont rasterizer:Rasterizer -> Font
+newMesh vertices:n[][]|n mode:MeshDrawMode? usage:SpriteBatchUsage? -> Mesh
+newMesh format:VertexFormat vertices:n[][]|n|Data mode:MeshDrawMode? usage:SpriteBatchUsage? -> Mesh
+newParticleSystem texture:Texture bufferSize:n? -> ParticleSystem
+newQuad x:n y:n width:n height:n textureWidth:n textureHeight:n -> Quad
+newQuad x:n y:n width:n height:n texture:Texture -> Quad
+newQuad x:n y:n width:n height:n layer:n textureWidth:n textureHeight:n -> Quad
+newQuad x:n y:n width:n height:n layer:n texture:Texture -> Quad
+newShader source:ShaderSource secondSource:ShaderSource? -> Shader
+newSpriteBatch texture:Texture bufferSize:n? usage:SpriteBatchUsage? -> SpriteBatch
+newText font:Font text:ColoredText? -> Text
+newVideo file:s|File|VideoStream settings:VideoSettings? -> Video
+newVolumeImage slices:ImageSource|ImageSource[]|ImageSource[][] settings:ImageSettings? -> Image
+origin
+points x:n y:n ...:n
+points vertices:n[]|n[][]
+polygon mode:DrawMode x1:n y1:n x2:n y2:n x3:n y3:n ...:n
+polygon mode:DrawMode vertices:n[]
+pop
+present
+print text:ColoredText x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+print text:ColoredText transform:Transform
+print text:ColoredText font:Font x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+print text:ColoredText font:Font transform:Transform
+printf text:ColoredText x:n y:n limit:n align:AlignMode? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+printf text:ColoredText transform:Transform limit:n align:AlignMode?
+printf text:ColoredText font:Font x:n y:n limit:n align:AlignMode? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+printf text:ColoredText font:Font transform:Transform limit:n align:AlignMode?
+push stack:StackType?
+rectangle mode:DrawMode x:n y:n width:n height:n radiusX:n? radiusY:n? segments:n?
+replaceTransform transform:Transform
+reset
+rotate angle:n
+scale sx:n? sy:n?
+setBackgroundColor red:n green:n blue:n alpha:n?
+setBackgroundColor color:GraphicsColor
+setBlendMode mode:BlendMode alphaMode:BlendAlphaMode?
+setCanvas canvas:Canvas? ...:Canvas
+setCanvas canvas:Canvas slice:n mipmap:n?
+setCanvas targets:CanvasTargets
+setColor red:n green:n blue:n alpha:n?
+setColor color:GraphicsColor
+setColorMask red:b green:b blue:b alpha:b
+setColorMask
+setDefaultFilter min:FilterMode mag:FilterMode? anisotropy:n?
+setDefaultMipmapFilter filter:FilterMode? sharpness:n?
+setDepthMode compare:CompareMode write:b
+setDepthMode
+setFont font:Font
+setFrontFaceWinding winding:VertexWinding
+setLineJoin join:LineJoin
+setLineStyle style:LineStyle
+setLineWidth width:n
+setMeshCullMode mode:CullMode
+setNewFont size:n? hinting:HintingMode? dpiScale:n? -> Font
+setNewFont source:s|File|Data size:n? hinting:HintingMode? dpiScale:n? -> Font
+setNewFont source:s|File|FileData images:FontImageSource|FontImageSource[] dpiScale:n? -> Font
+setNewFont rasterizer:Rasterizer -> Font
+setPointSize size:n
+setScissor x:n y:n width:n height:n
+setScissor
+setShader shader:Shader?
+setStencilTest compare:CompareMode value:n
+setStencilTest
+setWireframe enabled:b
+shear kx:n ky:n
+stencil draw:fun() action:StencilAction? value:n? keepValues:b|n?
+transformPoint x:n y:n -> n,n
+translate x:n y:n
+validateShader gles:b source:ShaderSource secondSource:ShaderSource? -> ...([true]|[false,s])
+
+[Canvas]
+generateMipmaps
+getMSAA -> n
+getMipmapMode -> MipmapMode
+newImageData slice:n? mipmap:n? -> ImageData
+newImageData slice:n|nil mipmap:n|nil x:n y:n width:n height:n -> ImageData
+renderTo draw:f ...:a
+renderTo slice:n draw:f ...:a
+
+[Drawable]
+
+[Font]
+getAscent -> n
+getBaseline -> n
+getDPIScale -> n
+getDescent -> n
+getFilter -> FilterMode,FilterMode,n
+getHeight -> n
+getKerning left:s right:s -> n
+getKerning left:n right:n -> n
+getLineHeight -> n
+getWidth text:s|n -> n
+getWrap text:ColoredText limit:n -> n,s[]
+hasGlyphs glyph:s|n ...:s|n -> b
+setFallbacks ...:Font
+setFilter min:FilterMode mag:FilterMode? anisotropy:n?
+setLineHeight height:n
+
+[Image]
+isCompressed -> b
+isFormatLinear -> b
+replacePixels data:ImageData slice:n? mipmap:n?
+replacePixels data:ImageData slice:n|nil mipmap:n|nil x:n y:n reloadMipmaps:b?
+
+[Mesh]
+attachAttribute name:s mesh:Mesh step:VertexAttributeStep? sourceName:s?
+detachAttribute name:s -> b
+flush
+getDrawMode -> MeshDrawMode
+getDrawRange -> ...([n,n]|[nil,nil])
+getTexture -> Texture?
+getVertex index:n -> ...n
+getVertexAttribute vertex:n attribute:n -> ...n
+getVertexCount -> n
+getVertexFormat -> VertexFormat
+getVertexMap -> n[]?
+isAttributeEnabled name:s -> b
+setAttributeEnabled name:s enabled:b
+setDrawMode mode:MeshDrawMode
+setDrawRange start:n count:n
+setDrawRange
+setTexture texture:Texture?
+setVertex index:n vertex:n[]
+setVertex index:n first:n ...:n
+setVertexAttribute vertex:n attribute:n value:n ...:n
+setVertexMap indices:n[]?
+setVertexMap first:n ...:n
+setVertexMap data:Data indexType:IndexDataType count:n?
+setVertices vertices:n[][]|Data start:n? count:n?
+
+[ParticleSystem]
+clone -> ParticleSystem
+emit count:n
+getAreaSpread -> AreaSpreadDistribution,n,n
+getBufferSize -> n
+getColors -> ...GraphicsColor
+getCount -> n
+getDirection -> n
+getEmissionArea -> AreaSpreadDistribution,n,n,n,b
+getEmissionRate -> n
+getEmitterLifetime -> n
+getInsertMode -> ParticleInsertMode
+getLinearAcceleration -> n,n,n,n
+getLinearDamping -> n,n
+getOffset -> n,n
+getParticleLifetime -> n,n
+getPosition -> n,n
+getQuads -> Quad[]
+getRadialAcceleration -> n,n
+getRotation -> n,n
+getSizeVariation -> n
+getSizes -> ...n
+getSpeed -> n,n
+getSpin -> n,n
+getSpinVariation -> n
+getSpread -> n
+getTangentialAcceleration -> n,n
+getTexture -> Texture
+hasRelativeRotation -> b
+isActive -> b
+isPaused -> b
+isStopped -> b
+moveTo x:n y:n
+pause
+reset
+setAreaSpread distribution:AreaSpreadDistribution dx:n dy:n
+setAreaSpread distribution:'none'?
+setBufferSize size:n
+setColors red:n green:n blue:n alpha:n ...:n
+setColors color:GraphicsColor ...:GraphicsColor
+setDirection angle:n
+setEmissionArea distribution:AreaSpreadDistribution dx:n dy:n angle:n? relativeToCenter:b?
+setEmissionArea distribution:'none'?
+setEmissionRate rate:n
+setEmitterLifetime lifetime:n
+setInsertMode mode:ParticleInsertMode
+setLinearAcceleration minX:n minY:n maxX:n? maxY:n?
+setLinearDamping min:n max:n?
+setOffset x:n y:n
+setParticleLifetime min:n max:n?
+setPosition x:n y:n
+setQuads ...:Quad
+setQuads quads:Quad[]
+setRadialAcceleration min:n max:n?
+setRelativeRotation enabled:b
+setRotation min:n max:n?
+setSizeVariation variation:n
+setSizes size:n ...:n
+setSpeed min:n max:n?
+setSpin min:n max:n?
+setSpinVariation variation:n
+setSpread angle:n
+setTangentialAcceleration min:n max:n?
+setTexture texture:Texture
+start
+stop
+update dt:n
+
+[Quad]
+getLayer -> n
+getTextureDimensions -> n,n
+getViewport -> n,n,n,n
+setLayer layer:n
+setViewport x:n y:n width:n height:n
+setViewport x:n y:n width:n height:n textureWidth:n textureHeight:n
+
+[Shader]
+getWarnings -> s
+hasUniform name:s -> b
+send name:s value:ShaderValue ...:ShaderValue
+send name:s layout:MatrixLayout matrix:n[]|n[][]|Transform ...:n[]|n[][]|Transform
+send name:s data:Data offset:n? size:n?
+send name:s layout:MatrixLayout data:Data offset:n? size:n?
+send name:s data:Data layout:MatrixLayout offset:n? size:n?
+sendColor name:s color:GraphicsColor ...:GraphicsColor
+sendColor name:s data:Data offset:n? size:n?
+
+[SpriteBatch]
+add x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+add transform:Transform -> n
+add quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+add quad:Quad transform:Transform -> n
+addLayer layer:n x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+addLayer layer:n transform:Transform -> n
+addLayer layer:n quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+addLayer layer:n quad:Quad transform:Transform -> n
+attachAttribute name:s mesh:Mesh
+clear
+flush
+getBufferSize -> n
+getColor -> ...([n,n,n,n]|[nil,nil,nil,nil])
+getCount -> n
+getDrawRange -> ...([n,n]|[nil,nil])
+getTexture -> Texture
+set index:n x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+set index:n transform:Transform
+set index:n quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+set index:n quad:Quad transform:Transform
+setColor red:n green:n blue:n alpha:n?
+setColor color:GraphicsColor
+setColor
+setDrawRange start:n count:n
+setDrawRange
+setLayer index:n layer:n x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+setLayer index:n layer:n transform:Transform
+setLayer index:n layer:n quad:Quad x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n?
+setLayer index:n layer:n quad:Quad transform:Transform
+setTexture texture:Texture
+
+[Text]
+add text:ColoredText x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+add text:ColoredText transform:Transform -> n
+addf text:ColoredText limit:n align:AlignMode x:n? y:n? angle:n? sx:n? sy:n? ox:n? oy:n? kx:n? ky:n? -> n
+addf text:ColoredText limit:n align:AlignMode transform:Transform -> n
+clear
+getDimensions index:n? -> n,n
+getFont -> Font
+getHeight index:n? -> n
+getWidth index:n? -> n
+set text:ColoredText
+setFont font:Font
+setf text:ColoredText limit:n align:AlignMode
+
+[Texture]
+getDPIScale -> n
+getDepth mipmap:n? -> n
+getDepthSampleMode -> CompareMode?
+getDimensions mipmap:n? -> n,n
+getFilter -> FilterMode,FilterMode,n
+getFormat -> PixelFormat
+getHeight mipmap:n? -> n
+getLayerCount -> n
+getMipmapCount -> n
+getMipmapFilter -> FilterMode?,n
+getPixelDimensions mipmap:n? -> n,n
+getPixelHeight mipmap:n? -> n
+getPixelWidth mipmap:n? -> n
+getTextureType -> TextureType
+getWidth mipmap:n? -> n
+getWrap -> WrapMode,WrapMode,WrapMode
+isReadable -> b
+setDepthSampleMode compare:CompareMode?
+setFilter min:FilterMode mag:FilterMode? anisotropy:n?
+setMipmapFilter filter:FilterMode? sharpness:n?
+setWrap horizontal:WrapMode vertical:WrapMode? depth:WrapMode? -> b
+
+[Video]
+getDimensions -> n,n
+getFilter -> FilterMode,FilterMode,n
+getHeight -> n
+getPixelDimensions -> n,n
+getPixelHeight -> n
+getPixelWidth -> n
+getSource -> Source?
+getStream -> VideoStream
+getWidth -> n
+isPlaying -> b
+pause
+play
+rewind
+seek offset:n
+setFilter min:FilterMode mag:FilterMode? anisotropy:n?
+setSource source:Source?
+tell -> n

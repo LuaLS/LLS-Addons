@@ -1,0 +1,930 @@
+---@meta
+
+---@alias love.AlignMode
+---| "left"
+---| "right"
+---| "center"
+---| "justify"
+
+---@alias love.ArcType
+---| "open"
+---| "closed"
+---| "pie"
+
+---@alias love.AreaSpreadDistribution
+---| "none"
+---| "uniform"
+---| "normal"
+---| "ellipse"
+---| "borderellipse"
+---| "borderrectangle"
+
+---@alias love.BlendAlphaMode
+---| "alphamultiply"
+---| "premultiplied"
+
+---@alias love.BlendMode
+---| "alpha"
+---| "add"
+---| "subtract"
+---| "multiply"
+---| "lighten"
+---| "darken"
+---| "screen"
+---| "replace"
+---| "none"
+
+---@alias love.BufferMode
+---| "none"
+---| "line"
+---| "full"
+
+---@alias love.CompareMode
+---| "less"
+---| "lequal"
+---| "equal"
+---| "gequal"
+---| "greater"
+---| "notequal"
+---| "always"
+---| "never"
+
+---@alias love.CompressedDataFormat
+---| "lz4"
+---| "zlib"
+---| "gzip"
+---| "deflate"
+
+---@alias love.ContainerType
+---| "data"
+---| "string"
+
+---@alias love.CullMode
+---| "none"
+---| "back"
+---| "front"
+
+---@alias love.CursorType
+---| "arrow"
+---| "ibeam"
+---| "wait"
+---| "crosshair"
+---| "waitarrow"
+---| "sizenwse"
+---| "sizenesw"
+---| "sizewe"
+---| "sizens"
+---| "sizeall"
+---| "no"
+---| "hand"
+
+---@alias love.DisplayOrientation
+---| "unknown"
+---| "landscape"
+---| "landscapeflipped"
+---| "portrait"
+---| "portraitflipped"
+
+---@alias love.DistanceModel
+---| "none"
+---| "inverse"
+---| "inverseclamped"
+---| "linear"
+---| "linearclamped"
+---| "exponent"
+---| "exponentclamped"
+
+---@alias love.DrawMode
+---| "line"
+---| "fill"
+
+---@alias love.EffectType
+---| "reverb"
+---| "chorus"
+---| "distortion"
+---| "echo"
+---| "flanger"
+---| "ringmodulator"
+---| "compressor"
+---| "equalizer"
+
+---@alias love.EncodeFormat
+---| "base64"
+---| "hex"
+
+---@alias love.FileMode
+---| "c"
+---| "r"
+---| "w"
+---| "a"
+
+---@alias love.FileType
+---| "file"
+---| "directory"
+---| "symlink"
+---| "other"
+
+---@alias love.FilterMode
+---| "linear"
+---| "nearest"
+---| "none"
+
+---@alias love.FilterType
+---| "lowpass"
+---| "highpass"
+---| "bandpass"
+
+---@alias love.FullscreenType
+---| "exclusive"
+---| "desktop"
+
+---@alias love.GamepadAxis
+---| "leftx"
+---| "lefty"
+---| "rightx"
+---| "righty"
+---| "triggerleft"
+---| "triggerright"
+
+---@alias love.GamepadButton
+---| "a"
+---| "b"
+---| "x"
+---| "y"
+---| "back"
+---| "guide"
+---| "start"
+---| "leftstick"
+---| "rightstick"
+---| "leftshoulder"
+---| "rightshoulder"
+---| "dpup"
+---| "dpdown"
+---| "dpleft"
+---| "dpright"
+
+---@alias love.GraphicsFeature
+---| "multicanvasformats"
+---| "clampzero"
+---| "lighten"
+---| "fullnpot"
+---| "pixelshaderhighp"
+---| "shaderderivatives"
+---| "glsl3"
+---| "instancing"
+
+---@alias love.GraphicsLimit
+---| "pointsize"
+---| "texturesize"
+---| "texturelayers"
+---| "volumetexturesize"
+---| "cubetexturesize"
+---| "multicanvas"
+---| "canvasmsaa"
+---| "anisotropy"
+
+---@alias love.HashFunction
+---| "md5"
+---| "sha1"
+---| "sha224"
+---| "sha256"
+---| "sha384"
+---| "sha512"
+
+---@alias love.HintingMode
+---| "normal"
+---| "light"
+---| "mono"
+---| "none"
+
+---@alias love.ImageFormat
+---| "tga"
+---| "png"
+
+---@alias love.IndexDataType
+---| "uint16"
+---| "uint32"
+
+---@alias love.JoystickHat
+---| "c"
+---| "u"
+---| "r"
+---| "d"
+---| "l"
+---| "ru"
+---| "rd"
+---| "lu"
+---| "ld"
+
+---@alias love.JoystickInputType
+---| "axis"
+---| "button"
+---| "hat"
+
+---@alias love.KeyConstant
+---| "unknown"
+---| "return"
+---| "escape"
+---| "backspace"
+---| "tab"
+---| "space"
+---| "!"
+---| "\""
+---| "#"
+---| "%"
+---| "$"
+---| "&"
+---| "'"
+---| "("
+---| ")"
+---| "*"
+---| "+"
+---| ","
+---| "-"
+---| "."
+---| "/"
+---| "0"
+---| "1"
+---| "2"
+---| "3"
+---| "4"
+---| "5"
+---| "6"
+---| "7"
+---| "8"
+---| "9"
+---| ":"
+---| ";"
+---| "<"
+---| "="
+---| ">"
+---| "?"
+---| "@"
+---| "["
+---| "\\"
+---| "]"
+---| "^"
+---| "_"
+---| "`"
+---| "a"
+---| "b"
+---| "c"
+---| "d"
+---| "e"
+---| "f"
+---| "g"
+---| "h"
+---| "i"
+---| "j"
+---| "k"
+---| "l"
+---| "m"
+---| "n"
+---| "o"
+---| "p"
+---| "q"
+---| "r"
+---| "s"
+---| "t"
+---| "u"
+---| "v"
+---| "w"
+---| "x"
+---| "y"
+---| "z"
+---| "capslock"
+---| "f1"
+---| "f2"
+---| "f3"
+---| "f4"
+---| "f5"
+---| "f6"
+---| "f7"
+---| "f8"
+---| "f9"
+---| "f10"
+---| "f11"
+---| "f12"
+---| "printscreen"
+---| "scrolllock"
+---| "pause"
+---| "insert"
+---| "home"
+---| "pageup"
+---| "delete"
+---| "end"
+---| "pagedown"
+---| "right"
+---| "left"
+---| "down"
+---| "up"
+---| "numlock"
+---| "kp/"
+---| "kp*"
+---| "kp-"
+---| "kp+"
+---| "kpenter"
+---| "kp0"
+---| "kp1"
+---| "kp2"
+---| "kp3"
+---| "kp4"
+---| "kp5"
+---| "kp6"
+---| "kp7"
+---| "kp8"
+---| "kp9"
+---| "kp."
+---| "kp,"
+---| "kp="
+---| "application"
+---| "power"
+---| "f13"
+---| "f14"
+---| "f15"
+---| "f16"
+---| "f17"
+---| "f18"
+---| "f19"
+---| "f20"
+---| "f21"
+---| "f22"
+---| "f23"
+---| "f24"
+---| "execute"
+---| "help"
+---| "menu"
+---| "select"
+---| "stop"
+---| "again"
+---| "undo"
+---| "cut"
+---| "copy"
+---| "paste"
+---| "find"
+---| "mute"
+---| "volumeup"
+---| "volumedown"
+---| "alterase"
+---| "sysreq"
+---| "cancel"
+---| "clear"
+---| "prior"
+---| "return2"
+---| "separator"
+---| "out"
+---| "oper"
+---| "clearagain"
+---| "thsousandsseparator"
+---| "decimalseparator"
+---| "currencyunit"
+---| "currencysubunit"
+---| "lctrl"
+---| "lshift"
+---| "lalt"
+---| "lgui"
+---| "rctrl"
+---| "rshift"
+---| "ralt"
+---| "rgui"
+---| "mode"
+---| "audionext"
+---| "audioprev"
+---| "audiostop"
+---| "audioplay"
+---| "audiomute"
+---| "mediaselect"
+---| "www"
+---| "mail"
+---| "calculator"
+---| "computer"
+---| "appsearch"
+---| "apphome"
+---| "appback"
+---| "appforward"
+---| "appstop"
+---| "apprefresh"
+---| "appbookmarks"
+---| "brightnessdown"
+---| "brightnessup"
+---| "displayswitch"
+---| "kbdillumtoggle"
+---| "kbdillumdown"
+---| "kbdillumup"
+---| "eject"
+---| "sleep"
+
+---@alias love.LineJoin
+---| "none"
+---| "miter"
+---| "bevel"
+
+---@alias love.LineStyle
+---| "smooth"
+---| "rough"
+
+---@alias love.MatrixLayout
+---| "row"
+---| "column"
+
+---@alias love.MeshDrawMode
+---| "fan"
+---| "strip"
+---| "triangles"
+---| "points"
+
+---@alias love.MessageBoxType
+---| "error"
+---| "warning"
+---| "info"
+
+---@alias love.MipmapMode
+---| "none"
+---| "manual"
+---| "auto"
+
+---@alias love.ParticleInsertMode
+---| "top"
+---| "bottom"
+---| "random"
+
+---@alias love.PixelFormat
+---| "unknown"
+---| "normal"
+---| "hdr"
+---| "r8"
+---| "rg8"
+---| "rgba8"
+---| "srgba8"
+---| "r16"
+---| "rg16"
+---| "rgba16"
+---| "r16f"
+---| "rg16f"
+---| "rgba16f"
+---| "r32f"
+---| "rg32f"
+---| "rgba32f"
+---| "la8"
+---| "rgba4"
+---| "rgb5a1"
+---| "rgb565"
+---| "rgb10a2"
+---| "rg11b10f"
+---| "stencil8"
+---| "depth16"
+---| "depth24"
+---| "depth32f"
+---| "depth24stencil8"
+---| "depth32fstencil8"
+---| "DXT1"
+---| "DXT3"
+---| "DXT5"
+---| "BC4"
+---| "BC4s"
+---| "BC5"
+---| "BC5s"
+---| "BC6h"
+---| "BC6hs"
+---| "BC7"
+---| "PVR1rgb2"
+---| "PVR1rgb4"
+---| "PVR1rgba2"
+---| "PVR1rgba4"
+---| "ETC1"
+---| "ETC2rgb"
+---| "ETC2rgba"
+---| "ETC2rgba1"
+---| "EACr"
+---| "EACrs"
+---| "EACrg"
+---| "EACrgs"
+---| "ASTC4x4"
+---| "ASTC5x4"
+---| "ASTC5x5"
+---| "ASTC6x5"
+---| "ASTC6x6"
+---| "ASTC8x5"
+---| "ASTC8x6"
+---| "ASTC8x8"
+---| "ASTC10x5"
+---| "ASTC10x6"
+---| "ASTC10x8"
+---| "ASTC10x10"
+---| "ASTC12x10"
+---| "ASTC12x12"
+
+---@alias love.PowerState
+---| "unknown"
+---| "battery"
+---| "nobattery"
+---| "charging"
+---| "charged"
+
+---@alias love.Scancode
+---| "unknown"
+---| "a"
+---| "b"
+---| "c"
+---| "d"
+---| "e"
+---| "f"
+---| "g"
+---| "h"
+---| "i"
+---| "j"
+---| "k"
+---| "l"
+---| "m"
+---| "n"
+---| "o"
+---| "p"
+---| "q"
+---| "r"
+---| "s"
+---| "t"
+---| "u"
+---| "v"
+---| "w"
+---| "x"
+---| "y"
+---| "z"
+---| "1"
+---| "2"
+---| "3"
+---| "4"
+---| "5"
+---| "6"
+---| "7"
+---| "8"
+---| "9"
+---| "0"
+---| "return"
+---| "escape"
+---| "backspace"
+---| "tab"
+---| "space"
+---| "-"
+---| "="
+---| "["
+---| "]"
+---| "\\"
+---| "nonus#"
+---| ";"
+---| "'"
+---| "`"
+---| ","
+---| "."
+---| "/"
+---| "capslock"
+---| "f1"
+---| "f2"
+---| "f3"
+---| "f4"
+---| "f5"
+---| "f6"
+---| "f7"
+---| "f8"
+---| "f9"
+---| "f10"
+---| "f11"
+---| "f12"
+---| "printscreen"
+---| "scrolllock"
+---| "pause"
+---| "insert"
+---| "home"
+---| "pageup"
+---| "delete"
+---| "end"
+---| "pagedown"
+---| "right"
+---| "left"
+---| "down"
+---| "up"
+---| "numlock"
+---| "kp/"
+---| "kp*"
+---| "kp-"
+---| "kp+"
+---| "kpenter"
+---| "kp1"
+---| "kp2"
+---| "kp3"
+---| "kp4"
+---| "kp5"
+---| "kp6"
+---| "kp7"
+---| "kp8"
+---| "kp9"
+---| "kp0"
+---| "kp."
+---| "nonusbackslash"
+---| "application"
+---| "power"
+---| "kp="
+---| "f13"
+---| "f14"
+---| "f15"
+---| "f16"
+---| "f17"
+---| "f18"
+---| "f19"
+---| "f20"
+---| "f21"
+---| "f22"
+---| "f23"
+---| "f24"
+---| "execute"
+---| "help"
+---| "menu"
+---| "select"
+---| "stop"
+---| "again"
+---| "undo"
+---| "cut"
+---| "copy"
+---| "paste"
+---| "find"
+---| "mute"
+---| "volumeup"
+---| "volumedown"
+---| "kp,"
+---| "kp=400"
+---| "international1"
+---| "international2"
+---| "international3"
+---| "international4"
+---| "international5"
+---| "international6"
+---| "international7"
+---| "international8"
+---| "international9"
+---| "lang1"
+---| "lang2"
+---| "lang3"
+---| "lang4"
+---| "lang5"
+---| "lang6"
+---| "lang7"
+---| "lang8"
+---| "lang9"
+---| "alterase"
+---| "sysreq"
+---| "cancel"
+---| "clear"
+---| "prior"
+---| "return2"
+---| "separator"
+---| "out"
+---| "oper"
+---| "clearagain"
+---| "crsel"
+---| "exsel"
+---| "kp00"
+---| "kp000"
+---| "thsousandsseparator"
+---| "decimalseparator"
+---| "currencyunit"
+---| "currencysubunit"
+---| "kp("
+---| "kp)"
+---| "kp{"
+---| "kp}"
+---| "kptab"
+---| "kpbackspace"
+---| "kpa"
+---| "kpb"
+---| "kpc"
+---| "kpd"
+---| "kpe"
+---| "kpf"
+---| "kpxor"
+---| "kpower"
+---| "kp%"
+---| "kp<"
+---| "kp>"
+---| "kp&"
+---| "kp&&"
+---| "kp|"
+---| "kp||"
+---| "kp:"
+---| "kp#"
+---| "kp "
+---| "kp@"
+---| "kp!"
+---| "kpmemstore"
+---| "kpmemrecall"
+---| "kpmemclear"
+---| "kpmem+"
+---| "kpmem-"
+---| "kpmem*"
+---| "kpmem/"
+---| "kp+-"
+---| "kpclear"
+---| "kpclearentry"
+---| "kpbinary"
+---| "kpoctal"
+---| "kpdecimal"
+---| "kphex"
+---| "lctrl"
+---| "lshift"
+---| "lalt"
+---| "lgui"
+---| "rctrl"
+---| "rshift"
+---| "ralt"
+---| "rgui"
+---| "mode"
+---| "audionext"
+---| "audioprev"
+---| "audiostop"
+---| "audioplay"
+---| "audiomute"
+---| "mediaselect"
+---| "www"
+---| "mail"
+---| "calculator"
+---| "computer"
+---| "acsearch"
+---| "achome"
+---| "acback"
+---| "acforward"
+---| "acstop"
+---| "acrefresh"
+---| "acbookmarks"
+---| "brightnessdown"
+---| "brightnessup"
+---| "displayswitch"
+---| "kbdillumtoggle"
+---| "kbdillumdown"
+---| "kbdillumup"
+---| "eject"
+---| "sleep"
+---| "app1"
+---| "app2"
+
+---@alias love.SourceType
+---| "static"
+---| "stream"
+---| "queue"
+
+---@alias love.SpriteBatchUsage
+---| "stream"
+---| "dynamic"
+---| "static"
+
+---@alias love.StackType
+---| "all"
+---| "transform"
+
+---@alias love.StencilAction
+---| "replace"
+---| "increment"
+---| "decrement"
+---| "incrementwrap"
+---| "decrementwrap"
+---| "invert"
+
+---@alias love.TextureType
+---| "2d"
+---| "volume"
+---| "array"
+---| "cube"
+
+---@alias love.TimeUnit
+---| "seconds"
+---| "samples"
+
+---@alias love.VertexAttributeStep
+---| "pervertex"
+---| "perinstance"
+
+---@alias love.VertexAttributeType
+---| "byte"
+---| "unorm16"
+---| "float"
+
+---@alias love.VertexWinding
+---| "cw"
+---| "ccw"
+
+---@alias love.WrapMode
+---| "clamp"
+---| "clampzero"
+---| "repeat"
+---| "mirroredrepeat"
+
+---@class love.EffectSettings
+---@field type love.EffectType
+---@field volume? number
+---@field [string] any
+
+---@class love.FilterSettings
+---@field type love.FilterType
+---@field volume? number
+---@field highgain? number
+---@field lowgain? number
+
+---@alias love.OperatingSystem 'OS X'|'Windows'|'Linux'|'Android'|'iOS'|'Unknown'
+---@class love.FileInfo
+---@field type love.FileType
+---@field size? number
+---@field modtime? number
+
+---@class love.ScreenSize
+---@field width number
+---@field height number
+
+---@class love.WindowSettings
+---@field fullscreen? boolean
+---@field fullscreentype? love.FullscreenType
+---@field vsync? number|boolean
+---@field msaa? number
+---@field stencil? boolean
+---@field depth? number
+---@field resizable? boolean
+---@field minwidth? number
+---@field minheight? number
+---@field borderless? boolean
+---@field centered? boolean
+---@field display? number
+---@field highdpi? boolean
+---@field usedpiscale? boolean
+---@field x? number
+---@field y? number
+---@field refreshrate? number
+
+---@class love.Configuration
+---@field identity string?
+---@field appendidentity boolean
+---@field version string
+---@field console boolean
+---@field accelerometerjoystick boolean
+---@field externalstorage boolean
+---@field gammacorrect boolean
+---@field audio { mic: boolean, mixwithsystem: boolean }
+---@field window love.WindowSettings & { title: string, icon: string?, width: number, height: number }
+---@field modules { [string]: boolean }
+
+---@alias love.GraphicsColor number[]
+---@alias love.ColoredText string|number|(string|number|love.GraphicsColor)[]
+---@alias love.ImageSource string|love.File|love.Data
+---@alias love.FontImageSource string|love.File|love.FileData|love.ImageData
+---@alias love.ShaderSource string|love.File|love.FileData
+---@alias love.ShaderValue number|boolean|number[]|boolean[]|number[][]|love.Transform|love.Texture
+---@alias love.VertexFormat [string,love.VertexAttributeType,integer][]
+---@alias love.PixelFormatSupport table<love.PixelFormat,boolean>
+---@alias love.TextureTypeSupport table<love.TextureType,boolean>
+---@alias love.GraphicsSupport table<love.GraphicsFeature,boolean>
+---@alias love.GraphicsLimits table<love.GraphicsLimit,number>
+
+---@class love.ImageSettings
+---@field mipmaps? boolean
+---@field linear? boolean
+---@field dpiscale? number
+
+---@class love.VideoSettings
+---@field audio? boolean
+---@field dpiscale? number
+
+---@class love.CanvasSettings
+---@field type? love.TextureType
+---@field format? love.PixelFormat
+---@field readable? boolean
+---@field msaa? number
+---@field dpiscale? number
+---@field mipmaps? love.MipmapMode
+
+---@class love.CanvasTarget
+---@field [1] love.Canvas
+---@field layer? integer
+---@field face? integer
+---@field mipmap? integer
+
+---@class love.CanvasTargets
+---@field [integer] love.Canvas|love.CanvasTarget
+---@field depthstencil? boolean|love.Canvas|love.CanvasTarget
+---@field depth? boolean
+---@field stencil? boolean
+
+---@class love.GraphicsStats
+---@field drawcalls integer
+---@field drawcallsbatched integer
+---@field canvasswitches integer
+---@field shaderswitches integer
+---@field canvases integer
+---@field images integer
+---@field fonts integer
+---@field texturememory integer
+
+---@alias love.BodyType 'static'|'dynamic'|'kinematic'
+---@alias love.ShapeType 'circle'|'polygon'|'edge'|'chain'
+---@alias love.JointType 'distance'|'revolute'|'prismatic'|'mouse'|'pulley'|'gear'|'friction'|'weld'|'wheel'|'rope'|'motor'
+---@alias love.ContactCallback fun(fixtureA: love.Fixture, fixtureB: love.Fixture, contact: love.Contact)
+---@alias love.PostSolveCallback fun(fixtureA: love.Fixture, fixtureB: love.Fixture, contact: love.Contact, normalImpulse1: number, tangentImpulse1: number, normalImpulse2?: number, tangentImpulse2?: number)
+---@alias love.ContactFilter fun(fixtureA: love.Fixture, fixtureB: love.Fixture): boolean
+---@alias love.BoundingBoxCallback fun(fixture: love.Fixture): boolean
+---@alias love.RayCastCallback fun(fixture: love.Fixture, x: number, y: number, normalX: number, normalY: number, fraction: number): number
+
+---@alias love.PixelMapper fun(x: number, y: number, red: number, green: number, blue: number, alpha: number): (number, number?, number?, number?)

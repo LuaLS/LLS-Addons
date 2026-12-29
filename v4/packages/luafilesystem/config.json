@@ -1,0 +1,6 @@
+{
+    "name": "luafilesystem",
+    "words": [
+        "require%s*%(?%s*['\"]lfs['\"]"
+    ]
+}

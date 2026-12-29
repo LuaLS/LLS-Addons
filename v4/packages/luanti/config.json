@@ -1,0 +1,6 @@
+{
+    "name": "luanti",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT"
+    }
+}

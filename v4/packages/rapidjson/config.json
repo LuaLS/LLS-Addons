@@ -1,0 +1,6 @@
+{
+    "name": "rapidjson",
+    "words": [
+        "require%s*%(?%s*['\"]rapidjson['\"]"
+    ]
+}

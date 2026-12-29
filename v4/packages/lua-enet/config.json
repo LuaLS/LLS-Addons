@@ -1,0 +1,6 @@
+{
+    "name": "lua-enet",
+    "words": [
+        "require%s*%(?%s*['\"]enet['\"]"
+    ]
+}

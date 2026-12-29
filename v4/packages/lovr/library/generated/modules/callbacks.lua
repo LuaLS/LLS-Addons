@@ -1,0 +1,31 @@
+---@meta
+
+---@class lovr
+---@field conf fun(t: Lovr.Callbacks.Conf.T)
+---@field draw fun(pass: Pass): boolean|nil
+---@field errhand fun(message: string): function?
+---@field filechanged fun(path: string, action: FileAction, oldpath?: string|nil)
+---@field focus fun(focused: boolean, display: DisplayType)
+---@field keypressed fun(key: KeyCode, scancode: number, isrepeat: boolean)
+---@field keyreleased fun(key: KeyCode, scancode: number)
+---@field load fun(arg: table)
+---@field log fun(message: string, level: string, tag?: string|nil)
+---@field mirror fun(pass: Pass): boolean?
+---@field modelschanged fun()
+---@field mount fun(mounted: boolean)
+---@field mousemoved fun(x: number, y: number, dx: number, dy: number)
+---@field mousepressed fun(x: number, y: number, button: number)
+---@field mousereleased fun(x: number, y: number, button: number)
+---@field permission fun(permission: Permission, granted: boolean)
+---@field quit fun(code?: number|nil): boolean?
+---@field recenter fun()
+---@field resize fun(width: number, height: number)
+---@field restart fun(): any
+---@field run fun(): function
+---@field simulate fun(dt: number)
+---@field taskready fun(task: thread)
+---@field textinput fun(text: string, code: number)
+---@field threaderror fun(thread: Thread, message: string)
+---@field update fun(dt: number)
+---@field visible fun(visible: boolean, display: DisplayType)
+---@field wheelmoved fun(dx: number, dy: number)

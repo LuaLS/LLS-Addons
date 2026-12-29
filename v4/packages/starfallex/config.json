@@ -1,0 +1,24 @@
+{
+    "name": "starfallex",
+    "settings": {
+        "Lua.runtime.version": "LuaJIT",
+        "Lua.runtime.nonstandardSymbol": [
+            "//",
+            "/**/",
+            "!=",
+            "&&",
+            "||",
+            "!",
+            "continue"
+        ],
+        "Lua.runtime.builtin": {
+            "basic": "disable",
+            "io": "disable",
+            "package": "disable",
+            "os": "disable",
+            "debug": "disable",
+            "jit": "disable",
+            "ffi": "disable"
+        }
+    }
+}

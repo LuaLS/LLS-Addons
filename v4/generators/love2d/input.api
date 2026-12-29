@@ -1,0 +1,75 @@
+[love.keyboard]
+getKeyFromScancode scancode:Scancode -> KeyConstant
+getScancodeFromKey key:KeyConstant -> Scancode
+hasKeyRepeat -> b
+hasScreenKeyboard -> b
+hasTextInput -> b
+isDown key:KeyConstant ...:KeyConstant -> b
+isDown keys:KeyConstant[] -> b
+isScancodeDown key:Scancode ...:Scancode -> b
+isScancodeDown scancodes:Scancode[] -> b
+setKeyRepeat enabled:b
+setTextInput enabled:b
+setTextInput enabled:b x:n y:n width:n height:n
+
+[love.mouse]
+getCursor -> Cursor?
+getPosition -> n,n
+getRelativeMode -> b
+getSystemCursor kind:CursorType -> Cursor
+getX -> n
+getY -> n
+isCursorSupported -> b
+isDown button:n ...:n -> b
+isDown buttons:n[] -> b
+isGrabbed -> b
+isVisible -> b
+newCursor image:s|FileData|ImageData hotx:n? hoty:n? -> Cursor
+setCursor cursor:Cursor?
+setGrabbed grabbed:b
+setPosition x:n y:n
+setRelativeMode enabled:b -> b
+setVisible visible:b
+setX x:n
+setY y:n
+
+[Cursor]
+getType -> CursorType
+
+[love.touch]
+getPosition id:u -> n,n
+getPressure id:u -> n
+getTouches -> u[]
+
+[love.joystick]
+getGamepadMappingString guid:s -> s?
+getJoystickCount -> n
+getJoysticks -> Joystick[]
+loadGamepadMappings mappings:s
+saveGamepadMappings filename:s? -> s
+setGamepadMapping guid:s input:GamepadAxis|GamepadButton kind:JoystickInputType index:n direction:JoystickHat? -> b
+
+[Joystick]
+getAxes -> n ...
+getAxis axis:n -> n
+getAxisCount -> n
+getButtonCount -> n
+getConnectedIndex -> n?
+getDeviceInfo -> n,n,n
+getGUID -> s
+getGamepadAxis axis:GamepadAxis -> n
+getGamepadMapping input:GamepadAxis|GamepadButton -> JoystickInputType?,n?,JoystickHat?
+getGamepadMappingString -> s?
+getHat hat:n -> JoystickHat
+getHatCount -> n
+getID -> n,n?
+getName -> s
+getVibration -> n,n
+isConnected -> b
+isDown button:n ...:n -> b
+isDown buttons:n[] -> b
+isGamepad -> b
+isGamepadDown button:GamepadButton ...:GamepadButton -> b
+isGamepadDown buttons:GamepadButton[] -> b
+isVibrationSupported -> b
+setVibration left:n? right:n? duration:n? -> b
